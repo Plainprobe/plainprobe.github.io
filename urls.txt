@@ -9,6 +9,7 @@ https://plainprobe.github.io/tools/french-company-data/
 https://plainprobe.github.io/tools/company-registry-lookup/
 https://plainprobe.github.io/tools/document-to-markdown/
 https://plainprobe.github.io/tools/domain-intelligence/
+https://plainprobe.github.io/tools/sitemap-url-extractor/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
 https://plainprobe.github.io/guides/check-french-company-siren/
 https://plainprobe.github.io/guides/ai-crawler-readiness/
