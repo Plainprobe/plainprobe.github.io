@@ -18,6 +18,9 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store French Company Data by SIREN, SIRET or Name 
  Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.
  Details, benchmarks and pricing → 
+ Launching soon Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003.
+ Details, benchmarks and pricing → 
 
  How we build
 
@@ -85,6 +88,19 @@ Benchmarks
 
  Same 40 public websites for every tool (home page only, broken-link check on, 1 GB of memory), run on Apify. Prices measured from the runs or read on the public Store pages the same day. A larger run of our tool on 99 websites (up to 5 pages each) audited 87 of 89 reachable sites (97.8 %), 385 pages in 5 min 43 s.
  Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
+ Tool details → 
+
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
+ Benchmark: 20 companies in 4 countries, 1 December 2026
+ Plainprobe trev0n/northdata-scraper 
+ Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
+ Run time for 20 companies 9 s 258 s (rate-limited by its source) 
+ LEI attached 16 / 20 Not provided 
+ Data source Official registers + GLEIF Third-party aggregator site 
+ Price $0.003 per company $0.002 per row + $0.005 per run 
+
+ Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
+ Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -98,6 +114,7 @@ Plainprobe for AI agents
  Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot 
  Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page 
  French Company Data by SIREN, SIRET or Name plainprobe/french-company-profile from $0.005 per company profile 
+ Company Registry Lookup (FR, NO, FI, EE + LEI) plainprobe/company-registry-lookup from $0.003 per company 
 
  Connect through MCP
  Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
@@ -486,6 +503,119 @@ French Company Data by SIREN, SIRET or Name
  Guide: How to Check a French Company by SIREN or SIRET 
 
  Try it on Apify
+
+## https://plainprobe.github.io/tools/company-registry-lookup/
+
+Launching soon 
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
+
+ Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.
+
+ Launching on the Apify Store soon Use it from an AI agent 
+
+ What you get
+ Any identifier Registration number, company name, FR/NO/FI VAT number or LEI, checked locally before any call 
+ One schema, four countries Same keys for France, Norway, Finland and Estonia; missing values are null, never omitted 
+ LEI attached GLEIF Legal Entity Identifier with its registration status and renewal date 
+ Risk signals Dissolved, bankrupt, in liquidation, restructuring, recently incorporated, lapsed LEI, each with the fact it relies on 
+ Batch-safe Up to 1,000 queries per run, duplicates removed, one result per query, typed errors 
+ Provenance Register name, licence, exact URL and retrieval time on every record 
+
+ Benchmark: 20 companies in 4 countries, 1 December 2026
+ Plainprobe trev0n/northdata-scraper 
+ Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
+ Run time for 20 companies 9 s 258 s (rate-limited by its source) 
+ LEI attached 16 / 20 Not provided 
+ Data source Official registers + GLEIF Third-party aggregator site 
+ Price $0.003 per company $0.002 per row + $0.005 per run 
+
+ Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
+ Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
+
+ When to use it
+ KYB and supplier onboarding: does the company exist, is it still active
+ Matching a supplier or customer list to LEIs
+ Cleaning CRM records with official legal names and addresses
+ Letting an AI agent verify a European company before acting
+
+ When not to use it
+ Owners, directors or beneficial owners (personal data, never returned)
+ Sole proprietorships (excluded on purpose)
+ Credit scores or financial statements
+ Countries other than FR, NO, FI and EE (UK planned)
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ company_record One company record returned with status ok $0.003 
+ Actor start Once per run $0.00005 
+
+ Not-found, invalid and failed lookups are free; a company reached twice in one run is charged once. 1,000 companies cost $3.
+
+ Example
+ Input
+ {
+ "queries": [
+ "NO:923609016",
+ "FR:Michelin",
+ "FI01120389"
+ ],
+ "withLei": true,
+ "withRiskSignals": true
+} 
+ Output (one item per result, shortened)
+ {
+ "status": "ok",
+ "country": "NO",
+ "legalName": "EQUINOR ASA",
+ "identifiers": {
+ "national": "923609016",
+ "nationalScheme": "NO-ORGNR",
+ "vat": "NO923609016MVA",
+ "lei": "OW6OFBNCKXC4US5C7523"
+ },
+ "companyStatus": "active",
+ "incorporationDate": "1972-09-18",
+ "registeredAddress": {
+ "street": "Forusbeen 50",
+ "postalCode": "4035",
+ "city": "STAVANGER",
+ "country": "NO"
+ },
+ "lei": {
+ "status": "ISSUED",
+ "nextRenewalDate": "2027-11-09"
+ },
+ "riskSignals": [],
+ "error": null
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-registry-lookup/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"queries": ["NO:923609016", "FR:Michelin", "FI01120389"], "withLei": true, "withRiskSignals": true}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/company-registry-lookup . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Which registers are used?
+ France: Recherche d'entreprises and INSEE Sirene (Etalab 2.0); Norway: Brønnøysund Enhetsregisteret (NLOD 2.0); Finland: PRH open data (CC BY 4.0); Estonia: e-Business Register daily open data file (CC BY 4.0); LEI: GLEIF (CC0).
+
+ How does name search pick a company?
+ It uses the register's own search and keeps the first hit whose legal name contains every word of your query. For an exact match, pass the registration number.
+
+ Can I pass a VAT number?
+ Yes for France, Norway and Finland. The French VAT key is checked before any call; a wrong key is returned as INVALID_INPUT and is free.
+
+ Is it affiliated with the registers?
+ No. Plainprobe is independent and only reads their public open data.
+
+ Launching on the Apify Store soon
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>European Company Registry Lookup API: LEI, VAT, Status | Plainprobe</title>
+<meta name="description" content="Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003.">
+<link rel="canonical" href="https://plainprobe.github.io/tools/company-registry-lookup/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="European Company Registry Lookup API: LEI, VAT, Status | Plainprobe"><meta property="og:description" content="Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003.">
+<meta property="og:url" content="https://plainprobe.github.io/tools/company-registry-lookup/"><meta property="og:image" content="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/company-registry-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Company Registry Lookup (FR, NO, FI, EE + LEI)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.", "url": "https://plainprobe.github.io/tools/company-registry-lookup/", "image": "https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/company-registry-hero.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": {"@type": "Offer", "price": "0.003", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0.003", "priceCurrency": "USD", "unitText": "company"}, "availability": "https://schema.org/PreOrder", "url": "https://plainprobe.github.io/tools/company-registry-lookup/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which registers are used?", "acceptedAnswer": {"@type": "Answer", "text": "France: Recherche d'entreprises and INSEE Sirene (Etalab 2.0); Norway: Brønnøysund Enhetsregisteret (NLOD 2.0); Finland: PRH open data (CC BY 4.0); Estonia: e-Business Register daily open data file (CC BY 4.0); LEI: GLEIF (CC0)."}}, {"@type": "Question", "name": "How does name search pick a company?", "acceptedAnswer": {"@type": "Answer", "text": "It uses the register's own search and keeps the first hit whose legal name contains every word of your query. For an exact match, pass the registration number."}}, {"@type": "Question", "name": "Can I pass a VAT number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for France, Norway and Finland. The French VAT key is checked before any call; a wrong key is returned as INVALID_INPUT and is free."}}, {"@type": "Question", "name": "Is it affiliated with the registers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plainprobe is independent and only reads their public open data."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "European company registry lookup", "item": "https://plainprobe.github.io/tools/company-registry-lookup/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/#tools">Tools</a> / European company registry lookup</div>
+<main class="wrap">
+
+<div class="hero"><p><span class="pill soon">Launching soon</span></p><h1>Company Registry Lookup (FR, NO, FI, EE + LEI)</h1>
+<div class="answer">Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.</div>
+<span class="btn ghost">Launching on the Apify Store soon</span><a class="btn ghost" href="#for-ai-agents">Use it from an AI agent</a>
+</div>
+<img class="hero-img" src="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/company-registry-hero.png" alt="Real example output of Company Registry Lookup (FR, NO, FI, EE + LEI)" loading="lazy">
+<section><h2>What you get</h2><div class="tablew"><table><tr><th>Any identifier</th><td>Registration number, company name, FR/NO/FI VAT number or LEI, checked locally before any call</td></tr><tr><th>One schema, four countries</th><td>Same keys for France, Norway, Finland and Estonia; missing values are null, never omitted</td></tr><tr><th>LEI attached</th><td>GLEIF Legal Entity Identifier with its registration status and renewal date</td></tr><tr><th>Risk signals</th><td>Dissolved, bankrupt, in liquidation, restructuring, recently incorporated, lapsed LEI, each with the fact it relies on</td></tr><tr><th>Batch-safe</th><td>Up to 1,000 queries per run, duplicates removed, one result per query, typed errors</td></tr><tr><th>Provenance</th><td>Register name, licence, exact URL and retrieval time on every record</td></tr></table></div></section>
+<section id="benchmark"><h2>Benchmark: 20 companies in 4 countries, 1 December 2026</h2><div class="tablew"><table><tr><th></th><th class="us">Plainprobe</th><th class="">trev0n/northdata-scraper</th></tr><tr><th>Correct legal entity returned</th><td class="us">20 / 20</td><td class="">9 / 20 (first result per name)</td></tr><tr><th>Run time for 20 companies</th><td class="us">9 s</td><td class="">258 s (rate-limited by its source)</td></tr><tr><th>LEI attached</th><td class="us">16 / 20</td><td class="">Not provided</td></tr><tr><th>Data source</th><td class="us">Official registers + GLEIF</td><td class="">Third-party aggregator site</td></tr><tr><th>Price</th><td class="us">$0.003 per company</td><td class="">$0.002 per row + $0.005 per run</td></tr></table></div><p class="small muted">Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.</p><p class="small">Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.</p></section>
+<section><h2>When to use it</h2><ul class="clean"><li>KYB and supplier onboarding: does the company exist, is it still active</li><li>Matching a supplier or customer list to LEIs</li><li>Cleaning CRM records with official legal names and addresses</li><li>Letting an AI agent verify a European company before acting</li></ul>
+<h3>When not to use it</h3><ul class="clean"><li>Owners, directors or beneficial owners (personal data, never returned)</li><li>Sole proprietorships (excluded on purpose)</li><li>Credit scores or financial statements</li><li>Countries other than FR, NO, FI and EE (UK planned)</li></ul></section>
+<section><h2>Pricing</h2><p>Pay per result on the Apify platform, no subscription.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>company_record</code></td><td>One company record returned with status ok</td><td><strong>$0.003</strong></td></tr><tr><td><code>Actor start</code></td><td>Once per run</td><td><strong>$0.00005</strong></td></tr></table></div><p class="muted">Not-found, invalid and failed lookups are free; a company reached twice in one run is charged once. 1,000 companies cost $3.</p></section>
+<section><h2>Example</h2><h3>Input</h3><pre><code>{
+  &quot;queries&quot;: [
+    &quot;NO:923609016&quot;,
+    &quot;FR:Michelin&quot;,
+    &quot;FI01120389&quot;
+  ],
+  &quot;withLei&quot;: true,
+  &quot;withRiskSignals&quot;: true
+}</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;country&quot;: &quot;NO&quot;,
+  &quot;legalName&quot;: &quot;EQUINOR ASA&quot;,
+  &quot;identifiers&quot;: {
+    &quot;national&quot;: &quot;923609016&quot;,
+    &quot;nationalScheme&quot;: &quot;NO-ORGNR&quot;,
+    &quot;vat&quot;: &quot;NO923609016MVA&quot;,
+    &quot;lei&quot;: &quot;OW6OFBNCKXC4US5C7523&quot;
+  },
+  &quot;companyStatus&quot;: &quot;active&quot;,
+  &quot;incorporationDate&quot;: &quot;1972-09-18&quot;,
+  &quot;registeredAddress&quot;: {
+    &quot;street&quot;: &quot;Forusbeen 50&quot;,
+    &quot;postalCode&quot;: &quot;4035&quot;,
+    &quot;city&quot;: &quot;STAVANGER&quot;,
+    &quot;country&quot;: &quot;NO&quot;
+  },
+  &quot;lei&quot;: {
+    &quot;status&quot;: &quot;ISSUED&quot;,
+    &quot;nextRenewalDate&quot;: &quot;2027-11-09&quot;
+  },
+  &quot;riskSignals&quot;: [],
+  &quot;error&quot;: null
+}</code></pre></section>
+<section id="for-ai-agents"><h2>Use it from code, AI agents and no-code tools</h2>
+<p><strong>API</strong> (returns the results directly):</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-registry-lookup/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;queries&quot;: [&quot;NO:923609016&quot;, &quot;FR:Michelin&quot;, &quot;FI01120389&quot;], &quot;withLei&quot;: true, &quot;withRiskSignals&quot;: true}'</code></pre>
+<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/company-registry-lookup</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
+<p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
+<section><h2>FAQ</h2><details><summary>Which registers are used?</summary><p>France: Recherche d&#x27;entreprises and INSEE Sirene (Etalab 2.0); Norway: Brønnøysund Enhetsregisteret (NLOD 2.0); Finland: PRH open data (CC BY 4.0); Estonia: e-Business Register daily open data file (CC BY 4.0); LEI: GLEIF (CC0).</p></details><details><summary>How does name search pick a company?</summary><p>It uses the register&#x27;s own search and keeps the first hit whose legal name contains every word of your query. For an exact match, pass the registration number.</p></details><details><summary>Can I pass a VAT number?</summary><p>Yes for France, Norway and Finland. The French VAT key is checked before any call; a wrong key is returned as INVALID_INPUT and is free.</p></details><details><summary>Is it affiliated with the registers?</summary><p>No. Plainprobe is independent and only reads their public open data.</p></details></section>
+
+<p><span class="btn ghost">Launching on the Apify Store soon</span></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Updated 2026-12-01.</div></footer>
+</body></html>

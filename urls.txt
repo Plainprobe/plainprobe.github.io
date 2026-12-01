@@ -6,6 +6,7 @@ https://plainprobe.github.io/about/
 https://plainprobe.github.io/tools/website-screenshot/
 https://plainprobe.github.io/tools/website-seo-ai-audit/
 https://plainprobe.github.io/tools/french-company-data/
+https://plainprobe.github.io/tools/company-registry-lookup/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
 https://plainprobe.github.io/guides/check-french-company-siren/
 https://plainprobe.github.io/guides/ai-crawler-readiness/

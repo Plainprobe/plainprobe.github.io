@@ -6,6 +6,7 @@
 - [Website Screenshot & Visual Change Monitor](https://plainprobe.github.io/tools/website-screenshot/): Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot. Apify Actor: plainprobe/website-screenshot-monitor.
 - [Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/): Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page. Apify Actor: plainprobe/website-seo-ai-readiness-audit.
 - [French Company Data by SIREN, SIRET or Name](https://plainprobe.github.io/tools/french-company-data/): Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005. Apify Actor: plainprobe/french-company-profile.
+- [Company Registry Lookup (FR, NO, FI, EE + LEI)](https://plainprobe.github.io/tools/company-registry-lookup/): Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003. (launching soon) Apify Actor: plainprobe/company-registry-lookup.
 
 ## For AI agents
 - [Connect through MCP and API](https://plainprobe.github.io/for-ai-agents/): MCP server URL, REST examples, output guarantees.
