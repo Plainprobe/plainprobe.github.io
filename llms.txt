@@ -4,7 +4,7 @@
 
 ## Tools
 - [Website Screenshot & Visual Change Monitor](https://plainprobe.github.io/tools/website-screenshot/): Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot. Apify Actor: plainprobe/website-screenshot-monitor.
-- [Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/): Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page. (launching soon) Apify Actor: plainprobe/website-seo-ai-readiness-audit.
+- [Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/): Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page. Apify Actor: plainprobe/website-seo-ai-readiness-audit.
 - [French Company Data by SIREN, SIRET or Name](https://plainprobe.github.io/tools/french-company-data/): Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005. Apify Actor: plainprobe/french-company-profile.
 
 ## For AI agents

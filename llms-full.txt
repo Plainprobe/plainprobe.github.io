@@ -12,7 +12,7 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store Website Screenshot & Visual Change Monitor 
  Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot.
  Details, benchmarks and pricing → 
- Launching soon Website SEO & AI Readiness Audit 
+ On the Apify Store Website SEO & AI Readiness Audit 
  Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page.
  Details, benchmarks and pricing → 
  On the Apify Store French Company Data by SIREN, SIRET or Name 
@@ -104,7 +104,7 @@ Plainprobe for AI agents
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/french-company-profile",
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -273,12 +273,11 @@ Website Screenshot & Visual Change Monitor
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Launching soon 
- Website SEO & AI Readiness Audit
+Website SEO & AI Readiness Audit
 
  Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
 
- Launching on the Apify Store soon Use it from an AI agent 
+ Try it on Apify Use it from an AI agent 
 
  What you get
  Five scores Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published 
@@ -382,7 +381,7 @@ Launching soon
 
  Guide: Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
 
- Launching on the Apify Store soon
+ Try it on Apify
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
