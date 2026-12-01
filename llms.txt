@@ -8,6 +8,7 @@
 - [French Company Data by SIREN, SIRET or Name](https://plainprobe.github.io/tools/french-company-data/): Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005. Apify Actor: plainprobe/french-company-profile.
 - [Company Registry Lookup (FR, NO, FI, EE + LEI)](https://plainprobe.github.io/tools/company-registry-lookup/): Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003. (launching soon) Apify Actor: plainprobe/company-registry-lookup.
 - [Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)](https://plainprobe.github.io/tools/document-to-markdown/): Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document. (launching soon) Apify Actor: plainprobe/document-to-markdown.
+- [Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS](https://plainprobe.github.io/tools/domain-intelligence/): One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain. (launching soon) Apify Actor: plainprobe/domain-tech-stack-intelligence.
 
 ## For AI agents
 - [Connect through MCP and API](https://plainprobe.github.io/for-ai-agents/): MCP server URL, REST examples, output guarantees.

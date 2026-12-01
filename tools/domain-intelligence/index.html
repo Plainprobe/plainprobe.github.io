@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Domain Intelligence API: tech stack, SPF/DMARC grade, SSL and WHOIS expiry | Plainprobe</title>
+<meta name="description" content="One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain.">
+<link rel="canonical" href="https://plainprobe.github.io/tools/domain-intelligence/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Domain Intelligence API: tech stack, SPF/DMARC grade, SSL and WHOIS expiry | Plainprobe"><meta property="og:description" content="One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain.">
+<meta property="og:url" content="https://plainprobe.github.io/tools/domain-intelligence/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.", "url": "https://plainprobe.github.io/tools/domain-intelligence/", "image": "https://plainprobe.github.io/assets/og-default.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": {"@type": "Offer", "price": "0.003", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0.003", "priceCurrency": "USD", "unitText": "domain"}, "availability": "https://schema.org/PreOrder", "url": "https://plainprobe.github.io/tools/domain-intelligence/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this WHOIS?", "acceptedAnswer": {"@type": "Answer", "text": "It uses RDAP, the standard that replaces WHOIS at most registries. When a country registry offers no RDAP, the report says so."}}, {"@type": "Question", "name": "Does it return the domain owner?", "acceptedAnswer": {"@type": "Answer", "text": "No. Registrant contacts are never returned and e-mail addresses found in DNS records are masked."}}, {"@type": "Question", "name": "Why is the e-mail score sometimes null?", "acceptedAnswer": {"@type": "Answer", "text": "A DNS lookup failed after a retry. The tool gives no grade rather than a wrong one, and says which lookup failed."}}, {"@type": "Question", "name": "How do I get alerts?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "Tech stack, e-mail security and expiry for any domain", "item": "https://plainprobe.github.io/tools/domain-intelligence/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/#tools">Tools</a> / Tech stack, e-mail security and expiry for any domain</div>
+<main class="wrap">
+
+<div class="hero"><p><span class="pill soon">Launching soon</span></p><h1>Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</h1>
+<div class="answer">Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.</div>
+<span class="btn ghost">Launching on the Apify Store soon</span><a class="btn ghost" href="#for-ai-agents">Use it from an AI agent</a>
+</div>
+
+<section><h2>What you get</h2><div class="tablew"><table><tr><th>Tech stack with evidence</th><td>66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible</td></tr><tr><th>E-mail security grade</th><td>Provider, SPF, DMARC, 20 DKIM selectors, score 0-100 and a fix for each issue</td></tr><tr><th>SSL and registration</th><td>Certificate issuer and days remaining; RDAP registrar, creation and expiry dates</td></tr><tr><th>Security headers</th><td>Score 0-100 with the missing headers and how to add them</td></tr><tr><th>Monitoring</th><td>Expiry alerts and NS, MX, IP, technology and e-mail score changes between runs, webhook</td></tr><tr><th>No guessing</th><td>A failed DNS lookup gives no grade and a typed error, never a false &#x27;record missing&#x27;</td></tr></table></div></section>
+
+<section><h2>When to use it</h2><ul class="clean"><li>Qualifying leads or suppliers by tech stack</li><li>Checking a domain&#x27;s e-mail authentication (SPF, DKIM, DMARC) before sending</li><li>Watching your domains for SSL or registration expiry</li><li>Giving an AI agent one call instead of five DNS and WHOIS tools</li></ul>
+<h3>When not to use it</h3><ul class="clean"><li>People search or contact data (none is returned)</li><li>Technologies only visible after login or deep in a site</li><li>Historical DNS or WHOIS records</li><li>Port scanning or vulnerability testing</li></ul></section>
+<section><h2>Pricing</h2><p>Pay per result on the Apify platform, no subscription.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>domain_report</code></td><td>One full report for one distinct domain</td><td><strong>$0.003</strong></td></tr><tr><td><code>Actor start</code></td><td>Once per run, per GB</td><td><strong>$0.00005</strong></td></tr></table></div><p class="muted">Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.</p></section>
+<section><h2>Example</h2><h3>Input</h3><pre><code>{
+  &quot;domains&quot;: [
+    &quot;ovh.com&quot;,
+    &quot;https://www.bbc.co.uk/news&quot;
+  ],
+  &quot;monitor&quot;: false
+}</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
+  &quot;domain&quot;: &quot;ovh.com&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;email&quot;: {
+    &quot;provider&quot;: &quot;OVHcloud&quot;,
+    &quot;score&quot;: 45
+  },
+  &quot;ssl&quot;: {
+    &quot;issuer&quot;: &quot;Let&#x27;s Encrypt&quot;,
+    &quot;validTo&quot;: &quot;2027-02-26T09:18:02.000Z&quot;,
+    &quot;daysRemaining&quot;: 86
+  },
+  &quot;registration&quot;: {
+    &quot;registrar&quot;: &quot;OVH sas&quot;,
+    &quot;expiresAt&quot;: &quot;2033-02-08T05:00:00.000Z&quot;
+  },
+  &quot;technologies&quot;: [
+    {
+      &quot;name&quot;: &quot;Drupal&quot;,
+      &quot;category&quot;: &quot;CMS&quot;,
+      &quot;version&quot;: null,
+      &quot;evidence&quot;: &quot;html: /sites/default/files/&quot;
+    }
+  ],
+  &quot;securityHeaders&quot;: {
+    &quot;score&quot;: 30
+  },
+  &quot;errors&quot;: []
+}</code></pre></section>
+<section id="for-ai-agents"><h2>Use it from code, AI agents and no-code tools</h2>
+<p><strong>API</strong> (returns the results directly):</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~domain-tech-stack-intelligence/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;domains&quot;: [&quot;ovh.com&quot;, &quot;https://www.bbc.co.uk/news&quot;], &quot;monitor&quot;: false}'</code></pre>
+<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/domain-tech-stack-intelligence</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
+<p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
+<section><h2>FAQ</h2><details><summary>Is this WHOIS?</summary><p>It uses RDAP, the standard that replaces WHOIS at most registries. When a country registry offers no RDAP, the report says so.</p></details><details><summary>Does it return the domain owner?</summary><p>No. Registrant contacts are never returned and e-mail addresses found in DNS records are masked.</p></details><details><summary>Why is the e-mail score sometimes null?</summary><p>A DNS lookup failed after a retry. The tool gives no grade rather than a wrong one, and says which lookup failed.</p></details><details><summary>How do I get alerts?</summary><p>Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.</p></details></section>
+
+<p><span class="btn ghost">Launching on the Apify Store soon</span></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Updated 2026-12-01.</div></footer>
+</body></html>

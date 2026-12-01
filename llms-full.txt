@@ -24,6 +24,9 @@ Reliable data and web tools for AI agents and developers
  Launching soon Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
  Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.
  Details, benchmarks and pricing → 
+ Launching soon Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain.
+ Details, benchmarks and pricing → 
 
  How we build
 
@@ -132,6 +135,7 @@ Plainprobe for AI agents
  French Company Data by SIREN, SIRET or Name plainprobe/french-company-profile from $0.005 per company profile 
  Company Registry Lookup (FR, NO, FI, EE + LEI) plainprobe/company-registry-lookup from $0.003 per company 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) plainprobe/document-to-markdown from $0.004 per document 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS plainprobe/domain-tech-stack-intelligence from $0.003 per domain 
 
  Connect through MCP
  Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
@@ -732,6 +736,110 @@ Launching soon
 
  What happens to my files?
  They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.
+
+ Launching on the Apify Store soon
+
+## https://plainprobe.github.io/tools/domain-intelligence/
+
+Launching soon 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+
+ Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
+
+ Launching on the Apify Store soon Use it from an AI agent 
+
+ What you get
+ Tech stack with evidence 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible 
+ E-mail security grade Provider, SPF, DMARC, 20 DKIM selectors, score 0-100 and a fix for each issue 
+ SSL and registration Certificate issuer and days remaining; RDAP registrar, creation and expiry dates 
+ Security headers Score 0-100 with the missing headers and how to add them 
+ Monitoring Expiry alerts and NS, MX, IP, technology and e-mail score changes between runs, webhook 
+ No guessing A failed DNS lookup gives no grade and a typed error, never a false 'record missing' 
+
+ When to use it
+ Qualifying leads or suppliers by tech stack
+ Checking a domain's e-mail authentication (SPF, DKIM, DMARC) before sending
+ Watching your domains for SSL or registration expiry
+ Giving an AI agent one call instead of five DNS and WHOIS tools
+
+ When not to use it
+ People search or contact data (none is returned)
+ Technologies only visible after login or deep in a site
+ Historical DNS or WHOIS records
+ Port scanning or vulnerability testing
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ domain_report One full report for one distinct domain $0.003 
+ Actor start Once per run, per GB $0.00005 
+
+ Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.
+
+ Example
+ Input
+ {
+ "domains": [
+ "ovh.com",
+ "https://www.bbc.co.uk/news"
+ ],
+ "monitor": false
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "ovh.com",
+ "status": "ok",
+ "email": {
+ "provider": "OVHcloud",
+ "score": 45
+ },
+ "ssl": {
+ "issuer": "Let's Encrypt",
+ "validTo": "2027-02-26T09:18:02.000Z",
+ "daysRemaining": 86
+ },
+ "registration": {
+ "registrar": "OVH sas",
+ "expiresAt": "2033-02-08T05:00:00.000Z"
+ },
+ "technologies": [
+ {
+ "name": "Drupal",
+ "category": "CMS",
+ "version": null,
+ "evidence": "html: /sites/default/files/"
+ }
+ ],
+ "securityHeaders": {
+ "score": 30
+ },
+ "errors": []
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~domain-tech-stack-intelligence/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"domains": ["ovh.com", "https://www.bbc.co.uk/news"], "monitor": false}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/domain-tech-stack-intelligence . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Is this WHOIS?
+ It uses RDAP, the standard that replaces WHOIS at most registries. When a country registry offers no RDAP, the report says so.
+
+ Does it return the domain owner?
+ No. Registrant contacts are never returned and e-mail addresses found in DNS records are masked.
+
+ Why is the e-mail score sometimes null?
+ A DNS lookup failed after a retry. The tool gives no grade rather than a wrong one, and says which lookup failed.
+
+ How do I get alerts?
+ Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
  Launching on the Apify Store soon
 
