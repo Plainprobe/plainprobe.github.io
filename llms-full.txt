@@ -120,6 +120,19 @@ Benchmarks
 
  Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
  Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
+ Tool details → 
+
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+ Benchmark: 20 public domains, 1 December 2026
+ Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
+ Domains answered 20 / 20 14 / 20 20 / 20 
+ Technologies found 46, each with evidence 30 Not provided (DNS only) 
+ E-mail grade, SSL, RDAP, security headers All four None E-mail only 
+ Time for 20 domains 5.6 s 19.5 s 5.5 s 
+ Price for 20 domains $0.06 $0.19 $0.02 
+
+ Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
+ Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -755,6 +768,17 @@ Launching soon
  Security headers Score 0-100 with the missing headers and how to add them 
  Monitoring Expiry alerts and NS, MX, IP, technology and e-mail score changes between runs, webhook 
  No guessing A failed DNS lookup gives no grade and a typed error, never a false 'record missing' 
+
+ Benchmark: 20 public domains, 1 December 2026
+ Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
+ Domains answered 20 / 20 14 / 20 20 / 20 
+ Technologies found 46, each with evidence 30 Not provided (DNS only) 
+ E-mail grade, SSL, RDAP, security headers All four None E-mail only 
+ Time for 20 domains 5.6 s 19.5 s 5.5 s 
+ Price for 20 domains $0.06 $0.19 $0.02 
+
+ Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
+ Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
 
  When to use it
  Qualifying leads or suppliers by tech stack
