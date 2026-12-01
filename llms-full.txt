@@ -286,7 +286,7 @@ Launching soon
  AI readiness robots.txt rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; llms.txt present and valid; content that needs JavaScript; answer-engine signals 
  SEO and technical Title, description, H1, canonical, noindex, lang, alt text, Open Graph, JSON-LD validity, hreflang, sitemap, duplicates, sitemap pages not linked from audited pages, redirect chains 
  Links Broken links, up to 50 per page 
- Core Web Vitals (optional) Google PageSpeed Insights data for each site's start page 
+ Core Web Vitals (optional) Google PageSpeed Insights data for each site's start page: real-user LCP, INP and CLS when Google has them, plus lab metrics. Tested on 20 sites: 19 measured, all with real-user data 
 
  Benchmark: 40 public websites, 1 December 2026
  Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
