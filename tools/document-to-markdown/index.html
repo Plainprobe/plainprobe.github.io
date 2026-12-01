@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF to Markdown API for LLMs and RAG: tables, OCR, chunks | Plainprobe</title>
+<meta name="description" content="Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.">
+<link rel="canonical" href="https://plainprobe.github.io/tools/document-to-markdown/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="PDF to Markdown API for LLMs and RAG: tables, OCR, chunks | Plainprobe"><meta property="og:description" content="Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.">
+<meta property="og:url" content="https://plainprobe.github.io/tools/document-to-markdown/"><meta property="og:image" content="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/document-to-markdown-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.", "url": "https://plainprobe.github.io/tools/document-to-markdown/", "image": "https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/document-to-markdown-hero.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": {"@type": "Offer", "price": "0.004", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0.004", "priceCurrency": "USD", "unitText": "document"}, "availability": "https://schema.org/PreOrder", "url": "https://plainprobe.github.io/tools/document-to-markdown/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it use an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Conversion is deterministic and runs inside the tool; nothing is sent to an LLM provider."}}, {"@type": "Question", "name": "Which formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "PDF, DOCX, PPTX, HTML and PNG, JPEG, TIFF or WebP images. The type is detected from the file content, not the extension."}}, {"@type": "Question", "name": "What happens to my files?", "acceptedAnswer": {"@type": "Answer", "text": "They are downloaded, converted in memory and not kept after the run, except the results in your own dataset."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "PDF and Office files to Markdown for LLMs", "item": "https://plainprobe.github.io/tools/document-to-markdown/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/#tools">Tools</a> / PDF and Office files to Markdown for LLMs</div>
+<main class="wrap">
+
+<div class="hero"><p><span class="pill soon">Launching soon</span></p><h1>Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR)</h1>
+<div class="answer">Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.</div>
+<span class="btn ghost">Launching on the Apify Store soon</span><a class="btn ghost" href="#for-ai-agents">Use it from an AI agent</a>
+</div>
+<img class="hero-img" src="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/document-to-markdown-hero.png" alt="Real example output of Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR)" loading="lazy">
+<section><h2>What you get</h2><div class="tablew"><table><tr><th>Tables as JSON</th><td>Ruled and booktabs tables become Markdown tables and records with header and rows</td></tr><tr><th>Reading order</th><td>Two-column papers read column by column; full-width blocks kept in place</td></tr><tr><th>Clean text</th><td>Hyphenated line ends rejoined, rotated margin stamps removed, paragraphs rebuilt</td></tr><tr><th>Built-in OCR</th><td>Tesseract 5 on pages without text, 7 languages, confidence per page</td></tr><tr><th>RAG chunks</th><td>Split on paragraph boundaries, with heading path and page range</td></tr><tr><th>Batch-safe</th><td>Up to 1,000 URLs per run, typed errors per document, failed documents free</td></tr></table></div></section>
+<section id="benchmark"><h2>Benchmark: 20 public PDFs (502 pages), 1 December 2026</h2><div class="tablew"><table><tr><th></th><th class="us">Plainprobe</th><th class="">memo23/pdf-text-extractor</th></tr><tr><th>Documents converted</th><td class="us">20 / 20</td><td class="">20 / 20</td></tr><tr><th>Tables returned as Markdown / JSON</th><td class="us">118</td><td class="">0</td></tr><tr><th>Text recovered on a two-column paper (LLaMA-2)</th><td class="us">47.4k words</td><td class="">42.6k words</td></tr><tr><th>Run time for 20 PDFs</th><td class="us">56 s</td><td class="">14 s</td></tr><tr><th>Price for these 20 PDFs</th><td class="us">$0.08 + start</td><td class="">$0.105</td></tr></table></div><p class="small muted">Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.</p><p class="small">Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.</p></section>
+<section><h2>When to use it</h2><ul class="clean"><li>Feeding papers, reports and manuals to an LLM</li><li>Building a RAG index with chunks that keep their headings and pages</li><li>Extracting the tables of a public PDF as JSON</li><li>Letting an AI agent read a document from a URL</li></ul>
+<h3>When not to use it</h3><ul class="clean"><li>Files behind a login (public URLs only)</li><li>Handwriting and complex formulas</li><li>Pixel-perfect layout reproduction</li><li>Describing charts in words</li></ul></section>
+<section><h2>Pricing</h2><p>Pay per result on the Apify platform, no subscription.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>document_converted</code></td><td>One document converted, first 50 pages included</td><td><strong>$0.004</strong></td></tr><tr><td><code>extra_page</code></td><td>Each page beyond 50</td><td><strong>$0.0001</strong></td></tr><tr><td><code>ocr_page</code></td><td>Each page read with OCR</td><td><strong>$0.002</strong></td></tr><tr><td><code>Actor start</code></td><td>Once per run, per GB</td><td><strong>$0.00005</strong></td></tr></table></div><p class="muted">Failed documents are free. A 30-page text PDF costs $0.004, a 200-page manual $0.019, a 10-page scan $0.024.</p></section>
+<section><h2>Example</h2><h3>Input</h3><pre><code>{
+  &quot;urls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://arxiv.org/pdf/1706.03762&quot;
+    }
+  ],
+  &quot;chunking&quot;: true
+}</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
+  &quot;url&quot;: &quot;https://arxiv.org/pdf/1706.03762&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;format&quot;: &quot;pdf&quot;,
+  &quot;title&quot;: &quot;Attention Is All You Need&quot;,
+  &quot;pageCount&quot;: 15,
+  &quot;pagesConverted&quot;: 15,
+  &quot;truncated&quot;: false,
+  &quot;wordCount&quot;: 6383,
+  &quot;ocrPages&quot;: 0,
+  &quot;markdown&quot;: &quot;Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures\u2026&quot;,
+  &quot;error&quot;: null,
+  &quot;durationMs&quot;: 2126,
+  &quot;convertedAt&quot;: &quot;2026-12-01T09:47:45Z&quot;
+}</code></pre></section>
+<section id="for-ai-agents"><h2>Use it from code, AI agents and no-code tools</h2>
+<p><strong>API</strong> (returns the results directly):</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~document-to-markdown/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;urls&quot;: [{&quot;url&quot;: &quot;https://arxiv.org/pdf/1706.03762&quot;}], &quot;chunking&quot;: true}'</code></pre>
+<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/document-to-markdown</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
+<p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
+<section><h2>FAQ</h2><details><summary>Does it use an AI model?</summary><p>No. Conversion is deterministic and runs inside the tool; nothing is sent to an LLM provider.</p></details><details><summary>Which formats are supported?</summary><p>PDF, DOCX, PPTX, HTML and PNG, JPEG, TIFF or WebP images. The type is detected from the file content, not the extension.</p></details><details><summary>What happens to my files?</summary><p>They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.</p></details></section>
+
+<p><span class="btn ghost">Launching on the Apify Store soon</span></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Updated 2026-12-01.</div></footer>
+</body></html>

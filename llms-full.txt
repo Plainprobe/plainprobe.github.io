@@ -21,6 +21,9 @@ Reliable data and web tools for AI agents and developers
  Launching soon Company Registry Lookup (FR, NO, FI, EE + LEI) 
  Look up companies in official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags. $0.003.
  Details, benchmarks and pricing → 
+ Launching soon Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
+ Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.
+ Details, benchmarks and pricing → 
 
  How we build
 
@@ -101,6 +104,19 @@ Benchmarks
 
  Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
  Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
+ Tool details → 
+
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+ Benchmark: 20 public PDFs (502 pages), 1 December 2026
+ Plainprobe memo23/pdf-text-extractor 
+ Documents converted 20 / 20 20 / 20 
+ Tables returned as Markdown / JSON 118 0 
+ Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
+ Run time for 20 PDFs 56 s 14 s 
+ Price for these 20 PDFs $0.08 + start $0.105 
+
+ Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
+ Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -115,6 +131,7 @@ Plainprobe for AI agents
  Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page 
  French Company Data by SIREN, SIRET or Name plainprobe/french-company-profile from $0.005 per company profile 
  Company Registry Lookup (FR, NO, FI, EE + LEI) plainprobe/company-registry-lookup from $0.003 per company 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) plainprobe/document-to-markdown from $0.004 per document 
 
  Connect through MCP
  Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
@@ -614,6 +631,107 @@ Launching soon
 
  Is it affiliated with the registers?
  No. Plainprobe is independent and only reads their public open data.
+
+ Launching on the Apify Store soon
+
+## https://plainprobe.github.io/tools/document-to-markdown/
+
+Launching soon 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
+ Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.
+
+ Launching on the Apify Store soon Use it from an AI agent 
+
+ What you get
+ Tables as JSON Ruled and booktabs tables become Markdown tables and records with header and rows 
+ Reading order Two-column papers read column by column; full-width blocks kept in place 
+ Clean text Hyphenated line ends rejoined, rotated margin stamps removed, paragraphs rebuilt 
+ Built-in OCR Tesseract 5 on pages without text, 7 languages, confidence per page 
+ RAG chunks Split on paragraph boundaries, with heading path and page range 
+ Batch-safe Up to 1,000 URLs per run, typed errors per document, failed documents free 
+
+ Benchmark: 20 public PDFs (502 pages), 1 December 2026
+ Plainprobe memo23/pdf-text-extractor 
+ Documents converted 20 / 20 20 / 20 
+ Tables returned as Markdown / JSON 118 0 
+ Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
+ Run time for 20 PDFs 56 s 14 s 
+ Price for these 20 PDFs $0.08 + start $0.105 
+
+ Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
+ Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
+
+ When to use it
+ Feeding papers, reports and manuals to an LLM
+ Building a RAG index with chunks that keep their headings and pages
+ Extracting the tables of a public PDF as JSON
+ Letting an AI agent read a document from a URL
+
+ When not to use it
+ Files behind a login (public URLs only)
+ Handwriting and complex formulas
+ Pixel-perfect layout reproduction
+ Describing charts in words
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ document_converted One document converted, first 50 pages included $0.004 
+ extra_page Each page beyond 50 $0.0001 
+ ocr_page Each page read with OCR $0.002 
+ Actor start Once per run, per GB $0.00005 
+
+ Failed documents are free. A 30-page text PDF costs $0.004, a 200-page manual $0.019, a 10-page scan $0.024.
+
+ Example
+ Input
+ {
+ "urls": [
+ {
+ "url": "https://arxiv.org/pdf/1706.03762"
+ }
+ ],
+ "chunking": true
+} 
+ Output (one item per result, shortened)
+ {
+ "url": "https://arxiv.org/pdf/1706.03762",
+ "status": "ok",
+ "format": "pdf",
+ "title": "Attention Is All You Need",
+ "pageCount": 15,
+ "pagesConverted": 15,
+ "truncated": false,
+ "wordCount": 6383,
+ "ocrPages": 0,
+ "markdown": "Provided proper attribution is provided, Google hereby grants permission to\nreproduce the tables and figures\u2026",
+ "error": null,
+ "durationMs": 2126,
+ "convertedAt": "2026-12-01T09:47:45Z"
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~document-to-markdown/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": [{"url": "https://arxiv.org/pdf/1706.03762"}], "chunking": true}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/document-to-markdown . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Does it use an AI model?
+ No. Conversion is deterministic and runs inside the tool; nothing is sent to an LLM provider.
+
+ Which formats are supported?
+ PDF, DOCX, PPTX, HTML and PNG, JPEG, TIFF or WebP images. The type is detected from the file content, not the extension.
+
+ What happens to my files?
+ They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.
 
  Launching on the Apify Store soon
 
