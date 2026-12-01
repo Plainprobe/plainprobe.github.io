@@ -1,0 +1,648 @@
+# Plainprobe: full text
+
+## https://plainprobe.github.io/
+
+Reliable data and web tools for AI agents and developers
+
+ Plainprobe builds pay-per-result tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and official company data. Clean JSON, typed errors, and you only pay for results that succeed.
+
+ See the tools Connect an AI agent 
+
+ Tools
+ On the Apify Store Website Screenshot & Visual Change Monitor 
+ Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot.
+ Details, benchmarks and pricing → 
+ Launching soon Website SEO & AI Readiness Audit 
+ Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page.
+ Details, benchmarks and pricing → 
+ On the Apify Store French Company Data by SIREN, SIRET or Name 
+ Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.
+ Details, benchmarks and pricing → 
+
+ How we build
+
+ Measured, not claimed
+ Each tool is tested on real public websites or records against the most used alternatives, with the date, the method and the cases where others do better.
+ Benchmarks → 
+
+ Pay for results only
+ Failed, blocked, invalid or unavailable items are returned as typed errors and are never charged.
+
+ Agent-ready
+ Stable JSON with null for missing values, documented inputs, and every tool callable through the Apify MCP server.
+ For AI agents → 
+
+ Public data, no personal data
+ Official open data and public pages only, no login, no bypassing of protections, and no data about people.
+
+ Guides
+ How to Screenshot Websites in Bulk (2026 Guide) 
+ How to Check a French Company by SIREN or SIRET 
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+
+ FAQ
+ What is Plainprobe?
+ Plainprobe publishes pay-per-result data and web tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and French company data from official open data.
+
+ How do I pay?
+ Through your Apify account: each tool charges a small fixed price per successful result, with no subscription. Apify's free plan includes a monthly usage credit you can use to try the tools.
+
+ Can AI agents use Plainprobe tools?
+ Yes. Every tool can be called through the Apify MCP server (Claude, Cursor and other MCP clients) or the Apify REST API, and returns stable JSON with typed errors.
+
+ Am I charged when something fails?
+ No. Failed, blocked, invalid or unavailable items are returned with an error code and are never charged.
+
+## https://plainprobe.github.io/benchmarks/
+
+Benchmarks
+ How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source.
+
+ Website Screenshot & Visual Change Monitor
+ Benchmark: 100 public websites, 1 December 2026
+ Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
+ Reachable sites captured 89 / 89 88 / 89 87 / 89 
+ Sites that block automated browsers (11) Detected, typed error, not charged 3 returned as normal screenshots of the block page, 8 missing All 11 returned as normal screenshots 
+ Unexplained errors 0 9 URLs with no result and no error 0 
+ Time for 100 URLs 7.6 min 34.9 min 29.2 min 
+ Price per 1,000 viewport screenshots $2.00 (compute included) Free Actor; about $2.96 of compute $0.89 
+ Change monitoring Yes (pixels and text) No No 
+
+ Same list of 100 varied public websites (documentation, news, government, e-commerce, developer tools) for every tool, run on Apify with 2 GB of memory and default settings. Competitor prices read on their public Store pages the same day.
+ Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
+ Tool details → 
+
+ Website SEO & AI Readiness Audit
+ Benchmark: 40 public websites, 1 December 2026
+ Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
+ Sites with a result 40 / 40 39 / 40 38 / 40 
+ Many sites in one run Yes Yes No (one site per run) 
+ Total time 57.6 s 41.0 s 174.2 s (40 runs) 
+ Price per page $0.003 about $0.0095 $0.0045 
+ AI-crawler robots.txt and llms.txt checks Yes No Yes 
+ Broken-link check Yes No Yes 
+ Fixes ranked by severity x effort Yes No Top issues list 
+
+ Same 40 public websites for every tool (home page only, broken-link check on, 1 GB of memory), run on Apify. Prices measured from the runs or read on the public Store pages the same day. A larger run of our tool on 99 websites (up to 5 pages each) audited 87 of 89 reachable sites (97.8 %), 385 pages in 5 min 43 s.
+ Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
+ Tool details →
+
+## https://plainprobe.github.io/for-ai-agents/
+
+Plainprobe for AI agents
+
+ Every Plainprobe tool runs on Apify and can be called by an AI agent through the Apify MCP server or the Apify REST API. Inputs are documented JSON, outputs are stable JSON with null for missing values, errors are typed and not charged, and each result includes its source and a timestamp.
+
+ Tools
+ Tool Apify Actor Price 
+ Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot 
+ Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page 
+ French Company Data by SIREN, SIRET or Name plainprobe/french-company-profile from $0.005 per company profile 
+
+ Connect through MCP
+ Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
+ {
+ "mcpServers": {
+ "apify": {
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/french-company-profile",
+ "headers": {
+ "Authorization": "Bearer YOUR_APIFY_TOKEN"
+ }
+ }
+ }
+} 
+
+ The agent then sees each tool with its input schema and can call it. Add plainprobe/website-seo-ai-readiness-audit to the list once it is public.
+
+ Call the REST API
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": ["https://example.com"]}' 
+ The response is the list of results. For long batches, start an asynchronous run and read the dataset when it finishes.
+
+ What an agent can rely on
+ Every field is always present; unknown values are null .
+ Errors are items with a stable error code and a readable message ; they are never charged.
+ One bad input never stops a batch.
+ Each result carries its source and an ISO 8601 UTC timestamp.
+ No personal data is returned, and no protection is bypassed.
+
+ Machine-readable summary
+ /llms.txt lists the tools and pages; /llms-full.txt contains the full text of the site.
+
+## https://plainprobe.github.io/guides/
+
+Guides
+ Practical answers with the free options included and real numbers where we have them.
+
+ How to Screenshot Websites in Bulk (2026 Guide) 
+ Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
+
+ How to Check a French Company by SIREN or SIRET 
+ SIREN vs SIRET, free official sources, how to compute and verify a French VAT number, how to spot insolvency in BODACC, and how to check in bulk.
+
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
+
+## https://plainprobe.github.io/about/
+
+About Plainprobe
+ Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed.
+
+ What we do
+ Plainprobe publishes small, dependable tools on the Apify platform that do one job well and return clean, documented JSON for people, scripts and AI agents. Every tool is priced per successful result, with no subscription.
+
+ Principles
+ Public pages and official open data only; no login, no bypassing of protections.
+ No personal data in outputs.
+ Measured claims: every benchmark has a date and a method, and says where alternatives do better.
+ Failed or blocked items are never charged.
+
+ Contact and support
+ Questions, bugs and feature requests: use the Issues tab of the tool on the Apify Store , or open an issue on GitHub .
+
+## https://plainprobe.github.io/tools/website-screenshot/
+
+Website Screenshot & Visual Change Monitor
+
+ Plainprobe Website Screenshot is a pay-per-result tool on the Apify platform that captures public web pages in bulk as PNG, JPEG, WebP or PDF (viewport, full page or a single element, desktop to mobile), hides cookie banners automatically, and can alert you when a page changes visually. It costs $0.002 per screenshot; failed or blocked pages are never charged. In our 1 December 2026 test on 100 websites it captured 89 of 89 reachable sites in 7.6 minutes.
+
+ Try it on Apify Use it from an AI agent 
+
+ What you get
+ Capture modes Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector 
+ Devices Desktop, desktop HD, laptop, tablet, mobile (touch rendering) or a custom size and pixel density; light or dark mode, locale, time zone 
+ Formats PNG, JPEG, WebP or PDF, each with a direct public image URL 
+ Clean captures Common cookie-consent platforms, popups and chat widgets hidden with CSS (no consent is clicked); custom selectors and CSS 
+ Change monitoring Changed-pixel percentage, highlighted diff image, visible text lines added and removed, optional webhook; pair it with an Apify schedule 
+ Reliable batches Up to 5,000 URLs per run, parallel pages, retries with backoff, typed errors; one bad URL never stops the batch 
+
+ Benchmark: 100 public websites, 1 December 2026
+ Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
+ Reachable sites captured 89 / 89 88 / 89 87 / 89 
+ Sites that block automated browsers (11) Detected, typed error, not charged 3 returned as normal screenshots of the block page, 8 missing All 11 returned as normal screenshots 
+ Unexplained errors 0 9 URLs with no result and no error 0 
+ Time for 100 URLs 7.6 min 34.9 min 29.2 min 
+ Price per 1,000 viewport screenshots $2.00 (compute included) Free Actor; about $2.96 of compute $0.89 
+ Change monitoring Yes (pixels and text) No No 
+
+ Same list of 100 varied public websites (documentation, news, government, e-commerce, developer tools) for every tool, run on Apify with 2 GB of memory and default settings. Competitor prices read on their public Store pages the same day.
+ Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
+
+ When to use it
+ Visual QA of many pages after a release
+ Tracking competitor home and pricing pages for changes
+ Compliance and evidence archives of public pages
+ Thumbnails for directories and link previews
+ Giving an AI agent a picture of a page it needs to look at
+
+ When not to use it
+ Pages behind a login you are not entitled to
+ Getting past anti-bot protection: block pages are detected and reported, never bypassed
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ screenshot Viewport or element capture delivered $0.002 
+ screenshot_full Full-page capture or PDF delivered $0.003 
+ comparison Monitor-mode comparison with the previous capture $0.002 
+ Actor start Once per run (per GB of memory) $0.00005 
+
+ Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
+
+ Example
+ Input
+ {
+ "urls": [
+ "https://example.com",
+ "https://www.python.org"
+ ],
+ "device": "mobile",
+ "fullPage": true,
+ "format": "png"
+} 
+ Output (one item per result, shortened)
+ {
+ "inputUrl": "example.com",
+ "url": "https://example.com/",
+ "status": "ok",
+ "device": "desktop",
+ "format": "png",
+ "scope": "viewport",
+ "imageUrl": "https://api.apify.com/v2/key-value-stores/.../records/00000-example-com.png",
+ "title": "Example Domain",
+ "httpStatus": 200,
+ "blockedReason": null,
+ "loadComplete": true,
+ "durationMs": 462,
+ "error": null,
+ "monitor": null
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": ["https://example.com", "https://www.python.org"], "device": "mobile", "fullPage": true, "format": "png"}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Does it click Accept on cookie banners?
+ No. Common consent platforms are hidden with CSS, so no consent is given on your behalf.
+
+ Can it capture pages behind a login or bypass bot protection?
+ No. Block and challenge pages are detected and returned as status error_page with a reason, and they are not charged.
+
+ How fast is it?
+ About 0.5 to 3 seconds per simple page with several pages in parallel; 100 varied websites took 7.6 minutes in our test.
+
+ Where are the images stored?
+ In the run's key-value store on Apify; every result has a direct imageUrl. Monitor baselines persist between runs.
+
+ How does change monitoring work?
+ The first capture becomes the baseline. Each later run compares against it and reports the changed-pixel percentage, a diff image and the text lines added or removed, and can call your webhook.
+
+ Guide: How to Screenshot Websites in Bulk (2026 Guide) 
+
+ Try it on Apify
+
+## https://plainprobe.github.io/tools/website-seo-ai-audit/
+
+Launching soon 
+ Website SEO & AI Readiness Audit
+
+ Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
+
+ Launching on the Apify Store soon Use it from an AI agent 
+
+ What you get
+ Five scores Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published 
+ Ranked fixes Every problem ranked by severity x effort, with the fix in plain English and example URLs 
+ AI readiness robots.txt rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others; llms.txt present and valid; content that needs JavaScript; answer-engine signals 
+ SEO and technical Title, description, H1, canonical, noindex, lang, alt text, Open Graph, JSON-LD validity, hreflang, sitemap, duplicates, sitemap pages not linked from audited pages, redirect chains 
+ Links Broken links, up to 50 per page 
+ Core Web Vitals (optional) Google PageSpeed Insights data for each site's start page 
+
+ Benchmark: 40 public websites, 1 December 2026
+ Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
+ Sites with a result 40 / 40 39 / 40 38 / 40 
+ Many sites in one run Yes Yes No (one site per run) 
+ Total time 57.6 s 41.0 s 174.2 s (40 runs) 
+ Price per page $0.003 about $0.0095 $0.0045 
+ AI-crawler robots.txt and llms.txt checks Yes No Yes 
+ Broken-link check Yes No Yes 
+ Fixes ranked by severity x effort Yes No Top issues list 
+
+ Same 40 public websites for every tool (home page only, broken-link check on, 1 GB of memory), run on Apify. Prices measured from the runs or read on the public Store pages the same day. A larger run of our tool on 99 websites (up to 5 pages each) audited 87 of 89 reachable sites (97.8 %), 385 pages in 5 min 43 s.
+ Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
+
+ When to use it
+ Auditing a portfolio of client or company websites at once
+ Checking whether ChatGPT, Claude or Perplexity crawlers can read a site
+ Giving an AI agent a short, ranked to-do list for a website
+ Recurring audits with an Apify schedule to catch regressions
+
+ When not to use it
+ Sites that require a login
+ Full-site performance crawls (Core Web Vitals are measured on the start page only)
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ page_audited One page fully audited $0.003 
+ performance_check Core Web Vitals for one site's start page (optional, only when it succeeds) $0.005 
+ Actor start Once per run (per GB of memory) $0.00005 
+
+ Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
+
+ Example
+ Input
+ {
+ "urls": [
+ {
+ "url": "https://www.python.org"
+ }
+ ],
+ "maxPagesPerSite": 5,
+ "checkLinks": true
+} 
+ Output (one item per result, shortened)
+ {
+ "inputUrl": "https://python.org",
+ "status": "ok",
+ "pagesAudited": 1,
+ "scores": {
+ "overall": 90,
+ "seo": 92,
+ "technical": 90,
+ "links": 100,
+ "aiReadiness": 80
+ },
+ "topFixes": [
+ {
+ "code": "SITEMAP_MISSING",
+ "severity": "medium",
+ "effort": "medium",
+ "priority": 1,
+ "fix": "Publish an XML sitemap and declare it in robots.txt."
+ }
+ ],
+ "error": null
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": [{"url": "https://www.python.org"}], "maxPagesPerSite": 5, "checkLinks": true}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Does it render JavaScript?
+ No. It reads the HTML that search engines and most AI crawlers receive first, which keeps it fast and cheap. Pages whose content only appears after JavaScript are flagged.
+
+ How is the AI readiness score computed?
+ 40 x the share of major AI crawlers allowed by robots.txt, plus 40 x the visible text available without JavaScript (capped at 300 words), plus 20 for a valid llms.txt.
+
+ Does it bypass bot protection?
+ No. Sites that refuse automated clients are returned as SITE_BLOCKED and are not charged.
+
+ What does 1,000 pages cost?
+ $3 for 1,000 audited pages plus a tiny start fee per run; platform compute is included.
+
+ Guide: Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+
+ Launching on the Apify Store soon
+
+## https://plainprobe.github.io/tools/french-company-data/
+
+French Company Data by SIREN, SIRET or Name
+
+ Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.
+
+ Try it on Apify Use it from an AI agent 
+
+ What you get
+ Any identifier SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call 
+ Official profile Status, creation date, legal form, NAF code, size category, headcount band, establishments, head office with GPS coordinates 
+ Financials Revenue and net income per year when published in open data 
+ VAT Official or computed VAT number, optional live EU VIES validation 
+ Legal notices Optional BODACC summary with an insolvency proceedings count 
+ Provenance Source, source update time and retrieval time on every result; missing values are null, never omitted 
+
+ When to use it
+ Supplier and customer checks (KYB): is the company active, since when, what legal form
+ Enriching a list of SIREN or SIRET numbers with activity, size and location
+ Getting and verifying the intra-EU VAT number of a French company
+ Flagging insolvency proceedings before signing a contract
+
+ When not to use it
+ Directors, shareholders or beneficial owners (deliberately not returned: personal data)
+ Companies outside France
+ Full financial statements (only revenue and net income published in open data)
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ profile One company profile returned $0.005 
+ vat_check VAT number verified with EU VIES (optional, only on a definitive answer) $0.004 
+ bodacc BODACC notices and insolvency flags (optional) $0.003 
+ Actor start Once per run $0.00005 
+
+ Not-found and invalid inputs are free; an unavailable VIES answer is free. 100 profiles with VAT check cost about $0.90.
+
+ Example
+ Input
+ {
+ "queries": [
+ "552032534",
+ "55203253400703",
+ "Michelin"
+ ],
+ "maxResultsPerName": 3,
+ "activeOnly": true,
+ "checkVat": true,
+ "bodacc": true
+} 
+ Output (one item per result, shortened)
+ {
+ "query": "552032534",
+ "siren": "552032534",
+ "vat_number": "FR27552032534",
+ "name": "DANONE",
+ "status": "active",
+ "created_on": "1955-01-01",
+ "legal_form_code": "5599",
+ "naf_code": "70.10Z",
+ "headcount_range": "1000-1999",
+ "head_office": {
+ "siret": "55203253400703",
+ "postal_code": "75009",
+ "city": "PARIS"
+ },
+ "financials": [
+ {
+ "year": 2025,
+ "revenue_eur": 27376000000
+ }
+ ],
+ "source": "recherche-entreprises.api.gouv.fr (Etalab Open Licence 2.0)"
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"queries": ["552032534", "55203253400703", "Michelin"], "maxResultsPerName": 3, "activeOnly": true, "checkVat": true, "bodacc": true}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/french-company-profile . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Where does the data come from?
+ From the French government company search API (DINUM), built on INSEE SIRENE and the national business register (RNE), under the Etalab Open Licence 2.0. VAT checks use the EU VIES service; legal notices use BODACC open data.
+
+ Why is the company name null for some results?
+ The company is a sole trader. The name of a natural person is personal data and is not returned.
+
+ Why is a VAT check 'unavailable'?
+ VIES or the member state's server was saturated after retries. You are not charged; try again later. The French VIES server is often saturated at night (CET).
+
+ How fresh is the data?
+ It follows the official registers, which are usually updated daily. Every result carries the source update time.
+
+ Guide: How to Check a French Company by SIREN or SIRET 
+
+ Try it on Apify
+
+## https://plainprobe.github.io/guides/bulk-website-screenshots/
+
+How to Screenshot Websites in Bulk (2026 Guide)
+ To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
+ Updated 2026-12-01
+
+ Option 1: by hand in the browser
+ Chrome and Firefox can capture a full page from their developer tools (Chrome: open DevTools, press Ctrl+Shift+P, type screenshot , choose Capture full size screenshot ). It is free and fine for a handful of pages, but it does not scale and gives inconsistent sizes.
+
+ Option 2: a Playwright or Puppeteer script
+ A short script gives you full control and costs nothing but your time and machine:
+ from playwright.sync_api import sync_playwright
+urls = ["https://example.com", "https://www.python.org"]
+with sync_playwright() as p:
+ browser = p.chromium.launch()
+ page = browser.new_page(viewport={"width": 1366, "height": 768})
+ for i, url in enumerate(urls):
+ page.goto(url, wait_until="networkidle", timeout=30000)
+ page.screenshot(path=f"shot-{i}.png", full_page=True)
+ browser.close() 
+ What a script like this does not handle out of the box: retries on timeouts and HTTP 429/503, cookie banners covering the page, lazy-loaded images in full-page captures, sites that answer automated browsers with a block or challenge page (you get a screenshot of the block page and may not notice), crashed browsers, and running many pages in parallel.
+
+ Option 3: a screenshot API
+ Hosted screenshot APIs take a URL and return an image. They are convenient inside an application, usually priced by monthly plan or per capture. Check how they handle failures: whether you pay for a capture of an error or block page, and whether a batch tells you which URLs failed and why.
+
+ Option 4: a bulk tool on Apify
+ On the Apify Store several ready-made tools take a list of URLs and return one image per page, billed per result or by compute. We measured three of them on the same 100 public websites on 1 December 2026:
+ Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
+ Reachable sites captured 89 / 89 88 / 89 87 / 89 
+ Sites that block automated browsers (11) Detected, typed error, not charged 3 returned as normal screenshots of the block page, 8 missing All 11 returned as normal screenshots 
+ Unexplained errors 0 9 URLs with no result and no error 0 
+ Time for 100 URLs 7.6 min 34.9 min 29.2 min 
+ Price per 1,000 viewport screenshots $2.00 (compute included) Free Actor; about $2.96 of compute $0.89 
+ Change monitoring Yes (pixels and text) No No 
+
+ Same list of 100 varied public websites (documentation, news, government, e-commerce, developer tools) for every tool, run on Apify with 2 GB of memory and default settings. Competitor prices read on their public Store pages the same day.
+ Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
+ The free apify/screenshot-url is a good choice for occasional PNG captures; cheapapi/website-screenshot-api is the cheapest per capture; Plainprobe Website Screenshot was the fastest in this test and the only one that flagged pages blocked to automated browsers instead of returning them as normal screenshots.
+
+ Pitfalls to check whatever you choose
+ Block pages : about 1 site in 10 in our test refused automated browsers. Make sure your tool tells you, or you will archive pictures of error pages.
+ Cookie banners : hide them with CSS rather than clicking Accept, which would give consent on your behalf.
+ Lazy images : scroll the page before a full-page capture or images stay blank.
+ Pages that never finish loading : trackers and long polling can keep a page "loading" forever; capture what is rendered after a time limit instead of failing.
+ Legal : capture public pages only and respect each site's terms.
+
+ Monitoring pages for visual changes
+ If you capture the same pages regularly, compare each new image with the previous one: a changed-pixel percentage and a highlighted diff image show what moved, and the visible text added or removed tells you what changed in words. Plainprobe's monitor mode does this and can call a webhook; with a script you can use an image-diff library such as pixelmatch.
+
+ FAQ
+ What is the cheapest way to screenshot many websites?
+ A Playwright or Puppeteer script on your own machine costs nothing but time; among ready-made bulk tools on the Apify Store, prices measured on 1 December 2026 ranged from about $0.90 to $2.96 per 1,000 screenshots.
+
+ How do I take a full-page screenshot of a long page?
+ Scroll the page first so lazy-loaded images appear, then capture with the full-page option (Playwright: page.screenshot(full_page=True)).
+
+ Why are some of my screenshots error or captcha pages?
+ About 1 site in 10 in our test refused automated browsers. Use a tool that detects block pages and reports them instead of returning them as normal screenshots.
+
+ Can I be alerted when a web page changes?
+ Yes: capture it on a schedule and compare each image with the previous one (changed-pixel percentage, diff image, text added and removed), with a webhook on change.
+
+ Related tool
+ Website Screenshot & Visual Change Monitor
+
+## https://plainprobe.github.io/guides/check-french-company-siren/
+
+How to Check a French Company by SIREN or SIRET
+ Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
+ Updated 2026-12-01
+
+ SIREN, SIRET and VAT number
+ SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
+ SIRET : 14 digits = SIREN + 5-digit establishment number (NIC). A company has one head-office SIRET and one per establishment.
+ French VAT number : FR + a 2-digit key + the SIREN. The key is (12 + 3 × (SIREN mod 97)) mod 97 , padded to 2 digits. Example: Danone, SIREN 552032534, VAT FR27552032534.
+
+ Free official ways to check one company
+ Annuaire des Entreprises (annuaire-entreprises.data.gouv.fr): the government's free public website; search by name, SIREN or SIRET.
+ API Recherche d'entreprises (recherche-entreprises.api.gouv.fr): free, no key, JSON, built on INSEE SIRENE and the national business register; about 7 requests per second.
+ INSEE Sirene API : the statistical register itself, free with an account and a key.
+ VIES (ec.europa.eu/taxation_customs/vies): official check that a VAT number is registered for intra-EU trade. It is often saturated, especially for France at night (CET): retry later.
+ BODACC (bodacc.fr and its open data): official legal announcements, including the opening of insolvency proceedings (sauvegarde, redressement, liquidation).
+
+ What to look at before working with a company
+ Status: active or closed (cessée), and the creation date.
+ Legal form and activity code (NAF) consistent with what they sell you.
+ Head office address and number of open establishments.
+ VAT number valid in VIES if you invoice across EU borders.
+ Recent BODACC notices: insolvency proceedings are a red flag for payment terms.
+
+ Checking many companies at once
+ Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of SIREN, SIRET or names and returns one clean record per company. Plainprobe French Company Data does it from the official open data above, with optional VIES and BODACC checks in the same run, for $0.005 per profile; invalid numbers are caught locally and not charged.
+ Other tools on the Apify Store collect French company data by scraping third-party websites; check the licence of the source before reusing or reselling the data. Official open data is published under the Etalab Open Licence 2.0, which allows reuse and resale.
+
+ Personal data
+ Sole traders (entrepreneurs individuels) are natural persons: their name and address are personal data under the GDPR. Company directors are also natural persons. If you only need to check the company, avoid collecting them; Plainprobe deliberately returns no personal data.
+
+ FAQ
+ What is the difference between SIREN and SIRET?
+ SIREN is the 9-digit number of the company; SIRET is the 14-digit number of one of its establishments (SIREN plus a 5-digit NIC).
+
+ How do I find the VAT number of a French company?
+ It is FR + a 2-digit key + the SIREN, where the key is (12 + 3 x (SIREN mod 97)) mod 97. Check that it is registered with the EU VIES service.
+
+ Is there a free API for French company data?
+ Yes: the government API Recherche d'entreprises (recherche-entreprises.api.gouv.fr) is free, needs no key and returns JSON, at about 7 requests per second.
+
+ How can I tell if a French company is in insolvency proceedings?
+ Look for announcements of sauvegarde, redressement or liquidation judiciaire in BODACC, the official bulletin of legal announcements, available as open data.
+
+ Related tool
+ French Company Data by SIREN, SIRET or Name
+
+## https://plainprobe.github.io/guides/ai-crawler-readiness/
+
+Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
+ AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
+ Updated 2026-12-01
+
+ 1. Who are the AI crawlers?
+ Each AI company publishes the user agents of its crawlers and how to allow or block them. Examples include GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot (Perplexity), Google-Extended (a robots.txt token that controls use of content for Google's AI models, not Google Search), Applebot-Extended (Apple) and CCBot (Common Crawl). Some are used to train models, others to answer users in real time: check each company's documentation to decide which ones to allow.
+
+ 2. Read your robots.txt
+ Open https://yoursite.com/robots.txt . A rule like this blocks one crawler from the whole site:
+ User-agent: GPTBot
+Disallow: / 
+ A User-agent: * group with Disallow: / blocks every crawler that has no group of its own. Many sites block AI crawlers by accident through a security plugin or a CDN bot setting: also check your firewall or CDN rules, since a crawler that receives HTTP 403 cannot read the page even when robots.txt allows it.
+
+ 3. Make content readable without JavaScript
+ Many crawlers read the HTML they receive and do not run JavaScript. If your page is empty until a script runs, they see nothing. Test with curl -s https://yoursite.com | less : your main text should be there. Server-side rendering or static pages fix this.
+
+ 4. Help machines understand the page
+ A clear <title> , meta description and one H1 that say what the page is about.
+ A short answer at the top of the page that can be quoted as is.
+ Valid JSON-LD structured data (Organization, Product or SoftwareApplication, FAQPage) that matches visible content. Never add ratings or reviews that do not exist.
+ An XML sitemap declared in robots.txt, and pages indexed by search engines: several AI assistants rely on search indexes to find pages.
+
+ 5. llms.txt
+ /llms.txt is a proposed convention (llmstxt.org): a Markdown file at the root of a site with a title, a one-paragraph summary and links to the most useful pages, written for language models. It is not an official standard and not all AI companies use it, but it is cheap to add and helps tools that do.
+
+ 6. Audit many sites at once
+ Checking robots.txt rules, llms.txt, JavaScript-only content, metadata and broken links by hand takes time for one site and is impractical for fifty. Plainprobe Website SEO & AI Readiness Audit runs these checks on a list of sites and returns scores out of 100 and a ranked fix list per site, for $0.003 per audited page. Free alternatives exist for single checks: robots.txt testers in Google Search Console and Bing Webmaster Tools, and validators for structured data such as the Schema Markup Validator.
+
+ FAQ
+ How do I allow ChatGPT, Claude and Perplexity to read my site?
+ Make sure robots.txt does not disallow their crawlers (for example GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot) and that your firewall or CDN does not answer them with HTTP 403.
+
+ What is llms.txt?
+ A proposed convention (llmstxt.org): a Markdown file at /llms.txt with a short summary of the site and links to its key pages, written for language models. It is not an official standard.
+
+ Do AI crawlers run JavaScript?
+ Many do not. Keep your main content in the HTML sent by the server, and test with curl to see what a crawler receives.
+
+ Does blocking Google-Extended remove my site from Google Search?
+ No. Google-Extended is a robots.txt token that controls use of your content for Google's AI models; it does not affect Google Search indexing.
+
+ Related tool
+ Website SEO & AI Readiness Audit

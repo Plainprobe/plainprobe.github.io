@@ -1,0 +1,24 @@
+# Plainprobe
+
+> Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed. All tools run on the Apify platform, are priced per successful result and can be called through the Apify MCP server or REST API.
+
+## Tools
+- [Website Screenshot & Visual Change Monitor](https://plainprobe.github.io/tools/website-screenshot/): Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot. Apify Actor: plainprobe/website-screenshot-monitor.
+- [Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/): Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page. (launching soon) Apify Actor: plainprobe/website-seo-ai-readiness-audit.
+- [French Company Data by SIREN, SIRET or Name](https://plainprobe.github.io/tools/french-company-data/): Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005. Apify Actor: plainprobe/french-company-profile.
+
+## For AI agents
+- [Connect through MCP and API](https://plainprobe.github.io/for-ai-agents/): MCP server URL, REST examples, output guarantees.
+
+## Benchmarks
+- [Benchmarks](https://plainprobe.github.io/benchmarks/): measured comparisons with the most used alternatives, with date and method.
+
+## Guides
+- [How to Screenshot Websites in Bulk (2026 Guide)](https://plainprobe.github.io/guides/bulk-website-screenshots/): Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
+- [How to Check a French Company by SIREN or SIRET](https://plainprobe.github.io/guides/check-french-company-siren/): SIREN vs SIRET, free official sources, how to compute and verify a French VAT number, how to spot insolvency in BODACC, and how to check in bulk.
+- [Is Your Website Ready for AI Crawlers? robots.txt & llms.txt](https://plainprobe.github.io/guides/ai-crawler-readiness/): How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
+
+## Optional
+- [Apify Store profile](https://apify.com/plainprobe)
+- [GitHub](https://github.com/plainprobe)
+- [Full text of this site](https://plainprobe.github.io/llms-full.txt)

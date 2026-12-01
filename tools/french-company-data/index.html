@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>French Company Data API: SIREN, SIRET, VAT | Plainprobe</title>
+<meta name="description" content="Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.">
+<link rel="canonical" href="https://plainprobe.github.io/tools/french-company-data/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="French Company Data API: SIREN, SIRET, VAT | Plainprobe"><meta property="og:description" content="Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.">
+<meta property="og:url" content="https://plainprobe.github.io/tools/french-company-data/"><meta property="og:image" content="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/french-company-profile-hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "French Company Data by SIREN, SIRET or Name", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.", "url": "https://plainprobe.github.io/tools/french-company-data/", "image": "https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/french-company-profile-hero.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": {"@type": "Offer", "price": "0.005", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0.005", "priceCurrency": "USD", "unitText": "company profile"}, "availability": "https://schema.org/InStock", "url": "https://apify.com/plainprobe/french-company-profile"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the data come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the French government company search API (DINUM), built on INSEE SIRENE and the national business register (RNE), under the Etalab Open Licence 2.0. VAT checks use the EU VIES service; legal notices use BODACC open data."}}, {"@type": "Question", "name": "Why is the company name null for some results?", "acceptedAnswer": {"@type": "Answer", "text": "The company is a sole trader. The name of a natural person is personal data and is not returned."}}, {"@type": "Question", "name": "Why is a VAT check 'unavailable'?", "acceptedAnswer": {"@type": "Answer", "text": "VIES or the member state's server was saturated after retries. You are not charged; try again later. The French VIES server is often saturated at night (CET)."}}, {"@type": "Question", "name": "How fresh is the data?", "acceptedAnswer": {"@type": "Answer", "text": "It follows the official registers, which are usually updated daily. Every result carries the source update time."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "French company data (SIREN)", "item": "https://plainprobe.github.io/tools/french-company-data/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/#tools">Tools</a> / French company data (SIREN)</div>
+<main class="wrap">
+
+<div class="hero"><h1>French Company Data by SIREN, SIRET or Name</h1>
+<div class="answer">Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.</div>
+<a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a><a class="btn ghost" href="#for-ai-agents">Use it from an AI agent</a>
+</div>
+<img class="hero-img" src="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/french-company-profile-hero.png" alt="Real example output of French Company Data by SIREN, SIRET or Name" loading="lazy">
+<section><h2>What you get</h2><div class="tablew"><table><tr><th>Any identifier</th><td>SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call</td></tr><tr><th>Official profile</th><td>Status, creation date, legal form, NAF code, size category, headcount band, establishments, head office with GPS coordinates</td></tr><tr><th>Financials</th><td>Revenue and net income per year when published in open data</td></tr><tr><th>VAT</th><td>Official or computed VAT number, optional live EU VIES validation</td></tr><tr><th>Legal notices</th><td>Optional BODACC summary with an insolvency proceedings count</td></tr><tr><th>Provenance</th><td>Source, source update time and retrieval time on every result; missing values are null, never omitted</td></tr></table></div></section>
+
+<section><h2>When to use it</h2><ul class="clean"><li>Supplier and customer checks (KYB): is the company active, since when, what legal form</li><li>Enriching a list of SIREN or SIRET numbers with activity, size and location</li><li>Getting and verifying the intra-EU VAT number of a French company</li><li>Flagging insolvency proceedings before signing a contract</li></ul>
+<h3>When not to use it</h3><ul class="clean"><li>Directors, shareholders or beneficial owners (deliberately not returned: personal data)</li><li>Companies outside France</li><li>Full financial statements (only revenue and net income published in open data)</li></ul></section>
+<section><h2>Pricing</h2><p>Pay per result on the Apify platform, no subscription.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>profile</code></td><td>One company profile returned</td><td><strong>$0.005</strong></td></tr><tr><td><code>vat_check</code></td><td>VAT number verified with EU VIES (optional, only on a definitive answer)</td><td><strong>$0.004</strong></td></tr><tr><td><code>bodacc</code></td><td>BODACC notices and insolvency flags (optional)</td><td><strong>$0.003</strong></td></tr><tr><td><code>Actor start</code></td><td>Once per run</td><td><strong>$0.00005</strong></td></tr></table></div><p class="muted">Not-found and invalid inputs are free; an unavailable VIES answer is free. 100 profiles with VAT check cost about $0.90.</p></section>
+<section><h2>Example</h2><h3>Input</h3><pre><code>{
+  &quot;queries&quot;: [
+    &quot;552032534&quot;,
+    &quot;55203253400703&quot;,
+    &quot;Michelin&quot;
+  ],
+  &quot;maxResultsPerName&quot;: 3,
+  &quot;activeOnly&quot;: true,
+  &quot;checkVat&quot;: true,
+  &quot;bodacc&quot;: true
+}</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
+  &quot;query&quot;: &quot;552032534&quot;,
+  &quot;siren&quot;: &quot;552032534&quot;,
+  &quot;vat_number&quot;: &quot;FR27552032534&quot;,
+  &quot;name&quot;: &quot;DANONE&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;created_on&quot;: &quot;1955-01-01&quot;,
+  &quot;legal_form_code&quot;: &quot;5599&quot;,
+  &quot;naf_code&quot;: &quot;70.10Z&quot;,
+  &quot;headcount_range&quot;: &quot;1000-1999&quot;,
+  &quot;head_office&quot;: {
+    &quot;siret&quot;: &quot;55203253400703&quot;,
+    &quot;postal_code&quot;: &quot;75009&quot;,
+    &quot;city&quot;: &quot;PARIS&quot;
+  },
+  &quot;financials&quot;: [
+    {
+      &quot;year&quot;: 2025,
+      &quot;revenue_eur&quot;: 27376000000
+    }
+  ],
+  &quot;source&quot;: &quot;recherche-entreprises.api.gouv.fr (Etalab Open Licence 2.0)&quot;
+}</code></pre></section>
+<section id="for-ai-agents"><h2>Use it from code, AI agents and no-code tools</h2>
+<p><strong>API</strong> (returns the results directly):</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;queries&quot;: [&quot;552032534&quot;, &quot;55203253400703&quot;, &quot;Michelin&quot;], &quot;maxResultsPerName&quot;: 3, &quot;activeOnly&quot;: true, &quot;checkVat&quot;: true, &quot;bodacc&quot;: true}'</code></pre>
+<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/french-company-profile</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
+<p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
+<section><h2>FAQ</h2><details><summary>Where does the data come from?</summary><p>From the French government company search API (DINUM), built on INSEE SIRENE and the national business register (RNE), under the Etalab Open Licence 2.0. VAT checks use the EU VIES service; legal notices use BODACC open data.</p></details><details><summary>Why is the company name null for some results?</summary><p>The company is a sole trader. The name of a natural person is personal data and is not returned.</p></details><details><summary>Why is a VAT check &#x27;unavailable&#x27;?</summary><p>VIES or the member state&#x27;s server was saturated after retries. You are not charged; try again later. The French VIES server is often saturated at night (CET).</p></details><details><summary>How fresh is the data?</summary><p>It follows the official registers, which are usually updated daily. Every result carries the source update time.</p></details></section>
+<p>Guide: <a href="/guides/check-french-company-siren/">How to Check a French Company by SIREN or SIRET</a></p>
+<p><a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Updated 2026-12-01.</div></footer>
+</body></html>
