@@ -63,6 +63,7 @@ Reliable data and web tools for AI agents and developers
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  How to Check SPF, DKIM and DMARC Records of a Domain 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
+ How to Look Up a Norwegian Company (Brønnøysund Register API) 
 
  FAQ
  What is Plainprobe?
@@ -251,6 +252,9 @@ Guides
 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Find a company's Legal Entity Identifier (LEI) by name or validate one with the free GLEIF API, read its status, and link it to national registers.
+
+ How to Look Up a Norwegian Company (Brønnøysund Register API) 
+ Look up a Norwegian company by organisation number or name with the free Brønnøysund (Brreg) API: legal form, address, status, bankruptcy flags. Examples.
 
 ## https://plainprobe.github.io/about/
 
@@ -711,6 +715,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
  Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
+ Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
 
  Try it on Apify
 
@@ -1753,6 +1758,53 @@ How to Look Up a Company's LEI Code (Free GLEIF API)
 
  Does an LEI tell me whether a company is still active?
  Only partly: the LEI registration status (ISSUED, LAPSED, RETIRED) is about the code, not the company. Check the national register for the company's legal status.
+
+ Related tool
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
+
+## https://plainprobe.github.io/guides/norway-company-lookup/
+
+How to Look Up a Norwegian Company (Brønnøysund Register API)
+ Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
+ Updated 2026-12-02
+
+ 1. By organisation number
+ curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
+ | jq -r '[.organisasjonsnummer, .navn, .organisasjonsform.kode, .forretningsadresse.kommune, .konkurs, .underAvvikling] | @tsv'
+# 923609016 EQUINOR ASA ASA STAVANGER false false 
+
+ 2. By name
+ curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter?navn=equinor&size=2' \
+ | jq -r '._embedded.enheter[] | [.organisasjonsnummer, .navn] | @tsv'
+# 923609016 EQUINOR ASA
+# 959733600 EQUINOR PENSJON 
+ Name search returns related entities too: keep the one whose legal form and address match.
+
+ 3. Read the status fields
+ konkurs : bankruptcy proceedings.
+ underAvvikling : voluntary liquidation; underTvangsavviklingEllerTvangsopplosning : compulsory dissolution.
+ slettedato : the entity has been deleted from the register.
+ organisasjonsform.kode : ASA (listed), AS (private limited), ENK (sole proprietorship, a person).
+
+ 4. Several countries, one format
+ Plainprobe Company Registry Lookup returns the Norwegian record in the same JSON format as France, Finland and Estonia, adds the LEI from GLEIF and risk flags, and leaves out sole proprietorships (personal data), at $0.003 per company.
+
+ Limits to keep in mind
+ Sole proprietorships (ENK) are registered under a person's name: treat them as personal data.
+ The register gives legal facts, not financial statements; annual accounts are a separate Brreg service.
+
+ FAQ
+ How do I look up a Norwegian company by organisation number?
+ Call the free Brønnøysund Register Centre API: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns the name, legal form, address, NACE code and bankruptcy or liquidation flags as JSON. No key is needed.
+
+ How do I search Norwegian companies by name?
+ Use https://data.brreg.no/enhetsregisteret/api/enheter?navn=equinor&size=5. Results are ordered by relevance, so check the organisation form (ASA, AS) to pick the right entity.
+
+ How is a Norwegian organisation number validated?
+ It has 9 digits and the last one is a MOD 11 check digit computed with the weights 3, 2, 7, 6, 5, 4, 3, 2. A number that fails the check does not exist.
+
+ Can I reuse Brønnøysund data commercially?
+ Yes. The Central Coordinating Register for Legal Entities is published under the Norwegian Licence for Open Government Data (NLOD 2.0), which allows commercial reuse with attribution.
 
  Related tool
  Company Registry Lookup (FR, NO, FI, EE + LEI)

@@ -23,3 +23,4 @@ https://plainprobe.github.io/guides/convert-url-to-pdf/
 https://plainprobe.github.io/guides/convert-docx-to-markdown/
 https://plainprobe.github.io/guides/check-spf-dmarc-records/
 https://plainprobe.github.io/guides/lei-code-lookup/
+https://plainprobe.github.io/guides/norway-company-lookup/
