@@ -32,6 +32,7 @@
 - [How to Check SPF, DKIM and DMARC Records of a Domain](https://plainprobe.github.io/guides/check-spf-dmarc-records/): Check a domain's SPF, DMARC and DKIM records with one DNS query each, read the policy, spot common mistakes, and audit many domains in bulk.
 - [How to Look Up a Company's LEI Code (Free GLEIF API)](https://plainprobe.github.io/guides/lei-code-lookup/): Find a company's Legal Entity Identifier (LEI) by name or validate one with the free GLEIF API, read its status, and link it to national registers.
 - [How to Look Up a Norwegian Company (Brønnøysund Register API)](https://plainprobe.github.io/guides/norway-company-lookup/): Look up a Norwegian company by organisation number or name with the free Brønnøysund (Brreg) API: legal form, address, status, bankruptcy flags. Examples.
+- [How to Look Up a Finnish Company (PRH Business ID API)](https://plainprobe.github.io/guides/finland-company-lookup/): Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy and liquidation status.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
