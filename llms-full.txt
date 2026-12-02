@@ -1469,7 +1469,7 @@ How to Verify a European Company: Registry Number, VAT and LEI
  Always check the licence of the data before reusing it in a product.
 
  VAT and LEI
- VIES (ec.europa.eu/taxation_customs/vies) confirms whether an EU VAT number is registered for intra-EU trade; Norway is not in the EU, so its VAT numbers are not in VIES. GLEIF (gleif.org) gives the LEI of companies that have one, with its status and next renewal date: a lapsed LEI is a signal worth a question.
+ VIES (ec.europa.eu/taxation_customs/vies) confirms whether an EU VAT number is registered for intra-EU trade; Norway is not in the EU, so its VAT numbers are not in VIES. Request, answer and error codes: How to validate an EU VAT number . GLEIF (gleif.org) gives the LEI of companies that have one, with its status and next renewal date: a lapsed LEI is a signal worth a question.
 
  What to look at
  Status: active, under liquidation, bankrupt or dissolved.
@@ -1665,7 +1665,7 @@ How to Convert Word (DOCX) and PowerPoint to Markdown
  Headings made by hand : use real heading styles in the source if you control it.
 
  3. Preparing the result for AI
- Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk. Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs .
+ Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk. Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs and HTML to Markdown .
 
  4. Many files
  Plainprobe Document to Markdown converts DOCX, PPTX, PDF, HTML and scanned images from URLs to Markdown and JSON, with tables as JSON and optional RAG chunks, at $0.004 per document; failed documents are free.
