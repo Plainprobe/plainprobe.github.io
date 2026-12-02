@@ -34,6 +34,7 @@
 - [How to Look Up a Norwegian Company (Brønnøysund Register API)](https://plainprobe.github.io/guides/norway-company-lookup/): Look up a Norwegian company by organisation number or name with the free Brønnøysund (Brreg) API: legal form, address, status, bankruptcy flags. Examples.
 - [How to Look Up a Finnish Company (PRH Business ID API)](https://plainprobe.github.io/guides/finland-company-lookup/): Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy status.
 - [How to Look Up an Estonian Company (e-Business Register Open Data)](https://plainprobe.github.io/guides/estonia-company-lookup/): Look up an Estonian company by registry code or name in the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT, address.
+- [How to Convert HTML and Web Pages to Markdown (for LLMs too)](https://plainprobe.github.io/guides/convert-html-to-markdown/): Convert HTML or a web page URL to clean Markdown with pandoc or markdownify, strip menus and footers first, and cut LLM tokens by up to 10x.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
