@@ -2116,7 +2116,7 @@ How to Check SSL Certificate Expiry (One Site or Hundreds)
  Without -servername the server may return its default certificate instead of the one for your host (SNI). A corporate TLS-inspecting proxy also replaces the certificate: run the check from a network without inspection.
 
  How many days do certificates last now?
- Public TLS certificates are capped at 398 days, and the CA/Browser Forum has voted to shorten the maximum step by step from March 2026, so expiry checks matter more every year. Let's Encrypt certificates last 90 days.
+ Under CA/Browser Forum ballot SC-081, the maximum lifetime of public TLS certificates fell from 398 to 200 days on 15 March 2026, and drops to 100 days in March 2027 and 47 days in March 2029, so expiry checks matter more every year. Let's Encrypt certificates last 90 days.
 
  Related tool
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
