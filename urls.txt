@@ -32,3 +32,4 @@ https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 https://plainprobe.github.io/guides/check-website-security-headers/
 https://plainprobe.github.io/guides/dkim-record-lookup/
+https://plainprobe.github.io/guides/create-llms-txt-file/

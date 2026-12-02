@@ -40,6 +40,7 @@
 - [How to Check SSL Certificate Expiry (One Site or Hundreds)](https://plainprobe.github.io/guides/check-ssl-certificate-expiry/): Find when a website's SSL/TLS certificate expires with one openssl command, alert 30 days before with -checkend, and check many domains in bulk as JSON.
 - [How to Check Website Security Headers (HSTS, CSP)](https://plainprobe.github.io/guides/check-website-security-headers/): Check HSTS, CSP, X-Frame-Options, Referrer-Policy and Permissions-Policy with one curl command, avoid common mistakes, and grade many sites as JSON.
 - [How to Look Up a DKIM Record (and Find the Selector)](https://plainprobe.github.io/guides/dkim-record-lookup/): Check a domain's DKIM key with one DNS query, find the selector in e-mail headers, try common selectors, and audit SPF, DKIM and DMARC in bulk.
+- [How to Create and Check an llms.txt File (with Real Examples)](https://plainprobe.github.io/guides/create-llms-txt-file/): Write a valid llms.txt: H1 title, summary, sections of links. Real examples from Stripe, Cloudflare and Apify, common mistakes, and a quick checker.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
