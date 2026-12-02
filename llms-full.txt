@@ -259,10 +259,10 @@ Guides
  Look up a Norwegian company by organisation number or name with the free Brønnøysund (Brreg) API: legal form, address, status, bankruptcy flags. Examples.
 
  How to Look Up a Finnish Company (PRH Business ID API) 
- Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy and liquidation status.
+ Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy status.
 
  How to Look Up an Estonian Company (e-Business Register Open Data) 
- Look up an Estonian company by registry code or name with the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT number, address.
+ Look up an Estonian company by registry code or name in the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT, address.
 
 ## https://plainprobe.github.io/about/
 
