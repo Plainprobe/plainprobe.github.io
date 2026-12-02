@@ -60,6 +60,7 @@ Reliable data and web tools for AI agents and developers
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  How to Convert a URL to PDF (One Page or Thousands) 
+ How to Convert Word (DOCX) and PowerPoint to Markdown 
 
  FAQ
  What is Plainprobe?
@@ -239,6 +240,9 @@ Guides
 
  How to Convert a URL to PDF (One Page or Thousands) 
  Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
+
+ How to Convert Word (DOCX) and PowerPoint to Markdown 
+ Convert DOCX and PPTX files to clean Markdown with pandoc or in bulk: headings, lists, tables, images, what breaks, and how to prepare the result for AI.
 
 ## https://plainprobe.github.io/about/
 
@@ -801,6 +805,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
+ Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
 
  Try it on Apify
 
@@ -1605,4 +1610,47 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
  Related tool
  Website Screenshot & Visual Change Monitor 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
+## https://plainprobe.github.io/guides/convert-docx-to-markdown/
+
+How to Convert Word (DOCX) and PowerPoint to Markdown
+ To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
+ Updated 2026-12-02
+
+ 1. One file with pandoc
+ pandoc input.docx -t gfm -o output.md --extract-media=media 
+ -t gfm gives GitHub-flavoured Markdown with pipe tables; --extract-media saves the embedded images and links them. Check the result once: Word styles that are not real headings (bold text at a larger size) come out as plain paragraphs.
+
+ 2. What breaks
+ Merged or nested table cells : no Markdown equivalent; the table may be flattened or kept as HTML.
+ Text boxes, headers and footers : often dropped or moved.
+ Tracked changes and comments : accept or reject them before converting.
+ Headings made by hand : use real heading styles in the source if you control it.
+
+ 3. Preparing the result for AI
+ Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk. Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs .
+
+ 4. Many files
+ Plainprobe Document to Markdown converts DOCX, PPTX, PDF, HTML and scanned images from URLs to Markdown and JSON, with tables as JSON and optional RAG chunks, at $0.004 per document; failed documents are free.
+
+ Limits to keep in mind
+ Password-protected files cannot be converted.
+ Charts and SmartArt are images or drawings, not text.
+ Convert only documents you are allowed to process.
+
+ FAQ
+ How do I convert a Word document to Markdown?
+ With pandoc: pandoc input.docx -t gfm -o output.md --extract-media=media converts headings, lists, bold text, tables and images to GitHub-flavoured Markdown. For many files, run it in a loop or use a bulk converter.
+
+ Do tables survive the conversion?
+ Simple tables do. Merged cells and nested tables have no Markdown equivalent; a converter that also returns tables as JSON keeps them usable.
+
+ Why convert Word files to Markdown for AI?
+ Markdown keeps the structure (headings, lists, tables) in few tokens, so chunking and retrieval work better than with plain text or raw XML.
+
+ What about PowerPoint files?
+ A PPTX converts slide by slide: titles become headings and text boxes become paragraphs or lists. Speaker notes and images need explicit handling.
+
+ Related tool
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)

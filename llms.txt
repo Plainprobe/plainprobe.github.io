@@ -28,6 +28,7 @@
 - [How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)](https://plainprobe.github.io/guides/find-all-pages-of-a-website/): List every page of a website from its XML sitemaps: where to find them, sitemap indexes and .gz files, lastmod dates, new pages since a date, and a benchmark.
 - [How to Monitor a Website for Changes (Screenshots and Text Diffs)](https://plainprobe.github.io/guides/monitor-website-changes/): Get alerted when a web page changes: what to compare (HTML, text or screenshots), thresholds against false alarms, schedules, webhooks, and the cost per page.
 - [How to Convert a URL to PDF (One Page or Thousands)](https://plainprobe.github.io/guides/convert-url-to-pdf/): Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
+- [How to Convert Word (DOCX) and PowerPoint to Markdown](https://plainprobe.github.io/guides/convert-docx-to-markdown/): Convert DOCX and PPTX files to clean Markdown with pandoc or in bulk: headings, lists, tables, images, what breaks, and how to prepare the result for AI.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
