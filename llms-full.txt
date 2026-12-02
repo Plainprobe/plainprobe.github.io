@@ -2430,7 +2430,7 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.python.org/&strategy=mobile&category=performance&key=YOUR_KEY" \
  | jq '{score: .lighthouseResult.categories.performance.score,
  field: .loadingExperience.metrics}' 
- The key is free from Google Cloud (enable “PageSpeed Insights API”). The call takes 10 to 30 seconds.
+ The key is free from Google Cloud (enable “PageSpeed Insights API”). The call usually takes 10 to 60 seconds.
 
  2. Field data vs lab data
  loadingExperience.metrics holds field data from the Chrome UX Report: the 75th percentile of real visits over 28 days, with a category FAST, AVERAGE or SLOW. lighthouseResult holds one lab run on a simulated mid-range phone with a throttled network. In field data, CLS is multiplied by 100 (a value of 1 means 0.01).
@@ -2467,7 +2467,7 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  No. CrUX only reports pages and origins with enough Chrome traffic. Small sites often get lab data only, which is still useful to find problems.
 
  Is the PageSpeed Insights API free?
- Yes, with a free Google Cloud API key and a daily quota. Each call takes about 10 to 30 seconds because Lighthouse runs on Google's side.
+ Yes, with a free Google Cloud API key and a daily quota. Each call takes about 10 to 60 seconds because Lighthouse runs on Google's side.
 
  Related tool
  Website SEO & AI Readiness Audit
