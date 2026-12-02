@@ -27,7 +27,7 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
  One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain.
  Details, benchmarks and pricing → 
- Launching soon Sitemap URL Extractor: All URLs, lastmod, hreflang 
+ On the Apify Store Sitemap URL Extractor: All URLs, lastmod, hreflang 
  List every URL from a website's XML sitemaps (robots.txt, indexes, .gz) with lastmod, hreflang and images, filter by date or pattern, and monitor new or removed pages. $0.10 per 1,000 URLs.
  Details, benchmarks and pricing → 
  Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
@@ -179,7 +179,7 @@ Plainprobe for AI agents
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence",
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -906,12 +906,11 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
-Launching soon 
- Sitemap URL Extractor: All URLs, lastmod, hreflang
+Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  Plainprobe Sitemap URL Extractor is a pay-per-URL tool on the Apify platform that finds a website's XML sitemaps (from robots.txt, then the standard paths), follows sitemap indexes and gzip files, and returns one JSON row per URL with its last modification date in ISO 8601, change frequency, priority, images and hreflang alternates. It can keep only URLs changed since a date or matching a pattern, and in monitor mode returns only new and updated URLs and lists removed ones. It costs $0.0001 per URL returned; sites without a sitemap give a free, explicit error row. It reads sitemaps only and never crawls pages.
 
- Launching on the Apify Store soon Use it from an AI agent 
+ Try it on Apify Use it from an AI agent 
 
  What you get
  Finds the sitemaps robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files 
@@ -999,7 +998,7 @@ Launching soon
  Are compressed sitemaps supported?
  Yes, .xml.gz files are decompressed, up to 50 MB each.
 
- Launching on the Apify Store soon
+ Try it on Apify
 
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
