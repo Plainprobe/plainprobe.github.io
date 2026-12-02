@@ -1589,7 +1589,7 @@ curl -sI https://example.com/sitemap_index.xml
  Plainprobe Sitemap URL Extractor returns one JSON row per URL with lastmod, hreflang and images, filters by date or pattern, and lists removed URLs in monitor mode, at $0.10 per 1,000 URLs.
 
  Limits to keep in mind
- A sitemap lists what the owner declares: orphan or forgotten pages may be missing, and some listed URLs may redirect or return errors.
+ A sitemap lists what the owner declares: orphan or forgotten pages may be missing, and some listed URLs may redirect or return errors (see how to find broken links ).
  Some sites publish no sitemap at all; a polite crawler that respects robots.txt is then the only option.
  Check that the sitemap URLs belong to the site you asked for: an index can point to other hosts.
 
