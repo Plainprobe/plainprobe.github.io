@@ -65,6 +65,7 @@ Reliable data and web tools for AI agents and developers
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  How to Look Up a Norwegian Company (Brønnøysund Register API) 
  How to Look Up a Finnish Company (PRH Business ID API) 
+ How to Look Up an Estonian Company (e-Business Register Open Data) 
 
  FAQ
  What is Plainprobe?
@@ -259,6 +260,9 @@ Guides
 
  How to Look Up a Finnish Company (PRH Business ID API) 
  Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy and liquidation status.
+
+ How to Look Up an Estonian Company (e-Business Register Open Data) 
+ Look up an Estonian company by registry code or name with the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT number, address.
 
 ## https://plainprobe.github.io/about/
 
@@ -721,6 +725,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
  Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
  Guide: How to Look Up a Finnish Company (PRH Business ID API) 
+ Guide: How to Look Up an Estonian Company (e-Business Register Open Data) 
 
  Try it on Apify
 
@@ -1852,6 +1857,50 @@ How to Look Up a Finnish Company (PRH Business ID API)
 
  Can I reuse PRH data commercially?
  Yes. The PRH open data API is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): cite the Finnish Patent and Registration Office as the source.
+
+ Related tool
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
+
+## https://plainprobe.github.io/guides/estonia-company-lookup/
+
+How to Look Up an Estonian Company (e-Business Register Open Data)
+ The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
+ Updated 2026-12-02
+
+ 1. Download and search the file
+ curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
+unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
+# Bolt Technology OÜ;12417834;Osaühing;;EE102090374;R;Registrisse kantud 
+ The file is semicolon-separated UTF-8 with a header line. The columns are name, registry code, legal form, sub-type, VAT number, status code and status text, then the registration date and address fields.
+
+ 2. Read the status
+ R : entered in the register (active).
+ L : in liquidation.
+ N : in bankruptcy.
+ A code that is not in the file is either wrong or belongs to a deleted company.
+
+ 3. Check the registry code first
+ Registry codes have 8 digits; the last one is a modulo 11 check digit (weights 1 to 7, then a second pass with weights 3 to 9 if the remainder is 10; a second 10 gives 0). Validating locally avoids searching for typos.
+
+ 4. Without downloading 19 MB
+ Plainprobe Company Registry Lookup reads the same file and returns Estonian companies in the same JSON format as France, Norway and Finland, with the LEI from GLEIF and risk flags, at $0.003 per company. Sole proprietors are left out.
+
+ Limits to keep in mind
+ The file is refreshed daily, so a change made today may appear tomorrow.
+ It holds identity data only: no annual reports or board members.
+
+ FAQ
+ How do I look up an Estonian company by registry code?
+ Download the free daily open data file of the Estonian e-Business Register (Äriregister) and search the 8-digit registry code in it: each line gives the name, legal form, VAT number, status, registration date and address.
+
+ What do the Estonian status codes mean?
+ In the open data file, R means entered in the register (active), L means in liquidation and N means in bankruptcy. Deleted companies are not in the simple data file.
+
+ Is the Estonian business register data free?
+ Yes. The e-Business Register open data files are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0), so commercial reuse is allowed with attribution.
+
+ Does the file include sole proprietors?
+ Yes: sole proprietors (FIE) are registered under a person's name. Leave them out unless you have a lawful reason to process personal data.
 
  Related tool
  Company Registry Lookup (FR, NO, FI, EE + LEI)
