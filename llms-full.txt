@@ -1148,8 +1148,12 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  Input
  {
  "urls": [
- "http://python.org",
- "https://www.python.org/this-page-does-not-exist"
+ {
+ "url": "http://python.org"
+ },
+ {
+ "url": "https://www.python.org/this-page-does-not-exist"
+ }
  ]
 } 
  Output (one item per result, shortened)
@@ -1175,7 +1179,7 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  curl -X POST "https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items" \
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
- -d '{"urls": ["http://python.org", "https://www.python.org/this-page-does-not-exist"]}' 
+ -d '{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}' 
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/bulk-url-status-checker . See For AI agents .
 

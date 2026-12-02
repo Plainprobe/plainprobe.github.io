@@ -32,8 +32,12 @@
 <section><h2>Pricing</h2><p>Pay per result on the Apify platform, no subscription.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>url_checked</code></td><td>One URL that received an HTTP answer</td><td><strong>$0.0005</strong></td></tr><tr><td><code>Actor start</code></td><td>Once per run, per GB</td><td><strong>$0.00005</strong></td></tr></table></div><p class="muted">1,000 URLs cost $0.50. Invalid URLs, blocked addresses, DNS failures and timeouts are free. Apify subscribers get 10 to 30 % off.</p></section>
 <section><h2>Example</h2><h3>Input</h3><pre><code>{
   &quot;urls&quot;: [
-    &quot;http://python.org&quot;,
-    &quot;https://www.python.org/this-page-does-not-exist&quot;
+    {
+      &quot;url&quot;: &quot;http://python.org&quot;
+    },
+    {
+      &quot;url&quot;: &quot;https://www.python.org/this-page-does-not-exist&quot;
+    }
   ]
 }</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
   &quot;url&quot;: &quot;http://python.org/&quot;,
@@ -54,7 +58,7 @@
 <p><strong>API</strong> (returns the results directly):</p>
 <pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{&quot;urls&quot;: [&quot;http://python.org&quot;, &quot;https://www.python.org/this-page-does-not-exist&quot;]}'</code></pre>
+  -d '{&quot;urls&quot;: [{&quot;url&quot;: &quot;http://python.org&quot;}, {&quot;url&quot;: &quot;https://www.python.org/this-page-does-not-exist&quot;}]}'</code></pre>
 <p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/bulk-url-status-checker</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
 <p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
 <section><h2>FAQ</h2><details><summary>Is a 403 a broken link?</summary><p>Not necessarily. Many servers refuse automated checkers with 401, 403 or 429, so those get the verdict refused and can be reviewed separately.</p></details><details><summary>Does it download the pages?</summary><p>No. Only the status line and headers are read, which keeps runs fast and cheap.</p></details><details><summary>How do I check every page of a site?</summary><p>List the URLs with Sitemap URL Extractor, then pass them here.</p></details><details><summary>Am I charged for errors?</summary><p>No. Only URLs that received an HTTP answer are charged, whatever the status code.</p></details></section>
