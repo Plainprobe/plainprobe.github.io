@@ -35,6 +35,7 @@
 - [How to Look Up a Finnish Company (PRH Business ID API)](https://plainprobe.github.io/guides/finland-company-lookup/): Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy status.
 - [How to Look Up an Estonian Company (e-Business Register Open Data)](https://plainprobe.github.io/guides/estonia-company-lookup/): Look up an Estonian company by registry code or name in the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT, address.
 - [How to Convert HTML and Web Pages to Markdown (for LLMs too)](https://plainprobe.github.io/guides/convert-html-to-markdown/): Convert HTML or a web page URL to clean Markdown with pandoc or markdownify, strip menus and footers first, and cut LLM tokens by up to 10x.
+- [How to Validate an EU VAT Number (VIES API, with Error Codes)](https://plainprobe.github.io/guides/validate-eu-vat-number/): Check EU VAT numbers with the free VIES REST API: request, answer, error codes like MS_MAX_CONCURRENT_REQ, VAT groups, and bulk checks with retries.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
