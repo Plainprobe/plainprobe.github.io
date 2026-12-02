@@ -63,6 +63,7 @@ Reliable data and web tools for AI agents and developers
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  How to Find Broken Links on a Website (and Which Errors Matter) 
+ How to Check HTTP Status Codes and Redirects in Bulk 
  How to Convert a URL to PDF (One Page or Thousands) 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -260,6 +261,9 @@ Guides
 
  How to Find Broken Links on a Website (and Which Errors Matter) 
  Find broken links on any website: extract links, check status codes, avoid false positives from 403/429, fix redirect chains, and audit many sites in bulk.
+
+ How to Check HTTP Status Codes and Redirects in Bulk 
+ Check HTTP status codes and redirect chains for a list of URLs: curl one-liners, what each code means, real measurements, and a bulk checker priced per URL.
 
  How to Convert a URL to PDF (One Page or Thousands) 
  Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
@@ -552,6 +556,7 @@ Website SEO & AI Readiness Audit
  Guide: Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
+ Guide: How to Check HTTP Status Codes and Redirects in Bulk 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
  Guide: How to Create and Check an llms.txt File (with Real Examples) 
  Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
@@ -1108,6 +1113,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
+ Guide: How to Check HTTP Status Codes and Redirects in Bulk 
 
  Try it on Apify
 
@@ -1199,6 +1205,7 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  No. Only URLs that received an HTTP answer are charged, whatever the status code.
 
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
+ Guide: How to Check HTTP Status Codes and Redirects in Bulk 
 
  Try it on Apify
 
@@ -1764,6 +1771,7 @@ How to Find Broken Links on a Website (and Which Errors Matter)
  DNS failure : the domain no longer exists; the link is dead.
  401, 403, 429 : the server refuses robots or rate-limits; not proof of a broken link.
  3xx : works, but internal links should point to the final URL.
+ Already have a list of URLs? See check HTTP status codes and redirects in bulk .
 
  3. What real sites look like (measured 2 December 2026)
  We ran our link checker on three well-maintained home pages, up to 50 links each: python.org/about 99 unique links, 50 checked, 0 broken, 8 redirected (3.1 s); docs.python.org/3 57 links, 50 checked, 0 broken, 2 redirected (0.9 s); djangoproject.com 46 links, all checked, 0 broken, 10 redirected (5.1 s). Even clean sites carry redirecting links: that is the first thing to fix.
@@ -1793,6 +1801,58 @@ How to Find Broken Links on a Website (and Which Errors Matter)
  Website SEO & AI Readiness Audit 
  Sitemap URL Extractor: All URLs, lastmod, hreflang 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
+
+## https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
+
+How to Check HTTP Status Codes and Redirects in Bulk
+ To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
+ Updated 2026-12-02
+
+ 1. One URL with curl
+ curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
+ Each HTTP/ line is one hop and each location line says where it goes next. Some servers answer HEAD differently from GET; if the result looks odd, repeat with curl -sL -o /dev/null -D - .
+
+ 2. A short list in a loop
+ while read u; do
+ curl -s -o /dev/null -L --max-time 10 \
+ -w '%{http_code} %{num_redirects} %{url_effective} '"$u"'\n' "$u"
+done < urls.txt 
+ Prints the final code, the number of redirects, the final URL and the original URL. A 000 code means no answer at all: DNS failure, refused connection or timeout.
+
+ 3. What real URLs return (measured 2 December 2026)
+ Eight URLs checked in one run of our bulk checker, 1.7 s in total: http://python.org , http://github.com , http://apify.com and http://djangoproject.com each answer 200 after one 301 to HTTPS (and to www for python.org and djangoproject.com); http://wikipedia.org takes two 301 hops (HTTPS, then www); the retired docs.python.org/2/library/urllib2.html still answers 200 directly; a missing python.org page answers 404; a domain that does not exist fails DNS. Response times ranged from 84 to 209 ms. Even big sites run redirect chains: link to the final URL.
+
+ 4. Which codes matter
+ 200 : fine. 301/308 : permanent move, update your links. 302/307 : temporary, check it is intended.
+ 404, 410, DNS failure : broken.
+ 401, 403, 429 : the server refuses robots or rate-limits; not proof of a broken page.
+ 5xx and timeouts : retry later before acting.
+
+ 5. Hundreds or thousands of URLs
+ Plainprobe Bulk URL Status & Redirect Checker returns, for each URL, the status, a verdict (ok, broken, refused, server_error, error), the final URL, every redirect hop, the content type and the response time as JSON, at $0.0005 per URL. Private and internal addresses are blocked. To get the URL list of a site first, see find all pages of a website ; to find broken links inside pages, see find broken links .
+
+ Limits to keep in mind
+ A status code says the server answered, not that the content is right: a soft 404 returns 200 with an error page.
+ Check politely: limit concurrency per domain and respect each site's terms.
+ Results are a snapshot; schedule the check for links that matter.
+
+ FAQ
+ How do I check the HTTP status code of a URL?
+ Run curl -s -o /dev/null -w '%{http_code}' URL for the final code, or curl -sIL URL to see every hop of the redirect chain. For hundreds of URLs, use a bulk checker that returns the status, final URL and each redirect hop as JSON.
+
+ How do I check where a URL redirects?
+ Follow the Location header of each 3xx answer until a non-redirect status: curl -sIL URL | grep -i -E '^(HTTP|location)' prints every hop. Count the hops: more than one is a chain worth fixing.
+
+ Is a 301 redirect bad for SEO?
+ No, a single 301 passes the page's value to the new URL. Chains of several redirects, redirect loops and links that keep pointing to the old URL waste crawl budget and slow visitors down.
+
+ Why does a URL work in my browser but fail in a checker?
+ Some servers refuse automated requests with 401, 403 or 429, or need cookies or JavaScript. Treat these as refused checks rather than broken pages.
+
+ Related tool
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang 
+ Website SEO & AI Readiness Audit
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
