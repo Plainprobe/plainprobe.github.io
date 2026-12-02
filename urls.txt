@@ -30,3 +30,4 @@ https://plainprobe.github.io/guides/convert-html-to-markdown/
 https://plainprobe.github.io/guides/validate-eu-vat-number/
 https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
+https://plainprobe.github.io/guides/check-website-security-headers/
