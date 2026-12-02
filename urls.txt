@@ -34,3 +34,4 @@ https://plainprobe.github.io/guides/check-website-security-headers/
 https://plainprobe.github.io/guides/dkim-record-lookup/
 https://plainprobe.github.io/guides/create-llms-txt-file/
 https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
+https://plainprobe.github.io/guides/test-robots-txt/
