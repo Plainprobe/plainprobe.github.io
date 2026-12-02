@@ -1544,6 +1544,7 @@ How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
 curl -sI https://example.com/sitemap.xml
 curl -sI https://example.com/sitemap_index.xml 
  A file that starts with <sitemapindex> is an index: each <loc> inside is another sitemap to open. Files ending in .xml.gz must be decompressed first. Beware of HTML pages whose address ends in .xml : they are not sitemaps.
+ What four real sites returned on 2 December 2026: apify.com names /sitemap.xml in robots.txt (HTTP 200); developers.cloudflare.com names /sitemap-index.xml (with a hyphen, so guessing /sitemap_index.xml gives 404); lemonde.fr lists three sitemaps, including news sitemaps, and has no /sitemap.xml ; python.org declares none and both standard paths return 404. Always read robots.txt before guessing paths.
 
  2. Read the URLs and their dates
  curl -s https://example.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' 
