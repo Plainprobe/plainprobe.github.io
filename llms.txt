@@ -41,6 +41,7 @@
 - [How to Check Website Security Headers (HSTS, CSP)](https://plainprobe.github.io/guides/check-website-security-headers/): Check HSTS, CSP, X-Frame-Options, Referrer-Policy and Permissions-Policy with one curl command, avoid common mistakes, and grade many sites as JSON.
 - [How to Look Up a DKIM Record (and Find the Selector)](https://plainprobe.github.io/guides/dkim-record-lookup/): Check a domain's DKIM key with one DNS query, find the selector in e-mail headers, try common selectors, and audit SPF, DKIM and DMARC in bulk.
 - [How to Create and Check an llms.txt File (with Real Examples)](https://plainprobe.github.io/guides/create-llms-txt-file/): Write a valid llms.txt: H1 title, summary, sections of links. Real examples from Stripe, Cloudflare and Apify, common mistakes, and a quick checker.
+- [How to Find a Domain's E-mail Provider (MX Record Lookup)](https://plainprobe.github.io/guides/find-email-provider-of-a-domain/): Find which e-mail provider a domain uses from its MX records: one DNS query, a table of host patterns (Google, Microsoft 365, Proton, OVHcloud), real examples and bulk checks.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)

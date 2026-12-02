@@ -73,6 +73,7 @@ Reliable data and web tools for AI agents and developers
  How to Check Website Security Headers (HSTS, CSP) 
  How to Look Up a DKIM Record (and Find the Selector) 
  How to Create and Check an llms.txt File (with Real Examples) 
+ How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
  FAQ
  What is Plainprobe?
@@ -291,6 +292,9 @@ Guides
 
  How to Create and Check an llms.txt File (with Real Examples) 
  Write a valid llms.txt: H1 title, summary, sections of links. Real examples from Stripe, Cloudflare and Apify, common mistakes, and a quick checker.
+
+ How to Find a Domain's E-mail Provider (MX Record Lookup) 
+ Find which e-mail provider a domain uses from its MX records: one DNS query, a table of host patterns (Google, Microsoft 365, Proton, OVHcloud), real examples and bulk checks.
 
 ## https://plainprobe.github.io/about/
 
@@ -984,6 +988,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
+ Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
  Try it on Apify
 
@@ -1746,7 +1751,7 @@ curl -s -H 'accept: application/dns-json' \
  A temporary DNS failure read as “no record”: retry before concluding that SPF is missing.
 
  4. Many domains
- Plainprobe Domain & Tech Stack Intelligence returns SPF, DMARC, DKIM (common selectors), MTA-STS, an e-mail security score, SSL, RDAP dates and the detected technologies as one JSON record per domain, at $0.003 per domain. For the DKIM key and how to find its selector, see How to look up a DKIM record .
+ Plainprobe Domain & Tech Stack Intelligence returns SPF, DMARC, DKIM (common selectors), MTA-STS, an e-mail security score, SSL, RDAP dates and the detected technologies as one JSON record per domain, at $0.003 per domain. For the DKIM key and how to find its selector, see How to look up a DKIM record . To see which provider receives the mail, see How to find a domain's e-mail provider .
 
  Limits to keep in mind
  DKIM selectors cannot be listed from DNS, so a missing DKIM result is not proof of absence.
@@ -2281,3 +2286,69 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
  Related tool
  Website SEO & AI Readiness Audit
+
+## https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
+
+How to Find a Domain's E-mail Provider (MX Record Lookup)
+ Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
+ Updated 2026-12-02
+
+ 1. Query the MX records
+ dig +short MX github.com
+# 0 github-com.mail.protection.outlook.com.
+
+# Without dig, with DNS over HTTPS:
+curl -s -H 'accept: application/dns-json' \
+ 'https://cloudflare-dns.com/dns-query?name=proton.me&type=MX' | jq -r '.Answer[].data'
+# 10 mail.protonmail.ch.
+# 20 mailsec.protonmail.ch. 
+ The number is the preference: lower is tried first. A response with "Status": 3 (NXDOMAIN) means the domain does not exist at all.
+
+ 2. Match the host to a provider
+ MX host ends with Provider 
+ google.com, googlemail.com Google Workspace 
+ mail.protection.outlook.com Microsoft 365 
+ protonmail.ch Proton Mail 
+ mail.ovh.net OVHcloud 
+ zoho.com, zoho.eu Zoho Mail 
+ messagingengine.com Fastmail 
+ pphosted.com Proofpoint (gateway) 
+ mimecast.com Mimecast (gateway) 
+
+ 3. What real domains returned
+ Lookups made on 2 December 2026 through Cloudflare DNS over HTTPS:
+ apify.com , stripe.com , lemonde.fr : aspmx.l.google.com and backups, Google Workspace.
+ github.com : one host, github-com.mail.protection.outlook.com , Microsoft 365.
+ proton.me : mail.protonmail.ch , Proton Mail.
+ ovhcloud.com : four hosts under mail.ovh.net , OVHcloud.
+ europa.eu : two gslb.pphosted.com hosts, a Proofpoint gateway.
+ python.org : mail.python.org , a self-hosted server.
+
+ 4. Common mistakes
+ Reading the MX of www.example.com instead of example.com : mail goes to the bare domain.
+ Taking a gateway (Proofpoint, Mimecast) for the mailbox provider.
+ Treating a DNS timeout as “no MX”: retry before concluding.
+ Assuming the provider that receives mail also sends it: check the SPF record too (see How to check SPF, DKIM and DMARC ).
+
+ 5. Many domains
+ Plainprobe Domain & Tech Stack Intelligence reads the MX records of each domain and names the provider (about 30 patterns, gateways included), together with SPF, DMARC, DKIM, an e-mail security score, SSL and RDAP dates, as one JSON record per domain at $0.003 per domain.
+
+ Limits to keep in mind
+ MX shows who receives mail, not who sends it or which mailbox app people use.
+ Self-hosted or unknown hosts cannot be named; the raw host is still returned.
+
+ FAQ
+ How do I find which e-mail provider a domain uses?
+ Look up the domain's MX records. The host names point to the service that receives its mail: aspmx.l.google.com means Google Workspace, *.mail.protection.outlook.com means Microsoft 365, *.protonmail.ch means Proton Mail, *.mail.ovh.net means OVHcloud.
+
+ What does the number before an MX host mean?
+ It is the preference. Senders try the lowest number first and fall back to higher numbers if it does not answer. Equal numbers share the load.
+
+ What if a domain has no MX record?
+ Mail servers then fall back to the domain's A or AAAA address, which rarely accepts mail. A domain that never receives mail should publish a null MX (priority 0 and a single dot) to say so explicitly.
+
+ Why do I see Proofpoint or Mimecast instead of Google or Microsoft?
+ Those are security gateways that filter mail before passing it on. The MX record shows the first hop only; the mailbox provider behind the gateway is not visible in DNS.
+
+ Related tool
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
