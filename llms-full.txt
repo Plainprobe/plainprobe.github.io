@@ -61,6 +61,8 @@ Reliable data and web tools for AI agents and developers
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  How to Convert a URL to PDF (One Page or Thousands) 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
+ How to Check SPF, DKIM and DMARC Records of a Domain 
+ How to Look Up a Company's LEI Code (Free GLEIF API) 
 
  FAQ
  What is Plainprobe?
@@ -243,6 +245,12 @@ Guides
 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  Convert DOCX and PPTX files to clean Markdown with pandoc or in bulk: headings, lists, tables, images, what breaks, and how to prepare the result for AI.
+
+ How to Check SPF, DKIM and DMARC Records of a Domain 
+ Check a domain's SPF, DMARC and DKIM records with one DNS query each, read the policy, spot common mistakes, and audit many domains in bulk.
+
+ How to Look Up a Company's LEI Code (Free GLEIF API) 
+ Find a company's Legal Entity Identifier (LEI) by name or validate one with the free GLEIF API, read its status, and link it to national registers.
 
 ## https://plainprobe.github.io/about/
 
@@ -702,6 +710,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  No. Plainprobe is independent and only reads their public open data.
 
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
+ Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
 
  Try it on Apify
 
@@ -922,6 +931,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
 
  Try it on Apify
 
@@ -1654,3 +1664,95 @@ How to Convert Word (DOCX) and PowerPoint to Markdown
 
  Related tool
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
+## https://plainprobe.github.io/guides/check-spf-dmarc-records/
+
+How to Check SPF, DKIM and DMARC Records of a Domain
+ SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
+ Updated 2026-12-02
+
+ 1. Query the records
+ curl -s -H 'accept: application/dns-json' \
+ 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' | jq -r '.Answer[].data'
+# "v=DMARC1; p=reject; rua=mailto:..."
+
+curl -s -H 'accept: application/dns-json' \
+ 'https://cloudflare-dns.com/dns-query?name=google.com&type=TXT' | jq -r '.Answer[].data' | grep spf1
+# "v=spf1 include:_spf.google.com ~all" 
+ DNS over HTTPS works from any machine with curl, without a local resolver tool.
+
+ 2. Read the result
+ DMARC p= : none only monitors, quarantine sends failing mail to spam, reject blocks it. rua= is where aggregate reports go.
+ SPF ending : -all (fail) or ~all (soft fail) are normal; +all lets anyone send as the domain.
+ DKIM : a TXT record with v=DKIM1; k=rsa; p=... at the selector the sender uses.
+
+ 3. Common mistakes
+ Two SPF records on the same domain: receivers treat SPF as broken.
+ More than 10 DNS lookups through include: chains: SPF fails with a permanent error.
+ DMARC published on the domain instead of _dmarc. .
+ A temporary DNS failure read as “no record”: retry before concluding that SPF is missing.
+
+ 4. Many domains
+ Plainprobe Domain & Tech Stack Intelligence returns SPF, DMARC, DKIM (common selectors), MTA-STS, an e-mail security score, SSL, RDAP dates and the detected technologies as one JSON record per domain, at $0.003 per domain.
+
+ Limits to keep in mind
+ DKIM selectors cannot be listed from DNS, so a missing DKIM result is not proof of absence.
+ Records show the published policy, not whether mail actually passes.
+
+ FAQ
+ How do I check a domain's DMARC record?
+ Query the TXT record of _dmarc.example.com. A valid record starts with v=DMARC1 and its p= tag says what receivers should do with failing mail: none (monitor), quarantine or reject.
+
+ How do I check a domain's SPF record?
+ Query the TXT records of the domain itself and keep the one that starts with v=spf1. There must be only one SPF record, and it should end with ~all or -all.
+
+ Can I check DKIM without knowing the selector?
+ Not reliably. DKIM keys live at selector._domainkey.example.com and the selector is chosen by the sender, so a checker can only try common selectors (google, selector1, selector2, k1 and so on).
+
+ Can I check SPF and DMARC for many domains at once?
+ Yes: loop over the domains with a DNS-over-HTTPS query per record, or use a bulk tool that returns one JSON record per domain with the parsed policy and a score.
+
+ Related tool
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+
+## https://plainprobe.github.io/guides/lei-code-lookup/
+
+How to Look Up a Company's LEI Code (Free GLEIF API)
+ Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
+ Updated 2026-12-02
+
+ 1. Search by name
+ curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
+ | jq -r '.data[].attributes | [.lei, .entity.legalName.name, .registration.status] | @tsv'
+# OW6OFBNCKXC4US5C7523 EQUINOR ASA ISSUED 
+
+ 2. Validate a code
+ An LEI has 20 characters and ends with two check digits computed with ISO 7064 MOD 97-10, like an IBAN. Check the digits locally first, then call /api/v1/lei-records/<LEI> to confirm that it exists and read its legal address and registration status.
+
+ 3. Read the status
+ ISSUED : the record is current.
+ LAPSED : the annual renewal was not paid; the company may still exist.
+ RETIRED / MERGED : the entity no longer uses the code.
+
+ 4. From LEI to the national register
+ The GLEIF record holds the registration authority and the local company number. Plainprobe Company Registry Lookup takes an LEI, a national number, a VAT number or a name and returns the official register record for France, Norway, Finland and Estonia with the LEI attached, at $0.003 per company.
+
+ Limits to keep in mind
+ Only entities active in financial markets usually have an LEI; many small companies have none.
+ Name search matches the registered legal name, so try the full legal form (ASA, SA, Oyj).
+
+ FAQ
+ What is an LEI code?
+ A Legal Entity Identifier is a 20-character code (ISO 17442) that identifies a legal entity in financial transactions. The global LEI index is published by GLEIF as open data.
+
+ How do I find a company's LEI?
+ Search the GLEIF API by legal name: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns the matching records with their LEI, status and address.
+
+ Is GLEIF data free to use?
+ Yes. GLEIF publishes LEI data under the CC0 licence, free of charge, and its API needs no key.
+
+ Does an LEI tell me whether a company is still active?
+ Only partly: the LEI registration status (ISSUED, LAPSED, RETIRED) is about the code, not the company. Check the national register for the company's legal status.
+
+ Related tool
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
