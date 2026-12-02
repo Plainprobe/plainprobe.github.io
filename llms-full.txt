@@ -24,11 +24,14 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
  Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.
  Details, benchmarks and pricing → 
- Launching soon Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ On the Apify Store Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
  One domain in, one JSON report out: technologies with evidence, DNS, e-mail provider and SPF/DKIM/DMARC grade with fixes, SSL and domain expiry, monitoring alerts. $0.003 per domain.
  Details, benchmarks and pricing → 
  Launching soon Sitemap URL Extractor: All URLs, lastmod, hreflang 
  List every URL from a website's XML sitemaps (robots.txt, indexes, .gz) with lastmod, hreflang and images, filter by date or pattern, and monitor new or removed pages. $0.10 per 1,000 URLs.
+ Details, benchmarks and pricing → 
+ Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
+ Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs and measure brand mentions, position, competitors and cited sources. $0.003 per answer.
  Details, benchmarks and pricing → 
 
  How we build
@@ -166,13 +169,14 @@ Plainprobe for AI agents
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) plainprobe/document-to-markdown from $0.004 per document 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS plainprobe/domain-tech-stack-intelligence from $0.003 per domain 
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
+ AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
 
  Connect through MCP
  Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown",
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -769,12 +773,11 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Launching soon 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
 
- Launching on the Apify Store soon Use it from an AI agent 
+ Try it on Apify Use it from an AI agent 
 
  What you get
  Tech stack with evidence 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible 
@@ -880,7 +883,7 @@ Launching soon
  How do I get alerts?
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
- Launching on the Apify Store soon
+ Try it on Apify
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
@@ -976,6 +979,116 @@ Launching soon
 
  Are compressed sitemaps supported?
  Yes, .xml.gz files are decompressed, up to 50 MB each.
+
+ Launching on the Apify Store soon
+
+## https://plainprobe.github.io/tools/ai-brand-visibility/
+
+Launching soon 
+ AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
+
+ Plainprobe AI Brand Visibility Tracker is a pay-per-answer tool on the Apify platform that sends your buyers' questions to the official APIs of OpenAI (with web search), Perplexity Sonar, Gemini (with Google Search grounding) and Claude (with web search), using your own API keys, and returns one JSON row per answer: whether your brand is mentioned, its position among the competitors you list, the competitors mentioned, the sources cited with their domains, and a simple explained sentiment label. Each run also produces a share-of-voice report per engine and the questions where only competitors are mentioned. It costs $0.003 per analysed answer plus $0.01 per report; failed calls are free. API answers can differ from what the consumer chat apps show.
+
+ Launching on the Apify Store soon Use it from an AI agent 
+
+ What you get
+ Official APIs only OpenAI Responses with web search, Perplexity Sonar, Gemini with Google Search grounding, Claude with web search; no scraping of chat apps 
+ Per-answer analysis brand mentioned, position, competitors, cited sources and domains, own-domain citation, snippet, sentiment with its reason 
+ Share-of-voice report mention rate and average position per engine, top cited domains, questions lost to competitors 
+ Monitor mode compare with the previous run, with an HTTPS webhook (public addresses only) 
+ Your keys stay yours secret inputs, sent only to the provider, never logged or written to the output 
+ Typed errors INVALID_API_KEY, QUOTA_EXCEEDED, RATE_LIMITED, TIMEOUT: free rows, partial results kept 
+
+ When to use it
+ Checking whether AI assistants recommend your product for key buyer questions
+ Tracking share of voice against named competitors, per engine, over time
+ Finding which websites AI assistants cite in your category
+
+ When not to use it
+ Reproducing what a logged-in user sees in the ChatGPT or Gemini apps
+ Running without any provider API key
+ Generating content or rankings for search engines
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ answer_analysed One successful answer from one engine $0.003 
+ report One report per run $0.01 
+
+ Failed calls are free. 25 questions on 4 engines cost $0.31, plus each provider's own API usage on your keys.
+
+ Example
+ Input
+ {
+ "brand": "Plausible",
+ "brandDomain": "plausible.io",
+ "competitors": [
+ "Fathom",
+ "Matomo",
+ "Google Analytics"
+ ],
+ "questions": [
+ "What is the best privacy-friendly alternative to Google Analytics?"
+ ],
+ "engines": [
+ "gemini"
+ ],
+ "geminiApiKey": "<your key>"
+} 
+ Output (one item per result, shortened)
+ {
+ "engine": "gemini",
+ "question": "What is the best privacy-friendly alternative to Google Analytics?",
+ "ok": true,
+ "analysis": {
+ "brandMentioned": true,
+ "brandPosition": 3,
+ "competitorsMentioned": [
+ {
+ "name": "Google Analytics",
+ "position": 1,
+ "count": 1
+ },
+ {
+ "name": "Matomo",
+ "position": 2,
+ "count": 1
+ },
+ {
+ "name": "Fathom",
+ "position": 4,
+ "count": 1
+ }
+ ],
+ "brandDomainCited": true,
+ "sentiment": {
+ "label": "positive",
+ "reason": "positive words: recommend"
+ }
+ }
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~ai-brand-visibility-tracker/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"brand": "Plausible", "brandDomain": "plausible.io", "competitors": ["Fathom", "Matomo", "Google Analytics"], "questions": ["What is the best privacy-friendly alternative to Google Analytics?"], "engines": ["gemini"], "geminiApiKey": "<your key>"}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/ai-brand-visibility-tracker . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Why do I need my own API keys?
+ Answers come from each provider's official API, billed by the provider. A free Gemini key from Google AI Studio is enough to start.
+
+ Are the answers the same as in the ChatGPT app?
+ Not exactly: the API uses the same model families without user history or personalisation. Repeat each question 2 or 3 times to smooth out variation.
+
+ Can I track it every week?
+ Yes: set a monitor name, schedule the run, and add a webhook to receive the changes.
 
  Launching on the Apify Store soon
 
