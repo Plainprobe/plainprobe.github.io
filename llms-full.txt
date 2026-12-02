@@ -1328,6 +1328,7 @@ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
  User-agent: GPTBot
 Disallow: / 
  A User-agent: * group with Disallow: / blocks every crawler that has no group of its own. Many sites block AI crawlers by accident through a security plugin or a CDN bot setting: also check your firewall or CDN rules, since a crawler that receives HTTP 403 cannot read the page even when robots.txt allows it.
+ Policies differ per crawler. On 2 December 2026, our audit read the robots.txt of five sites: python.org, apify.com and stripe.com let every listed AI crawler in; github.com blocked only Bytespider; lemonde.fr blocked ClaudeBot, Claude-SearchBot, Claude-User, Google-Extended, Applebot-Extended, CCBot and Bytespider while allowing GPTBot, OAI-SearchBot and ChatGPT-User. Check each crawler by name, not just the * group.
 
  3. Make content readable without JavaScript
  Many crawlers read the HTML they receive and do not run JavaScript. If your page is empty until a script runs, they see nothing. Test with curl -s https://yoursite.com | less : your main text should be there. Server-side rendering or static pages fix this.
@@ -2323,6 +2324,7 @@ curl -s -H 'accept: application/dns-json' \
  ovhcloud.com : four hosts under mail.ovh.net , OVHcloud.
  europa.eu : two gslb.pphosted.com hosts, a Proofpoint gateway.
  python.org : mail.python.org , a self-hosted server.
+ example.com : 0 . , a null MX (RFC 7505): the domain accepts no mail at all.
 
  4. Common mistakes
  Reading the MX of www.example.com instead of example.com : mail goes to the bare domain.
