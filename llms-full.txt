@@ -69,6 +69,7 @@ Reliable data and web tools for AI agents and developers
  How to Convert HTML and Web Pages to Markdown (for LLMs too) 
  How to Validate an EU VAT Number (VIES API, with Error Codes) 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
+ How to Check SSL Certificate Expiry (One Site or Hundreds) 
 
  FAQ
  What is Plainprobe?
@@ -275,6 +276,9 @@ Guides
 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Find a domain's registrar, creation and expiry dates, status and name servers with one free RDAP query in JSON, and check many domains in bulk.
+
+ How to Check SSL Certificate Expiry (One Site or Hundreds) 
+ Find when a website's SSL/TLS certificate expires with one openssl command, alert 30 days before with -checkend, and check many domains in bulk as JSON.
 
 ## https://plainprobe.github.io/about/
 
@@ -963,6 +967,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
+ Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
 
  Try it on Apify
 
@@ -2057,6 +2062,50 @@ How to Look Up a Domain with RDAP (the JSON WHOIS)
 
  Does RDAP show the owner of a domain?
  Usually not: since GDPR, registrant names, e-mails and phone numbers are redacted for most domains. RDAP gives the registrar, dates, status and name servers.
+
+ Related tool
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+
+## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
+
+How to Check SSL Certificate Expiry (One Site or Hundreds)
+ Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
+ Updated 2026-12-02
+
+ 1. One site with openssl
+ echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
+ | openssl x509 -noout -enddate -issuer -subject 
+ -servername sends SNI, so you get the certificate of that host and not the server's default one. notAfter is the expiry date in UTC.
+
+ 2. Alert before it expires
+ echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
+ | openssl x509 -noout -checkend 2592000 || echo "expires within 30 days" 
+ -checkend takes seconds and exits with code 1 when the certificate will have expired by then: put it in a daily cron job or a CI step.
+
+ 3. Common pitfalls
+ TLS-inspecting proxies replace the certificate with their own: a check from a corporate network or a sandbox can show the proxy's expiry date, not the site's.
+ www and apex can use different certificates: check both hosts.
+ Timeouts : wrap the command in timeout 15 so one dead host does not block a batch.
+
+ 4. Hundreds of domains as JSON
+ Plainprobe Domain & Tech Stack Intelligence returns, per domain, ssl.issuer , validFrom , validTo , daysRemaining , wildcard and protocol , with RDAP domain expiry, DNS, SPF and DMARC in the same record, at $0.003 per domain; invalid and non-existent domains are free. Its monitor mode reports certificates expiring soon. Real output for apify.com on 2 December 2026: {"issuer": "Amazon", "subject": "*.apify.com", "validTo": "2027-01-16T23:59:59.000Z", "daysRemaining": 45, "protocol": "TLSv1.3"} . See also How to look up a domain with RDAP .
+
+ Limits to keep in mind
+ A valid date does not mean a valid chain: check the issuer and hostname match too.
+ Only check hosts you are allowed to probe; one TLS handshake per host per day is plenty.
+
+ FAQ
+ How do I check when an SSL certificate expires?
+ Run echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -enddate. The notAfter line is the expiry date in UTC.
+
+ How do I alert before a certificate expires?
+ openssl x509 -checkend 2592000 exits with code 1 when the certificate expires within 30 days (2,592,000 seconds), so a cron job or CI step can fail on it.
+
+ Why does my check show a different certificate than my browser?
+ Without -servername the server may return its default certificate instead of the one for your host (SNI). A corporate TLS-inspecting proxy also replaces the certificate: run the check from a network without inspection.
+
+ How many days do certificates last now?
+ Public TLS certificates are capped at 398 days, and the CA/Browser Forum has voted to shorten the maximum step by step from March 2026, so expiry checks matter more every year. Let's Encrypt certificates last 90 days.
 
  Related tool
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
