@@ -59,6 +59,7 @@ Reliable data and web tools for AI agents and developers
  How to Verify a European Company: Registry Number, VAT and LEI 
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ How to Find Broken Links on a Website (and Which Errors Matter) 
  How to Convert a URL to PDF (One Page or Thousands) 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -252,6 +253,9 @@ Guides
 
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  Get alerted when a web page changes: what to compare (HTML, text or screenshots), thresholds against false alarms, schedules, webhooks, and the cost per page.
+
+ How to Find Broken Links on a Website (and Which Errors Matter) 
+ Find broken links on any website: extract links, check status codes, avoid false positives from 403/429, fix redirect chains, and audit many sites in bulk.
 
  How to Convert a URL to PDF (One Page or Thousands) 
  Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
@@ -543,6 +547,7 @@ Website SEO & AI Readiness Audit
 
  Guide: Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
  Guide: How to Create and Check an llms.txt File (with Real Examples) 
  Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
@@ -1098,6 +1103,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
 
  Try it on Apify
 
@@ -1644,6 +1650,52 @@ How to Monitor a Website for Changes (Screenshots and Text Diffs)
 
  Related tool
  Website Screenshot & Visual Change Monitor 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang
+
+## https://plainprobe.github.io/guides/find-broken-links-on-a-website/
+
+How to Find Broken Links on a Website (and Which Errors Matter)
+ To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
+ Updated 2026-12-02
+
+ 1. One page in a few lines
+ curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
+ | while read u; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 8 "$u")" "$u"; done | grep -v '^[23]' 
+ Good enough for a quick look; it misses relative links and treats a timeout (code 000) like a broken link.
+
+ 2. Which answers really mean broken
+ 404, 410 : the page is gone. Fix or remove the link.
+ 5xx : server error; check again later before acting.
+ DNS failure : the domain no longer exists; the link is dead.
+ 401, 403, 429 : the server refuses robots or rate-limits; not proof of a broken link.
+ 3xx : works, but internal links should point to the final URL.
+
+ 3. What real sites look like (measured 2 December 2026)
+ We ran our link checker on three well-maintained home pages, up to 50 links each: python.org/about 99 unique links, 50 checked, 0 broken, 8 redirected (3.1 s); docs.python.org/3 57 links, 50 checked, 0 broken, 2 redirected (0.9 s); djangoproject.com 46 links, all checked, 0 broken, 10 redirected (5.1 s). Even clean sites carry redirecting links: that is the first thing to fix.
+
+ 4. A whole site or many sites
+ List the pages first (see find all pages of a website ), then check each page. Plainprobe Website SEO & AI Audit does both in bulk: it reports up to 50 broken links per page with status codes (401/403/429 excluded), redirects, titles, canonicals and AI-crawler rules, with a score and a ranked fix list, at $0.003 per audited page.
+
+ Limits to keep in mind
+ Links added by JavaScript after load are not in the HTML; a crawler without a browser does not see them.
+ Check politely: limit concurrency and respect robots.txt.
+ A link that works today can break tomorrow; schedule the check.
+
+ FAQ
+ How do I find broken links on a website?
+ Fetch each page, extract every <a href>, request each target (a HEAD or a short GET) and keep those answering 404, 410, 5xx or failing DNS. For a whole site, start from the sitemap so you also reach pages that nothing links to.
+
+ Is a 403 or 429 a broken link?
+ Usually not. Many servers refuse automated checkers with 401, 403 or 429 while the page works fine in a browser. Report them separately instead of counting them as broken.
+
+ Do redirects hurt SEO?
+ A single redirect is harmless, but internal links that go through redirects waste crawl budget and slow visitors down. Update them to the final URL.
+
+ How often should I check for broken links?
+ After every site migration or URL change, and otherwise monthly. Outgoing links to other sites rot over time even when your own site does not change.
+
+ Related tool
+ Website SEO & AI Readiness Audit 
  Sitemap URL Extractor: All URLs, lastmod, hreflang
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
