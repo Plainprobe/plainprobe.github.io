@@ -71,7 +71,7 @@
 <p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com/?actors=plainprobe/company-registry-lookup</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
 <p><strong>No-code</strong>: n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).</p></section>
 <section><h2>FAQ</h2><details><summary>Which registers are used?</summary><p>France: Recherche d&#x27;entreprises and INSEE Sirene (Etalab 2.0); Norway: Brønnøysund Enhetsregisteret (NLOD 2.0); Finland: PRH open data (CC BY 4.0); Estonia: e-Business Register daily open data file (CC BY 4.0); LEI: GLEIF (CC0).</p></details><details><summary>How does name search pick a company?</summary><p>It uses the register&#x27;s own search and keeps the first hit whose legal name contains every word of your query. For an exact match, pass the registration number.</p></details><details><summary>Can I pass a VAT number?</summary><p>Yes for France, Norway and Finland. The French VAT key is checked before any call; a wrong key is returned as INVALID_INPUT and is free.</p></details><details><summary>Is it affiliated with the registers?</summary><p>No. Plainprobe is independent and only reads their public open data.</p></details></section>
-
+<p>Guide: <a href="/guides/verify-european-company/">How to Verify a European Company: Registry Number, VAT and LEI</a></p>
 <p><a class="btn" href="https://apify.com/plainprobe/company-registry-lookup?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p>
 
 </main>

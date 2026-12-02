@@ -14,3 +14,6 @@ https://plainprobe.github.io/tools/ai-brand-visibility/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
 https://plainprobe.github.io/guides/check-french-company-siren/
 https://plainprobe.github.io/guides/ai-crawler-readiness/
+https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
+https://plainprobe.github.io/guides/find-website-technology-stack/
+https://plainprobe.github.io/guides/verify-european-company/

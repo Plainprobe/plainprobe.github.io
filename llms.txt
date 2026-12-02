@@ -22,6 +22,9 @@
 - [How to Screenshot Websites in Bulk (2026 Guide)](https://plainprobe.github.io/guides/bulk-website-screenshots/): Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
 - [How to Check a French Company by SIREN or SIRET](https://plainprobe.github.io/guides/check-french-company-siren/): SIREN vs SIRET, free official sources, how to compute and verify a French VAT number, how to spot insolvency in BODACC, and how to check in bulk.
 - [Is Your Website Ready for AI Crawlers? robots.txt & llms.txt](https://plainprobe.github.io/guides/ai-crawler-readiness/): How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
+- [How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)](https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/): Why Markdown beats plain text for LLMs, how to keep tables, two-column order and scanned pages, how to chunk for RAG, with a real benchmark on 20 PDFs.
+- [How to Find What Technology a Website Uses: Stack, DNS, SSL](https://plainprobe.github.io/guides/find-website-technology-stack/): Find a website's CMS, frameworks and analytics, check SPF, DKIM and DMARC, SSL and domain expiry, by hand or in bulk, with a real benchmark on 20 domains.
+- [How to Verify a European Company: Registry Number, VAT and LEI](https://plainprobe.github.io/guides/verify-european-company/): Check that a company in France, Norway, Finland or Estonia exists and is active: registry number formats, free official registers, VIES, LEI and bulk checks.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)

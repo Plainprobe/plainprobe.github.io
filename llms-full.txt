@@ -54,6 +54,9 @@ Reliable data and web tools for AI agents and developers
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ How to Verify a European Company: Registry Number, VAT and LEI 
 
  FAQ
  What is Plainprobe?
@@ -215,6 +218,15 @@ Guides
 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
  How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
+
+ How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ Why Markdown beats plain text for LLMs, how to keep tables, two-column order and scanned pages, how to chunk for RAG, with a real benchmark on 20 PDFs.
+
+ How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ Find a website's CMS, frameworks and analytics, check SPF, DKIM and DMARC, SSL and domain expiry, by hand or in bulk, with a real benchmark on 20 domains.
+
+ How to Verify a European Company: Registry Number, VAT and LEI 
+ Check that a company in France, Norway, Finland or Estonia exists and is active: registry number formats, free official registers, VIES, LEI and bulk checks.
 
 ## https://plainprobe.github.io/about/
 
@@ -556,6 +568,7 @@ French Company Data by SIREN, SIRET or Name
  It follows the official registers, which are usually updated daily. Every result carries the source update time.
 
  Guide: How to Check a French Company by SIREN or SIRET 
+ Guide: How to Verify a European Company: Registry Number, VAT and LEI 
 
  Try it on Apify
 
@@ -669,6 +682,8 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Is it affiliated with the registers?
  No. Plainprobe is independent and only reads their public open data.
 
+ Guide: How to Verify a European Company: Registry Number, VAT and LEI 
+
  Try it on Apify
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
@@ -768,6 +783,8 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  What happens to my files?
  They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.
+
+ Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
 
  Try it on Apify
 
@@ -882,6 +899,8 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  How do I get alerts?
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
+
+ Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
 
  Try it on Apify
 
@@ -1250,3 +1269,181 @@ Disallow: /
 
  Related tool
  Website SEO & AI Readiness Audit
+
+## https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
+
+How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
+ To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
+ Updated 2026-12-02
+
+ Why Markdown and not plain text
+ An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
+
+ The four hard parts of a PDF
+ Tables : a PDF only stores text at positions; the columns have to be rebuilt from ruling lines or alignment.
+ Reading order : on two-column papers, naive extraction reads across both columns line by line.
+ Noise : hyphenated line ends, page headers and footers, rotated margin stamps.
+ Scans : pages that are only images need OCR, which is slower and less exact.
+
+ Option 1: a local library
+ For a few files on your own machine, open-source libraries do the job. A minimal example with pymupdf4llm:
+ import pymupdf4llm
+md = pymupdf4llm.to_markdown("paper.pdf")
+open("paper.md", "w").write(md) 
+ Other options include Docling, Marker and pdfplumber (good for tables). Check the licence of each library before using it in a commercial product, and plan for OCR separately if you have scans.
+
+ Option 2: a converter on Apify
+ When documents come as public URLs, in batches, or must be read by an AI agent, a hosted converter avoids installing anything. We measured two of them on the same 20 public PDFs (502 pages) on 1 December 2026:
+ Plainprobe memo23/pdf-text-extractor 
+ Documents converted 20 / 20 20 / 20 
+ Tables returned as Markdown / JSON 118 0 
+ Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
+ Run time for 20 PDFs 56 s 14 s 
+ Price for these 20 PDFs $0.08 + start $0.105 
+
+ Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
+ Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
+ A plain text extractor is the faster choice when you only need the words; Plainprobe Document to Markdown is the one to use when tables, reading order and chunks matter.
+
+ Chunking for RAG
+ Split on paragraph or heading boundaries, never in the middle of a sentence or table.
+ Keep the heading path (for example 3 Methods > 3.2 Data ) and the page range with each chunk: retrieval is better and answers can cite their page.
+ Keep tables whole when possible, or repeat the header row in each piece.
+ Start around a few hundred words per chunk and tune on your own questions.
+
+ Checklist before you index
+ Spot-check one converted table against the original PDF.
+ Look at the word count: a near-empty result often means a scanned PDF without OCR.
+ Check the OCR confidence on scanned pages.
+ Record the source URL and conversion date with each document.
+
+ FAQ
+ Why convert PDF to Markdown before sending it to an LLM?
+ Markdown keeps headings, lists and tables with very few extra tokens, so the model sees the structure of the document instead of a flat stream of lines; it is also easy to split into chunks for RAG.
+
+ How do I keep tables from a PDF?
+ Use a converter that detects tables and outputs them as Markdown tables or JSON records. Plain text extractors flatten tables into lines of words and lose the columns.
+
+ How do I handle scanned PDFs?
+ Scanned pages contain images, not text. They need OCR (for example Tesseract); check the OCR confidence and expect lower quality on poor scans and handwriting.
+
+ What chunk size should I use for RAG?
+ A common starting point is a few hundred words per chunk, split on paragraph or heading boundaries, keeping the heading path and page numbers with each chunk so answers can cite their source.
+
+ Related tool
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
+## https://plainprobe.github.io/guides/find-website-technology-stack/
+
+How to Find What Technology a Website Uses: Stack, DNS, SSL
+ You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
+ Updated 2026-12-02
+
+ 1. Read the signatures yourself
+ HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
+ HTTP headers : server , x-powered-by , CDN headers such as cf-ray .
+ Cookies : names set by e-commerce platforms and consent tools.
+ curl -sI https://example.com
+curl -s https://example.com | grep -io 'generator[^>]*' 
+
+ 2. Check the e-mail setup in DNS
+ dig +short TXT example.com # SPF: v=spf1 ...
+dig +short TXT _dmarc.example.com # DMARC: v=DMARC1; p=...
+dig +short MX example.com # mail provider 
+ DKIM is published at <selector>._domainkey.example.com ; the selector depends on the provider (for example google or selector1 ). A DMARC policy of p=none only monitors; quarantine or reject protects the domain from spoofing.
+
+ 3. SSL and domain expiry
+ The certificate's end date is visible with openssl s_client -connect example.com:443 . Domain registration dates come from RDAP, the JSON successor of WHOIS (the IANA bootstrap file tells you which registry server to ask). Expired certificates and lapsed domains are among the most avoidable outages.
+
+ 4. Do it in bulk
+ For lead qualification, supplier checks or monitoring your own portfolio, the same checks run over a list of domains. We compared three tools on the Apify Store on the same 20 public domains on 1 December 2026:
+ Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
+ Domains answered 20 / 20 14 / 20 20 / 20 
+ Technologies found 46, each with evidence 30 Not provided (DNS only) 
+ E-mail grade, SSL, RDAP, security headers All four None E-mail only 
+ Time for 20 domains 5.6 s 19.5 s 5.5 s 
+ Price for 20 domains $0.06 $0.19 $0.02 
+
+ Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
+ Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
+ A DNS-only tool is the cheapest if you only need records; Plainprobe Domain Intelligence returns technologies with evidence, e-mail grade, SSL, RDAP and security headers in one call.
+
+ Limits to keep in mind
+ Detection sees only what the public home page and headers reveal; back-office tools and pages behind a login stay invisible.
+ A failed DNS lookup is not a missing record: retry before concluding that SPF or DMARC is absent.
+ Registrant contacts are personal data in many cases and are redacted by registries; a good tool does not try to return them.
+
+ FAQ
+ How can I see what technology a website is built with?
+ Look at the page source and HTTP headers for known signatures (generator meta tag, script paths such as /wp-content/, cookies, server headers), or use a detector that applies a rule set and shows the evidence for each match.
+
+ Can I detect a website's tech stack in bulk?
+ Yes: a script or a bulk tool fetches each home page and its headers, applies detection rules and returns one record per domain. Expect some technologies to stay invisible when they only appear after login or deep in the site.
+
+ How do I check a domain's SPF, DKIM and DMARC?
+ Query its DNS TXT records: SPF lives at the domain itself, DMARC at _dmarc.domain, and DKIM at selector._domainkey.domain, where the selector depends on the e-mail provider.
+
+ Is WHOIS still the way to see domain expiry?
+ Most registries now answer through RDAP, the structured JSON successor of WHOIS; registrant contact details are usually redacted.
+
+ Related tool
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+
+## https://plainprobe.github.io/guides/verify-european-company/
+
+How to Verify a European Company: Registry Number, VAT and LEI
+ To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
+ Updated 2026-12-02
+
+ Registration numbers by country
+ France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
+ Norway : organisation number, 9 digits with a modulus 11 check digit. VAT-registered companies show it as NO + number + MVA .
+ Finland : Business ID (Y-tunnus), 7 digits, a hyphen and a check digit, such as 0112038-9 . VAT: FI + the 8 digits without the hyphen.
+ Estonia : registry code, 8 digits. VAT: EE + 9 digits, a separate number.
+ Validating the check digit first catches typos before any lookup.
+
+ Free official registers
+ France : Annuaire des Entreprises and the free API Recherche d'entreprises (see our French company guide ).
+ Norway : Brønnøysund Register Centre, open API without a key.
+ Finland : the Finnish Patent and Registration Office (PRH) and its open data API.
+ Estonia : the e-Business Register, whose basic data is published as open data.
+ Always check the licence of the data before reusing it in a product.
+
+ VAT and LEI
+ VIES (ec.europa.eu/taxation_customs/vies) confirms whether an EU VAT number is registered for intra-EU trade; Norway is not in the EU, so its VAT numbers are not in VIES. GLEIF (gleif.org) gives the LEI of companies that have one, with its status and next renewal date: a lapsed LEI is a signal worth a question.
+
+ What to look at
+ Status: active, under liquidation, bankrupt or dissolved.
+ Exact legal name and legal form: they should match the invoice or contract.
+ Registered address and incorporation date: a company created last month signing a large contract deserves a second look.
+ Risk signals published by the register, such as bankruptcy or liquidation entries.
+
+ Checking many companies at once
+ For supplier onboarding or CRM cleaning, the same checks run over a list. We compared two tools on the Apify Store on the same 20 companies in 4 countries on 1 December 2026:
+ Plainprobe trev0n/northdata-scraper 
+ Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
+ Run time for 20 companies 9 s 258 s (rate-limited by its source) 
+ LEI attached 16 / 20 Not provided 
+ Data source Official registers + GLEIF Third-party aggregator site 
+ Price $0.003 per company $0.002 per row + $0.005 per run 
+
+ Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
+ Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
+ Plainprobe Company Registry Lookup returns one record with the same keys for France, Norway, Finland and Estonia, adds the LEI, and never returns owners or directors.
+
+ FAQ
+ What is an LEI?
+ A Legal Entity Identifier: a 20-character code (ISO 17442) that identifies a legal entity worldwide. The GLEIF database of all LEIs is free to query through a public API.
+
+ How do I check if a European VAT number is valid?
+ Use VIES, the European Commission's free service, which asks the tax administration of the country concerned whether the number is registered for intra-EU trade. It can be temporarily unavailable for some countries.
+
+ Is there a free API for Norwegian companies?
+ Yes: the Brønnøysund Register Centre publishes an open API for the Central Coordinating Register for Legal Entities, without a key.
+
+ How can I check many companies in several countries at once?
+ Normalise each identifier to its country format, query each official register, and map the answers to one common record. A bulk tool built on the official registers does this and returns the same JSON keys for every country.
+
+ Related tool
+ Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ French Company Data by SIREN, SIRET or Name
