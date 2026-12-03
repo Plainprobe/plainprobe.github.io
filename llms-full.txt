@@ -82,6 +82,8 @@ Reliable data and web tools for AI agents and developers
  How to Find a Domain's E-mail Provider (MX Record Lookup) 
  How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
+ How to Extract Tables from a PDF (Measured on a Real Paper) 
+ How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
 
  FAQ
  What is Plainprobe?
@@ -319,6 +321,12 @@ Guides
 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
  Check Core Web Vitals with the PageSpeed Insights API: field vs lab data, LCP, INP and CLS thresholds, a curl command, and real results for 4 sites (2 December 2026).
+
+ How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Free Python libraries vs a ready-made converter, measured on the same 15-page PDF: tables found, columns kept, false positives, and how to get CSV or JSON.
+
+ How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
 
 ## https://plainprobe.github.io/about/
 
@@ -671,6 +679,7 @@ French Company Data by SIREN, SIRET or Name
  Guide: How to Check a French Company by SIREN or SIRET 
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
 
  Try it on Apify
 
@@ -895,6 +904,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
  Guide: How to Convert HTML and Web Pages to Markdown (for LLMs too) 
+ Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
 
  Try it on Apify
 
@@ -2735,3 +2745,107 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
 
  Related tool
  Website SEO & AI Readiness Audit
+
+## https://plainprobe.github.io/guides/extract-tables-from-pdf/
+
+How to Extract Tables from a PDF (Measured on a Real Paper)
+ To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
+ Updated 2026-12-03
+
+ The test: one real PDF, two methods
+ We used the paper Attention Is All You Need (arXiv 1706.03762, 15 pages). It contains 4 tables, on pages 6, 8, 9 and 10, drawn without vertical lines, as in most papers and reports. Measured on 4 December 2026.
+ Method Real tables found Columns kept False tables Time 
+ pdfplumber 0.11.11, default settings 2 of 4 (pages 9 and 10) No: each row in 1 cell 8 (figures on pages 13 to 15) 1.9 s locally 
+ pdfplumber, text strategy table-like blocks on all 15 pages Partly Many: every page has one 2.5 s locally 
+ Plainprobe Document to Markdown 4 of 4 (pages 6, 8, 9, 10) Yes (4 to 12 columns) 0 2.3 s conversion, 7 s whole run 
+ One PDF is not a benchmark of every layout: test on your own documents before choosing.
+
+ Option 1: pdfplumber in Python
+ Free and precise when tables have ruling lines:
+ import pdfplumber
+with pdfplumber.open("report.pdf") as pdf:
+ for page in pdf.pages:
+ for table in page.extract_tables():
+ print(page.page_number, table[:3]) 
+ For borderless tables, try page.extract_tables({"vertical_strategy": "text", "horizontal_strategy": "text"}) , then filter out the blocks that are really paragraphs or figures. Camelot ( stream mode) and Tabula offer similar choices.
+
+ Option 2: a converter that returns tables as rows
+ Plainprobe Document to Markdown takes the URL of a PDF, DOCX, PPTX or HTML file and returns the whole document as Markdown, with every table as a Markdown pipe table and, per page, as a list of rows ready for pandas or a spreadsheet. It costs $0.004 per document (first 50 pages included); failed documents are free.
+
+ Pitfalls to check whatever you use
+ Exponents and subscripts : PDF text often stores them as small separate characters. In our test, 10 20 came out as 1020 and n 2 as n2 : check scientific notation by hand.
+ Merged header rows : two-level headers (for example BLEU split into EN-DE and EN-FR) become an extra row with empty cells.
+ Figures detected as tables : grids in charts and attention maps look like tables to line-based tools.
+ Scans : run OCR first, and verify numbers.
+
+ FAQ
+ Can I extract tables from a PDF for free?
+ Yes. Python libraries such as pdfplumber, Camelot or Tabula are free. They work best on tables drawn with ruling lines; on borderless tables (common in papers and reports) check the result, because tables can be missed or merged into one column.
+
+ Why does my PDF table come out as one column?
+ Most PDFs store text as positioned words, not as a table. A tool that only follows drawn lines sees no column borders on a borderless table and returns each row as a single cell. Use a word-position (text) strategy, or a converter that rebuilds columns from word positions.
+
+ Can I get the tables as JSON or CSV?
+ Yes. Convert the PDF to Markdown pipe tables or to a list of rows, then load the rows into pandas or a spreadsheet; each row becomes a list of cell strings.
+
+ What about scanned PDFs?
+ A scanned page is an image: it needs OCR first. Text recognition errors then flow into the table, so check numbers on scans by hand.
+
+ Related tool
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
+## https://plainprobe.github.io/guides/validate-siren-siret-number/
+
+How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
+ A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
+ Updated 2026-12-03
+
+ The Luhn checksum in 4 steps
+ Read the digits from right to left.
+ Double every second digit (the 2nd, 4th, 6th from the right).
+ When a doubled digit is above 9, subtract 9.
+ Add all digits: the number is valid when the total is a multiple of 10.
+ Example with 552032534 (Danone): the total is 30, so it is valid. Change the last digit to 5 and the total becomes 31: invalid.
+
+ A tested Python function
+ def luhn_ok(number: str) -> bool:
+ total = 0
+ for i, ch in enumerate(reversed(number)):
+ d = int(ch) * (2 if i % 2 else 1)
+ total += d - 9 if d > 9 else d
+ return total % 10 == 0
+
+def valid_siren(s: str) -> bool:
+ s = s.replace(" ", "")
+ return len(s) == 9 and s.isdigit() and luhn_ok(s)
+
+def valid_siret(s: str) -> bool:
+ s = s.replace(" ", "")
+ if len(s) != 14 or not s.isdigit():
+ return False
+ if s.startswith("356000000"): # La Poste exception
+ return True
+ return luhn_ok(s) 
+ Checked on 4 December 2026 with real numbers: 552032534 and 855200887 (SIREN), 55203253400703 and 85520088700039 (head-office SIRET of Danone and Michelin), 35600000000048 (La Poste head office) all pass; 552032535 fails.
+
+ From a valid number to a real company
+ The checksum says nothing about existence or status. The free government API Recherche d'entreprises (recherche-entreprises.api.gouv.fr, no key, about 7 requests per second) returns name, status, activity code and head office for a SIREN or SIRET. Our guide How to check a French company by SIREN or SIRET covers the official sources, the VAT number and insolvency notices.
+
+ Checking a whole list
+ Plainprobe French Company Data validates every SIREN and SIRET before the lookup (invalid numbers come back with the free error code INVALID_INPUT ), then returns one clean profile per company from the official open data, for $0.005 per profile, with optional VIES VAT and BODACC checks.
+
+ FAQ
+ How do I check that a SIREN number is valid?
+ It must have 9 digits and pass the Luhn checksum: from the right, double every second digit, subtract 9 from results above 9, add everything; the total must be a multiple of 10. 552032534 (Danone) passes; 552032535 fails.
+
+ How do I check a SIRET number?
+ It must have 14 digits, start with a valid SIREN and pass the Luhn checksum on all 14 digits. Danone's head office SIRET 55203253400703 passes.
+
+ Why does a La Poste SIRET fail the Luhn check?
+ La Poste (SIREN 356000000) has more establishments than Luhn check digits allow, so many of its SIRET numbers do not pass Luhn. Accept SIRET numbers that start with 356000000 without the Luhn test.
+
+ Does a valid checksum mean the company exists?
+ No. The checksum only catches typos. To know whether the company exists and is active, look it up in the official register (free API Recherche d'entreprises).
+
+ Related tool
+ French Company Data by SIREN, SIRET or Name

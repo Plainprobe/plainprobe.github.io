@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Validate a SIREN or SIRET Number (Luhn Check, With Code)</title>
+<meta name="description" content="The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.">
+<link rel="canonical" href="https://plainprobe.github.io/guides/validate-siren-siret-number/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="How to Validate a SIREN or SIRET Number (Luhn Check, With Code)"><meta property="og:description" content="The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.">
+<meta property="og:url" content="https://plainprobe.github.io/guides/validate-siren-siret-number/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Validate a SIREN or SIRET Number (Luhn Check, With Code)", "description": "The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "Plainprobe"}, "publisher": {"@type": "Organization", "name": "Plainprobe", "logo": {"@type": "ImageObject", "url": "https://plainprobe.github.io/assets/logo-512.png"}}, "mainEntityOfPage": "https://plainprobe.github.io/guides/validate-siren-siret-number/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check that a SIREN number is valid?", "acceptedAnswer": {"@type": "Answer", "text": "It must have 9 digits and pass the Luhn checksum: from the right, double every second digit, subtract 9 from results above 9, add everything; the total must be a multiple of 10. 552032534 (Danone) passes; 552032535 fails."}}, {"@type": "Question", "name": "How do I check a SIRET number?", "acceptedAnswer": {"@type": "Answer", "text": "It must have 14 digits, start with a valid SIREN and pass the Luhn checksum on all 14 digits. Danone's head office SIRET 55203253400703 passes."}}, {"@type": "Question", "name": "Why does a La Poste SIRET fail the Luhn check?", "acceptedAnswer": {"@type": "Answer", "text": "La Poste (SIREN 356000000) has more establishments than Luhn check digits allow, so many of its SIRET numbers do not pass Luhn. Accept SIRET numbers that start with 356000000 without the Luhn test."}}, {"@type": "Question", "name": "Does a valid checksum mean the company exists?", "acceptedAnswer": {"@type": "Answer", "text": "No. The checksum only catches typos. To know whether the company exists and is active, look it up in the official register (free API Recherche d'entreprises)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://plainprobe.github.io/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Validate a SIREN or SIRET Number", "item": "https://plainprobe.github.io/guides/validate-siren-siret-number/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/guides/">Guides</a> / How to Validate a SIREN or SIRET Number</div>
+<main class="wrap">
+<div class="hero"><h1>How to Validate a SIREN or SIRET Number (Luhn Check, With Code)</h1><div class="answer">A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.</div><p class="small muted">Updated 2026-12-03</p></div><section><h2>The Luhn checksum in 4 steps</h2><ol><li>Read the digits from right to left.</li><li>Double every second digit (the 2nd, 4th, 6th from the right).</li><li>When a doubled digit is above 9, subtract 9.</li><li>Add all digits: the number is valid when the total is a multiple of 10.</li></ol><p>Example with 552032534 (Danone): the total is 30, so it is valid. Change the last digit to 5 and the total becomes 31: invalid.</p></section><section><h2>A tested Python function</h2><pre><code>def luhn_ok(number: str) -> bool:
+    total = 0
+    for i, ch in enumerate(reversed(number)):
+        d = int(ch) * (2 if i % 2 else 1)
+        total += d - 9 if d > 9 else d
+    return total % 10 == 0
+
+def valid_siren(s: str) -> bool:
+    s = s.replace(" ", "")
+    return len(s) == 9 and s.isdigit() and luhn_ok(s)
+
+def valid_siret(s: str) -> bool:
+    s = s.replace(" ", "")
+    if len(s) != 14 or not s.isdigit():
+        return False
+    if s.startswith("356000000"):  # La Poste exception
+        return True
+    return luhn_ok(s)</code></pre><p>Checked on 4 December 2026 with real numbers: 552032534 and 855200887 (SIREN), 55203253400703 and 85520088700039 (head-office SIRET of Danone and Michelin), 35600000000048 (La Poste head office) all pass; 552032535 fails.</p></section><section><h2>From a valid number to a real company</h2><p>The checksum says nothing about existence or status. The free government API <em>Recherche d'entreprises</em> (recherche-entreprises.api.gouv.fr, no key, about 7 requests per second) returns name, status, activity code and head office for a SIREN or SIRET. Our guide <a href="/guides/check-french-company-siren/">How to check a French company by SIREN or SIRET</a> covers the official sources, the VAT number and insolvency notices.</p></section><section><h2>Checking a whole list</h2><p><a href="/tools/french-company-data/">Plainprobe French Company Data</a> validates every SIREN and SIRET before the lookup (invalid numbers come back with the free error code <code>INVALID_INPUT</code>), then returns one clean profile per company from the official open data, for $0.005 per profile, with optional VIES VAT and BODACC checks.</p></section><section><h2>FAQ</h2><details><summary>How do I check that a SIREN number is valid?</summary><p>It must have 9 digits and pass the Luhn checksum: from the right, double every second digit, subtract 9 from results above 9, add everything; the total must be a multiple of 10. 552032534 (Danone) passes; 552032535 fails.</p></details><details><summary>How do I check a SIRET number?</summary><p>It must have 14 digits, start with a valid SIREN and pass the Luhn checksum on all 14 digits. Danone&#x27;s head office SIRET 55203253400703 passes.</p></details><details><summary>Why does a La Poste SIRET fail the Luhn check?</summary><p>La Poste (SIREN 356000000) has more establishments than Luhn check digits allow, so many of its SIRET numbers do not pass Luhn. Accept SIRET numbers that start with 356000000 without the Luhn test.</p></details><details><summary>Does a valid checksum mean the company exists?</summary><p>No. The checksum only catches typos. To know whether the company exists and is active, look it up in the official register (free API Recherche d&#x27;entreprises).</p></details></section><section><h2>Related tool</h2><ul class="clean"><li><a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Updated 2026-12-03.</div></footer>
+</body></html>

@@ -40,3 +40,5 @@ https://plainprobe.github.io/guides/create-llms-txt-file/
 https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 https://plainprobe.github.io/guides/test-robots-txt/
 https://plainprobe.github.io/guides/check-core-web-vitals/
+https://plainprobe.github.io/guides/extract-tables-from-pdf/
+https://plainprobe.github.io/guides/validate-siren-siret-number/

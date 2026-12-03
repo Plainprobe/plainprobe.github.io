@@ -48,6 +48,8 @@
 - [How to Find a Domain's E-mail Provider (MX Record Lookup)](https://plainprobe.github.io/guides/find-email-provider-of-a-domain/): Find which e-mail provider a domain uses from its MX records: one DNS query, a table of host patterns (Google, Microsoft 365, Proton, OVHcloud), real examples and bulk checks.
 - [How to Test a robots.txt File (Allow, Disallow and AI Crawlers)](https://plainprobe.github.io/guides/test-robots-txt/): Test robots.txt the way crawlers read it: RFC 9309 longest-match rule, user-agent groups, error codes, a Python pitfall, and a bulk check for AI crawlers.
 - [How to Check Core Web Vitals (LCP, INP, CLS) for Any URL](https://plainprobe.github.io/guides/check-core-web-vitals/): Check Core Web Vitals with the PageSpeed Insights API: field vs lab data, LCP, INP and CLS thresholds, a curl command, and real results for 4 sites (2 December 2026).
+- [How to Extract Tables from a PDF (Measured on a Real Paper)](https://plainprobe.github.io/guides/extract-tables-from-pdf/): Free Python libraries vs a ready-made converter, measured on the same 15-page PDF: tables found, columns kept, false positives, and how to get CSV or JSON.
+- [How to Validate a SIREN or SIRET Number (Luhn Check, With Code)](https://plainprobe.github.io/guides/validate-siren-siret-number/): The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
