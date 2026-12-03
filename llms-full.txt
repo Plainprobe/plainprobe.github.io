@@ -1875,7 +1875,7 @@ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  Repeat the test from another network: a phone on mobile data, a server or a cloud tool. If the site answers there, look at your side: DNS cache ( nslookup example.com 1.1.1.1 ), VPN, proxy, firewall or a block by your ISP. If it fails everywhere, the site itself is down.
 
  3. What real failures look like (measured 3 December 2026)
- Six URLs checked in one run of our bulk checker, 2.7 s in total, 5 s timeout: www.python.org and apify.com answered 200 in 116 and 160 ms; httpbin.org/status/503 answered 503 in 65 ms (the server is reachable but failing: verdict server_error ); expired.badssl.com returned no page at all, error CERT_HAS_EXPIRED , which is what browsers show visitors as a security warning; an unregistered domain failed with DNS_FAILED . Three different ways to be down, three different fixes.
+ In one run of our bulk checker (2.7 s in total, 5 s timeout): www.python.org and apify.com answered 200 in 116 and 160 ms; httpbin.org/status/503 answered 503 in 65 ms (the server is reachable but failing: verdict server_error ); expired.badssl.com returned no page at all, error CERT_HAS_EXPIRED , which is what browsers show visitors as a security warning; an unregistered domain failed with DNS_FAILED . Three different ways to be down, three different fixes.
 
  4. Read the failure
  DNS failure : the domain does not resolve. Check that it has not expired (see WHOIS and RDAP lookup ) and that the DNS records exist.
