@@ -64,6 +64,7 @@ Reliable data and web tools for AI agents and developers
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  How to Find Broken Links on a Website (and Which Errors Matter) 
  How to Check HTTP Status Codes and Redirects in Bulk 
+ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  How to Convert a URL to PDF (One Page or Thousands) 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -264,6 +265,9 @@ Guides
 
  How to Check HTTP Status Codes and Redirects in Bulk 
  Check HTTP status codes and redirect chains for a list of URLs: curl one-liners, what each code means, real measurements, and a bulk checker priced per URL.
+
+ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Check if a website is down for everyone or just you: curl test, how to read 5xx, DNS, SSL and timeout errors, real measurements, and a bulk check for many sites.
 
  How to Convert a URL to PDF (One Page or Thousands) 
  Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
@@ -1007,6 +1011,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
@@ -1206,6 +1211,7 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
+ Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
 
  Try it on Apify
 
@@ -1323,7 +1329,7 @@ Launching soon
 
 How to Screenshot Websites in Bulk (2026 Guide)
  To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  Option 1: by hand in the browser
  Chrome and Firefox can capture a full page from their developer tools (Chrome: open DevTools, press Ctrl+Shift+P, type screenshot , choose Capture full size screenshot ). It is free and fine for a handful of pages, but it does not scale and gives inconsistent sizes.
@@ -1388,7 +1394,7 @@ with sync_playwright() as p:
 
 How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
@@ -1436,7 +1442,7 @@ How to Check a French Company by SIREN or SIRET
 
 Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
  AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Who are the AI crawlers?
  Each AI company publishes the user agents of its crawlers and how to allow or block them. Examples include GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot (Perplexity), Google-Extended (a robots.txt token that controls use of content for Google's AI models, not Google Search), Applebot-Extended (Apple) and CCBot (Common Crawl). Some are used to train models, others to answer users in real time: check each company's documentation to decide which ones to allow.
@@ -1483,7 +1489,7 @@ Disallow: /
 
 How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
@@ -1546,7 +1552,7 @@ open("paper.md", "w").write(md)
 
 How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
@@ -1602,7 +1608,7 @@ dig +short MX example.com # mail provider
 
 How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
@@ -1661,7 +1667,7 @@ How to Verify a European Company: Registry Number, VAT and LEI
 
 How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
  The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Find the sitemaps
  curl -s https://example.com/robots.txt | grep -i '^sitemap:'
@@ -1716,7 +1722,7 @@ curl -sI https://example.com/sitemap_index.xml
 
 How to Monitor a Website for Changes (Screenshots and Text Diffs)
  To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Choose what to compare
  Raw HTML : cheap, but changes on every load (analytics IDs, CSRF tokens, ad slots). Useful only on a precise element.
@@ -1758,7 +1764,7 @@ How to Monitor a Website for Changes (Screenshots and Text Diffs)
 
 How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
@@ -1806,7 +1812,7 @@ How to Find Broken Links on a Website (and Which Errors Matter)
 
 How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -1854,11 +1860,60 @@ done < urls.txt
  Sitemap URL Extractor: All URLs, lastmod, hreflang 
  Website SEO & AI Readiness Audit
 
+## https://plainprobe.github.io/guides/check-if-a-website-is-down/
+
+How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
+ To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
+ Updated 2026-12-03
+
+ 1. One site with curl
+ curl -s -o /dev/null -L --max-time 10 \
+ -w '%{http_code} %{time_total}s %{url_effective}\n' https://example.com 
+ A code between 200 and 399 means the site answers. 000 means no HTTP answer at all: run curl -v to see whether DNS, the connection, TLS or the timeout failed.
+
+ 2. Down for everyone or just you?
+ Repeat the test from another network: a phone on mobile data, a server or a cloud tool. If the site answers there, look at your side: DNS cache ( nslookup example.com 1.1.1.1 ), VPN, proxy, firewall or a block by your ISP. If it fails everywhere, the site itself is down.
+
+ 3. What real failures look like (measured 3 December 2026)
+ Six URLs checked in one run of our bulk checker, 2.7 s in total, 5 s timeout: www.python.org and apify.com answered 200 in 116 and 160 ms; httpbin.org/status/503 answered 503 in 65 ms (the server is reachable but failing: verdict server_error ); expired.badssl.com returned no page at all, error CERT_HAS_EXPIRED , which is what browsers show visitors as a security warning; an unregistered domain failed with DNS_FAILED . Three different ways to be down, three different fixes.
+
+ 4. Read the failure
+ DNS failure : the domain does not resolve. Check that it has not expired (see WHOIS and RDAP lookup ) and that the DNS records exist.
+ SSL error : expired or mismatched certificate; renew it (see check SSL certificate expiry ).
+ Connection refused or timeout : the server or its firewall is not answering.
+ 5xx : the server answers but the application fails; retry, then check the logs.
+ 401, 403, 429 : the site is up but refuses automated requests; not an outage.
+
+ 5. Many sites at once
+ Plainprobe Bulk URL Status & Redirect Checker checks a list of URLs and returns, for each one, the status, a verdict (ok, broken, refused, server_error, error), a stable error code such as DNS_FAILED , the final URL and the response time as JSON, at $0.0005 per URL. Schedule it on Apify to watch client sites or partner links every hour or every day. For status codes and redirect chains, see check HTTP status codes in bulk .
+
+ Limits to keep in mind
+ One check from one place is a snapshot: confirm a failure with a second check before alerting.
+ A 200 does not prove the page works: an error page can return 200 (a soft 404).
+ This is not a replacement for a full monitoring service with alerting from several regions.
+
+ FAQ
+ How do I check if a website is down for everyone or just me?
+ Request it from another network: run curl -s -o /dev/null -w '%{http_code}' URL from a server or a cloud tool. If it answers 200 there but not for you, the problem is local (DNS cache, firewall, VPN, ISP). If it fails everywhere, the site is down.
+
+ What does a 503 error mean?
+ 503 Service Unavailable means the server is reachable but refuses to serve the page right now: maintenance, overload or a failing backend. It is usually temporary; retry after a minute before raising an alarm.
+
+ Is an expired SSL certificate the same as a site being down?
+ For visitors, yes: browsers and most HTTP clients refuse the connection with an error such as CERT_HAS_EXPIRED, even though the server still answers. Fix it by renewing the certificate; check expiry dates ahead of time.
+
+ How often should I check my website's uptime?
+ Every 1 to 5 minutes for a site that earns money, from at least two locations, and alert only after two failed checks in a row to avoid false alarms. For a list of many sites, a scheduled bulk check every hour or day is usually enough.
+
+ Related tool
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
 How to Convert a URL to PDF (One Page or Thousands)
  To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One page: the browser
  Print (Ctrl+P or Cmd+P), destination Save as PDF , enable Background graphics if colours matter. Quick, but manual and not repeatable.
@@ -1903,7 +1958,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One file with pandoc
  pandoc input.docx -t gfm -o output.md --extract-media=media 
@@ -1946,7 +2001,7 @@ How to Convert Word (DOCX) and PowerPoint to Markdown
 
 How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
@@ -1996,7 +2051,7 @@ curl -s -H 'accept: application/dns-json' \
 
 How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -2038,7 +2093,7 @@ How to Look Up a Company's LEI Code (Free GLEIF API)
 
 How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
@@ -2085,7 +2140,7 @@ How to Look Up a Norwegian Company (Brønnøysund Register API)
 
 How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -2127,7 +2182,7 @@ How to Look Up a Finnish Company (PRH Business ID API)
 
 How to Look Up an Estonian Company (e-Business Register Open Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -2171,7 +2226,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 How to Convert HTML and Web Pages to Markdown (for LLMs too)
  To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Whole page with pandoc
  curl -s -o page.html https://www.python.org/about/
@@ -2223,7 +2278,7 @@ print(markdownify(str(main), heading_style='ATX'))
 
 How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
@@ -2270,7 +2325,7 @@ How to Validate an EU VAT Number (VIES API, with Error Codes)
 
 How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
@@ -2311,7 +2366,7 @@ How to Look Up a Domain with RDAP (the JSON WHOIS)
 
 How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -2355,7 +2410,7 @@ How to Check SSL Certificate Expiry (One Site or Hundreds)
 
 How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -2405,7 +2460,7 @@ How to Check Website Security Headers (HSTS, CSP)
 
 How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -2447,7 +2502,7 @@ How to Look Up a DKIM Record (and Find the Selector)
 
 How to Create and Check an llms.txt File (with Real Examples)
  To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. A minimal valid file
  # Example Inc
@@ -2511,7 +2566,7 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Query the MX records
  dig +short MX github.com
@@ -2578,7 +2633,7 @@ curl -s -H 'accept: application/dns-json' \
 
 How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
  Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. Fetch the file the crawler sees
  curl -sL -o robots.txt -w '%{http_code} %{url_effective}\n' https://example.com/robots.txt 
@@ -2632,7 +2687,7 @@ Disallow: /
 
 How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
- Updated 2026-12-02
+ Updated 2026-12-03
 
  1. One API call
  curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.python.org/&strategy=mobile&category=performance&key=YOUR_KEY" \

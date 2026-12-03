@@ -22,6 +22,7 @@ https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 https://plainprobe.github.io/guides/monitor-website-changes/
 https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
+https://plainprobe.github.io/guides/check-if-a-website-is-down/
 https://plainprobe.github.io/guides/convert-url-to-pdf/
 https://plainprobe.github.io/guides/convert-docx-to-markdown/
 https://plainprobe.github.io/guides/check-spf-dmarc-records/
