@@ -1840,7 +1840,7 @@ done < urls.txt
  Limits to keep in mind
  A status code says the server answered, not that the content is right: a soft 404 returns 200 with an error page.
  Check politely: limit concurrency per domain and respect each site's terms.
- Results are a snapshot; schedule the check for links that matter.
+ Results are a snapshot; schedule the check for links that matter. To tell an outage from a DNS, SSL or timeout failure, see how to check if a website is down .
 
  FAQ
  How do I check the HTTP status code of a URL?
@@ -2389,6 +2389,7 @@ How to Check SSL Certificate Expiry (One Site or Hundreds)
  Limits to keep in mind
  A valid date does not mean a valid chain: check the issuer and hostname match too.
  Only check hosts you are allowed to probe; one TLS handshake per host per day is plenty.
+ An expired certificate takes the site down for visitors: see how to check if a website is down for what that failure looks like.
 
  FAQ
  How do I check when an SSL certificate expires?
