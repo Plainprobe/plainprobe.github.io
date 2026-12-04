@@ -3446,7 +3446,7 @@ How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
  "includePages": true
 } 
  One item per document with status , title , pageCount , wordCount , markdown , ocrPages , chunks (each with text , headings , page_start and page_end ) and, with includePages , each page's Markdown and tables as JSON records. DOCX, PPTX, HTML and images work the same way.
- Or import the free n8n workflow template (Manual Trigger, settings, HTTP Request, status check).
+ Or import the free n8n workflow template (setup note, Manual Trigger, HTTP Request node ready to run).
 
  3. Send the text to an AI model or a vector store
  IF node on status equal to ok ; route the others to a log or an alert with error.code .
