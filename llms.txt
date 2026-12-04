@@ -58,6 +58,7 @@
 - [How to Find E-mails From a List of Websites (Bulk, With CSV Export)](https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/): Turn a list of domains into a sheet of e-mails, phones and social profiles: what to crawl, how to check addresses without sending mail, CSV export, n8n template. Measured on 50 sites.
 - [How to Take Website Screenshots in n8n (and Get Change Alerts)](https://plainprobe.github.io/guides/website-screenshots-in-n8n/): Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
 - [How to Extract Text from a PDF in n8n (Scans, Tables and URLs)](https://plainprobe.github.io/guides/pdf-to-text-in-n8n/): Get the text of PDFs in n8n: the built-in Extract From File node for simple files, one HTTP Request node for URLs, scans (OCR), tables and RAG chunks. Free workflow template.
+- [How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)](https://plainprobe.github.io/guides/check-broken-links-in-n8n/): Check hundreds of URLs for 404s, server errors and redirect chains from n8n with one HTTP Request node, then alert or write the dead links to a sheet. Free workflow template.
 
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)

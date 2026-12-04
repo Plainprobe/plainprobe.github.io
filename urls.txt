@@ -51,3 +51,4 @@ https://plainprobe.github.io/guides/youtube-transcript-n8n/
 https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 https://plainprobe.github.io/guides/website-screenshots-in-n8n/
 https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
+https://plainprobe.github.io/guides/check-broken-links-in-n8n/
