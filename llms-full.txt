@@ -33,6 +33,9 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
  Check up to 10,000 URLs per run: HTTP status code, broken or ok verdict, full redirect chain, final URL and response time as JSON. $0.50 per 1,000 URLs, errors not charged.
  Details, benchmarks and pricing → 
+ On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ Transcripts of YouTube videos, playlists, channels or searches as clean text, timestamped RAG chunks with chapters, metadata, SRT and VTT. Spoken language detected. $2 per 1,000, failures free.
+ Details, benchmarks and pricing → 
  Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
  Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs and measure brand mentions, position, competitors and cited sources. $0.003 per answer.
  Details, benchmarks and pricing → 
@@ -54,6 +57,7 @@ Reliable data and web tools for AI agents and developers
  Official open data and public pages only, no login, no bypassing of protections, and no data about people.
 
  Guides
+ How to Get a YouTube Transcript for AI and RAG 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -182,6 +186,20 @@ Benchmarks
 
  Same 5 sites (python.org, ovh.com, djangoproject.com, rust-lang.org, debian.org), default settings, run on Apify the same day. The other tool was stopped at a $0.25 cap. Sitemap counts were checked by hand with curl.
  Where the other tool does more: it also follows links found in HTML pages, which helps if you want a crawl rather than a sitemap inventory. On ovh.com, pages ending in .xml are HTML pages, and parsing them as sitemaps produced 5,865 extra URLs.
+ Tool details → 
+
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
+ 50 YouTube videos in 7 languages, 4 December 2026
+ Plainprobe johnvc/YoutubeTranscripts starvibe/youtube-video-transcript 
+ Transcripts returned 41 / 50 (all that exist) 19 / 50 with defaults (English only); 41 with 10 languages set 40 / 50 
+ In the language actually spoken 41 / 41 19 / 19 29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead) 
+ Compute time per video 0.6 s 1.4 s (2.3 s with 10 languages) 2.9 s plus one run start per video 
+ Price per 1,000 transcripts $2.00 $2.75 $5.00 
+ Metadata fields filled 91 % 71 % 85 % 
+ RAG chunks, chapters, deep links Yes No No 
+
+ Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
+ Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -200,6 +218,7 @@ Plainprobe for AI agents
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS plainprobe/domain-tech-stack-intelligence from $0.003 per domain 
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links plainprobe/bulk-url-status-checker from $0.0005 per URL 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
 
  Connect through MCP
@@ -207,7 +226,7 @@ Plainprobe for AI agents
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker",
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -237,6 +256,9 @@ Plainprobe for AI agents
 
 Guides
  Practical answers with the free options included and real numbers where we have them.
+
+ How to Get a YouTube Transcript for AI and RAG 
+ Get YouTube transcripts in the spoken language, split them into RAG chunks with chapters and timestamps, and process playlists and channels in bulk. Measured on 50 videos.
 
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
@@ -900,6 +922,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  What happens to my files?
  They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.
 
+ Guide: How to Get a YouTube Transcript for AI and RAG 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -1225,6 +1248,116 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  Try it on Apify
 
+## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
+
+YouTube Transcript for AI: RAG Chunks, Chapters, SRT
+
+ Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify platform that takes YouTube video, playlist, channel or search URLs and returns one record per video: a status (ok, no_captions, private, unavailable, age_restricted and others), the title, channel, publish date, duration, views and description, the transcript as plain text, timestamped segments, and RAG chunks that never cross a chapter and carry a link to the exact second. It reads the original audio track to return the transcript in the language actually spoken, preferring captions uploaded by the creator. It costs $0.002 per transcript returned; videos without a transcript are free. It reads only public captions and metadata, without an account, and never downloads video or audio.
+
+ Try it on Apify Use it from an AI agent 
+
+ What you get
+ Spoken language, not a random track auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first 
+ Made for LLMs plain text, segments, RAG chunks per chapter with start, end and a deep link, optional Markdown, SRT and VTT 
+ Bulk sources video URLs or IDs, Shorts, playlists, channels and @handles, search URLs and queries 
+ A status for every video no_captions, private, unavailable, members_only, age_restricted, blocked: never a silent failure, never charged 
+ Fast and light 0.6 s of compute per video on 256 MB; 50 videos in about 30 s 
+
+ 50 YouTube videos in 7 languages, 4 December 2026
+ Plainprobe johnvc/YoutubeTranscripts starvibe/youtube-video-transcript 
+ Transcripts returned 41 / 50 (all that exist) 19 / 50 with defaults (English only); 41 with 10 languages set 40 / 50 
+ In the language actually spoken 41 / 41 19 / 19 29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead) 
+ Compute time per video 0.6 s 1.4 s (2.3 s with 10 languages) 2.9 s plus one run start per video 
+ Price per 1,000 transcripts $2.00 $2.75 $5.00 
+ Metadata fields filled 91 % 71 % 85 % 
+ RAG chunks, chapters, deep links Yes No No 
+
+ Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
+ Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+
+ When to use it
+ Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps
+ Analysing every video of a channel or playlist
+ Producing SRT or WebVTT subtitle files and readable Markdown
+
+ When not to use it
+ Videos without any captions (no speech recognition is run)
+ Translating transcripts into another language
+ Downloading video or audio
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ transcript One video whose transcript was returned $0.002 
+ Actor start Once per run, per GB $0.00005 
+
+ 1,000 transcripts cost $2. Videos without captions, private, removed or blocked videos are free. Apify subscribers get 10 to 30 % off.
+
+ Example
+ Input
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+ "https://youtu.be/T-D1OfcDW1M"
+ ],
+ "preferredLanguages": [
+ "en"
+ ]
+} 
+ Output (one item per result, shortened)
+ {
+ "videoId": "T-D1OfcDW1M",
+ "status": "ok",
+ "title": "What is Retrieval-Augmented Generation (RAG)?",
+ "channelName": "IBM Technology",
+ "publishDate": "2023-08-23T04:00:32-07:00",
+ "durationSeconds": 395,
+ "language": "en",
+ "captionType": "manual",
+ "wordCount": 1062,
+ "text": "Large language models. They are everywhere. ...",
+ "chunks": [
+ {
+ "index": 0,
+ "start": 0.06,
+ "end": 85.26,
+ "chapter": null,
+ "charCount": 1417,
+ "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M&t=0s"
+ }
+ ],
+ "error": null
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/youtube-transcript-ai . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ What if a video has no captions?
+ You get a record with status no_captions, free. The tool does not run speech recognition.
+
+ Which language do I get?
+ Your first preferredLanguages code that exists; otherwise the spoken language, flagged languageMatched: false. Leave the list empty to always get the spoken language.
+
+ Can it read a whole channel?
+ Yes: give the channel URL or @handle and a maximum number of videos; channels are listed newest first.
+
+ Is a YouTube account needed?
+ No. Only public captions and metadata are read; age-restricted and members-only videos return a status instead.
+
+ Guide: How to Get a YouTube Transcript for AI and RAG 
+
+ Try it on Apify
+
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
 Launching soon 
@@ -1335,11 +1468,56 @@ Launching soon
 
  Launching on the Apify Store soon
 
+## https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
+
+How to Get a YouTube Transcript for AI and RAG
+ To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
+ Updated 2026-12-04
+
+ 1. One video by hand
+ On youtube.com, open the video description, click Show transcript , then use the three-dot menu to hide or show timestamps and copy the text. This is fine for one video; it does not give you the chapters, the metadata or a format a program can read.
+
+ 2. Choose the right caption track
+ A video can have uploaded captions (written by the creator, usually accurate) and automatic ones (speech recognition). Many videos are now also auto-dubbed: they list automatic tracks in 20 or more languages, all labelled auto-generated . On our test set, a tool that took the first track in the list returned a TED talk in Albanian and a programming tutorial in Arabic. The reliable rule: find the language of the original audio track, then take the uploaded captions in that language, else the automatic ones.
+
+ 3. Clean and split for RAG
+ Remove sound annotations such as [Music] , [Applause] and ♪ .
+ Read the chapters from the description: lines starting with 0:00 , at least three, in ascending order.
+ Cut chunks of about 1,000 to 2,000 characters that never cross a chapter, and keep start , end , the chapter title and a link like https://www.youtube.com/watch?v=ID&t=754s so the model can cite the moment.
+
+ 4. What 50 real videos return (measured 4 December 2026)
+ We sampled 50 videos: 40 from ten searches in French, Spanish, German, Japanese, Hindi and English, 8 from science and programming channels, a classic video and one non-existent ID. 41 had a transcript; 8 had no captions at all (music mixes, Shorts, one cooking video) and one did not exist. Of the 41, the spoken language was French, Spanish, German, Hindi or English; several English videos were auto-dubbed into more than 20 languages.
+
+ 5. Playlists, channels and thousands of videos
+ Plainprobe YouTube Transcript for AI takes video, playlist, channel or search URLs and returns one JSON record per video with a status, the metadata, the text, timestamped segments and RAG chunks per chapter, plus optional Markdown, SRT and VTT, at $0.002 per transcript; videos without captions are free. On the same 50 videos it returned all 41 transcripts in the spoken language, in about 0.6 s of compute per video. For documents and web pages rather than videos, see PDF to Markdown for LLMs .
+
+ Limits to keep in mind
+ Transcripts belong to their creators: quoting and summarising is common, republishing whole transcripts may not be allowed.
+ Automatic captions have no punctuation in some languages and mishear names; prefer uploaded captions when they exist.
+ Age-restricted and members-only videos need an account and are not read.
+
+ FAQ
+ How do I get the transcript of a YouTube video?
+ On youtube.com, open the description and click Show transcript, then copy the text. For many videos, or to feed an AI model, use a tool that returns the transcript as JSON with timestamps.
+
+ Why is the transcript in the wrong language?
+ Many videos are auto-dubbed or auto-translated, so they list automatic tracks in 20 or more languages. A tool that takes the first track in the list often returns one of them. Pick the track that matches the original audio track.
+
+ Can I get a transcript if the video has no captions?
+ Not from YouTube: some videos have neither uploaded nor automatic captions (often music and Shorts). You would need to run speech recognition on audio you have the right to use.
+
+ How should I split a transcript for RAG?
+ Split along chapters when the video has them, keep chunks of about 1,000 to 2,000 characters, and store the start time with each chunk so the answer can link to the exact second.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
 How to Screenshot Websites in Bulk (2026 Guide)
  To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  Option 1: by hand in the browser
  Chrome and Firefox can capture a full page from their developer tools (Chrome: open DevTools, press Ctrl+Shift+P, type screenshot , choose Capture full size screenshot ). It is free and fine for a handful of pages, but it does not scale and gives inconsistent sizes.
@@ -1404,7 +1582,7 @@ with sync_playwright() as p:
 
 How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
@@ -1452,7 +1630,7 @@ How to Check a French Company by SIREN or SIRET
 
 Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
  AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Who are the AI crawlers?
  Each AI company publishes the user agents of its crawlers and how to allow or block them. Examples include GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot (Perplexity), Google-Extended (a robots.txt token that controls use of content for Google's AI models, not Google Search), Applebot-Extended (Apple) and CCBot (Common Crawl). Some are used to train models, others to answer users in real time: check each company's documentation to decide which ones to allow.
@@ -1499,7 +1677,7 @@ Disallow: /
 
 How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
@@ -1562,7 +1740,7 @@ open("paper.md", "w").write(md)
 
 How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
@@ -1618,7 +1796,7 @@ dig +short MX example.com # mail provider
 
 How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
@@ -1677,7 +1855,7 @@ How to Verify a European Company: Registry Number, VAT and LEI
 
 How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
  The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Find the sitemaps
  curl -s https://example.com/robots.txt | grep -i '^sitemap:'
@@ -1732,7 +1910,7 @@ curl -sI https://example.com/sitemap_index.xml
 
 How to Monitor a Website for Changes (Screenshots and Text Diffs)
  To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Choose what to compare
  Raw HTML : cheap, but changes on every load (analytics IDs, CSRF tokens, ad slots). Useful only on a precise element.
@@ -1774,7 +1952,7 @@ How to Monitor a Website for Changes (Screenshots and Text Diffs)
 
 How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
@@ -1822,7 +2000,7 @@ How to Find Broken Links on a Website (and Which Errors Matter)
 
 How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -1874,7 +2052,7 @@ done < urls.txt
 
 How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One site with curl
  curl -s -o /dev/null -L --max-time 10 \
@@ -1923,7 +2101,7 @@ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
 
 How to Convert a URL to PDF (One Page or Thousands)
  To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One page: the browser
  Print (Ctrl+P or Cmd+P), destination Save as PDF , enable Background graphics if colours matter. Quick, but manual and not repeatable.
@@ -1968,7 +2146,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One file with pandoc
  pandoc input.docx -t gfm -o output.md --extract-media=media 
@@ -2011,7 +2189,7 @@ How to Convert Word (DOCX) and PowerPoint to Markdown
 
 How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
@@ -2061,7 +2239,7 @@ curl -s -H 'accept: application/dns-json' \
 
 How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -2103,7 +2281,7 @@ How to Look Up a Company's LEI Code (Free GLEIF API)
 
 How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
@@ -2150,7 +2328,7 @@ How to Look Up a Norwegian Company (Brønnøysund Register API)
 
 How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -2192,7 +2370,7 @@ How to Look Up a Finnish Company (PRH Business ID API)
 
 How to Look Up an Estonian Company (e-Business Register Open Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -2236,7 +2414,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 How to Convert HTML and Web Pages to Markdown (for LLMs too)
  To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Whole page with pandoc
  curl -s -o page.html https://www.python.org/about/
@@ -2288,7 +2466,7 @@ print(markdownify(str(main), heading_style='ATX'))
 
 How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
@@ -2335,7 +2513,7 @@ How to Validate an EU VAT Number (VIES API, with Error Codes)
 
 How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
@@ -2376,7 +2554,7 @@ How to Look Up a Domain with RDAP (the JSON WHOIS)
 
 How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -2421,7 +2599,7 @@ How to Check SSL Certificate Expiry (One Site or Hundreds)
 
 How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -2471,7 +2649,7 @@ How to Check Website Security Headers (HSTS, CSP)
 
 How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -2513,7 +2691,7 @@ How to Look Up a DKIM Record (and Find the Selector)
 
 How to Create and Check an llms.txt File (with Real Examples)
  To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. A minimal valid file
  # Example Inc
@@ -2577,7 +2755,7 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Query the MX records
  dig +short MX github.com
@@ -2644,7 +2822,7 @@ curl -s -H 'accept: application/dns-json' \
 
 How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
  Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. Fetch the file the crawler sees
  curl -sL -o robots.txt -w '%{http_code} %{url_effective}\n' https://example.com/robots.txt 
@@ -2698,7 +2876,7 @@ Disallow: /
 
 How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  1. One API call
  curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.python.org/&strategy=mobile&category=performance&key=YOUR_KEY" \
@@ -2750,7 +2928,7 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
 
 How to Extract Tables from a PDF (Measured on a Real Paper)
  To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  The test: one real PDF, two methods
  We used the paper Attention Is All You Need (arXiv 1706.03762, 15 pages). It contains 4 tables, on pages 6, 8, 9 and 10, drawn without vertical lines, as in most papers and reports. Measured on 4 December 2026.
@@ -2798,7 +2976,7 @@ with pdfplumber.open("report.pdf") as pdf:
 
 How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
  A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
- Updated 2026-12-03
+ Updated 2026-12-04
 
  The Luhn checksum in 4 steps
  Read the digits from right to left.
