@@ -1,30 +1,138 @@
 {
-  "name": "Website Screenshot & Visual Change Monitor (Plainprobe on Apify)",
+  "name": "Website screenshots and visual change alerts with Apify",
   "nodes": [
     {
       "parameters": {
-        "content": "## Website Screenshot & Visual Change Monitor\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/website-screenshot/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
-        "height": 300,
-        "width": 420
+        "content": "## Website screenshots and visual change alerts\n\n### How it works\n1. Every morning (or on demand) the workflow sends your list of pages to the Plainprobe Website Screenshot & Visual Change Monitor Actor on Apify.\n2. Each page is captured (cookie banners hidden) and compared with the previous capture.\n3. When the changed-pixel share is above your threshold, an alert is built with the percentage, the new screenshot and a diff image.\n4. Pages that did not change keep their latest screenshot URL. Failed pages are free.\n\n## Setup\n1. In Apify Console > Settings > API & Integrations, copy your API token.\n2. In n8n, create a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Open the **Capture and compare with Apify** node and select this credential.\n4. Edit the **Set pages to watch** node with your own input, then click **Execute workflow**.\n5. Connect the **Send alert** node to Slack, Gmail or Telegram.\n\n### Good to know\nThe first run only stores a baseline: alerts start from the second run.\nCost: $0.002 per screenshot.",
+        "height": 760,
+        "width": 560
       },
-      "id": "note-1",
-      "name": "Setup",
+      "id": "92edcef6-3871-4f1c-8f94-15aac38be409",
+      "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -480,
-        -80
+        -860,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. When and what\nDaily schedule or manual run. Pages, device, full page and change threshold (%).",
+        "height": 440,
+        "width": 480,
+        "color": 7
+      },
+      "id": "fe0a42a9-af99-4c47-93e7-201c80f43b5d",
+      "name": "Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Capture and compare\nOne item per page, with `monitor.changed` and `monitor.changedPercent`.",
+        "height": 440,
+        "width": 460,
+        "color": 7
+      },
+      "id": "247da3e7-d9c8-4284-91ab-c06ad290207e",
+      "name": "Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Alert or archive\nTop: changed pages, with a ready-to-send message.\nBottom: unchanged pages and their latest screenshot.",
+        "height": 620,
+        "width": 500,
+        "color": 7
+      },
+      "id": "fb00ca4a-48f4-4fee-98ed-60a4d7bbd3c2",
+      "name": "Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "c2eb358e-a339-4748-a1c4-910a12aa4561",
+      "name": "Every day at 9:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -460,
+        -60
       ]
     },
     {
       "parameters": {},
-      "id": "trigger-1",
-      "name": "Start",
+      "id": "7d4d8c77-7851-42fd-811e-c18a738d39e3",
+      "name": "Run workflow",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        -460,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a55459b-50d9-4cb0-a9fc-599f3b9f258b",
+              "name": "urls",
+              "value": "[\"https://example.com\", \"https://www.python.org\"]",
+              "type": "array"
+            },
+            {
+              "id": "ada04cfb-23cd-44fe-a4a3-b6692f874548",
+              "name": "device",
+              "value": "desktop",
+              "type": "string"
+            },
+            {
+              "id": "85155ae7-2dd2-43bd-9d35-c793e06f8c7d",
+              "name": "fullPage",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "ccbf9e53-64bf-4185-ae30-da95fc7aabe3",
+              "name": "changeThresholdPercent",
+              "value": "0.5",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "26767212-dca1-46c7-9517-77c7849081ce",
+      "name": "Set pages to watch",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        40
       ]
     },
     {
@@ -35,27 +143,221 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"urls\": [\n    \"https://example.com\",\n    \"https://www.python.org\"\n  ],\n  \"device\": \"mobile\",\n  \"fullPage\": true,\n  \"format\": \"png\"\n}",
+        "jsonBody": "={{ JSON.stringify({ urls: $json.urls, mode: 'monitor', device: $json.device, fullPage: $json.fullPage, changeThresholdPercent: $json.changeThresholdPercent, format: 'png' }) }}",
         "options": {
           "timeout": 300000
         }
       },
-      "id": "http-1",
-      "name": "Run Website screenshots in bulk",
+      "id": "0ca44d8e-bff5-4914-b9a0-893a5b000383",
+      "name": "Capture and compare with Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        260,
-        0
+        320,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "72862d1d-168b-4e72-ad0d-0e52c4aaf109",
+              "leftValue": "={{ $json.monitor ? $json.monitor.changed === true : false }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "bee8e848-4c01-4417-b50d-cf98cbd9185e",
+      "name": "Page changed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        560,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9ade2095-7d03-431b-8839-48592a12f178",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "1e0f3747-adaa-49e2-b147-22ee6d94125e",
+              "name": "changedPercent",
+              "value": "={{ $json.monitor.changedPercent }}",
+              "type": "number"
+            },
+            {
+              "id": "54eaaa61-d003-49bf-94d1-bf3a727ec418",
+              "name": "screenshot",
+              "value": "={{ $json.imageUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "6c997c49-37f2-4688-b286-26befaa8183f",
+              "name": "diffImage",
+              "value": "={{ $json.monitor.diffImageUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "5e4d90da-91a2-4358-bf31-5590937f2bfd",
+              "name": "message",
+              "value": "=Page changed: {{ $json.url }} ({{ $json.monitor.changedPercent }}% of pixels).\nNew screenshot: {{ $json.imageUrl }}\nDiff: {{ $json.monitor.diffImageUrl }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5c2d1dd9-df65-4dd8-9f69-744f668168bb",
+      "name": "Build change alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        -60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a3667be8-1d88-4090-8168-e5b8f38878b6",
+      "name": "Send alert (connect Slack, Gmail or Telegram)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "28bb4d2d-b996-40e5-b14b-2fdeec423d7c",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "5495fe25-949e-453e-8f08-3b0ee58a88f3",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "7e1ac2df-9ae8-4a5c-a95d-252957e0bf0e",
+              "name": "screenshot",
+              "value": "={{ $json.imageUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "56ed097e-7ed8-4ad6-9650-333543ada944",
+              "name": "capturedAt",
+              "value": "={{ $json.capturedAt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ff45290d-e4a5-4b28-9b1d-5e8c50518c16",
+      "name": "Unchanged pages",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        200
       ]
     }
   ],
   "connections": {
-    "Start": {
+    "Every day at 9:00": {
       "main": [
         [
           {
-            "node": "Run Website screenshots in bulk",
+            "node": "Set pages to watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run workflow": {
+      "main": [
+        [
+          {
+            "node": "Set pages to watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set pages to watch": {
+      "main": [
+        [
+          {
+            "node": "Capture and compare with Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture and compare with Apify": {
+      "main": [
+        [
+          {
+            "node": "Page changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page changed?": {
+      "main": [
+        [
+          {
+            "node": "Build change alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unchanged pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build change alert": {
+      "main": [
+        [
+          {
+            "node": "Send alert (connect Slack, Gmail or Telegram)",
             "type": "main",
             "index": 0
           }

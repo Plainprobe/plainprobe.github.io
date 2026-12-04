@@ -1,30 +1,113 @@
 {
-  "name": "YouTube Transcript for AI: RAG Chunks, Chapters, SRT (Plainprobe on Apify)",
+  "name": "Extract YouTube transcripts and RAG chunks with Apify",
   "nodes": [
     {
       "parameters": {
-        "content": "## YouTube Transcript for AI: RAG Chunks, Chapters, SRT\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/youtube-transcript-for-ai/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
-        "height": 300,
-        "width": 420
+        "content": "## Extract YouTube transcripts and RAG chunks\n\n### How it works\n1. You list YouTube videos, playlists or channels and your preferred caption languages.\n2. The Plainprobe YouTube Transcript for AI Actor on Apify fetches clean transcripts, chapters and timestamped chunks.\n3. Videos with a transcript are split into RAG-ready chunks (text + chapter + link to the exact second), ready for a vector store or an AI node.\n4. Videos without captions are listed separately with the reason. They are not charged.\n\n## Setup\n1. In Apify Console > Settings > API & Integrations, copy your API token.\n2. In n8n, create a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Open the **Fetch transcripts from Apify** node and select this credential.\n4. Edit the **Set videos and options** node with your own input, then click **Execute workflow**.\n\n### Cost\n$0.002 per transcript on Apify. Videos without captions are free.",
+        "height": 640,
+        "width": 520
       },
-      "id": "note-1",
-      "name": "Setup",
+      "id": "11da64f7-f2c4-4c65-81e0-c30dd80c3532",
+      "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -480,
-        -80
+        -760,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Your input\nVideos, playlists or channel URLs, caption languages and chunk size.",
+        "height": 360,
+        "width": 420,
+        "color": 7
+      },
+      "id": "e043055e-e2d5-4b1a-b5a6-15dd8ad48ad5",
+      "name": "Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Fetch and check\nOne call to Apify returns one item per video. `status = ok` means a transcript was found.",
+        "height": 360,
+        "width": 460,
+        "color": 7
+      },
+      "id": "724e9a07-5a67-48db-b4f1-0ee4de996b4d",
+      "name": "Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Use the results\nTop: one item per chunk, with metadata, for Pinecone, Qdrant, Supabase or an AI summary.\nMiddle: one row per video for Google Sheets or Notion.\nBottom: videos that were skipped and why.",
+        "height": 760,
+        "width": 520,
+        "color": 7
+      },
+      "id": "1b48b168-50cf-4642-b25a-7ea25ae73da0",
+      "name": "Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -340
       ]
     },
     {
       "parameters": {},
-      "id": "trigger-1",
-      "name": "Start",
+      "id": "d8c30f0b-d906-4a42-8aef-51807f5aa997",
+      "name": "Run workflow",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        -400,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a214e1a0-245e-4238-b897-dc448f81a5ec",
+              "name": "videos",
+              "value": "[\"https://www.youtube.com/watch?v=jNQXAC9IVRw\", \"https://youtu.be/T-D1OfcDW1M\"]",
+              "type": "array"
+            },
+            {
+              "id": "44d5ea1e-73f3-4d90-98ff-e4414c803c18",
+              "name": "preferredLanguages",
+              "value": "[\"en\"]",
+              "type": "array"
+            },
+            {
+              "id": "1b80d994-3a11-4c21-815e-b9de54656fb9",
+              "name": "chunkMaxChars",
+              "value": 1500,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7559de36-7471-476e-9f7d-9e970df875e3",
+      "name": "Set videos and options",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -120,
+        40
       ]
     },
     {
@@ -35,27 +118,244 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"videos\": [\n    \"https://www.youtube.com/watch?v=jNQXAC9IVRw\",\n    \"https://youtu.be/T-D1OfcDW1M\"\n  ],\n  \"preferredLanguages\": [\n    \"en\"\n  ]\n}",
+        "jsonBody": "={{ JSON.stringify({ videos: $json.videos, preferredLanguages: $json.preferredLanguages, chunkMaxChars: $json.chunkMaxChars, includeChunks: true, includeSegments: false }) }}",
         "options": {
           "timeout": 300000
         }
       },
-      "id": "http-1",
-      "name": "Run YouTube transcripts as clean text and RAG chunks",
+      "id": "4d30d586-3d24-4499-b0db-58564499864d",
+      "name": "Fetch transcripts from Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        260,
-        0
+        320,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "a4972770-f0f8-4336-9c53-5c148d2ff67a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "40ba9463-7a36-4d25-a2da-a31eb1500316",
+      "name": "Transcript found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        560,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "chunks",
+        "include": "selectedOtherFields",
+        "fieldsToInclude": "videoId, title, channelName, publishDate, language",
+        "options": {}
+      },
+      "id": "b2da9a14-1904-4faf-abc8-f2e381c5e296",
+      "name": "Split into RAG chunks",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        840,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One document per chunk: id, text to embed, metadata to filter on\nreturn $input.all().map(({ json }) => {\n  const ch = json.chunks || {};\n  return { json: {\n    id: `${json.videoId}-${ch.index}`,\n    text: ch.text,\n    metadata: {\n      videoId: json.videoId,\n      title: json.title,\n      channel: json.channelName,\n      publishDate: json.publishDate,\n      language: json.language,\n      chapter: ch.chapter || null,\n      start: ch.start,\n      end: ch.end,\n      url: ch.url,\n    },\n  } };\n});"
+      },
+      "id": "66a4590c-b202-41c5-aa35-7a671851b9d5",
+      "name": "Format chunks for a vector store",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1080,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb9ea5b0-909f-4e3f-a6f5-5d52ac89b1fb",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "188d2e77-4c09-47fe-b3a6-c34951ebd1d6",
+              "name": "channel",
+              "value": "={{ $json.channelName }}",
+              "type": "string"
+            },
+            {
+              "id": "5cabea07-828f-48da-96fc-e0cd16a284c9",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "594e364a-49c5-40aa-aa09-1dd4fa995c90",
+              "name": "publishDate",
+              "value": "={{ $json.publishDate }}",
+              "type": "string"
+            },
+            {
+              "id": "150d7884-ba2e-4ea1-b36d-0a4d87ba33f7",
+              "name": "language",
+              "value": "={{ $json.language }}",
+              "type": "string"
+            },
+            {
+              "id": "1b3726cb-c334-4eea-a714-9ff1a775c36f",
+              "name": "wordCount",
+              "value": "={{ $json.wordCount }}",
+              "type": "number"
+            },
+            {
+              "id": "f5ca20bf-31a8-4274-8eeb-c583512909f4",
+              "name": "chapters",
+              "value": "={{ ($json.chapters || []).length }}",
+              "type": "number"
+            },
+            {
+              "id": "617721c1-a036-4bb1-a0f7-9140a3691f72",
+              "name": "transcript",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d7097d2f-90ea-4b7a-a58f-6f4aba73cccb",
+      "name": "One row per video",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9d5a28cb-e26e-4d74-902a-837c86e3eafe",
+              "name": "url",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            },
+            {
+              "id": "e7d64c2a-db5c-4bcf-bb1a-583a69215606",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "20e91d3a-bf9f-4c76-abef-8bff9d514262",
+              "name": "reason",
+              "value": "={{ $json.error || $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f06a896c-3a26-4226-a6da-24e763df7652",
+      "name": "Skipped videos",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        260
       ]
     }
   ],
   "connections": {
-    "Start": {
+    "Run workflow": {
       "main": [
         [
           {
-            "node": "Run YouTube transcripts as clean text and RAG chunks",
+            "node": "Set videos and options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set videos and options": {
+      "main": [
+        [
+          {
+            "node": "Fetch transcripts from Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch transcripts from Apify": {
+      "main": [
+        [
+          {
+            "node": "Transcript found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript found?": {
+      "main": [
+        [
+          {
+            "node": "Split into RAG chunks",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "One row per video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split into RAG chunks": {
+      "main": [
+        [
+          {
+            "node": "Format chunks for a vector store",
             "type": "main",
             "index": 0
           }

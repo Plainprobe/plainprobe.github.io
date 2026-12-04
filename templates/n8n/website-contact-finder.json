@@ -1,30 +1,119 @@
 {
-  "name": "Website Contact & Email Finder: Emails, Phones, Socials (Plainprobe on Apify)",
+  "name": "Find e-mails, phones and social profiles from websites with Apify",
   "nodes": [
     {
       "parameters": {
-        "content": "## Website Contact & Email Finder: Emails, Phones, Socials\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/website-contact-finder/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
-        "height": 300,
-        "width": 420
+        "content": "## Find e-mails, phones and social profiles from a list of websites\n\n### How it works\n1. You list company websites (domains or URLs).\n2. The Plainprobe Website Contact & Email Finder Actor on Apify reads the pages where companies publish contacts (robots.txt respected).\n3. Websites with contacts become one clean row each: best e-mail with its MX check and type, phone in international format, LinkedIn, Facebook, Instagram, X and contact form URL.\n4. Rows are exported as a CSV file. Websites without contacts are listed apart and are free.\n\n## Setup\n1. In Apify Console > Settings > API & Integrations, copy your API token.\n2. In n8n, create a **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN`.\n3. Open the **Find contacts with Apify** node and select this credential.\n4. Edit the **Set websites and options** node with your own input, then click **Execute workflow**.\n\n### Good to know\nUse the data lawfully (GDPR: inform people, honour objections).\nCost: $0.003 per website with contacts.",
+        "height": 700,
+        "width": 520
       },
-      "id": "note-1",
-      "name": "Setup",
+      "id": "0b9e748d-6fe6-4165-9b63-381e1e34fe78",
+      "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -480,
-        -80
+        -760,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Your input\nWebsites, pages to read per site, e-mail check and type filter (`all`, `generic`, `personal`).",
+        "height": 360,
+        "width": 420,
+        "color": 7
+      },
+      "id": "ec70f143-4fc5-4c43-9808-48c8be3b9f5b",
+      "name": "Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Find and check\nOne item per website. `status = ok` means at least one contact was found.",
+        "height": 360,
+        "width": 460,
+        "color": 7
+      },
+      "id": "9c4e6abc-1ab8-44e3-93ff-c5f3891de755",
+      "name": "Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        260,
+        -160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Export\nTop: one row per website, de-duplicated, saved as CSV. Swap the CSV node for Google Sheets, Airtable or your CRM.\nBottom: websites without contacts and why.",
+        "height": 620,
+        "width": 500,
+        "color": 7
+      },
+      "id": "7fee95d8-affb-46b0-8f8f-b8bc7bd30348",
+      "name": "Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -200
       ]
     },
     {
       "parameters": {},
-      "id": "trigger-1",
-      "name": "Start",
+      "id": "0a632680-0a39-4b96-a556-ff4fb3c6a880",
+      "name": "Run workflow",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        -400,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "83f77979-b83b-4442-aa96-ce9bb22ff67c",
+              "name": "websites",
+              "value": "[\"apify.com\", \"python.org\", \"www.service-public.fr\"]",
+              "type": "array"
+            },
+            {
+              "id": "266024ac-87e1-48eb-8c25-1c2686b48c17",
+              "name": "maxPagesPerSite",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "73bdfbbb-a2df-4b51-a325-2f939fab24e1",
+              "name": "verifyEmails",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "59d4e0f6-2d56-4200-bfbd-480f7e315310",
+              "name": "emailTypes",
+              "value": "all",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "05f454b4-7e80-4586-b9d4-26981e236a1f",
+      "name": "Set websites and options",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -120,
+        40
       ]
     },
     {
@@ -35,27 +124,174 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"websites\": [\n    \"apify.com\",\n    \"python.org\",\n    \"www.service-public.fr\"\n  ]\n}",
+        "jsonBody": "={{ JSON.stringify({ websites: $json.websites, maxPagesPerSite: $json.maxPagesPerSite, verifyEmails: $json.verifyEmails, emailTypes: $json.emailTypes }) }}",
         "options": {
           "timeout": 300000
         }
       },
-      "id": "http-1",
-      "name": "Run Public e-mails, phones and social profiles of any website",
+      "id": "0bbff68d-40e1-4045-b4e0-10d192a8072c",
+      "name": "Find contacts with Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        260,
-        0
+        320,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "10304f5d-2cfd-4645-9598-d727af37e07b",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ok",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e779c6de-49a9-4487-8b42-f61d5bc09ff7",
+      "name": "Contacts found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        560,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One flat row per website, ready for a sheet or a CRM\nconst seen = new Set();\nconst first = (a) => (Array.isArray(a) && a.length ? a[0] : '');\nconst rows = [];\nfor (const { json } of $input.all()) {\n  if (seen.has(json.domain)) continue;\n  seen.add(json.domain);\n  const best = (json.emails || []).find((e) => e.email === json.primaryEmail) || {};\n  const s = json.socials || {};\n  rows.push({ json: {\n    domain: json.domain,\n    company: json.companyName || '',\n    email: json.primaryEmail || '',\n    emailType: best.type || '',\n    emailMx: best.mx ?? '',\n    otherEmails: (json.emails || []).map((e) => e.email).filter((e) => e !== json.primaryEmail).join(', '),\n    phone: json.primaryPhone || '',\n    linkedin: first(s.linkedin),\n    facebook: first(s.facebook),\n    instagram: first(s.instagram),\n    x: first(s.twitter),\n    contactForm: json.contactFormUrl || '',\n    pagesRead: json.pagesCrawled,\n  } });\n}\nreturn rows;"
+      },
+      "id": "32413693-0bed-4f16-b8e0-fc6a5bd28d31",
+      "name": "Flatten into one row per website",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "options": {
+          "fileName": "contacts.csv"
+        }
+      },
+      "id": "3a2253e6-3549-4c3e-8299-4463c62a2893",
+      "name": "Export contacts as CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1080,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8ea40772-47fb-49ab-8ee7-4756061951a6",
+              "name": "website",
+              "value": "={{ $json.domain || $json.input }}",
+              "type": "string"
+            },
+            {
+              "id": "93e93e24-934d-4b2b-9ec1-42413b687829",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "fbd08e5a-aad2-42dd-aac2-4681a167b0ba",
+              "name": "reason",
+              "value": "={{ $json.error || $json.status }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "0b969820-55a0-4d7f-a875-91abbe397093",
+      "name": "Websites without contacts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        200
       ]
     }
   ],
   "connections": {
-    "Start": {
+    "Run workflow": {
       "main": [
         [
           {
-            "node": "Run Public e-mails, phones and social profiles of any website",
+            "node": "Set websites and options",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set websites and options": {
+      "main": [
+        [
+          {
+            "node": "Find contacts with Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find contacts with Apify": {
+      "main": [
+        [
+          {
+            "node": "Contacts found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contacts found?": {
+      "main": [
+        [
+          {
+            "node": "Flatten into one row per website",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Websites without contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten into one row per website": {
+      "main": [
+        [
+          {
+            "node": "Export contacts as CSV",
             "type": "main",
             "index": 0
           }
