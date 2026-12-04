@@ -50,3 +50,4 @@ https://plainprobe.github.io/guides/validate-siren-siret-number/
 https://plainprobe.github.io/guides/youtube-transcript-n8n/
 https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 https://plainprobe.github.io/guides/website-screenshots-in-n8n/
+https://plainprobe.github.io/guides/pdf-to-text-in-n8n/

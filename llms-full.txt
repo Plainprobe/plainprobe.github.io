@@ -95,6 +95,7 @@ Reliable data and web tools for AI agents and developers
  How to Get YouTube Transcripts in n8n (Free Workflow Template) 
  How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
  How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
 
  FAQ
  What is Plainprobe?
@@ -383,6 +384,9 @@ Guides
 
  How to Take Website Screenshots in n8n (and Get Change Alerts) 
  Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
+
+ How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
+ Get the text of PDFs in n8n: the built-in Extract From File node for simple files, one HTTP Request node for URLs, scans (OCR), tables and RAG chunks. Free workflow template.
 
 ## https://plainprobe.github.io/integrations/
 
@@ -1010,6 +1014,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
  Guide: How to Convert HTML and Web Pages to Markdown (for LLMs too) 
  Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
 
  Try it on Apify
 
@@ -3423,3 +3428,44 @@ How to Take Website Screenshots in n8n (and Get Change Alerts)
 
  Related tool
  Website Screenshot & Visual Change Monitor
+
+## https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
+
+How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
+ To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
+ Updated 2026-12-04
+
+ 1. Simple case: the built-in node
+ Read Binary File, Google Drive or an HTTP Request node with response format File gives you the PDF as binary data; then Extract From File , operation Extract From PDF , returns its text. It is free and runs inside n8n. Its limits: no OCR (a scanned PDF returns an empty string), tables come out as loose lines, multi-column pages can be read across the columns, and headings are lost, which hurts chunking for RAG.
+
+ 2. URLs, scans and tables: one HTTP Request node
+ Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~document-to-markdown/run-sync-get-dataset-items , body JSON:
+ {
+ "urls": [{"url": "https://arxiv.org/pdf/1706.03762"}],
+ "chunking": true,
+ "includePages": true
+} 
+ One item per document with status , title , pageCount , wordCount , markdown , ocrPages , chunks (each with text , headings , page_start and page_end ) and, with includePages , each page's Markdown and tables as JSON records. DOCX, PPTX, HTML and images work the same way.
+ Or import the free n8n workflow template (Manual Trigger, settings, HTTP Request, status check).
+
+ 3. Send the text to an AI model or a vector store
+ IF node on status equal to ok ; route the others to a log or an alert with error.code .
+ Split Out node on chunks to get one item per chunk.
+ An embeddings node and your vector store (Pinecone, Qdrant, Supabase, Postgres pgvector), keeping url , headings and page_start as metadata so answers can cite their source.
+ For a summary instead, pass {{ $json.markdown }} to an AI node; Markdown keeps headings and tables, which models read better than raw text.
+
+ 4. Costs and limits
+ $0.004 per document with the first 50 pages included, $0.0001 per extra page, $0.002 per page read with OCR; failed documents are free. A 30-page text PDF costs $0.004, a 10-page scan $0.024. In our benchmark on 20 public PDFs (502 pages, 1 December 2026), all 20 were converted and 118 tables came back as Markdown and JSON. Files behind a login, handwriting and complex formulas are out of scope. Background: PDF to Markdown for LLMs and extract tables from a PDF .
+
+ FAQ
+ How do I extract text from a PDF in n8n?
+ For a PDF you already hold as a binary file, the built-in Extract From File node (operation Extract From PDF) returns its text. For PDFs given by URL, scans, tables or long documents, an HTTP Request node can POST the URLs to a document conversion Actor on Apify and get back Markdown, page count, tables as JSON and RAG chunks.
+
+ Can n8n read scanned PDFs?
+ Not with the built-in node: a scanned PDF has no text layer, so Extract From PDF returns an empty string. Send it to a converter with OCR instead; Plainprobe Document to Markdown runs Tesseract on pages without text and reports a confidence score per page.
+
+ How much does it cost?
+ With Plainprobe Document to Markdown, $0.004 per document (first 50 pages included), $0.0001 per extra page and $0.002 per OCR page. Failed documents are free.
+
+ Related tool
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
