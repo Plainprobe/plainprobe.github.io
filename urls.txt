@@ -12,7 +12,9 @@ https://plainprobe.github.io/tools/domain-intelligence/
 https://plainprobe.github.io/tools/sitemap-url-extractor/
 https://plainprobe.github.io/tools/bulk-url-status-checker/
 https://plainprobe.github.io/tools/youtube-transcript-for-ai/
+https://plainprobe.github.io/tools/website-contact-finder/
 https://plainprobe.github.io/tools/ai-brand-visibility/
+https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
 https://plainprobe.github.io/guides/check-french-company-siren/

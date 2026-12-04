@@ -36,6 +36,9 @@ Reliable data and web tools for AI agents and developers
  On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  Transcripts of YouTube videos, playlists, channels or searches as clean text, timestamped RAG chunks with chapters, metadata, SRT and VTT. Spoken language detected. $2 per 1,000, failures free.
  Details, benchmarks and pricing → 
+ On the Apify Store Website Contact & Email Finder: Emails, Phones, Socials 
+ Find the public e-mails, phone numbers (E.164), social profiles and contact form of any website. MX-checked e-mails, generic vs personal flag, GDPR notes. $3 per 1,000 sites with contacts.
+ Details, benchmarks and pricing → 
  Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
  Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs and measure brand mentions, position, competitors and cited sources. $0.003 per answer.
  Details, benchmarks and pricing → 
@@ -57,6 +60,7 @@ Reliable data and web tools for AI agents and developers
  Official open data and public pages only, no login, no bypassing of protections, and no data about people.
 
  Guides
+ How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
@@ -200,6 +204,20 @@ Benchmarks
 
  Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
  Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+ Tool details → 
+
+ Website Contact & Email Finder: Emails, Phones, Socials
+ 50 small-business websites in 6 countries, 4 December 2026
+ Plainprobe vdrmota/contact-info-scraper automation-lab/website-contact-finder 
+ Websites with a valid e-mail 37 / 50 35 / 50 35 / 50 
+ Websites with a valid phone 41 / 50 40 / 50 32 / 50 
+ Websites with social profiles 36 / 50 34 / 50 34 / 50 
+ Phone lines that are valid numbers 100 % 36 % 77 % 
+ Time for 50 websites 22 s 581 s 429 s 
+ Cost for 50 websites $0.14 $0.90 $0.21 
+
+ Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
+ Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -219,6 +237,7 @@ Plainprobe for AI agents
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links plainprobe/bulk-url-status-checker from $0.0005 per URL 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
+ Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
 
  Connect through MCP
@@ -226,7 +245,7 @@ Plainprobe for AI agents
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai",
+ "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -256,6 +275,9 @@ Plainprobe for AI agents
 
 Guides
  Practical answers with the free options included and real numbers where we have them.
+
+ How to Find the Contact E-mail and Phone of a Website 
+ Where websites publish their contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, and clean phone numbers. Measured on 50 sites.
 
  How to Get a YouTube Transcript for AI and RAG 
  Get YouTube transcripts in the spoken language, split them into RAG chunks with chapters and timestamps, and process playlists and channels in bulk. Measured on 50 videos.
@@ -1043,6 +1065,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  How do I get alerts?
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
+ Guide: How to Find the Contact E-mail and Phone of a Website 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -1358,6 +1381,120 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  Try it on Apify
 
+## https://plainprobe.github.io/tools/website-contact-finder/
+
+Website Contact & Email Finder: Emails, Phones, Socials
+
+ Plainprobe Website Contact & Email Finder is a pay-per-website tool on the Apify platform that visits the home page and the pages where an organisation publishes its contacts (contact, legal notice, about, team) and returns one record per website: the public e-mails with their mail-server check and a generic or personal flag, phone numbers in E.164 with their type, social profiles on 13 networks, the contact page and form, and the company name and address when published. It respects robots.txt, does not bypass bot protection, refuses private addresses and never probes mailboxes. It costs $0.003 per website where at least one contact was found; other websites are free.
+
+ Try it on Apify Use it from an AI agent 
+
+ What you get
+ Targeted crawl home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default 
+ E-mails others miss mailto, text, HTML entities, [at] [dot] obfuscation, Cloudflare-protected addresses, schema.org; placeholders removed 
+ Qualified, not probed mail server (MX) lookup, generic / personal / unknown, free provider, disposable, third-party addresses kept apart 
+ Clean phones E.164 with country, line type and fax flag; dates and placeholder numbers rejected 
+ GDPR-aware generic_only option for data minimisation, sensitive data never collected, legal notes in the README 
+
+ 50 small-business websites in 6 countries, 4 December 2026
+ Plainprobe vdrmota/contact-info-scraper automation-lab/website-contact-finder 
+ Websites with a valid e-mail 37 / 50 35 / 50 35 / 50 
+ Websites with a valid phone 41 / 50 40 / 50 32 / 50 
+ Websites with social profiles 36 / 50 34 / 50 34 / 50 
+ Phone lines that are valid numbers 100 % 36 % 77 % 
+ Time for 50 websites 22 s 581 s 429 s 
+ Cost for 50 websites $0.14 $0.90 $0.21 
+
+ Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
+ Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
+
+ When to use it
+ Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels
+ Finding the contact page, support address or legal notice of suppliers and partners
+ Checking that your own websites publish working contact details
+
+ When not to use it
+ Finding or guessing the private e-mail of a named person
+ Proving that a mailbox exists (no SMTP probing)
+ Sites that only show contacts after a login or a captcha
+
+ Pricing
+ Pay per result on the Apify platform, no subscription.
+ Event When Price 
+ website_with_contacts One website where at least one contact was found $0.003 
+ Actor start Once per run, per GB $0.00005 
+
+ 1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
+
+ Example
+ Input
+ {
+ "websites": [
+ "apify.com",
+ "python.org",
+ "www.service-public.fr"
+ ]
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "python.org",
+ "status": "ok",
+ "companyName": "Python.org",
+ "primaryEmail": "jobs@python.org",
+ "emails": [
+ {
+ "email": "jobs@python.org",
+ "type": "generic",
+ "domainMatch": true,
+ "mx": true,
+ "deliverability": "mx_found",
+ "foundOn": [
+ "https://www.python.org/jobs/"
+ ]
+ }
+ ],
+ "phones": [],
+ "socials": {
+ "linkedin": [
+ "https://www.linkedin.com/company/python-software-foundation"
+ ],
+ "twitter": [
+ "https://x.com/ThePSF"
+ ]
+ },
+ "pagesCrawled": 10,
+ "error": null
+} 
+
+ Use it from code, AI agents and no-code tools
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"websites": ["apify.com", "python.org", "www.service-public.fr"]}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-contact-finder . See For AI agents .
+
+ No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+
+ FAQ
+ Is it legal to collect published business contacts?
+ In the EU and UK it usually rests on legitimate interest for B2B contact, with duties for you: inform people, honour objections and unsubscribe requests, keep only what you need. Use generic_only to keep role addresses only.
+
+ Does it check that an e-mail works?
+ It checks that the domain has a mail server (MX). Mailboxes are never probed, to stay non-intrusive.
+
+ Why is a website blocked?
+ It refuses automated visitors (bot protection or captcha). The tool does not get around it and the row is free.
+
+ Am I charged per page?
+ No: one flat price per website with at least one contact found.
+
+ Guide: How to Find the Contact E-mail and Phone of a Website 
+
+ Try it on Apify
+
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
 Launching soon 
@@ -1467,6 +1604,54 @@ Launching soon
  Yes: set a monitor name, schedule the run, and add a webhook to receive the changes.
 
  Launching on the Apify Store soon
+
+## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
+
+How to Find the Contact E-mail and Phone of a Website
+ To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
+ Updated 2026-12-04
+
+ 1. Where contacts are published
+ The contact page and the footer of the home page.
+ The legal notice : mandatory in France (mentions légales), Germany and Austria (Impressum), Spain (aviso legal) and Italy (note legali). It usually gives the company name, address, phone and e-mail.
+ The about , team and locations pages, and schema.org data in the page source ( Organization or LocalBusiness with email , telephone and address ).
+
+ 2. E-mails that a simple search misses
+ Obfuscated : contact [at] acme [dot] fr , contact(at)acme.fr .
+ HTML entities : contact&#64;acme.fr .
+ Cloudflare email protection : a data-cfemail hex string; the first byte is a key XORed with every following byte.
+ False positives to drop: image names like logo@2x.png , placeholders like your-email@example.com , error-tracking IDs.
+
+ 3. Check e-mails without sending anything
+ Look up the MX records of each e-mail domain ( dig MX acme.fr ): no MX and no A record means mail cannot be delivered. Flag role addresses (contact@, info@, sales@) apart from personal ones (first.last@), and keep addresses of other organisations, such as the web agency or the host named in the legal notice, out of your main list.
+
+ 4. What 50 real websites publish (measured 4 December 2026)
+ We sampled 50 small-business websites: plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome. 37 published a valid e-mail, 41 a valid phone number and 36 at least one social profile; 45 had at least one of them. Two answered automated visitors with a captcha page. By country, the share of sites with an e-mail ranged from 9 of 9 (Madrid law firms) and 7 of 8 (Manchester accountants) down to 3 of 9 (Chicago dentists, who mostly publish a phone and a form) and 1 of 6 (Rome trattorias). Among three tools tested, the share of extracted phone lines that were real numbers ranged from 36 % to 100 %: dates and company IDs are the usual culprits.
+
+ 5. Many websites at once
+ Plainprobe Website Contact & Email Finder crawls only the pages that matter (10 per site by default) and returns, per website, the e-mails with their MX check and a generic or personal flag, phones in E.164, social profiles, the contact page and form, at $0.003 per website with contacts; other websites are free. On the 50 websites it took 22 seconds. To see which provider handles a domain's mail and whether its SPF and DMARC are set, see how to find a domain's e-mail provider .
+
+ Use the results lawfully
+ Collect only what the organisation itself publishes; never guess addresses.
+ In the EU and UK, rely on legitimate interest for B2B contact, inform the people within a month (GDPR art. 14), and honour objections and unsubscribe requests immediately.
+ Respect robots.txt and do not get around captchas or bot protection.
+
+ FAQ
+ How do I find the contact e-mail of a website?
+ Look at the contact page, the legal notice (imprint, mentions légales) and the footer, and search the page source for mailto: links. Many sites hide addresses as name [at] domain [dot] com or behind Cloudflare email protection, which a simple search misses.
+
+ How do I know if an e-mail address is valid?
+ Check the syntax, then look up the mail servers (MX records) of its domain: no MX and no A record means no mail can be delivered. Proving that one mailbox exists needs an SMTP conversation, which many servers treat as intrusive.
+
+ Is it legal to collect e-mails published on websites?
+ Publishing does not make an address free to use. In the EU and UK, B2B contact usually relies on legitimate interest: inform the people (GDPR art. 14), honour objections at once, keep only what you need, and follow e-mail marketing rules.
+
+ Why are phone numbers found by scrapers often wrong?
+ Pages are full of digit sequences that look like numbers: company IDs, dates, order numbers. Parse each candidate with a phone library for the site's country and keep only valid numbers, in E.164.
+
+ Related tool
+ Website Contact & Email Finder: Emails, Phones, Socials 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
 ## https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 
