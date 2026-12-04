@@ -4,6 +4,8 @@ https://plainprobe.github.io/for-ai-agents/
 https://plainprobe.github.io/guides/
 https://plainprobe.github.io/integrations/
 https://plainprobe.github.io/about/
+https://plainprobe.github.io/compare/
+https://plainprobe.github.io/data/apify-actor-benchmarks/
 https://plainprobe.github.io/tools/website-screenshot/
 https://plainprobe.github.io/tools/website-seo-ai-audit/
 https://plainprobe.github.io/tools/french-company-data/

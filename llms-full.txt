@@ -2,13 +2,30 @@
 
 ## https://plainprobe.github.io/
 
-Reliable data and web tools for AI agents and developers
+Updated 4 December 2026 
+
+ Reliable data and web tools for AI agents and developers
 
  Plainprobe builds pay-per-result tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and official company data. Clean JSON, typed errors, and you only pay for results that succeed.
 
  See the tools Connect an AI agent 
 
- Tools
+ Which tools does Plainprobe offer?
+ 10 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+
+ Tool What it does Price Best for 
+ Website Screenshot & Visual Change Monitor Capture modes: Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector $0.002 per screenshot Visual QA of many pages after a release 
+ Website SEO & AI Readiness Audit Five scores: Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published $0.003 per page Auditing a portfolio of client or company websites at once 
+ French Company Data by SIREN, SIRET or Name Any identifier: SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call $0.005 per company profile Supplier and customer checks (KYB): is the company active, since when, what legal form 
+ Company Registry Lookup (FR, NO, FI, EE + LEI) Any identifier: Registration number, company name, FR/NO/FI VAT number or LEI, checked locally before any call $0.003 per company KYB and supplier onboarding: does the company exist, is it still active 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) Tables as JSON: Ruled and booktabs tables become Markdown tables and records with header and rows $0.004 per document Feeding papers, reports and manuals to an LLM 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Tech stack with evidence: 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible $0.003 per domain Qualifying leads or suppliers by tech stack 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang Finds the sitemaps: robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files $0.0001 per URL Building a crawl list or page inventory without crawling 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Clear verdict: ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart $0.0005 per URL Finding dead links in an export, a sitemap or a link database 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
+ Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
+
+ How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors .
  On the Apify Store Website Screenshot & Visual Change Monitor 
  Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot.
  Details, benchmarks and pricing → 
@@ -43,7 +60,8 @@ Reliable data and web tools for AI agents and developers
  Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs and measure brand mentions, position, competitors and cited sources. $0.003 per answer.
  Details, benchmarks and pricing → 
 
- How we build
+ Why trust the results?
+ Every tool is benchmarked against the most used alternatives on the same inputs, failures are never charged, and every output field is documented.
 
  Measured, not claimed
  Each tool is tested on real public websites or records against the most used alternatives, with the date, the method and the cases where others do better.
@@ -59,7 +77,8 @@ Reliable data and web tools for AI agents and developers
  Public data, used lawfully
  Official open data and public pages only, no login and no bypassing of protections. Business contact details are collected only where published, with GDPR guidance.
 
- Guides
+ Where do I start?
+ Pick the guide that matches your task: each gives the free options first, then a tool, with real numbers.
  How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
  How to Screenshot Websites in Bulk (2026 Guide) 
@@ -98,7 +117,7 @@ Reliable data and web tools for AI agents and developers
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
  How to Check Broken Links in Bulk in n8n (Status Codes and Redirects) 
 
- FAQ
+ What do people often ask?
  What is Plainprobe?
  Plainprobe publishes pay-per-result data and web tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and French company data from official open data.
 
@@ -113,10 +132,13 @@ Reliable data and web tools for AI agents and developers
 
 ## https://plainprobe.github.io/benchmarks/
 
-Benchmarks
- How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source.
+Updated 4 December 2026 
 
- Website Screenshot & Visual Change Monitor
+ Benchmarks
+ How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
+
+ How does Website Screenshot & Visual Change Monitor compare?
+ Measured on 100 public websites, 1 December 2026. Reachable sites captured: Plainprobe 89 / 89, apify/screenshot-url 88 / 89, cheapapi/website-screenshot-api 87 / 89; Sites that block automated browsers (11): Plainprobe Detected, typed error, not charged, apify/screenshot-url 3 returned as normal screenshots of the block page, 8 missing, cheapapi/website-screenshot-api All 11 returned as normal screenshots.
  Benchmark: 100 public websites, 1 December 2026
  Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
  Reachable sites captured 89 / 89 88 / 89 87 / 89 
@@ -130,7 +152,8 @@ Benchmarks
  Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
  Tool details → 
 
- Website SEO & AI Readiness Audit
+ How does Website SEO & AI Readiness Audit compare?
+ Measured on 40 public websites, 1 December 2026. Sites with a result: Plainprobe 40 / 40, logiover/website-seo-audit-crawler 39 / 40, fayoussef/seo-geo-aeo-audit 38 / 40; Many sites in one run: Plainprobe Yes, logiover/website-seo-audit-crawler Yes, fayoussef/seo-geo-aeo-audit No (one site per run).
  Benchmark: 40 public websites, 1 December 2026
  Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
  Sites with a result 40 / 40 39 / 40 38 / 40 
@@ -145,7 +168,8 @@ Benchmarks
  Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
  Tool details → 
 
- Company Registry Lookup (FR, NO, FI, EE + LEI)
+ How does Company Registry Lookup (FR, NO, FI, EE + LEI) compare?
+ Measured on 20 companies in 4 countries, 1 December 2026. Correct legal entity returned: Plainprobe 20 / 20, trev0n/northdata-scraper 9 / 20 (first result per name); Run time for 20 companies: Plainprobe 9 s, trev0n/northdata-scraper 258 s (rate-limited by its source).
  Benchmark: 20 companies in 4 countries, 1 December 2026
  Plainprobe trev0n/northdata-scraper 
  Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
@@ -158,7 +182,8 @@ Benchmarks
  Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
  Tool details → 
 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+ How does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) compare?
+ Measured on 20 public PDFs (502 pages), 1 December 2026. Documents converted: Plainprobe 20 / 20, memo23/pdf-text-extractor 20 / 20; Tables returned as Markdown / JSON: Plainprobe 118, memo23/pdf-text-extractor 0.
  Benchmark: 20 public PDFs (502 pages), 1 December 2026
  Plainprobe memo23/pdf-text-extractor 
  Documents converted 20 / 20 20 / 20 
@@ -171,7 +196,8 @@ Benchmarks
  Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
  Tool details → 
 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+ How does Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS compare?
+ Measured on 20 public domains, 1 December 2026. Domains answered: Plainprobe 20 / 20, scrapemint/website-tech-stack-detector 14 / 20, gazidev/bulk-dns-lookup 20 / 20; Technologies found: Plainprobe 46, each with evidence, scrapemint/website-tech-stack-detector 30, gazidev/bulk-dns-lookup Not provided (DNS only).
  Benchmark: 20 public domains, 1 December 2026
  Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
  Domains answered 20 / 20 14 / 20 20 / 20 
@@ -184,7 +210,8 @@ Benchmarks
  Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
  Tool details → 
 
- Sitemap URL Extractor: All URLs, lastmod, hreflang
+ How does Sitemap URL Extractor: All URLs, lastmod, hreflang compare?
+ Measured on 5 public sites, 1 December 2026. Sitemap URLs found: Plainprobe 1,191 / 1,191, apify/sitemap-extractor 1,191 / 1,191; Non-sitemap URLs mixed in: Plainprobe 0, apify/sitemap-extractor 5,865.
  Benchmark: 5 public sites, 1 December 2026
  Plainprobe apify/sitemap-extractor 
  Sitemap URLs found 1,191 / 1,191 1,191 / 1,191 
@@ -197,7 +224,8 @@ Benchmarks
  Where the other tool does more: it also follows links found in HTML pages, which helps if you want a crawl rather than a sitemap inventory. On ovh.com, pages ending in .xml are HTML pages, and parsing them as sitemaps produced 5,865 extra URLs.
  Tool details → 
 
- YouTube Transcript for AI: RAG Chunks, Chapters, SRT
+ How does YouTube Transcript for AI: RAG Chunks, Chapters, SRT compare?
+ Measured on 50 YouTube videos in 7 languages, 4 December 2026. Transcripts returned: Plainprobe 41 / 50 (all that exist), johnvc/YoutubeTranscripts 19 / 50 with defaults (English only); 41 with 10 languages set, starvibe/youtube-video-transcript 40 / 50; In the language actually spoken: Plainprobe 41 / 41, johnvc/YoutubeTranscripts 19 / 19, starvibe/youtube-video-transcript 29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead).
  50 YouTube videos in 7 languages, 4 December 2026
  Plainprobe johnvc/YoutubeTranscripts starvibe/youtube-video-transcript 
  Transcripts returned 41 / 50 (all that exist) 19 / 50 with defaults (English only); 41 with 10 languages set 40 / 50 
@@ -211,7 +239,8 @@ Benchmarks
  Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
  Tool details → 
 
- Website Contact & Email Finder: Emails, Phones, Socials
+ How does Website Contact & Email Finder: Emails, Phones, Socials compare?
+ Measured on 50 small-business websites in 6 countries, 4 December 2026. Websites with a valid e-mail: Plainprobe 37 / 50, vdrmota/contact-info-scraper 35 / 50, automation-lab/website-contact-finder 35 / 50; Websites with a valid phone: Plainprobe 41 / 50, vdrmota/contact-info-scraper 40 / 50, automation-lab/website-contact-finder 32 / 50.
  50 small-business websites in 6 countries, 4 December 2026
  Plainprobe vdrmota/contact-info-scraper automation-lab/website-contact-finder 
  Websites with a valid e-mail 37 / 50 35 / 50 35 / 50 
@@ -227,7 +256,9 @@ Benchmarks
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Plainprobe for AI agents
+Updated 4 December 2026 
+
+ Plainprobe for AI agents
 
  Every Plainprobe tool runs on Apify and can be called by an AI agent through the Apify MCP server or the Apify REST API. Inputs are documented JSON, outputs are stable JSON with null for missing values, errors are typed and not charged, and each result includes its source and a timestamp.
 
@@ -278,7 +309,9 @@ Plainprobe for AI agents
 
 ## https://plainprobe.github.io/guides/
 
-Guides
+Updated 4 December 2026 
+
+ Guides
  Practical answers with the free options included and real numbers where we have them.
 
  How to Find the Contact E-mail and Phone of a Website 
@@ -394,7 +427,9 @@ Guides
 
 ## https://plainprobe.github.io/integrations/
 
-n8n and Make templates
+Updated 4 December 2026 
+
+ n8n and Make templates
 
  Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
 
@@ -431,7 +466,9 @@ n8n and Make templates
 
 ## https://plainprobe.github.io/about/
 
-About Plainprobe
+Updated 4 December 2026 
+
+ About Plainprobe
  Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed.
 
  What we do
@@ -446,15 +483,267 @@ About Plainprobe
  Contact and support
  Questions, bugs and feature requests: use the Issues tab of the tool on the Apify Store , or open an issue on GitHub .
 
+## https://plainprobe.github.io/compare/
+
+Updated 4 December 2026 
+
+ Plainprobe vs the most used Apify Actors
+
+ For each Plainprobe tool, this page lists the two most used alternatives on the Apify Store with their price, usage, reliability, strengths and weaknesses, ours included. Choose by the "Best for" column: no tool wins on every line.
+
+ How was this comparison made?
+ Prices, 30-day users, ratings and public run outcomes were read the same day from the public Apify Store API for every Actor in the tables. Claims marked "in our test" come from our own benchmarks, run on the same inputs for every tool, with the date and method on each tool page. Where a competitor was not tested, we say so.
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ Website Contact & Email Finder: Emails, Phones, Socials 
+ Website Screenshot & Visual Change Monitor 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang 
+ Website SEO & AI Readiness Audit 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ French Company Data by SIREN, SIRET or Name 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
+
+ What are the alternatives to YouTube Transcript for AI on the Apify Store?
+ The most used alternatives on the Apify Store are johnvc/YoutubeTranscripts (8,145 users in the last 30 days) and starvibe/youtube-video-transcript (2,716). Pick johnvc/YoutubeTranscripts for English videos, or translating transcripts; starvibe/youtube-video-transcript for occasional single videos; Plainprobe for RAG pipelines and videos in unknown languages.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/youtube-transcript-ai (ours) $2 per 1,000 (transcript returned) 0 No public runs by other users yet No reviews Picks the spoken language: 41/41 right in our 50-video test; RAG chunks, chapters and deep links; 0.6 s of compute per video No translation into another language; new, no reviews yet RAG pipelines and videos in unknown languages 
+ johnvc/YoutubeTranscripts $2.75 per 1,000 (video processed) 8,145 99.8 % of 234,296 4.81/5 (12) Most used in the category; rated 4.8/5; can translate transcripts English only with default settings (19/50 in our test); $2.75 per 1,000 English videos, or translating transcripts 
+ starvibe/youtube-video-transcript $5 per 1,000 (result) 2,716 99.9 % of 347,240 5/5 (23) Widely used; rated 5/5 11 of 40 transcripts in another language than the one spoken in our test; $5 per 1,000; one run per video Occasional single videos 
+
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: details and benchmark → 
+
+ What are the alternatives to Website Contact & Email Finder on the Apify Store?
+ The most used alternatives on the Apify Store are vdrmota/contact-info-scraper (3,803 users in the last 30 days) and automation-lab/website-contact-finder (269). Pick vdrmota/contact-info-scraper for contacts plus paid lead enrichment; automation-lab/website-contact-finder for low per-site price on large batches; Plainprobe for bulk contact lookups on lists of websites.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/website-contact-finder (ours) $3 per 1,000 (website with contacts) 0 No public runs by other users yet No reviews Every phone line returned was a valid number (100 %) in our 50-site test; 22 s and $0.14 for 50 sites; e-mails checked without sending anything Does not get past captcha pages (reported as blocked, free); no paid lead enrichment; new, no reviews yet Bulk contact lookups on lists of websites 
+ vdrmota/contact-info-scraper $2 per 1,000 (scraped page) 3,803 97.8 % of 198,040 4.23/5 (93) Most used in the category; contacts on one more site in our test; enrichment add-ons 36 % of phone lines were valid numbers in our test; 581 s and $0.90 for 50 sites; add-ons at $0.10 per lead Contacts plus paid lead enrichment 
+ automation-lab/website-contact-finder $0.9 per 1,000 (website scanned) 269 97.7 % of 3,152 No reviews $0.90 per 1,000 websites scanned $0.033 per run start; 77 % of phone lines valid and 429 s for 50 sites in our test Low per-site price on large batches 
+
+ Website Contact & Email Finder: Emails, Phones, Socials: details and benchmark → 
+
+ What are the alternatives to Website Screenshot & Visual Change Monitor on the Apify Store?
+ The most used alternatives on the Apify Store are apify/screenshot-url (2,049 users in the last 30 days) and cheapapi/website-screenshot-api (360). Pick apify/screenshot-url for free Actor maintained by Apify; cheapapi/website-screenshot-api for lowest price per screenshot; Plainprobe for batches where block pages and silent failures matter, and change monitoring.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/website-screenshot-monitor (ours) $2 per 1,000 (screenshot) 0 No public runs by other users yet No reviews 89/89 reachable sites in 7.6 min on our 100-site test; block pages detected and not charged; pixel and text change monitoring About twice the price of cheapapi; new, no reviews yet Batches where block pages and silent failures matter, and change monitoring 
+ apify/screenshot-url No per-result fee (compute only) 2,049 96.4 % of 128,302 3.88/5 (20) Maintained by Apify; most used; no per-result fee You pay the compute (about $2.96 per 1,000 in our test); 34.9 min for 100 URLs; 9 URLs with no result and no error Free Actor maintained by Apify 
+ cheapapi/website-screenshot-api $0.89 per 1,000 (screenshot) 360 95.7 % of 11,250 5/5 (1) $0.89 per 1,000; rated 5/5 All 11 block pages returned as normal screenshots in our test; no change monitoring Lowest price per screenshot 
+
+ Website Screenshot & Visual Change Monitor: details and benchmark → 
+
+ What are the alternatives to Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) on the Apify Store?
+ The most used alternatives on the Apify Store are memo23/pdf-text-extractor (155 users in the last 30 days) and automation-lab/pdf-text-extractor (137). Pick memo23/pdf-text-extractor for fast plain-text extraction; automation-lab/pdf-text-extractor for plain text, per-page text and metadata at a low price; Plainprobe for PDFs with tables, for LLM and RAG input.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/document-to-markdown (ours) $4 per 1,000 (document converted) 0 No public runs by other users yet No reviews 118 tables returned as Markdown/JSON on our 20 PDFs (0 for memo23); more text recovered on a two-column paper; DOCX and HTML too About 4 times slower than memo23 on the same 20 PDFs PDFs with tables, for LLM and RAG input 
+ memo23/pdf-text-extractor $5 per 1,000 (pdf processed) 155 99.9 % of 21,405 5/5 (2) 14 s for 20 PDFs in our test; rated 5/5 Plain text only, no tables; $5 per 1,000 Fast plain-text extraction 
+ automation-lab/pdf-text-extractor $3 per 1,000 (pdf extracted) 137 99.4 % of 1,465 No reviews $3 per 1,000 PDFs, no per-page fee (Store page) Not tested by us Plain text, per-page text and metadata at a low price 
+
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): details and benchmark → 
+
+ What are the alternatives to Sitemap URL Extractor on the Apify Store?
+ The most used alternatives on the Apify Store are apify/sitemap-extractor (56 users in the last 30 days) and boxbox10/sitemap-extractor (27). Pick apify/sitemap-extractor for a crawl that also follows HTML links; boxbox10/sitemap-extractor for sitemap URLs with no per-result fee; Plainprobe for clean sitemap inventories for SEO and crawl seeding.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/sitemap-url-extractor (ours) $0.1 per 1,000 (url extracted) 0 No public runs by other users yet No reviews Only sitemap URLs (0 extra URLs on our 5-site test), with lastmod, images and hreflang; explicit free error when a site has no sitemap; $0.10 per 1,000 URLs Does not follow links in HTML pages: it is not a crawler Clean sitemap inventories for SEO and crawl seeding 
+ apify/sitemap-extractor $0.5 per 1,000 (result) 56 77.4 % of 235 3.24/5 (8) Maintained by Apify; also follows links found in pages 5,865 non-sitemap URLs mixed in on our 5-site test; lowest share of successful public runs in this table; $0.50 per 1,000 A crawl that also follows HTML links 
+ boxbox10/sitemap-extractor No per-result fee (compute only) 27 97.4 % of 1,251 No reviews No per-result fee (you pay the compute); loc, lastmod, changefreq, priority Not tested by us Sitemap URLs with no per-result fee 
+
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: details and benchmark → 
+
+ What are the alternatives to Website SEO & AI Readiness Audit on the Apify Store?
+ The most used alternatives on the Apify Store are josh99smith/pagespeed-insights-audit (161 users in the last 30 days) and smart-digital/complete-seo-audit-tool (79). Pick josh99smith/pagespeed-insights-audit for Lighthouse and Core Web Vitals scores in bulk; smart-digital/complete-seo-audit-tool for full SEO audit of one site; Plainprobe for SEO plus AI-crawler readiness across many sites.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/website-seo-ai-readiness-audit (ours) $3 per 1,000 (page audited) 0 No public runs by other users yet No reviews AI-crawler robots.txt rules, llms.txt, broken links and fixes ranked by severity x effort; 40/40 sites in our test; $3 per 1,000 pages Slower than one alternative on our 40-site test (57.6 s against 41.0 s); new, no reviews yet SEO plus AI-crawler readiness across many sites 
+ josh99smith/pagespeed-insights-audit $4 per 1,000 (page audited) 161 99.6 % of 731 No reviews Most used in the category; Google PageSpeed Insights data (performance, SEO, accessibility) Not tested by us; focused on PageSpeed, no AI-crawler checks listed Lighthouse and Core Web Vitals scores in bulk 
+ smart-digital/complete-seo-audit-tool $40 per 1,000 (page) 79 97 % of 369 5/5 (4) Rated 5/5 $40 per 1,000 pages; not tested by us Full SEO audit of one site 
+
+ Website SEO & AI Readiness Audit: details and benchmark → 
+
+ What are the alternatives to Domain Intelligence API on the Apify Store?
+ The most used alternatives on the Apify Store are builtwith/builtwith-official-technology-scraper (148 users in the last 30 days) and scrapemint/website-tech-stack-detector (65). Pick builtwith/builtwith-official-technology-scraper for BuiltWith technology data; scrapemint/website-tech-stack-detector for tech stack only; Plainprobe for tech stack plus e-mail, SSL, RDAP and security headers in one report.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/domain-tech-stack-intelligence (ours) $3 per 1,000 (domain report) 0 No public runs by other users yet No reviews 20/20 domains answered with 46 technologies, each with evidence, in our test; 5.6 s for 20 domains Missed Shopify on shopify.com and Amazon S3 on zalando.com, which scrapemint found Tech stack plus e-mail, SSL, RDAP and security headers in one report 
+ builtwith/builtwith-official-technology-scraper $2 per 1,000 (result) 148 100 % of 80,112 5/5 (5) Most used in the category; $2 per 1,000; rated 5/5 Not tested by us; technology data only BuiltWith technology data 
+ scrapemint/website-tech-stack-detector $10 per 1,000 (tech stack row) 65 99.3 % of 139 5/5 (2) Rated 5/5 14/20 domains answered in our test; $10 per 1,000 Tech stack only 
+
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: details and benchmark → 
+
+ What are the alternatives to Company Registry Lookup (FR, NO, FI, EE + LEI) on the Apify Store?
+ The most used alternatives on the Apify Store are solidcode/northdata-scraper (57 users in the last 30 days) and trev0n/northdata-scraper (45). Pick solidcode/northdata-scraper for wide European coverage with officers and financials; trev0n/northdata-scraper for low price per row, Germany included; Plainprobe for exact legal entities from official registers (FR, NO, FI, EE) with LEI.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/company-registry-lookup (ours) $3 per 1,000 (company record) 0 No public runs by other users yet No reviews 20/20 correct legal entities in 9 s in our test; LEI attached; official registers and GLEIF 4 countries only, no Germany Exact legal entities from official registers (FR, NO, FI, EE) with LEI 
+ solidcode/northdata-scraper $4.75 per 1,000 (result) 57 97.7 % of 1,371 No reviews Most used in the category; data from North Data Third-party aggregator source; $4.75 per 1,000; not tested by us Wide European coverage with officers and financials 
+ trev0n/northdata-scraper $2 per 1,000 (result) 45 97.5 % of 6,455 No reviews $2 per 1,000 rows; more countries 9/20 correct entities by name and 258 s for 20 in our test (run without its country filter); $0.005 per run Low price per row, Germany included 
+
+ Company Registry Lookup (FR, NO, FI, EE + LEI): details and benchmark → 
+
+ What are the alternatives to French Company Data by SIREN, SIRET or Name on the Apify Store?
+ The most used alternatives on the Apify Store are dltik/pappers-sirene-scraper (32 users in the last 30 days) and euroscrape/france-companies (10). Pick dltik/pappers-sirene-scraper for lead lists built from many filters; euroscrape/france-companies for companies near an address, with a contacts add-on; Plainprobe for SIREN, SIRET or name lookups with VAT and insolvency flags.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/french-company-profile (ours) $5 per 1,000 (company profile) 0 No public runs by other users yet No reviews Official government open data; optional live VIES VAT check and BODACC flags; $5 per 1,000 France only; new, no reviews yet; no head-to-head benchmark published yet SIREN, SIRET or name lookups with VAT and insolvency flags 
+ dltik/pappers-sirene-scraper $8 per 1,000 (company fetched) 32 100 % of 555 No reviews Most used in the category; many search filters (region, NAF, size, labels) $8 per 1,000; not tested by us Lead lists built from many filters 
+ euroscrape/france-companies $4 per 1,000 (company) 10 89.3 % of 75 5/5 (3) $4 per 1,000; rated 5/5 $0.003 per run start; not tested by us Companies near an address, with a contacts add-on 
+
+ French Company Data by SIREN, SIRET or Name: details and benchmark → 
+
+ What are the alternatives to Bulk URL Status Checker on the Apify Store?
+ The most used alternatives on the Apify Store are khadinakbar/broken-link-checker (40 users in the last 30 days) and logiover/bulk-url-status-checker (19). Pick khadinakbar/broken-link-checker for crawling a site for broken links; logiover/bulk-url-status-checker for status checks with CSV export; Plainprobe for status, redirects and broken links of a URL list.
+ Option Price, Apify free plan Users, last 30 days Successful public runs, 30 days Rating Strengths Weaknesses Best for 
+ plainprobe/bulk-url-status-checker (ours) $0.5 per 1,000 (url checked) 0 No public runs by other users yet No reviews Separates refused checks (401/403/429) from broken links; full redirect chain; $0.50 per 1,000 URLs Checks the URLs you give it; does not crawl a site for links; no head-to-head benchmark published yet Status, redirects and broken links of a URL list 
+ khadinakbar/broken-link-checker $1 per 1,000 (link checked) 40 94.5 % of 127 No reviews Crawl, URL list or sitemap; source page and anchor text $1 per 1,000 links; not tested by us Crawling a site for broken links 
+ logiover/bulk-url-status-checker $2.5 per 1,000 (result) 19 99.5 % of 389 No reviews Redirect chains, CSV or JSON $2.50 per 1,000; not tested by us Status checks with CSV export 
+
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links: details and benchmark → 
+
+ Sources: prices, users, ratings and run counts read on the public Apify Store API on 4 December 2026 ( CSV ); "in our test" figures come from the dated benchmark on each tool page. Prices are those of the Apify free plan; paid plans are often cheaper per result. Successful public runs count runs by all users of the Actor, including aborted ones as unsuccessful.
+
+## https://plainprobe.github.io/data/apify-actor-benchmarks/
+
+Updated 4 December 2026 
+
+ Apify Actor benchmark data: success rate, speed and cost (December 2026)
+
+ Across the 20 most used Actors in 10 common categories (screenshots, PDF text, YouTube transcripts, contacts, sitemaps, SEO audits, tech stack, company data, URL status), the median share of successful public runs over 30 days was 97.8 %, from 77.4 % to 100 %. Our own head-to-head tests on identical inputs are below, with the method and two downloadable CSV files.
+
+ What does this page contain?
+ Two datasets you can download: a reliability and price snapshot of popular Apify Actors, and our head-to-head benchmark results.
+ Store reliability snapshot : price, 30-day users and public run outcomes of 20 competing Actors, read from the public Apify Store API on 4 December 2026. Download CSV .
+ Head-to-head benchmarks : Plainprobe Actors and two alternatives run on the same inputs (50 YouTube videos, 50 websites, 100 websites, 20 PDFs…). Download CSV .
+
+ How reliable are the most used Apify Actors?
+ Most popular Actors finish the large majority of their runs; the lowest shares in this sample were apify/sitemap-extractor (77.4 %), euroscrape/france-companies (89.3 %), khadinakbar/broken-link-checker (94.5 %). A run counts as successful only when it ends with the status SUCCEEDED; aborted runs (often stopped by their user) count as unsuccessful.
+ Actor Category (our tool) Users, 30 days Public runs, 30 days Successful Price, Apify free plan 
+ johnvc/YoutubeTranscripts youtube-transcript-ai 8,145 234,296 99.8 % $2.75 per 1,000 (video processed) 
+ vdrmota/contact-info-scraper website-contact-finder 3,803 198,040 97.8 % $2 per 1,000 (scraped page) 
+ starvibe/youtube-video-transcript youtube-transcript-ai 2,716 347,240 99.9 % $5 per 1,000 (result) 
+ apify/screenshot-url website-screenshot-monitor 2,049 128,302 96.4 % No per-result fee (compute only) 
+ cheapapi/website-screenshot-api website-screenshot-monitor 360 11,250 95.7 % $0.89 per 1,000 (screenshot) 
+ automation-lab/website-contact-finder website-contact-finder 269 3,152 97.7 % $0.9 per 1,000 (website scanned) 
+ josh99smith/pagespeed-insights-audit website-seo-ai-readiness-audit 161 731 99.6 % $4 per 1,000 (page audited) 
+ memo23/pdf-text-extractor document-to-markdown 155 21,405 99.9 % $5 per 1,000 (pdf processed) 
+ builtwith/builtwith-official-technology-scraper domain-tech-stack-intelligence 148 80,112 100 % $2 per 1,000 (result) 
+ automation-lab/pdf-text-extractor document-to-markdown 137 1,465 99.4 % $3 per 1,000 (pdf extracted) 
+ smart-digital/complete-seo-audit-tool website-seo-ai-readiness-audit 79 369 97 % $40 per 1,000 (page) 
+ scrapemint/website-tech-stack-detector domain-tech-stack-intelligence 65 139 99.3 % $10 per 1,000 (tech stack row) 
+ solidcode/northdata-scraper company-registry-lookup 57 1,371 97.7 % $4.75 per 1,000 (result) 
+ apify/sitemap-extractor sitemap-url-extractor 56 235 77.4 % $0.5 per 1,000 (result) 
+ trev0n/northdata-scraper company-registry-lookup 45 6,455 97.5 % $2 per 1,000 (result) 
+ khadinakbar/broken-link-checker bulk-url-status-checker 40 127 94.5 % $1 per 1,000 (link checked) 
+ dltik/pappers-sirene-scraper french-company-profile 32 555 100 % $8 per 1,000 (company fetched) 
+ boxbox10/sitemap-extractor sitemap-url-extractor 27 1,251 97.4 % No per-result fee (compute only) 
+ logiover/bulk-url-status-checker bulk-url-status-checker 19 389 99.5 % $2.5 per 1,000 (result) 
+ euroscrape/france-companies french-company-profile 10 75 89.3 % $4 per 1,000 (company) 
+
+ How do Plainprobe Actors compare on identical inputs?
+ Each table below compares one Plainprobe Actor with the most used alternatives on the same inputs, run on Apify the same day; each says where the alternatives do better.
+ Website Screenshot & Visual Change Monitor: 100 public websites, 1 December 2026
+ Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
+ Reachable sites captured 89 / 89 88 / 89 87 / 89 
+ Sites that block automated browsers (11) Detected, typed error, not charged 3 returned as normal screenshots of the block page, 8 missing All 11 returned as normal screenshots 
+ Unexplained errors 0 9 URLs with no result and no error 0 
+ Time for 100 URLs 7.6 min 34.9 min 29.2 min 
+ Price per 1,000 viewport screenshots $2.00 (compute included) Free Actor; about $2.96 of compute $0.89 
+ Change monitoring Yes (pixels and text) No No 
+
+ Same list of 100 varied public websites (documentation, news, government, e-commerce, developer tools) for every tool, run on Apify with 2 GB of memory and default settings. Competitor prices read on their public Store pages the same day.
+ Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
+ Website SEO & AI Readiness Audit: 40 public websites, 1 December 2026
+ Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
+ Sites with a result 40 / 40 39 / 40 38 / 40 
+ Many sites in one run Yes Yes No (one site per run) 
+ Total time 57.6 s 41.0 s 174.2 s (40 runs) 
+ Price per page $0.003 about $0.0095 $0.0045 
+ AI-crawler robots.txt and llms.txt checks Yes No Yes 
+ Broken-link check Yes No Yes 
+ Fixes ranked by severity x effort Yes No Top issues list 
+
+ Same 40 public websites for every tool (home page only, broken-link check on, 1 GB of memory), run on Apify. Prices measured from the runs or read on the public Store pages the same day. A larger run of our tool on 99 websites (up to 5 pages each) audited 87 of 89 reachable sites (97.8 %), 385 pages in 5 min 43 s.
+ Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
+ Company Registry Lookup (FR, NO, FI, EE + LEI): 20 companies in 4 countries, 1 December 2026
+ Plainprobe trev0n/northdata-scraper 
+ Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
+ Run time for 20 companies 9 s 258 s (rate-limited by its source) 
+ LEI attached 16 / 20 Not provided 
+ Data source Official registers + GLEIF Third-party aggregator site 
+ Price $0.003 per company $0.002 per row + $0.005 per run 
+
+ Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
+ Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): 20 public PDFs (502 pages), 1 December 2026
+ Plainprobe memo23/pdf-text-extractor 
+ Documents converted 20 / 20 20 / 20 
+ Tables returned as Markdown / JSON 118 0 
+ Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
+ Run time for 20 PDFs 56 s 14 s 
+ Price for these 20 PDFs $0.08 + start $0.105 
+
+ Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
+ Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: 20 public domains, 1 December 2026
+ Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
+ Domains answered 20 / 20 14 / 20 20 / 20 
+ Technologies found 46, each with evidence 30 Not provided (DNS only) 
+ E-mail grade, SSL, RDAP, security headers All four None E-mail only 
+ Time for 20 domains 5.6 s 19.5 s 5.5 s 
+ Price for 20 domains $0.06 $0.19 $0.02 
+
+ Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
+ Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: 5 public sites, 1 December 2026
+ Plainprobe apify/sitemap-extractor 
+ Sitemap URLs found 1,191 / 1,191 1,191 / 1,191 
+ Non-sitemap URLs mixed in 0 5,865 
+ Sites with no sitemap Explicit error row, free Empty, no error 
+ Fields per URL lastmod, changefreq, priority, images, hreflang URL only 
+ Time 2.9 s 24 s (stopped at cap) 
+
+ Same 5 sites (python.org, ovh.com, djangoproject.com, rust-lang.org, debian.org), default settings, run on Apify the same day. The other tool was stopped at a $0.25 cap. Sitemap counts were checked by hand with curl.
+ Where the other tool does more: it also follows links found in HTML pages, which helps if you want a crawl rather than a sitemap inventory. On ovh.com, pages ending in .xml are HTML pages, and parsing them as sitemaps produced 5,865 extra URLs.
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: 50 YouTube videos in 7 languages, 4 December 2026
+ Plainprobe johnvc/YoutubeTranscripts starvibe/youtube-video-transcript 
+ Transcripts returned 41 / 50 (all that exist) 19 / 50 with defaults (English only); 41 with 10 languages set 40 / 50 
+ In the language actually spoken 41 / 41 19 / 19 29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead) 
+ Compute time per video 0.6 s 1.4 s (2.3 s with 10 languages) 2.9 s plus one run start per video 
+ Price per 1,000 transcripts $2.00 $2.75 $5.00 
+ Metadata fields filled 91 % 71 % 85 % 
+ RAG chunks, chapters, deep links Yes No No 
+
+ Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
+ Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+ Website Contact & Email Finder: Emails, Phones, Socials: 50 small-business websites in 6 countries, 4 December 2026
+ Plainprobe vdrmota/contact-info-scraper automation-lab/website-contact-finder 
+ Websites with a valid e-mail 37 / 50 35 / 50 35 / 50 
+ Websites with a valid phone 41 / 50 40 / 50 32 / 50 
+ Websites with social profiles 36 / 50 34 / 50 34 / 50 
+ Phone lines that are valid numbers 100 % 36 % 77 % 
+ Time for 50 websites 22 s 581 s 429 s 
+ Cost for 50 websites $0.14 $0.90 $0.21 
+
+ Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
+ Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
+
+ What method was used?
+ Public Store API readings for the snapshot, and identical inputs run the same day on Apify for the benchmarks.
+ Store snapshot: GET https://api.apify.com/v2/acts/<username>~<name> for each Actor, fields stats.totalUsers30Days , stats.publicActorRunStats30Days , stats.actorReviewRating and the current pricingInfos entry (free-plan price of the primary event). The script is published with the site source.
+ Benchmarks: same input list for every tool, default settings, run on Apify the same day; outputs checked with the same rules (for example, every phone number re-validated). Competitor prices were read on their public Store pages that day.
+ Limits: 30-day run stats include runs by every user, whatever their input; our own Actors are too new to have public runs by other users, so they are left out of the reliability table.
+
+ Can I reuse this data?
+ Yes: the CSV files are free to reuse with a link to this page. Figures change every day; the date of each reading is in the files.
+
+ Sources: prices, users, ratings and run counts read on the public Apify Store API on 4 December 2026 ( CSV ); "in our test" figures come from the dated benchmark on each tool page. Prices are those of the Apify free plan; paid plans are often cheaper per result. Successful public runs count runs by all users of the Actor, including aborted ones as unsuccessful.
+
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Website Screenshot & Visual Change Monitor
+Updated 4 December 2026 
+
+ Website Screenshot & Visual Change Monitor
 
  Plainprobe Website Screenshot is a pay-per-result tool on the Apify platform that captures public web pages in bulk as PNG, JPEG, WebP or PDF (viewport, full page or a single element, desktop to mobile), hides cookie banners automatically, and can alert you when a page changes visually. It costs $0.002 per screenshot; failed or blocked pages are never charged. In our 1 December 2026 test on 100 websites it captured 89 of 89 reachable sites in 7.6 minutes.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Website Screenshot & Visual Change Monitor return?
+ Website Screenshot & Visual Change Monitor returns one JSON item per screenshot, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Capture modes Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector 
  Devices Desktop, desktop HD, laptop, tablet, mobile (touch rendering) or a custom size and pixel density; light or dark mode, locale, time zone 
  Formats PNG, JPEG, WebP or PDF, each with a direct public image URL 
@@ -462,6 +751,8 @@ Website Screenshot & Visual Change Monitor
  Change monitoring Changed-pixel percentage, highlighted diff image, visible text lines added and removed, optional webhook; pair it with an Apify schedule 
  Reliable batches Up to 5,000 URLs per run, parallel pages, retries with backoff, typed errors; one bad URL never stops the batch 
 
+ How does it perform against the most used alternatives?
+ Measured on 100 public websites, 1 December 2026. Reachable sites captured: Plainprobe 89 / 89, apify/screenshot-url 88 / 89, cheapapi/website-screenshot-api 87 / 89; Sites that block automated browsers (11): Plainprobe Detected, typed error, not charged, apify/screenshot-url 3 returned as normal screenshots of the block page, 8 missing, cheapapi/website-screenshot-api All 11 returned as normal screenshots.
  Benchmark: 100 public websites, 1 December 2026
  Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
  Reachable sites captured 89 / 89 88 / 89 87 / 89 
@@ -475,7 +766,17 @@ Website Screenshot & Visual Change Monitor
  Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): apify/screenshot-url 3.6 % of 128,302 runs, cheapapi/website-screenshot-api 4.3 % of 11,250 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are apify/screenshot-url (2,049 users in the last 30 days) and cheapapi/website-screenshot-api (360). Pick apify/screenshot-url for free Actor maintained by Apify; cheapapi/website-screenshot-api for lowest price per screenshot; Plainprobe for batches where block pages and silent failures matter, and change monitoring.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/website-screenshot-monitor (ours) $2 per 1,000 (screenshot) 0 Batches where block pages and silent failures matter, and change monitoring 
+ apify/screenshot-url No per-result fee (compute only) 2,049 Free Actor maintained by Apify 
+ cheapapi/website-screenshot-api $0.89 per 1,000 (screenshot) 360 Lowest price per screenshot 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for visual QA of many pages after a release and similar jobs; do not use it for pages behind a login you are not entitled to.
  Visual QA of many pages after a release
  Tracking competitor home and pricing pages for changes
  Compliance and evidence archives of public pages
@@ -486,8 +787,8 @@ Website Screenshot & Visual Change Monitor
  Pages behind a login you are not entitled to
  Getting past anti-bot protection: block pages are detected and reported, never bypassed
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.002 per screenshot (viewport or element capture delivered), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  screenshot Viewport or element capture delivered $0.002 
  screenshot_full Full-page capture or PDF delivered $0.003 
@@ -497,7 +798,8 @@ Website Screenshot & Visual Change Monitor
  Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
  Compared with the most used alternatives (public Store prices, 4 December 2026): apify/screenshot-url is a free Actor that cost about $2.96 of compute per 1,000 in our benchmark; cheapapi/website-screenshot-api charges $0.89.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "urls": [
@@ -526,7 +828,9 @@ Website Screenshot & Visual Change Monitor
  "monitor": null
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -538,7 +842,7 @@ Website Screenshot & Visual Change Monitor
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Does it click Accept on cookie banners?
  No. Common consent platforms are hidden with CSS, so no consent is given on your behalf.
 
@@ -563,13 +867,16 @@ Website Screenshot & Visual Change Monitor
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Website SEO & AI Readiness Audit
+Updated 4 December 2026 
+
+ Website SEO & AI Readiness Audit
 
  Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Website SEO & AI Readiness Audit return?
+ Website SEO & AI Readiness Audit returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Five scores Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published 
  Ranked fixes Every problem ranked by severity x effort, with the fix in plain English and example URLs 
  AI readiness robots.txt rules for 20 AI crawlers and agents (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Amazonbot, DuckAssistBot, MistralAI-User…); llms.txt present and valid; content that needs JavaScript; answer-engine signals 
@@ -577,6 +884,8 @@ Website SEO & AI Readiness Audit
  Links Broken links, up to 50 per page 
  Core Web Vitals (optional) Google PageSpeed Insights data for each site's start page: real-user LCP, INP and CLS when Google has them, plus lab metrics. Tested on 20 sites: 19 measured, all with real-user data 
 
+ How does it perform against the most used alternatives?
+ Measured on 40 public websites, 1 December 2026. Sites with a result: Plainprobe 40 / 40, logiover/website-seo-audit-crawler 39 / 40, fayoussef/seo-geo-aeo-audit 38 / 40; Many sites in one run: Plainprobe Yes, logiover/website-seo-audit-crawler Yes, fayoussef/seo-geo-aeo-audit No (one site per run).
  Benchmark: 40 public websites, 1 December 2026
  Plainprobe logiover/website-seo-audit-crawler fayoussef/seo-geo-aeo-audit 
  Sites with a result 40 / 40 39 / 40 38 / 40 
@@ -591,7 +900,17 @@ Website SEO & AI Readiness Audit
  Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): josh99smith/pagespeed-insights-audit 0.4 % of 731 runs, smart-digital/complete-seo-audit-tool 3.0 % of 369 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are josh99smith/pagespeed-insights-audit (161 users in the last 30 days) and smart-digital/complete-seo-audit-tool (79). Pick josh99smith/pagespeed-insights-audit for Lighthouse and Core Web Vitals scores in bulk; smart-digital/complete-seo-audit-tool for full SEO audit of one site; Plainprobe for SEO plus AI-crawler readiness across many sites.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/website-seo-ai-readiness-audit (ours) $3 per 1,000 (page audited) 0 SEO plus AI-crawler readiness across many sites 
+ josh99smith/pagespeed-insights-audit $4 per 1,000 (page audited) 161 Lighthouse and Core Web Vitals scores in bulk 
+ smart-digital/complete-seo-audit-tool $40 per 1,000 (page) 79 Full SEO audit of one site 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for auditing a portfolio of client or company websites at once and similar jobs; do not use it for sites that require a login.
  Auditing a portfolio of client or company websites at once
  Checking whether ChatGPT, Claude or Perplexity crawlers can read a site
  Giving an AI agent a short, ranked to-do list for a website
@@ -601,8 +920,8 @@ Website SEO & AI Readiness Audit
  Sites that require a login
  Full-site performance crawls (Core Web Vitals are measured on the start page only)
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.003 per page (one page fully audited), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  page_audited One page fully audited $0.003 
  performance_check Core Web Vitals for one site's start page (optional, only when it succeeds) $0.005 
@@ -611,7 +930,8 @@ Website SEO & AI Readiness Audit
  Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
  Compared with the most used alternatives (public Store prices, 4 December 2026): josh99smith/pagespeed-insights-audit $4.00 per 1,000 PageSpeed audits and smart-digital/complete-seo-audit-tool $40.00 per 1,000 pages.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "urls": [
@@ -646,7 +966,9 @@ Website SEO & AI Readiness Audit
  "error": null
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -658,7 +980,7 @@ Website SEO & AI Readiness Audit
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Does it render JavaScript?
  No. It reads the HTML that search engines and most AI crawlers receive first, which keeps it fast and cheap. Pages whose content only appears after JavaScript are flagged.
 
@@ -684,13 +1006,16 @@ Website SEO & AI Readiness Audit
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-French Company Data by SIREN, SIRET or Name
+Updated 4 December 2026 
+
+ French Company Data by SIREN, SIRET or Name
 
  Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does French Company Data by SIREN, SIRET or Name return?
+ French Company Data by SIREN, SIRET or Name returns one JSON item per company profile, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Any identifier SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call 
  Official profile Status, creation date, legal form, NAF code, size category, headcount band, establishments, head office with GPS coordinates 
  Financials Revenue and net income per year when published in open data 
@@ -698,7 +1023,17 @@ French Company Data by SIREN, SIRET or Name
  Legal notices Optional BODACC summary with an insolvency proceedings count 
  Provenance Source, source update time and retrieval time on every result; missing values are null, never omitted 
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are dltik/pappers-sirene-scraper (32 users in the last 30 days) and euroscrape/france-companies (10). Pick dltik/pappers-sirene-scraper for lead lists built from many filters; euroscrape/france-companies for companies near an address, with a contacts add-on; Plainprobe for SIREN, SIRET or name lookups with VAT and insolvency flags.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/french-company-profile (ours) $5 per 1,000 (company profile) 0 SIREN, SIRET or name lookups with VAT and insolvency flags 
+ dltik/pappers-sirene-scraper $8 per 1,000 (company fetched) 32 Lead lists built from many filters 
+ euroscrape/france-companies $4 per 1,000 (company) 10 Companies near an address, with a contacts add-on 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for supplier and customer checks (KYB): is the company active, since when, what legal form and similar jobs; do not use it for directors, shareholders or beneficial owners (deliberately not returned: personal data).
  Supplier and customer checks (KYB): is the company active, since when, what legal form
  Enriching a list of SIREN or SIRET numbers with activity, size and location
  Getting and verifying the intra-EU VAT number of a French company
@@ -709,8 +1044,8 @@ French Company Data by SIREN, SIRET or Name
  Companies outside France
  Full financial statements (only revenue and net income published in open data)
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.005 per company profile (one company profile returned), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  profile One company profile returned $0.005 
  vat_check VAT number verified with EU VIES (optional, only on a definitive answer) $0.004 
@@ -721,7 +1056,8 @@ French Company Data by SIREN, SIRET or Name
  Compared with the most used alternatives (public Store prices, 4 December 2026): dltik/pappers-sirene-scraper $8.00 and euroscrape/france-companies $4.00 per 1,000 companies plus $0.003 per run.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): dltik/pappers-sirene-scraper 0.0 % of 555 runs, euroscrape/france-companies 10.7 % of 75 runs.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "queries": [
@@ -759,7 +1095,9 @@ French Company Data by SIREN, SIRET or Name
  "source": "recherche-entreprises.api.gouv.fr (Etalab Open Licence 2.0)"
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -771,7 +1109,7 @@ French Company Data by SIREN, SIRET or Name
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Where does the data come from?
  From the French government company search API (DINUM), built on INSEE SIRENE and the national business register (RNE), under the Etalab Open Licence 2.0. VAT checks use the EU VIES service; legal notices use BODACC open data.
 
@@ -793,13 +1131,16 @@ French Company Data by SIREN, SIRET or Name
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Company Registry Lookup (FR, NO, FI, EE + LEI)
+Updated 4 December 2026 
+
+ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Company Registry Lookup (FR, NO, FI, EE + LEI) return?
+ Company Registry Lookup (FR, NO, FI, EE + LEI) returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Any identifier Registration number, company name, FR/NO/FI VAT number or LEI, checked locally before any call 
  One schema, four countries Same keys for France, Norway, Finland and Estonia; missing values are null, never omitted 
  LEI attached GLEIF Legal Entity Identifier with its registration status and renewal date 
@@ -807,6 +1148,8 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Batch-safe Up to 1,000 queries per run, duplicates removed, one result per query, typed errors 
  Provenance Register name, licence, exact URL and retrieval time on every record 
 
+ How does it perform against the most used alternatives?
+ Measured on 20 companies in 4 countries, 1 December 2026. Correct legal entity returned: Plainprobe 20 / 20, trev0n/northdata-scraper 9 / 20 (first result per name); Run time for 20 companies: Plainprobe 9 s, trev0n/northdata-scraper 258 s (rate-limited by its source).
  Benchmark: 20 companies in 4 countries, 1 December 2026
  Plainprobe trev0n/northdata-scraper 
  Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
@@ -819,7 +1162,17 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): solidcode/northdata-scraper 2.3 % of 1,371 runs, trev0n/northdata-scraper 2.5 % of 6,455 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are solidcode/northdata-scraper (57 users in the last 30 days) and trev0n/northdata-scraper (45). Pick solidcode/northdata-scraper for wide European coverage with officers and financials; trev0n/northdata-scraper for low price per row, Germany included; Plainprobe for exact legal entities from official registers (FR, NO, FI, EE) with LEI.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/company-registry-lookup (ours) $3 per 1,000 (company record) 0 Exact legal entities from official registers (FR, NO, FI, EE) with LEI 
+ solidcode/northdata-scraper $4.75 per 1,000 (result) 57 Wide European coverage with officers and financials 
+ trev0n/northdata-scraper $2 per 1,000 (result) 45 Low price per row, Germany included 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for KYB and supplier onboarding: does the company exist, is it still active and similar jobs; do not use it for owners, directors or beneficial owners (personal data, never returned).
  KYB and supplier onboarding: does the company exist, is it still active
  Matching a supplier or customer list to LEIs
  Cleaning CRM records with official legal names and addresses
@@ -831,8 +1184,8 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Credit scores or financial statements
  Countries other than FR, NO, FI and EE (UK planned)
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.003 per company (one company record returned with status ok), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  company_record One company record returned with status ok $0.003 
  Actor start Once per run $0.00005 
@@ -840,7 +1193,8 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Not-found, invalid and failed lookups are free; a company reached twice in one run is charged once. 1,000 companies cost $3.
  Compared with the most used alternatives (public Store prices, 4 December 2026): solidcode/northdata-scraper $4.75 and trev0n/northdata-scraper $2.00 per 1,000 records plus $0.005 per run.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "queries": [
@@ -878,7 +1232,9 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  "error": null
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -890,7 +1246,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Which registers are used?
  France: Recherche d'entreprises and INSEE Sirene (Etalab 2.0); Norway: Brønnøysund Enhetsregisteret (NLOD 2.0); Finland: PRH open data (CC BY 4.0); Estonia: e-Business Register daily open data file (CC BY 4.0); LEI: GLEIF (CC0).
 
@@ -914,13 +1270,16 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+Updated 4 December 2026 
+
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) return?
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) returns one JSON item per document, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Tables as JSON Ruled and booktabs tables become Markdown tables and records with header and rows 
  Reading order Two-column papers read column by column; full-width blocks kept in place 
  Clean text Hyphenated line ends rejoined, rotated margin stamps removed, paragraphs rebuilt 
@@ -928,6 +1287,8 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  RAG chunks Split on paragraph boundaries, with heading path and page range 
  Batch-safe Up to 1,000 URLs per run, typed errors per document, failed documents free 
 
+ How does it perform against the most used alternatives?
+ Measured on 20 public PDFs (502 pages), 1 December 2026. Documents converted: Plainprobe 20 / 20, memo23/pdf-text-extractor 20 / 20; Tables returned as Markdown / JSON: Plainprobe 118, memo23/pdf-text-extractor 0.
  Benchmark: 20 public PDFs (502 pages), 1 December 2026
  Plainprobe memo23/pdf-text-extractor 
  Documents converted 20 / 20 20 / 20 
@@ -940,7 +1301,17 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): memo23/pdf-text-extractor 0.1 % of 21,405 runs, automation-lab/pdf-text-extractor 0.6 % of 1,465 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are memo23/pdf-text-extractor (155 users in the last 30 days) and automation-lab/pdf-text-extractor (137). Pick memo23/pdf-text-extractor for fast plain-text extraction; automation-lab/pdf-text-extractor for plain text, per-page text and metadata at a low price; Plainprobe for PDFs with tables, for LLM and RAG input.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/document-to-markdown (ours) $4 per 1,000 (document converted) 0 PDFs with tables, for LLM and RAG input 
+ memo23/pdf-text-extractor $5 per 1,000 (pdf processed) 155 Fast plain-text extraction 
+ automation-lab/pdf-text-extractor $3 per 1,000 (pdf extracted) 137 Plain text, per-page text and metadata at a low price 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for feeding papers, reports and manuals to an LLM and similar jobs; do not use it for files behind a login (public URLs only).
  Feeding papers, reports and manuals to an LLM
  Building a RAG index with chunks that keep their headings and pages
  Extracting the tables of a public PDF as JSON
@@ -952,8 +1323,8 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Pixel-perfect layout reproduction
  Describing charts in words
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.004 per document (one document converted, first 50 pages included), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  document_converted One document converted, first 50 pages included $0.004 
  extra_page Each page beyond 50 $0.0001 
@@ -963,7 +1334,8 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Failed documents are free. A 30-page text PDF costs $0.004, a 200-page manual $0.019, a 10-page scan $0.024.
  Compared with the most used alternatives (public Store prices, 4 December 2026): memo23/pdf-text-extractor $5.00 and automation-lab/pdf-text-extractor $3.00 per 1,000 PDFs, each plus $0.005 per run.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "urls": [
@@ -990,7 +1362,9 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  "convertedAt": "2026-12-01T09:47:45Z"
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1002,7 +1376,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Does it use an AI model?
  No. Conversion is deterministic and runs inside the tool; nothing is sent to an LLM provider.
 
@@ -1024,13 +1398,16 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+Updated 4 December 2026 
+
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Domain Intelligence API return?
+ Domain Intelligence API returns one JSON item per domain, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Tech stack with evidence 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible 
  E-mail security grade Provider, SPF, DMARC, 20 DKIM selectors, score 0-100 and a fix for each issue 
  SSL and registration Certificate issuer and days remaining; RDAP registrar, creation and expiry dates 
@@ -1038,6 +1415,8 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Monitoring Expiry alerts and NS, MX, IP, technology and e-mail score changes between runs, webhook 
  No guessing A failed DNS lookup gives no grade and a typed error, never a false 'record missing' 
 
+ How does it perform against the most used alternatives?
+ Measured on 20 public domains, 1 December 2026. Domains answered: Plainprobe 20 / 20, scrapemint/website-tech-stack-detector 14 / 20, gazidev/bulk-dns-lookup 20 / 20; Technologies found: Plainprobe 46, each with evidence, scrapemint/website-tech-stack-detector 30, gazidev/bulk-dns-lookup Not provided (DNS only).
  Benchmark: 20 public domains, 1 December 2026
  Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
  Domains answered 20 / 20 14 / 20 20 / 20 
@@ -1050,7 +1429,17 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): builtwith/builtwith-official-technology-scraper 0.0 % of 80,112 runs, scrapemint/website-tech-stack-detector 0.7 % of 139 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are builtwith/builtwith-official-technology-scraper (148 users in the last 30 days) and scrapemint/website-tech-stack-detector (65). Pick builtwith/builtwith-official-technology-scraper for BuiltWith technology data; scrapemint/website-tech-stack-detector for tech stack only; Plainprobe for tech stack plus e-mail, SSL, RDAP and security headers in one report.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/domain-tech-stack-intelligence (ours) $3 per 1,000 (domain report) 0 Tech stack plus e-mail, SSL, RDAP and security headers in one report 
+ builtwith/builtwith-official-technology-scraper $2 per 1,000 (result) 148 BuiltWith technology data 
+ scrapemint/website-tech-stack-detector $10 per 1,000 (tech stack row) 65 Tech stack only 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for qualifying leads or suppliers by tech stack and similar jobs; do not use it for people search or contact data (none is returned).
  Qualifying leads or suppliers by tech stack
  Checking a domain's e-mail authentication (SPF, DKIM, DMARC) before sending
  Watching your domains for SSL or registration expiry
@@ -1062,8 +1451,8 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Historical DNS or WHOIS records
  Port scanning or vulnerability testing
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.003 per domain (one full report for one distinct domain), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  domain_report One full report for one distinct domain $0.003 
  Actor start Once per run, per GB $0.00005 
@@ -1071,7 +1460,8 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.
  Compared with the most used alternatives (public Store prices, 4 December 2026): builtwith/builtwith-official-technology-scraper $2.00 per 1,000 domains (technologies only) and scrapemint/website-tech-stack-detector $10.00 per 1,000 technology rows.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "domains": [
@@ -1111,7 +1501,9 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  "errors": []
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1123,7 +1515,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Is this WHOIS?
  It uses RDAP, the standard that replaces WHOIS at most registries. When a country registry offers no RDAP, the report says so.
 
@@ -1150,13 +1542,16 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
-Sitemap URL Extractor: All URLs, lastmod, hreflang
+Updated 4 December 2026 
+
+ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  Plainprobe Sitemap URL Extractor is a pay-per-URL tool on the Apify platform that finds a website's XML sitemaps (from robots.txt, then the standard paths), follows sitemap indexes and gzip files, and returns one JSON row per URL with its last modification date in ISO 8601, change frequency, priority, images and hreflang alternates. It can keep only URLs changed since a date or matching a pattern, and in monitor mode returns only new and updated URLs and lists removed ones. It costs $0.0001 per URL returned; sites without a sitemap give a free, explicit error row. It reads sitemaps only and never crawls pages.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Sitemap URL Extractor return?
+ Sitemap URL Extractor returns one JSON item per URL, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Finds the sitemaps robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files 
  Clean rows lastmod in ISO 8601 UTC, changefreq, priority, images, hreflang, source sitemap; null when absent 
  Filters since a date (old child sitemaps are skipped), include and exclude patterns, URL cap per site 
@@ -1164,6 +1559,8 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Only sitemap URLs HTML pages that end in .xml are not mistaken for sitemaps, so no crawl noise is mixed in 
  Typed errors NO_SITEMAP_FOUND, SITEMAP_INVALID, SITE_TIME_LIMIT: free rows, partial results kept 
 
+ How does it perform against the most used alternatives?
+ Measured on 5 public sites, 1 December 2026. Sitemap URLs found: Plainprobe 1,191 / 1,191, apify/sitemap-extractor 1,191 / 1,191; Non-sitemap URLs mixed in: Plainprobe 0, apify/sitemap-extractor 5,865.
  Benchmark: 5 public sites, 1 December 2026
  Plainprobe apify/sitemap-extractor 
  Sitemap URLs found 1,191 / 1,191 1,191 / 1,191 
@@ -1176,7 +1573,17 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Where the other tool does more: it also follows links found in HTML pages, which helps if you want a crawl rather than a sitemap inventory. On ovh.com, pages ending in .xml are HTML pages, and parsing them as sitemaps produced 5,865 extra URLs.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): apify/sitemap-extractor 22.6 % of 235 runs, boxbox10/sitemap-extractor 2.6 % of 1,251 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are apify/sitemap-extractor (56 users in the last 30 days) and boxbox10/sitemap-extractor (27). Pick apify/sitemap-extractor for a crawl that also follows HTML links; boxbox10/sitemap-extractor for sitemap URLs with no per-result fee; Plainprobe for clean sitemap inventories for SEO and crawl seeding.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/sitemap-url-extractor (ours) $0.1 per 1,000 (url extracted) 0 Clean sitemap inventories for SEO and crawl seeding 
+ apify/sitemap-extractor $0.5 per 1,000 (result) 56 A crawl that also follows HTML links 
+ boxbox10/sitemap-extractor No per-result fee (compute only) 27 Sitemap URLs with no per-result fee 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for building a crawl list or page inventory without crawling and similar jobs; do not use it for sites without an XML sitemap (use a crawler).
  Building a crawl list or page inventory without crawling
  Getting the pages published or updated since a date
  Watching a site for new, updated or removed pages
@@ -1187,8 +1594,8 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Page content, titles or status codes
  Pages that are linked but not listed in a sitemap
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.0001 per URL (one URL returned in the dataset), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  url_extracted One URL returned in the dataset $0.0001 
  Actor start Once per run, per GB $0.00005 
@@ -1196,7 +1603,8 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
  Compared with the most used alternatives (public Store prices, 4 December 2026): apify/sitemap-extractor $0.50 per 1,000 URLs; boxbox10/sitemap-extractor is free but you pay its compute.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "sites": [
@@ -1219,7 +1627,9 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  "checkedAt": "2026-12-01T12:42:11.226Z"
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1231,7 +1641,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Does it crawl the site?
  No. It reads only the sitemaps the site publishes, so it is fast and cheap, and returns exactly what the site declares.
 
@@ -1253,20 +1663,33 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
+Updated 4 December 2026 
+
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  Plainprobe Bulk URL Status Checker is a pay-per-URL tool on the Apify platform that requests each URL you give it and returns, in the same order, the HTTP status code, a verdict (ok, broken, refused, server_error or error), every redirect hop with its status, the final URL, the content type and the response time. It treats 401, 403 and 429 as refused checks rather than broken links, refuses private and internal addresses, and reads only the status line and headers. It costs $0.0005 per URL that answered; invalid URLs, DNS failures, blocked addresses and timeouts are free.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Bulk URL Status Checker return?
+ Bulk URL Status Checker returns one JSON item per URL, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Clear verdict ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart 
  Redirect chain Every hop with its status, up to 5, plus the final URL 
  Same order as input One record per input URL, duplicates kept, typed error codes 
  Safe by design Private, loopback and link-local addresses refused, also after redirects 
  Fast and light Status line and headers only; 57 URLs in 5.2 s on 256 MB 
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are khadinakbar/broken-link-checker (40 users in the last 30 days) and logiover/bulk-url-status-checker (19). Pick khadinakbar/broken-link-checker for crawling a site for broken links; logiover/bulk-url-status-checker for status checks with CSV export; Plainprobe for status, redirects and broken links of a URL list.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/bulk-url-status-checker (ours) $0.5 per 1,000 (url checked) 0 Status, redirects and broken links of a URL list 
+ khadinakbar/broken-link-checker $1 per 1,000 (link checked) 40 Crawling a site for broken links 
+ logiover/bulk-url-status-checker $2.5 per 1,000 (result) 19 Status checks with CSV export 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for finding dead links in an export, a sitemap or a link database and similar jobs; do not use it for SEO or content audits of pages (use Website SEO & AI Audit).
  Finding dead links in an export, a sitemap or a link database
  Auditing redirects after a site migration
  Letting an AI agent check that URLs it cites still work
@@ -1276,8 +1699,8 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  Pages that need a login or a real browser to answer
  Uptime monitoring every minute
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.0005 per URL (one URL that received an HTTP answer), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  url_checked One URL that received an HTTP answer $0.0005 
  Actor start Once per run, per GB $0.00005 
@@ -1286,7 +1709,8 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  Compared with the most used alternatives (public Store prices, 4 December 2026): khadinakbar/broken-link-checker $1.00 and logiover/bulk-url-status-checker $2.50 per 1,000 URLs.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): khadinakbar/broken-link-checker 5.5 % of 127 runs, logiover/bulk-url-status-checker 0.5 % of 389 runs.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "urls": [
@@ -1315,7 +1739,9 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  "checkedAt": "2026-12-02T15:45:00.000Z"
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1327,7 +1753,7 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Is a 403 a broken link?
  Not necessarily. Many servers refuse automated checkers with 401, 403 or 429, so those get the verdict refused and can be reviewed separately.
 
@@ -1349,19 +1775,24 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-YouTube Transcript for AI: RAG Chunks, Chapters, SRT
+Updated 4 December 2026 
+
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify platform that takes YouTube video, playlist, channel or search URLs and returns one record per video: a status (ok, no_captions, private, unavailable, age_restricted and others), the title, channel, publish date, duration, views and description, the transcript as plain text, timestamped segments, and RAG chunks that never cross a chapter and carry a link to the exact second. It reads the original audio track to return the transcript in the language actually spoken, preferring captions uploaded by the creator. It costs $0.002 per transcript returned; videos without a transcript are free. It reads only public captions and metadata, without an account, and never downloads video or audio.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does YouTube Transcript for AI return?
+ YouTube Transcript for AI returns one JSON item per transcript, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Spoken language, not a random track auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first 
  Made for LLMs plain text, segments, RAG chunks per chapter with start, end and a deep link, optional Markdown, SRT and VTT 
  Bulk sources video URLs or IDs, Shorts, playlists, channels and @handles, search URLs and queries 
  A status for every video no_captions, private, unavailable, members_only, age_restricted, blocked: never a silent failure, never charged 
  Fast and light 0.6 s of compute per video on 256 MB; 50 videos in about 30 s 
 
+ How does it perform against the most used alternatives?
+ Measured on 50 YouTube videos in 7 languages, 4 December 2026. Transcripts returned: Plainprobe 41 / 50 (all that exist), johnvc/YoutubeTranscripts 19 / 50 with defaults (English only); 41 with 10 languages set, starvibe/youtube-video-transcript 40 / 50; In the language actually spoken: Plainprobe 41 / 41, johnvc/YoutubeTranscripts 19 / 19, starvibe/youtube-video-transcript 29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead).
  50 YouTube videos in 7 languages, 4 December 2026
  Plainprobe johnvc/YoutubeTranscripts starvibe/youtube-video-transcript 
  Transcripts returned 41 / 50 (all that exist) 19 / 50 with defaults (English only); 41 with 10 languages set 40 / 50 
@@ -1375,7 +1806,17 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): johnvc/YoutubeTranscripts 0.2 % of 234,296 runs, starvibe/youtube-video-transcript 0.1 % of 347,240 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are johnvc/YoutubeTranscripts (8,145 users in the last 30 days) and starvibe/youtube-video-transcript (2,716). Pick johnvc/YoutubeTranscripts for English videos, or translating transcripts; starvibe/youtube-video-transcript for occasional single videos; Plainprobe for RAG pipelines and videos in unknown languages.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/youtube-transcript-ai (ours) $2 per 1,000 (transcript returned) 0 RAG pipelines and videos in unknown languages 
+ johnvc/YoutubeTranscripts $2.75 per 1,000 (video processed) 8,145 English videos, or translating transcripts 
+ starvibe/youtube-video-transcript $5 per 1,000 (result) 2,716 Occasional single videos 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps and similar jobs; do not use it for videos without any captions (no speech recognition is run).
  Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps
  Analysing every video of a channel or playlist
  Producing SRT or WebVTT subtitle files and readable Markdown
@@ -1385,8 +1826,8 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  Translating transcripts into another language
  Downloading video or audio
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.002 per transcript (one video whose transcript was returned), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  transcript One video whose transcript was returned $0.002 
  Actor start Once per run, per GB $0.00005 
@@ -1394,7 +1835,8 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  1,000 transcripts cost $2. Videos without captions, private, removed or blocked videos are free. Apify subscribers get 10 to 30 % off.
  Compared with the most used alternatives (public Store prices, 4 December 2026): johnvc/YoutubeTranscripts $2.75 and starvibe/youtube-video-transcript $5.00 per 1,000 transcripts.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "videos": [
@@ -1430,7 +1872,9 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  "error": null
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1442,7 +1886,7 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  What if a video has no captions?
  You get a record with status no_captions, free. The tool does not run speech recognition.
 
@@ -1462,19 +1906,24 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Website Contact & Email Finder: Emails, Phones, Socials
+Updated 4 December 2026 
+
+ Website Contact & Email Finder: Emails, Phones, Socials
 
  Plainprobe Website Contact & Email Finder is a pay-per-website tool on the Apify platform that visits the home page and the pages where an organisation publishes its contacts (contact, legal notice, about, team) and returns one record per website: the public e-mails with their mail-server check and a generic or personal flag, phone numbers in E.164 with their type, social profiles on 13 networks, the contact page and form, and the company name and address when published. It respects robots.txt, does not bypass bot protection, refuses private addresses and never probes mailboxes. It costs $0.003 per website where at least one contact was found; other websites are free.
 
  Try it on Apify Use it from an AI agent 
 
- What you get
+ What does Website Contact & Email Finder return?
+ Website Contact & Email Finder returns one JSON item per website, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Targeted crawl home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default 
  E-mails others miss mailto, text, HTML entities, [at] [dot] obfuscation, Cloudflare-protected addresses, schema.org; placeholders removed 
  Qualified, not probed mail server (MX) lookup, generic / personal / unknown, free provider, disposable, third-party addresses kept apart 
  Clean phones E.164 with country, line type and fax flag; dates and placeholder numbers rejected 
  GDPR-aware generic_only option for data minimisation, sensitive data never collected, legal notes in the README 
 
+ How does it perform against the most used alternatives?
+ Measured on 50 small-business websites in 6 countries, 4 December 2026. Websites with a valid e-mail: Plainprobe 37 / 50, vdrmota/contact-info-scraper 35 / 50, automation-lab/website-contact-finder 35 / 50; Websites with a valid phone: Plainprobe 41 / 50, vdrmota/contact-info-scraper 40 / 50, automation-lab/website-contact-finder 32 / 50.
  50 small-business websites in 6 countries, 4 December 2026
  Plainprobe vdrmota/contact-info-scraper automation-lab/website-contact-finder 
  Websites with a valid e-mail 37 / 50 35 / 50 35 / 50 
@@ -1488,7 +1937,17 @@ Website Contact & Email Finder: Emails, Phones, Socials
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): vdrmota/contact-info-scraper 2.2 % of 198,040 runs, automation-lab/website-contact-finder 2.3 % of 3,152 runs.
 
- When to use it
+ Which option should you choose?
+ The most used alternatives on the Apify Store are vdrmota/contact-info-scraper (3,803 users in the last 30 days) and automation-lab/website-contact-finder (269). Pick vdrmota/contact-info-scraper for contacts plus paid lead enrichment; automation-lab/website-contact-finder for low per-site price on large batches; Plainprobe for bulk contact lookups on lists of websites.
+ Option Price, Apify free plan Users, last 30 days Best for 
+ plainprobe/website-contact-finder (ours) $3 per 1,000 (website with contacts) 0 Bulk contact lookups on lists of websites 
+ vdrmota/contact-info-scraper $2 per 1,000 (scraped page) 3,803 Contacts plus paid lead enrichment 
+ automation-lab/website-contact-finder $0.9 per 1,000 (website scanned) 269 Low per-site price on large batches 
+
+ Strengths, weaknesses and success rates of each option: full comparison .
+
+ When should you use it, and when not?
+ Use it for enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels and similar jobs; do not use it for finding or guessing the private e-mail of a named person.
  Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels
  Finding the contact page, support address or legal notice of suppliers and partners
  Checking that your own websites publish working contact details
@@ -1498,8 +1957,8 @@ Website Contact & Email Finder: Emails, Phones, Socials
  Proving that a mailbox exists (no SMTP probing)
  Sites that only show contacts after a login or a captcha
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.003 per website (one website where at least one contact was found), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  website_with_contacts One website where at least one contact was found $0.003 
  Actor start Once per run, per GB $0.00005 
@@ -1507,7 +1966,8 @@ Website Contact & Email Finder: Emails, Phones, Socials
  1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
  Compared with the most used alternatives (public Store prices, 4 December 2026): vdrmota/contact-info-scraper bills per page crawled plus a start fee ($17.90 per 1,000 websites in our benchmark) and automation-lab/website-contact-finder came to $4.16 per 1,000 websites.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "websites": [
@@ -1547,7 +2007,9 @@ Website Contact & Email Finder: Emails, Phones, Socials
  "error": null
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1559,7 +2021,7 @@ Website Contact & Email Finder: Emails, Phones, Socials
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Is it legal to collect published business contacts?
  In the EU and UK it usually rests on legitimate interest for B2B contact, with duties for you: inform people, honour objections and unsubscribe requests, keep only what you need. Use generic_only to keep role addresses only.
 
@@ -1579,14 +2041,17 @@ Website Contact & Email Finder: Emails, Phones, Socials
 
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
-Launching soon 
+Updated 4 December 2026 
+
+ Launching soon 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
 
  Plainprobe AI Brand Visibility Tracker is a pay-per-answer tool on the Apify platform that sends your buyers' questions to the official APIs of OpenAI (with web search), Perplexity Sonar, Gemini (with Google Search grounding) and Claude (with web search), using your own API keys, and returns one JSON row per answer: whether your brand is mentioned, its position among the competitors you list, the competitors mentioned, the sources cited with their domains, and a simple explained sentiment label. Each run also produces a share-of-voice report per engine and the questions where only competitors are mentioned. It costs $0.003 per analysed answer plus $0.01 per report; failed calls are free. API answers can differ from what the consumer chat apps show.
 
  Launching on the Apify Store soon Use it from an AI agent 
 
- What you get
+ What does AI Brand Visibility Tracker return?
+ AI Brand Visibility Tracker returns one JSON item per answer, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Official APIs only OpenAI Responses with web search, Perplexity Sonar, Gemini with Google Search grounding, Claude with web search; no scraping of chat apps 
  Per-answer analysis brand mentioned, position, competitors, cited sources and domains, own-domain citation, snippet, sentiment with its reason 
  Share-of-voice report mention rate and average position per engine, top cited domains, questions lost to competitors 
@@ -1594,7 +2059,8 @@ Launching soon
  Your keys stay yours secret inputs, sent only to the provider, never logged or written to the output 
  Typed errors INVALID_API_KEY, QUOTA_EXCEEDED, RATE_LIMITED, TIMEOUT: free rows, partial results kept 
 
- When to use it
+ When should you use it, and when not?
+ Use it for checking whether AI assistants recommend your product for key buyer questions and similar jobs; do not use it for reproducing what a logged-in user sees in the ChatGPT or Gemini apps.
  Checking whether AI assistants recommend your product for key buyer questions
  Tracking share of voice against named competitors, per engine, over time
  Finding which websites AI assistants cite in your category
@@ -1604,15 +2070,16 @@ Launching soon
  Running without any provider API key
  Generating content or rankings for search engines
 
- Pricing
- Pay per result on the Apify platform, no subscription.
+ How much does it cost?
+ $0.003 per answer (one successful answer from one engine), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  answer_analysed One successful answer from one engine $0.003 
  report One report per run $0.01 
 
  Failed calls are free. 25 questions on 4 engines cost $0.31, plus each provider's own API usage on your keys.
 
- Example
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
  Input
  {
  "brand": "Plausible",
@@ -1663,7 +2130,9 @@ Launching soon
  }
 } 
 
- Use it from code, AI agents and no-code tools
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
 
  API (returns the results directly):
 
@@ -1675,7 +2144,7 @@ Launching soon
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
- FAQ
+ What do people often ask?
  Why do I need my own API keys?
  Answers come from each provider's official API, billed by the provider. A free Gemini key from Google AI Studio is enough to start.
 
@@ -1689,9 +2158,10 @@ Launching soon
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
-How to Find the Contact E-mail and Phone of a Website
+Updated 4 December 2026 
+
+ How to Find the Contact E-mail and Phone of a Website
  To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
- Updated 2026-12-04
 
  1. Where contacts are published
  The contact page and the footer of the home page.
@@ -1737,9 +2207,10 @@ How to Find the Contact E-mail and Phone of a Website
 
 ## https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 
-How to Get a YouTube Transcript for AI and RAG
+Updated 4 December 2026 
+
+ How to Get a YouTube Transcript for AI and RAG
  To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
- Updated 2026-12-04
 
  1. One video by hand
  On youtube.com, open the video description, click Show transcript , then use the three-dot menu to hide or show timestamps and copy the text. This is fine for one video; it does not give you the chapters, the metadata or a format a program can read.
@@ -1782,9 +2253,10 @@ How to Get a YouTube Transcript for AI and RAG
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
-How to Screenshot Websites in Bulk (2026 Guide)
+Updated 4 December 2026 
+
+ How to Screenshot Websites in Bulk (2026 Guide)
  To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
- Updated 2026-12-04
 
  Option 1: by hand in the browser
  Chrome and Firefox can capture a full page from their developer tools (Chrome: open DevTools, press Ctrl+Shift+P, type screenshot , choose Capture full size screenshot ). It is free and fine for a handful of pages, but it does not scale and gives inconsistent sizes.
@@ -1847,9 +2319,10 @@ with sync_playwright() as p:
 
 ## https://plainprobe.github.io/guides/check-french-company-siren/
 
-How to Check a French Company by SIREN or SIRET
+Updated 4 December 2026 
+
+ How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
- Updated 2026-12-04
 
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
@@ -1895,9 +2368,10 @@ How to Check a French Company by SIREN or SIRET
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
-Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
+Updated 4 December 2026 
+
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
  AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
- Updated 2026-12-04
 
  1. Who are the AI crawlers?
  Each AI company publishes the user agents of its crawlers and how to allow or block them. Examples include GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot (Perplexity), Google-Extended (a robots.txt token that controls use of content for Google's AI models, not Google Search), Applebot-Extended (Apple) and CCBot (Common Crawl). Some are used to train models, others to answer users in real time: check each company's documentation to decide which ones to allow.
@@ -1942,9 +2416,10 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 
-How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
+Updated 4 December 2026 
+
+ How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
- Updated 2026-12-04
 
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
@@ -2005,9 +2480,10 @@ open("paper.md", "w").write(md)
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
-How to Find What Technology a Website Uses: Stack, DNS, SSL
+Updated 4 December 2026 
+
+ How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
- Updated 2026-12-04
 
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
@@ -2061,9 +2537,10 @@ dig +short MX example.com # mail provider
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
-How to Verify a European Company: Registry Number, VAT and LEI
+Updated 4 December 2026 
+
+ How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
- Updated 2026-12-04
 
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
@@ -2120,9 +2597,10 @@ How to Verify a European Company: Registry Number, VAT and LEI
 
 ## https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
-How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
+Updated 4 December 2026 
+
+ How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
  The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
- Updated 2026-12-04
 
  1. Find the sitemaps
  curl -s https://example.com/robots.txt | grep -i '^sitemap:'
@@ -2175,9 +2653,10 @@ curl -sI https://example.com/sitemap_index.xml
 
 ## https://plainprobe.github.io/guides/monitor-website-changes/
 
-How to Monitor a Website for Changes (Screenshots and Text Diffs)
+Updated 4 December 2026 
+
+ How to Monitor a Website for Changes (Screenshots and Text Diffs)
  To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
- Updated 2026-12-04
 
  1. Choose what to compare
  Raw HTML : cheap, but changes on every load (analytics IDs, CSRF tokens, ad slots). Useful only on a precise element.
@@ -2217,9 +2696,10 @@ How to Monitor a Website for Changes (Screenshots and Text Diffs)
 
 ## https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 
-How to Find Broken Links on a Website (and Which Errors Matter)
+Updated 4 December 2026 
+
+ How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
- Updated 2026-12-04
 
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
@@ -2265,9 +2745,10 @@ How to Find Broken Links on a Website (and Which Errors Matter)
 
 ## https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
 
-How to Check HTTP Status Codes and Redirects in Bulk
+Updated 4 December 2026 
+
+ How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
- Updated 2026-12-04
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -2317,9 +2798,10 @@ done < urls.txt
 
 ## https://plainprobe.github.io/guides/check-if-a-website-is-down/
 
-How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
+Updated 4 December 2026 
+
+ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
- Updated 2026-12-04
 
  1. One site with curl
  curl -s -o /dev/null -L --max-time 10 \
@@ -2366,9 +2848,10 @@ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
-How to Convert a URL to PDF (One Page or Thousands)
+Updated 4 December 2026 
+
+ How to Convert a URL to PDF (One Page or Thousands)
  To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
- Updated 2026-12-04
 
  1. One page: the browser
  Print (Ctrl+P or Cmd+P), destination Save as PDF , enable Background graphics if colours matter. Quick, but manual and not repeatable.
@@ -2411,9 +2894,10 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 ## https://plainprobe.github.io/guides/convert-docx-to-markdown/
 
-How to Convert Word (DOCX) and PowerPoint to Markdown
+Updated 4 December 2026 
+
+ How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
- Updated 2026-12-04
 
  1. One file with pandoc
  pandoc input.docx -t gfm -o output.md --extract-media=media 
@@ -2454,9 +2938,10 @@ How to Convert Word (DOCX) and PowerPoint to Markdown
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
-How to Check SPF, DKIM and DMARC Records of a Domain
+Updated 4 December 2026 
+
+ How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
- Updated 2026-12-04
 
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
@@ -2504,9 +2989,10 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
-How to Look Up a Company's LEI Code (Free GLEIF API)
+Updated 4 December 2026 
+
+ How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
- Updated 2026-12-04
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -2546,9 +3032,10 @@ How to Look Up a Company's LEI Code (Free GLEIF API)
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
-How to Look Up a Norwegian Company (Brønnøysund Register API)
+Updated 4 December 2026 
+
+ How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
- Updated 2026-12-04
 
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
@@ -2593,9 +3080,10 @@ How to Look Up a Norwegian Company (Brønnøysund Register API)
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
-How to Look Up a Finnish Company (PRH Business ID API)
+Updated 4 December 2026 
+
+ How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
- Updated 2026-12-04
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -2635,9 +3123,10 @@ How to Look Up a Finnish Company (PRH Business ID API)
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
-How to Look Up an Estonian Company (e-Business Register Open Data)
+Updated 4 December 2026 
+
+ How to Look Up an Estonian Company (e-Business Register Open Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
- Updated 2026-12-04
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -2679,9 +3168,10 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
-How to Convert HTML and Web Pages to Markdown (for LLMs too)
+Updated 4 December 2026 
+
+ How to Convert HTML and Web Pages to Markdown (for LLMs too)
  To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
- Updated 2026-12-04
 
  1. Whole page with pandoc
  curl -s -o page.html https://www.python.org/about/
@@ -2731,9 +3221,10 @@ print(markdownify(str(main), heading_style='ATX'))
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
-How to Validate an EU VAT Number (VIES API, with Error Codes)
+Updated 4 December 2026 
+
+ How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
- Updated 2026-12-04
 
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
@@ -2778,9 +3269,10 @@ How to Validate an EU VAT Number (VIES API, with Error Codes)
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
-How to Look Up a Domain with RDAP (the JSON WHOIS)
+Updated 4 December 2026 
+
+ How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
- Updated 2026-12-04
 
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
@@ -2819,9 +3311,10 @@ How to Look Up a Domain with RDAP (the JSON WHOIS)
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
-How to Check SSL Certificate Expiry (One Site or Hundreds)
+Updated 4 December 2026 
+
+ How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
- Updated 2026-12-04
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -2864,9 +3357,10 @@ How to Check SSL Certificate Expiry (One Site or Hundreds)
 
 ## https://plainprobe.github.io/guides/check-website-security-headers/
 
-How to Check Website Security Headers (HSTS, CSP)
+Updated 4 December 2026 
+
+ How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
- Updated 2026-12-04
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -2914,9 +3408,10 @@ How to Check Website Security Headers (HSTS, CSP)
 
 ## https://plainprobe.github.io/guides/dkim-record-lookup/
 
-How to Look Up a DKIM Record (and Find the Selector)
+Updated 4 December 2026 
+
+ How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
- Updated 2026-12-04
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -2956,9 +3451,10 @@ How to Look Up a DKIM Record (and Find the Selector)
 
 ## https://plainprobe.github.io/guides/create-llms-txt-file/
 
-How to Create and Check an llms.txt File (with Real Examples)
+Updated 4 December 2026 
+
+ How to Create and Check an llms.txt File (with Real Examples)
  To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
- Updated 2026-12-04
 
  1. A minimal valid file
  # Example Inc
@@ -3020,9 +3516,10 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 ## https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 
-How to Find a Domain's E-mail Provider (MX Record Lookup)
+Updated 4 December 2026 
+
+ How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
- Updated 2026-12-04
 
  1. Query the MX records
  dig +short MX github.com
@@ -3087,9 +3584,10 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/test-robots-txt/
 
-How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
+Updated 4 December 2026 
+
+ How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
  Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
- Updated 2026-12-04
 
  1. Fetch the file the crawler sees
  curl -sL -o robots.txt -w '%{http_code} %{url_effective}\n' https://example.com/robots.txt 
@@ -3141,9 +3639,10 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/check-core-web-vitals/
 
-How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
+Updated 4 December 2026 
+
+ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
- Updated 2026-12-04
 
  1. One API call
  curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.python.org/&strategy=mobile&category=performance&key=YOUR_KEY" \
@@ -3160,6 +3659,7 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  lemonde.fr 70 6.6 s 1.1 s 151 ms 0.01 
  apify.com 73 2.0 s 2.4 s 368 ms 0.02 
  stripe.com 49 5.0 s 4.3 s 359 ms 0.00 
+
  python.org and lemonde.fr miss the LCP threshold in the lab but pass all three metrics with real users. apify.com and stripe.com fail INP in the field (over 200 ms), and stripe.com also has a poor field LCP (over 4 s), which no lab score shows on its own. Lab and field can disagree in both directions: read the field data first, then use the lab report to find the cause.
 
  4. What to fix first
@@ -3193,9 +3693,10 @@ How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
 
 ## https://plainprobe.github.io/guides/extract-tables-from-pdf/
 
-How to Extract Tables from a PDF (Measured on a Real Paper)
+Updated 4 December 2026 
+
+ How to Extract Tables from a PDF (Measured on a Real Paper)
  To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
- Updated 2026-12-04
 
  The test: one real PDF, two methods
  We used the paper Attention Is All You Need (arXiv 1706.03762, 15 pages). It contains 4 tables, on pages 6, 8, 9 and 10, drawn without vertical lines, as in most papers and reports. Measured on 4 December 2026.
@@ -3203,6 +3704,7 @@ How to Extract Tables from a PDF (Measured on a Real Paper)
  pdfplumber 0.11.11, default settings 2 of 4 (pages 9 and 10) No: each row in 1 cell 8 (figures on pages 13 to 15) 1.9 s locally 
  pdfplumber, text strategy table-like blocks on all 15 pages Partly Many: every page has one 2.5 s locally 
  Plainprobe Document to Markdown 4 of 4 (pages 6, 8, 9, 10) Yes (4 to 12 columns) 0 2.3 s conversion, 7 s whole run 
+
  One PDF is not a benchmark of every layout: test on your own documents before choosing.
 
  Option 1: pdfplumber in Python
@@ -3241,9 +3743,10 @@ with pdfplumber.open("report.pdf") as pdf:
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
-How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
+Updated 4 December 2026 
+
+ How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
  A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
- Updated 2026-12-04
 
  The Luhn checksum in 4 steps
  Read the digits from right to left.
@@ -3297,9 +3800,10 @@ def valid_siret(s: str) -> bool:
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
 
-How to Get YouTube Transcripts in n8n (Free Workflow Template)
+Updated 4 December 2026 
+
+ How to Get YouTube Transcripts in n8n (Free Workflow Template)
  To get YouTube transcripts in n8n, add one HTTP Request node that POSTs the video, playlist or channel URLs to the run-sync-get-dataset-items endpoint of a transcript Actor on Apify, with your Apify token in a Header Auth credential. Each video comes back as one n8n item with the text, timestamped segments, RAG chunks and metadata, ready for an AI node, Google Sheets or Notion. A free template is below.
- Updated 2026-12-04
 
  1. One node: HTTP Request
  Create a Header Auth credential in n8n (name Authorization , value Bearer YOUR_APIFY_TOKEN ). Then add an HTTP Request node:
@@ -3346,9 +3850,10 @@ How to Get YouTube Transcripts in n8n (Free Workflow Template)
 
 ## https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 
-How to Find E-mails From a List of Websites (Bulk, With CSV Export)
+Updated 4 December 2026 
+
+ How to Find E-mails From a List of Websites (Bulk, With CSV Export)
  To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
- Updated 2026-12-04
 
  1. Clean the list first
  One domain per line; the scheme and paths are optional ( acme.fr , https://www.acme.fr/en/ ).
@@ -3395,9 +3900,10 @@ How to Find E-mails From a List of Websites (Bulk, With CSV Export)
 
 ## https://plainprobe.github.io/guides/website-screenshots-in-n8n/
 
-How to Take Website Screenshots in n8n (and Get Change Alerts)
+Updated 4 December 2026 
+
+ How to Take Website Screenshots in n8n (and Get Change Alerts)
  To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
- Updated 2026-12-04
 
  1. The HTTP Request node
  Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items , body JSON:
@@ -3436,9 +3942,10 @@ How to Take Website Screenshots in n8n (and Get Change Alerts)
 
 ## https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
 
-How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
+Updated 4 December 2026 
+
+ How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
  To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
- Updated 2026-12-04
 
  1. Simple case: the built-in node
  Read Binary File, Google Drive or an HTTP Request node with response format File gives you the PDF as binary data; then Extract From File , operation Extract From PDF , returns its text. It is free and runs inside n8n. Its limits: no OCR (a scanned PDF returns an empty string), tables come out as loose lines, multi-column pages can be read across the columns, and headings are lost, which hurts chunking for RAG.
@@ -3477,9 +3984,10 @@ How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
-How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)
+Updated 4 December 2026 
+
+ How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)
  To check a list of links in n8n, send all the URLs in one HTTP Request node to a bulk URL status Actor on Apify. Each URL comes back in the same order with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain and the final URL. Filter on the verdict with an IF node and send the dead links to Slack, e-mail or Google Sheets.
- Updated 2026-12-04
 
  1. One HTTP Request node for the whole list
  Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items , body JSON:

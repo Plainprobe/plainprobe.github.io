@@ -20,6 +20,8 @@
 
 ## Benchmarks
 - [Benchmarks](https://plainprobe.github.io/benchmarks/): measured comparisons with the most used alternatives, with date and method.
+- [Comparison with popular Apify Actors](https://plainprobe.github.io/compare/): price, users, success rate, strengths and weaknesses of each option.
+- [Benchmark data (CSV)](https://plainprobe.github.io/data/apify-actor-benchmarks/): reliability snapshot of popular Apify Actors and head-to-head results.
 
 ## Guides
 - [How to Find the Contact E-mail and Phone of a Website](https://plainprobe.github.io/guides/find-contact-email-of-a-website/): Where websites publish their contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, and clean phone numbers. Measured on 50 sites.
