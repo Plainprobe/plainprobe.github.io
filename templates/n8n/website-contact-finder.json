@@ -1,0 +1,74 @@
+{
+  "name": "Website Contact & Email Finder: Emails, Phones, Socials (Plainprobe on Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Website Contact & Email Finder: Emails, Phones, Socials\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/website-contact-finder/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
+        "height": 300,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"websites\": [\n    \"apify.com\",\n    \"python.org\",\n    \"www.service-public.fr\"\n  ]\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "http-1",
+      "name": "Run Public e-mails, phones and social profiles of any website",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Run Public e-mails, phones and social profiles of any website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://plainprobe.github.io/tools/website-contact-finder/"
+  }
+}

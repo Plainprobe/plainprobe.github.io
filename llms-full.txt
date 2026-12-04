@@ -56,8 +56,8 @@ Reliable data and web tools for AI agents and developers
  Stable JSON with null for missing values, documented inputs, and every tool callable through the Apify MCP server.
  For AI agents → 
 
- Public data, no personal data
- Official open data and public pages only, no login, no bypassing of protections, and no data about people.
+ Public data, used lawfully
+ Official open data and public pages only, no login and no bypassing of protections. Business contact details are collected only where published, with GDPR guidance.
 
  Guides
  How to Find the Contact E-mail and Phone of a Website 
@@ -92,6 +92,9 @@ Reliable data and web tools for AI agents and developers
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
  How to Extract Tables from a PDF (Measured on a Real Paper) 
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ How to Get YouTube Transcripts in n8n (Free Workflow Template) 
+ How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
+ How to Take Website Screenshots in n8n (and Get Change Alerts) 
 
  FAQ
  What is Plainprobe?
@@ -372,6 +375,52 @@ Guides
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
  The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
 
+ How to Get YouTube Transcripts in n8n (Free Workflow Template) 
+ A ready-to-import n8n workflow that fetches YouTube transcripts with timestamps and metadata, then feeds an AI node or a sheet. Channels on a schedule, no duplicates.
+
+ How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
+ Turn a list of domains into a sheet of e-mails, phones and social profiles: what to crawl, how to check addresses without sending mail, CSV export, n8n template. Measured on 50 sites.
+
+ How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
+
+## https://plainprobe.github.io/integrations/
+
+n8n and Make templates
+
+ Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
+
+ n8n: import a ready workflow
+ Download the workflow of the tool you need.
+ In n8n, open a new workflow, then … menu > Import from File (or paste the JSON into the canvas).
+ Create a Header Auth credential: name Authorization , value Bearer YOUR_APIFY_TOKEN , and select it in the HTTP Request node.
+ Edit the JSON body with your own input, click Test workflow . Each result becomes one n8n item, ready for Google Sheets, Airtable, Notion, Slack or an AI node.
+ Replace the manual trigger with a Schedule Trigger to run it daily.
+
+ Tool Template 
+ Website Screenshot & Visual Change Monitor n8n workflow (JSON) 
+ Website SEO & AI Readiness Audit n8n workflow (JSON) 
+ French Company Data by SIREN, SIRET or Name n8n workflow (JSON) 
+ Company Registry Lookup (FR, NO, FI, EE + LEI) n8n workflow (JSON) 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) n8n workflow (JSON) 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS n8n workflow (JSON) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang n8n workflow (JSON) 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links n8n workflow (JSON) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
+ Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
+
+ The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID plainprobe/ACTOR .
+
+ Make: two modules
+ Add the Apify app, module Run an Actor , connect your Apify account, choose the Actor (for example plainprobe/youtube-transcript-ai ), paste the input JSON shown on the tool page and turn on Run synchronously .
+ Add Apify > Get Dataset Items with the dataset ID from the first module ( defaultDatasetId ).
+ Map the fields into Google Sheets, Airtable, HubSpot or an OpenAI module. Schedule the scenario as you like.
+
+ Without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON, Parse response on, then an Iterator on the returned array.
+
+ Code and AI agents
+ Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
+
 ## https://plainprobe.github.io/about/
 
 About Plainprobe
@@ -416,6 +465,7 @@ Website Screenshot & Visual Change Monitor
 
  Same list of 100 varied public websites (documentation, news, government, e-commerce, developer tools) for every tool, run on Apify with 2 GB of memory and default settings. Competitor prices read on their public Store pages the same day.
  Where others do better: apify/screenshot-url is maintained by Apify and has no per-result fee; cheapapi/website-screenshot-api is about twice as cheap per screenshot. Choose Plainprobe when you need block-page detection, typed uncharged errors or visual change monitoring.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): apify/screenshot-url 3.6 % of 128,302 runs, cheapapi/website-screenshot-api 4.3 % of 11,250 runs.
 
  When to use it
  Visual QA of many pages after a release
@@ -437,6 +487,7 @@ Website Screenshot & Visual Change Monitor
  Actor start Once per run (per GB of memory) $0.00005 
 
  Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): apify/screenshot-url is a free Actor that cost about $2.96 of compute per 1,000 in our benchmark; cheapapi/website-screenshot-api charges $0.89.
 
  Example
  Input
@@ -477,7 +528,7 @@ Website Screenshot & Visual Change Monitor
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Does it click Accept on cookie banners?
@@ -498,6 +549,7 @@ Website Screenshot & Visual Change Monitor
  Guide: How to Screenshot Websites in Bulk (2026 Guide) 
  Guide: How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
+ Guide: How to Take Website Screenshots in n8n (and Get Change Alerts) 
 
  Try it on Apify
 
@@ -529,6 +581,7 @@ Website SEO & AI Readiness Audit
 
  Same 40 public websites for every tool (home page only, broken-link check on, 1 GB of memory), run on Apify. Prices measured from the runs or read on the public Store pages the same day. A larger run of our tool on 99 websites (up to 5 pages each) audited 87 of 89 reachable sites (97.8 %), 385 pages in 5 min 43 s.
  Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): josh99smith/pagespeed-insights-audit 0.4 % of 731 runs, smart-digital/complete-seo-audit-tool 3.0 % of 369 runs.
 
  When to use it
  Auditing a portfolio of client or company websites at once
@@ -548,6 +601,7 @@ Website SEO & AI Readiness Audit
  Actor start Once per run (per GB of memory) $0.00005 
 
  Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): josh99smith/pagespeed-insights-audit $4.00 per 1,000 PageSpeed audits and smart-digital/complete-seo-audit-tool $40.00 per 1,000 pages.
 
  Example
  Input
@@ -594,7 +648,7 @@ Website SEO & AI Readiness Audit
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Does it render JavaScript?
@@ -656,6 +710,8 @@ French Company Data by SIREN, SIRET or Name
  Actor start Once per run $0.00005 
 
  Not-found and invalid inputs are free; an unavailable VIES answer is free. 100 profiles with VAT check cost about $0.90.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): dltik/pappers-sirene-scraper $8.00 and euroscrape/france-companies $4.00 per 1,000 companies plus $0.003 per run.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): dltik/pappers-sirene-scraper 0.0 % of 555 runs, euroscrape/france-companies 10.7 % of 75 runs.
 
  Example
  Input
@@ -705,7 +761,7 @@ French Company Data by SIREN, SIRET or Name
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/french-company-profile . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Where does the data come from?
@@ -753,6 +809,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
  Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): solidcode/northdata-scraper 2.3 % of 1,371 runs, trev0n/northdata-scraper 2.5 % of 6,455 runs.
 
  When to use it
  KYB and supplier onboarding: does the company exist, is it still active
@@ -773,6 +830,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
  Actor start Once per run $0.00005 
 
  Not-found, invalid and failed lookups are free; a company reached twice in one run is charged once. 1,000 companies cost $3.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): solidcode/northdata-scraper $4.75 and trev0n/northdata-scraper $2.00 per 1,000 records plus $0.005 per run.
 
  Example
  Input
@@ -822,7 +880,7 @@ Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/company-registry-lookup . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Which registers are used?
@@ -872,6 +930,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
  Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): memo23/pdf-text-extractor 0.1 % of 21,405 runs, automation-lab/pdf-text-extractor 0.6 % of 1,465 runs.
 
  When to use it
  Feeding papers, reports and manuals to an LLM
@@ -894,6 +953,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
  Actor start Once per run, per GB $0.00005 
 
  Failed documents are free. A 30-page text PDF costs $0.004, a 200-page manual $0.019, a 10-page scan $0.024.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): memo23/pdf-text-extractor $5.00 and automation-lab/pdf-text-extractor $3.00 per 1,000 PDFs, each plus $0.005 per run.
 
  Example
  Input
@@ -932,7 +992,7 @@ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/document-to-markdown . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Does it use an AI model?
@@ -979,6 +1039,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
  Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): builtwith/builtwith-official-technology-scraper 0.0 % of 80,112 runs, scrapemint/website-tech-stack-detector 0.7 % of 139 runs.
 
  When to use it
  Qualifying leads or suppliers by tech stack
@@ -999,6 +1060,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
  Actor start Once per run, per GB $0.00005 
 
  Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): builtwith/builtwith-official-technology-scraper $2.00 per 1,000 domains (technologies only) and scrapemint/website-tech-stack-detector $10.00 per 1,000 technology rows.
 
  Example
  Input
@@ -1050,7 +1112,7 @@ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/domain-tech-stack-intelligence . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Is this WHOIS?
@@ -1103,6 +1165,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  Same 5 sites (python.org, ovh.com, djangoproject.com, rust-lang.org, debian.org), default settings, run on Apify the same day. The other tool was stopped at a $0.25 cap. Sitemap counts were checked by hand with curl.
  Where the other tool does more: it also follows links found in HTML pages, which helps if you want a crawl rather than a sitemap inventory. On ovh.com, pages ending in .xml are HTML pages, and parsing them as sitemaps produced 5,865 extra URLs.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): apify/sitemap-extractor 22.6 % of 235 runs, boxbox10/sitemap-extractor 2.6 % of 1,251 runs.
 
  When to use it
  Building a crawl list or page inventory without crawling
@@ -1122,6 +1185,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
  Actor start Once per run, per GB $0.00005 
 
  Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): apify/sitemap-extractor $0.50 per 1,000 URLs; boxbox10/sitemap-extractor is free but you pay its compute.
 
  Example
  Input
@@ -1156,7 +1220,7 @@ Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/sitemap-url-extractor . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Does it crawl the site?
@@ -1210,6 +1274,8 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
  Actor start Once per run, per GB $0.00005 
 
  1,000 URLs cost $0.50. Invalid URLs, blocked addresses, DNS failures and timeouts are free. Apify subscribers get 10 to 30 % off.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): khadinakbar/broken-link-checker $1.00 and logiover/bulk-url-status-checker $2.50 per 1,000 URLs.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): khadinakbar/broken-link-checker 5.5 % of 127 runs, logiover/bulk-url-status-checker 0.5 % of 389 runs.
 
  Example
  Input
@@ -1250,7 +1316,7 @@ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/bulk-url-status-checker . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Is a 403 a broken link?
@@ -1297,6 +1363,7 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
  Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): johnvc/YoutubeTranscripts 0.2 % of 234,296 runs, starvibe/youtube-video-transcript 0.1 % of 347,240 runs.
 
  When to use it
  Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps
@@ -1315,6 +1382,7 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  Actor start Once per run, per GB $0.00005 
 
  1,000 transcripts cost $2. Videos without captions, private, removed or blocked videos are free. Apify subscribers get 10 to 30 % off.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): johnvc/YoutubeTranscripts $2.75 and starvibe/youtube-video-transcript $5.00 per 1,000 transcripts.
 
  Example
  Input
@@ -1362,7 +1430,7 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/youtube-transcript-ai . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  What if a video has no captions?
@@ -1378,6 +1446,7 @@ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
  No. Only public captions and metadata are read; age-restricted and members-only videos return a status instead.
 
  Guide: How to Get a YouTube Transcript for AI and RAG 
+ Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
 
  Try it on Apify
 
@@ -1407,6 +1476,7 @@ Website Contact & Email Finder: Emails, Phones, Socials
 
  Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
+ Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): vdrmota/contact-info-scraper 2.2 % of 198,040 runs, automation-lab/website-contact-finder 2.3 % of 3,152 runs.
 
  When to use it
  Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels
@@ -1425,6 +1495,7 @@ Website Contact & Email Finder: Emails, Phones, Socials
  Actor start Once per run, per GB $0.00005 
 
  1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
+ Compared with the most used alternatives (public Store prices, 4 December 2026): vdrmota/contact-info-scraper bills per page crawled plus a start fee ($17.90 per 1,000 websites in our benchmark) and automation-lab/website-contact-finder came to $4.16 per 1,000 websites.
 
  Example
  Input
@@ -1476,7 +1547,7 @@ Website Contact & Email Finder: Emails, Phones, Socials
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-contact-finder . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Is it legal to collect published business contacts?
@@ -1492,6 +1563,7 @@ Website Contact & Email Finder: Emails, Phones, Socials
  No: one flat price per website with at least one contact found.
 
  Guide: How to Find the Contact E-mail and Phone of a Website 
+ Guide: How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
 
  Try it on Apify
 
@@ -1591,7 +1663,7 @@ Launching soon
 
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/ai-brand-visibility-tracker . See For AI agents .
 
- No-code : n8n, Make and Zapier through their official Apify integrations (Run Actor, then Get dataset items).
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
  FAQ
  Why do I need my own API keys?
@@ -3212,3 +3284,142 @@ def valid_siret(s: str) -> bool:
 
  Related tool
  French Company Data by SIREN, SIRET or Name
+
+## https://plainprobe.github.io/guides/youtube-transcript-n8n/
+
+How to Get YouTube Transcripts in n8n (Free Workflow Template)
+ To get YouTube transcripts in n8n, add one HTTP Request node that POSTs the video, playlist or channel URLs to the run-sync-get-dataset-items endpoint of a transcript Actor on Apify, with your Apify token in a Header Auth credential. Each video comes back as one n8n item with the text, timestamped segments, RAG chunks and metadata, ready for an AI node, Google Sheets or Notion. A free template is below.
+ Updated 2026-12-04
+
+ 1. One node: HTTP Request
+ Create a Header Auth credential in n8n (name Authorization , value Bearer YOUR_APIFY_TOKEN ). Then add an HTTP Request node:
+ Method POST , URL https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items 
+ Authentication: Generic credential, Header Auth, the credential above
+ Body: JSON
+ {
+ "videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"],
+ "preferredLanguages": ["en"],
+ "includeChunks": true
+} 
+ The node returns one item per video. The fields you will use most: status ( ok or the reason there is no transcript), title , channelName , text , segments (start, duration, text), chunks and language . Set the node timeout to 300 seconds for long playlists.
+
+ 2. Import the ready workflow
+ Download the n8n workflow , then in n8n use Import from File . Select your Header Auth credential in the HTTP Request node, change the video URLs and click Test workflow . The token stays in your n8n credentials, never in the file. All templates: n8n and Make templates .
+
+ 3. Summarise or index with AI
+ Add an IF node on status equal to ok so videos without captions are skipped. For a summary, send text to your AI node when the video is short; for long videos, split out chunks (Split Out node on the chunks field), summarise each chunk, then aggregate. For RAG, embed each chunk and store its url (a link to the exact second) as metadata so answers can cite the moment in the video.
+
+ 4. Every new video of a channel, on a schedule
+ Replace the manual trigger with a Schedule Trigger (every morning).
+ Body: {"videos": ["https://www.youtube.com/@channel"], "maxVideosPerSource": 5} . The newest videos come first.
+ Add Remove Duplicates with the option to remove items processed in previous executions, keyed on videoId , so each video is handled once.
+ Send the result to Slack, Notion or a Google Sheet.
+
+ 5. Costs and limits
+ With Plainprobe YouTube Transcript for AI, a transcript costs $0.002 and videos without captions, private or removed videos are free. In our test on 50 real videos in 7 languages, it returned all 41 transcripts that existed, each in the language actually spoken, in 0.6 s of compute per video. Age-restricted and members-only videos need a signed-in account and are never fetched. Transcripts belong to their creators: summarising and quoting is common; republishing whole transcripts may need permission.
+
+ FAQ
+ How do I get a YouTube transcript in n8n?
+ Add an HTTP Request node that POSTs {"videos": ["VIDEO_URL"]} to https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items with an Authorization: Bearer header holding your Apify token. Each video comes back as one n8n item with the text, timestamped segments and metadata.
+
+ Can n8n get transcripts for every new video of a channel?
+ Yes: run the workflow on a Schedule Trigger with the channel URL and maxVideosPerSource set to 5 or 10, then keep only videos not seen before with the Remove Duplicates node (option: items processed in previous executions), using videoId as the key.
+
+ What does it cost?
+ $0.002 per transcript returned ($2 per 1,000) with Plainprobe YouTube Transcript for AI; videos without captions are free. Apify's free plan includes a monthly credit, which covers a few thousand transcripts.
+
+ How do I summarise a long transcript with an AI node?
+ Ask for the RAG chunks (on by default): each chunk is about 1,500 characters, follows the chapters and carries a link to the exact second. Summarise the chunks, then summarise the summaries, so no model context limit is hit.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT
+
+## https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
+
+How to Find E-mails From a List of Websites (Bulk, With CSV Export)
+ To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
+ Updated 2026-12-04
+
+ 1. Clean the list first
+ One domain per line; the scheme and paths are optional ( acme.fr , https://www.acme.fr/en/ ).
+ Remove duplicates and marketplaces or social profiles (a Facebook page is not the company's website).
+ Keep the country if you know it: it helps read national phone numbers.
+
+ 2. Run the whole list in one call
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items?format=csv" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"websites": ["python.org", "acme.fr"], "defaultCountry": "FR"}' -o contacts.csv 
+ Without code: paste the list into the Websites field of the Actor on Apify and download the result as CSV or Excel from the Output tab. For more than a few hundred sites, start an asynchronous run and download the dataset when it finishes.
+
+ 3. Read the result
+ One row per website with status ( ok , no_contacts , blocked , unreachable …), primaryEmail , all emails with type (generic or personal), mx (the domain can receive mail) and the page where each was found, phones in international E.164 format, socials , the contact page and form URLs. Websites without any contact are free.
+ Good filters: keep e-mails with mx: true and domainMatch: true for the company's own address; use emailTypes: "generic_only" if you only want role addresses.
+
+ 4. Send the rows to a sheet automatically
+ Import the n8n workflow , add a Google Sheets node after the HTTP Request node (Append row, map domain , primaryEmail , primaryPhone ). In Make, use Apify > Run an Actor then Get Dataset Items: setup in 3 steps .
+
+ 5. What 50 real websites gave (measured 4 December 2026)
+ Same 50 small-business sites in 6 countries for every tool, same verification rules: Plainprobe found a valid e-mail on 37 sites and a valid phone on 41, in 22 seconds for the whole list, for about $2.70 per 1,000 sites; the most used alternative found 35 and 40 in 581 seconds, for about $17.90 per 1,000 sites. Two sites behind a captcha were read by that alternative through a proxy; we do not bypass protections. Full table on the tool page .
+
+ Use the data lawfully
+ Collect only what organisations publish themselves; never guess addresses.
+ Inform the people you contact within a month and say where you found their address (GDPR art. 14).
+ Honour objections and unsubscribe requests immediately, and do not keep data longer than needed.
+ No sensitive data and no data about minors.
+
+ FAQ
+ How do I extract e-mails from a list of websites?
+ Put the domains in one list, crawl only the pages that publish contacts (home, contact, legal notice, about, team), collect mailto links and decoded addresses, check each e-mail domain's MX records, and export one row per website. A bulk tool does this for thousands of sites in minutes.
+
+ How many websites publish an e-mail address?
+ In our sample of 50 small-business websites in 6 countries (4 December 2026), 37 published a valid e-mail address, 41 a valid phone number and 36 at least one social profile.
+
+ Can I export the results to CSV or Google Sheets?
+ Yes. Add format=csv to the Apify API call to get a CSV file, or use the n8n or Make template to append rows to a Google Sheet.
+
+ Is it legal to e-mail addresses found this way?
+ In the EU and UK, contacting businesses can rely on legitimate interest, but you must inform the people (GDPR art. 14), honour objections at once and follow the e-mail marketing rules of each country. Prefer generic addresses (contact@, info@) for first contact.
+
+ Related tool
+ Website Contact & Email Finder: Emails, Phones, Socials
+
+## https://plainprobe.github.io/guides/website-screenshots-in-n8n/
+
+How to Take Website Screenshots in n8n (and Get Change Alerts)
+ To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
+ Updated 2026-12-04
+
+ 1. The HTTP Request node
+ Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items , body JSON:
+ {
+ "urls": ["https://example.com", "https://www.python.org"],
+ "device": "mobile",
+ "fullPage": true,
+ "format": "png"
+} 
+ One item per URL with status , imageUrl , title , httpStatus and, for blocked pages, a reason instead of a picture of the block page.
+ Or import the ready workflow .
+
+ 2. Save or share the image
+ Add a second HTTP Request node (GET {{ $json.imageUrl }} , response format File) to get the binary, then Google Drive, S3, an e-mail attachment or Slack. To skip failures, put an IF node on status equal to ok first.
+
+ 3. Change alerts
+ Schedule Trigger, every hour or every day.
+ Body: add "mode": "monitor" . The first run stores a baseline; each later run compares with it.
+ IF node on monitor.changed , then Slack or e-mail with monitor.changedPercent , the diff image and the text lines added or removed.
+
+ 4. Costs and limits
+ Viewport screenshot $0.002, full page or PDF $0.003, comparison $0.002; failed, blocked and timed-out pages are free. In our test on 100 varied websites, all reachable sites were captured in 7.6 minutes and every site that blocks automated browsers was reported as such instead of being returned as a screenshot of the block page. Pages behind a login are not captured.
+
+ FAQ
+ How do I take a website screenshot in n8n?
+ Use an HTTP Request node that POSTs {"urls": ["https://example.com"]} to the run-sync-get-dataset-items endpoint of a screenshot Actor on Apify, with your Apify token in a Header Auth credential. Each result has an imageUrl you can download with a second HTTP Request node or post to Slack.
+
+ Can n8n alert me when a web page changes?
+ Yes: run the screenshot Actor in monitor mode on a Schedule Trigger; each result says whether the page changed (changed-pixel percentage and text lines added or removed). An IF node on monitor.changed then sends the alert.
+
+ How much does it cost?
+ $0.002 per viewport screenshot and $0.003 per full-page screenshot or PDF with Plainprobe Website Screenshot; failed and blocked pages are free.
+
+ Related tool
+ Website Screenshot & Visual Change Monitor

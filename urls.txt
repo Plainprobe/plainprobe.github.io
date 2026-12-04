@@ -2,6 +2,7 @@ https://plainprobe.github.io/
 https://plainprobe.github.io/benchmarks/
 https://plainprobe.github.io/for-ai-agents/
 https://plainprobe.github.io/guides/
+https://plainprobe.github.io/integrations/
 https://plainprobe.github.io/about/
 https://plainprobe.github.io/tools/website-screenshot/
 https://plainprobe.github.io/tools/website-seo-ai-audit/
@@ -46,3 +47,6 @@ https://plainprobe.github.io/guides/test-robots-txt/
 https://plainprobe.github.io/guides/check-core-web-vitals/
 https://plainprobe.github.io/guides/extract-tables-from-pdf/
 https://plainprobe.github.io/guides/validate-siren-siret-number/
+https://plainprobe.github.io/guides/youtube-transcript-n8n/
+https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
+https://plainprobe.github.io/guides/website-screenshots-in-n8n/
