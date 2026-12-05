@@ -138,6 +138,11 @@ https://plainprobe.github.io/alternatives/hunter-io-alternative/
 https://plainprobe.github.io/alternatives/builtwith-alternative/
 https://plainprobe.github.io/alternatives/supadata-alternative/
 https://plainprobe.github.io/alternatives/llamaparse-alternative/
+https://plainprobe.github.io/alternatives/wappalyzer-alternative/
+https://plainprobe.github.io/alternatives/firecrawl-alternative/
+https://plainprobe.github.io/alternatives/opencorporates-alternative/
+https://plainprobe.github.io/alternatives/clearbit-alternative/
+https://plainprobe.github.io/alternatives/sitebulb-alternative/
 https://plainprobe.github.io/alternatives/
 https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/
 https://plainprobe.github.io/fr/guides/verifier-entreprise-siren-siret/

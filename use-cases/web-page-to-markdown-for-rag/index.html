@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
 <meta property="og:title" content="Convert a Web Page to Markdown for RAG (Main Content Only)"><meta property="og:description" content="Turn web pages into clean Markdown without menus, headers and footers, split into chunks for a vector store. Real example on a Wikipedia article.">
-<meta property="og:url" content="https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="/assets/style.css">
@@ -67,6 +67,7 @@
 <p><a class="btn" href="https://apify.com/plainprobe/document-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=web-page-to-markdown-for-rag">Try it now with your own input</a></p></section>
 <section><h2>FAQ</h2><details><summary>Does it run JavaScript?</summary><p>No; it converts the HTML the server sends. Pages that build their content in the browser return little text and should be rendered first.</p></details><details><summary>Why keep links?</summary><p>Links are context for the model and let answers cite sources; strip them later if you prefer.</p></details><details><summary>Can it crawl a whole site?</summary><p>It converts the URLs you give. To list every page of a site first, use the sitemap extractor and pass its URLs.</p></details></section>
 <section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-chunks-for-langchain-rag/">YouTube Transcript Chunks for LangChain or LlamaIndex RAG</a></li><li><a href="/use-cases/pdf-chunks-for-a-vector-database/">Split a PDF into Chunks for a Vector Database (with Page Numbers)</a></li><li><a href="/use-cases/sitemap-xml-to-csv/">Convert a Sitemap.xml to CSV (All URLs with lastmod)</a></li><li><a href="/guides/convert-html-to-markdown/">How to Convert HTML and Web Pages to Markdown (for LLMs too)</a></li><li><a href="/tools/document-to-markdown/">Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/llamaparse-alternative/">LlamaParse alternative</a>, <a href="/alternatives/firecrawl-alternative/">Firecrawl alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>

@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
 <meta property="og:title" content="Split a PDF into Chunks for a Vector Database (with Page Numbers)"><meta property="og:description" content="Get PDF chunks with headings and page numbers as metadata, ready for Pinecone, Qdrant, pgvector or Chroma. Real example on the original RAG paper.">
-<meta property="og:url" content="https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="/assets/style.css">
@@ -68,6 +68,7 @@
 <p><a class="btn" href="https://apify.com/plainprobe/document-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=pdf-chunks-for-a-vector-database">Try it now with your own input</a></p></section>
 <section><h2>FAQ</h2><details><summary>What overlap should I use?</summary><p>10 to 15 % of the chunk size keeps sentences that straddle a boundary retrievable from both sides.</p></details><details><summary>Are tables chunked?</summary><p>Tables stay whole inside a chunk as Markdown, and are also available as JSON per page.</p></details><details><summary>Long documents?</summary><p>The first 50 pages are included in the document price; extra pages cost $0.0001 each.</p></details></section>
 <section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/pdf-to-markdown-in-python/">Convert a PDF to Markdown in Python (Headings and Tables Kept)</a></li><li><a href="/use-cases/web-page-to-markdown-for-rag/">Convert a Web Page to Markdown for RAG (Main Content Only)</a></li><li><a href="/guides/pdf-to-text-in-n8n/">How to Extract Text from a PDF in n8n (Scans, Tables and URLs)</a></li><li><a href="/tools/document-to-markdown/">Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/llamaparse-alternative/">LlamaParse alternative</a>, <a href="/alternatives/firecrawl-alternative/">Firecrawl alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>

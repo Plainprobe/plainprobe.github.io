@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-in-python/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
 <meta property="og:title" content="Get a YouTube Transcript in Python (with Timestamps)"><meta property="og:description" content="Fetch YouTube transcripts from Python with the apify-client package: text, timestamped segments and chapters as JSON. Working code and a real 1-hour example.">
-<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-in-python/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-in-python/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="/assets/style.css">
@@ -86,6 +86,7 @@ for video in client.dataset(run["default_dataset_id"]).iterate_items():
 <p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-python">Try it now with your own input</a></p></section>
 <section><h2>FAQ</h2><details><summary>Is there a free option?</summary><p>The open-source youtube-transcript-api package is free and fine on a home connection. The Actor is the paid option for servers and batches; the first 100 transcripts per Apify account are free until 31 January 2027.</p></details><details><summary>Can I call it asynchronously?</summary><p>Yes: client.actor(...).start() returns at once; read the dataset when the run finishes, or use a webhook.</p></details><details><summary>What do segments look like?</summary><p>Each segment has start and end in seconds and the caption text, so you can cite an exact moment.</p></details></section>
 <section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-api-blocked-on-cloud-server/">YouTube Transcript API Blocked on a Server (RequestBlocked Fix)</a></li><li><a href="/use-cases/youtube-transcript-chunks-for-langchain-rag/">YouTube Transcript Chunks for LangChain or LlamaIndex RAG</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/supadata-alternative/">Supadata alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>

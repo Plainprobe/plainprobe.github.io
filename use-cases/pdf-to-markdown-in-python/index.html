@@ -6,8 +6,8 @@
 <link rel="canonical" href="https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
 <meta property="og:title" content="Convert a PDF to Markdown in Python (Headings and Tables Kept)"><meta property="og:description" content="Convert PDFs to Markdown from Python with one API call: headings, lists and tables kept, OCR for scans, page count and word count. Real 16-page paper example.">
-<meta property="og:url" content="https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="stylesheet" href="/assets/style.css">
@@ -51,6 +51,7 @@ open("bert.md", "w").write(doc["markdown"])</code></pre>
 <p><a class="btn" href="https://apify.com/plainprobe/document-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=pdf-to-markdown-in-python">Try it now with your own input</a></p></section>
 <section><h2>FAQ</h2><details><summary>Is there a free way?</summary><p>Yes: libraries such as pymupdf4llm or markitdown run locally. Use the Actor when you have many files, scans that need OCR, or a server without heavy dependencies.</p></details><details><summary>What about scanned PDFs?</summary><p>Pages without text are read with Tesseract OCR automatically (ocr: auto) and reported in ocrPages.</p></details><details><summary>Which other formats work?</summary><p>DOCX, PPTX, HTML and images (PNG, JPEG, TIFF, read with OCR), with the same output fields.</p></details></section>
 <section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/pdf-chunks-for-a-vector-database/">Split a PDF into Chunks for a Vector Database (with Page Numbers)</a></li><li><a href="/use-cases/pdf-form-to-json/">Extract the Text of a PDF Form Page by Page as JSON</a></li><li><a href="/guides/pdf-to-markdown-for-llm/">How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)</a></li><li><a href="/tools/document-to-markdown/">Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/llamaparse-alternative/">LlamaParse alternative</a>, <a href="/alternatives/firecrawl-alternative/">Firecrawl alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
