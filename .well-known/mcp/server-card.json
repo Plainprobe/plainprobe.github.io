@@ -1,0 +1,102 @@
+{
+  "serverInfo": {
+    "name": "io.github.Plainprobe/plainprobe-actors",
+    "title": "Plainprobe data tools (via official Apify MCP)",
+    "version": "1.0.1"
+  },
+  "description": "Company enrichment by domain, YouTube transcripts, site e-mails, PDF to Markdown, tech stack, SEO. Plainprobe Actors served through the official Apify MCP server (https://mcp.apify.com), filtered with the tools URL parameter.",
+  "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+  },
+  "authentication": {
+    "required": true,
+    "schemes": [
+      "oauth2",
+      "bearer"
+    ],
+    "description": "Apify account: OAuth sign-in, or an Apify API token sent as 'Authorization: Bearer <apify-api-token>'."
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "plainprobe--company-enrichment-by-domain",
+      "title": "Company Enrichment by Domain",
+      "documentationUrl": "https://plainprobe.github.io/tools/company-enrichment-by-domain/",
+      "actor": "plainprobe/company-enrichment-by-domain"
+    },
+    {
+      "name": "plainprobe--website-screenshot-monitor",
+      "title": "Website Screenshot & Visual Change Monitor",
+      "documentationUrl": "https://plainprobe.github.io/tools/website-screenshot/",
+      "actor": "plainprobe/website-screenshot-monitor"
+    },
+    {
+      "name": "plainprobe--website-seo-ai-readiness-audit",
+      "title": "Website SEO & AI Readiness Audit",
+      "documentationUrl": "https://plainprobe.github.io/tools/website-seo-ai-audit/",
+      "actor": "plainprobe/website-seo-ai-readiness-audit"
+    },
+    {
+      "name": "plainprobe--french-company-profile",
+      "title": "French Company Data by SIREN, SIRET or Name",
+      "documentationUrl": "https://plainprobe.github.io/tools/french-company-data/",
+      "actor": "plainprobe/french-company-profile"
+    },
+    {
+      "name": "plainprobe--company-registry-lookup",
+      "title": "Company Registry Lookup (FR, NO, FI, EE + LEI)",
+      "documentationUrl": "https://plainprobe.github.io/tools/company-registry-lookup/",
+      "actor": "plainprobe/company-registry-lookup"
+    },
+    {
+      "name": "plainprobe--document-to-markdown",
+      "title": "Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)",
+      "documentationUrl": "https://plainprobe.github.io/tools/document-to-markdown/",
+      "actor": "plainprobe/document-to-markdown"
+    },
+    {
+      "name": "plainprobe--domain-tech-stack-intelligence",
+      "title": "Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS",
+      "documentationUrl": "https://plainprobe.github.io/tools/domain-intelligence/",
+      "actor": "plainprobe/domain-tech-stack-intelligence"
+    },
+    {
+      "name": "plainprobe--sitemap-url-extractor",
+      "title": "Sitemap URL Extractor: All URLs, lastmod, hreflang",
+      "documentationUrl": "https://plainprobe.github.io/tools/sitemap-url-extractor/",
+      "actor": "plainprobe/sitemap-url-extractor"
+    },
+    {
+      "name": "plainprobe--bulk-url-status-checker",
+      "title": "Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links",
+      "documentationUrl": "https://plainprobe.github.io/tools/bulk-url-status-checker/",
+      "actor": "plainprobe/bulk-url-status-checker"
+    },
+    {
+      "name": "plainprobe--youtube-transcript-ai",
+      "title": "YouTube Transcript for AI: RAG Chunks, Chapters, SRT",
+      "documentationUrl": "https://plainprobe.github.io/tools/youtube-transcript-for-ai/",
+      "actor": "plainprobe/youtube-transcript-ai"
+    },
+    {
+      "name": "plainprobe--website-contact-finder",
+      "title": "Website Contact & Email Finder: Emails, Phones, Socials",
+      "documentationUrl": "https://plainprobe.github.io/tools/website-contact-finder/",
+      "actor": "plainprobe/website-contact-finder"
+    }
+  ],
+  "registry": {
+    "name": "io.github.Plainprobe/plainprobe-actors",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Plainprobe/plainprobe-actors"
+  },
+  "publisher": {
+    "name": "Plainprobe",
+    "url": "https://plainprobe.github.io/"
+  }
+}

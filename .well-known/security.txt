@@ -1,0 +1,7 @@
+# Security contact for plainprobe.github.io and the Plainprobe tools.
+# Please do not post exploit details in public issues: ask for a private channel first.
+Contact: https://plainprobe.github.io/about/
+Contact: https://github.com/plainprobe
+Expires: 2027-10-31T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://plainprobe.github.io/.well-known/security.txt

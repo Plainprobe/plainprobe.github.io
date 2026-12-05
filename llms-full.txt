@@ -1,5 +1,81 @@
 # Plainprobe: full text
 
+## Actor reference (Apify URL, run-sync API URL, example input, price)
+
+- [Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/): Domain to verified company: legal name and number checked in official registries and EU VIES, VAT, LEI, status, contacts and tech stack. $0.005, misses free.
+  - Apify Actor: https://apify.com/plainprobe/company-enrichment-by-domain (id `plainprobe/company-enrichment-by-domain`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items
+  - Example input: `{"websites": ["qonto.com", "supercell.com", "hetzner.com"]}`
+  - Price (pay per event, USD, per Apify event name): company-enriched $0.005. Failures are not charged.
+- [Website Screenshot & Visual Change Monitor](https://plainprobe.github.io/tools/website-screenshot/): Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot.
+  - Apify Actor: https://apify.com/plainprobe/website-screenshot-monitor (id `plainprobe/website-screenshot-monitor`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items
+  - Example input: `{"urls": ["https://example.com", "https://www.python.org"], "device": "mobile", "fullPage": true, "format": "png"}`
+  - Price (pay per event, USD, per Apify event name): screenshot $0.002; screenshot_full $0.003; comparison $0.002; Actor start $0.00005. Failures are not charged.
+- [Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/): Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page.
+  - Apify Actor: https://apify.com/plainprobe/website-seo-ai-readiness-audit (id `plainprobe/website-seo-ai-readiness-audit`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items
+  - Example input: `{"urls": [{"url": "https://www.python.org"}], "maxPagesPerSite": 5, "checkLinks": true}`
+  - Price (pay per event, USD, per Apify event name): page_audited $0.003; performance_check $0.005; Actor start $0.00005. Failures are not charged.
+- [French Company Data by SIREN, SIRET or Name](https://plainprobe.github.io/tools/french-company-data/): Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.
+  - Apify Actor: https://apify.com/plainprobe/french-company-profile (id `plainprobe/french-company-profile`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items
+  - Example input: `{"queries": ["552032534", "55203253400703", "Michelin"], "maxResultsPerName": 3, "activeOnly": true, "checkVat": true, "bodacc": true}`
+  - Price (pay per event, USD, per Apify event name): profile $0.005; vat_check $0.004; bodacc $0.003; Actor start $0.00005. Failures are not charged.
+- [Company Registry Lookup (FR, NO, FI, EE + LEI)](https://plainprobe.github.io/tools/company-registry-lookup/): Look up companies in the official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags.
+  - Apify Actor: https://apify.com/plainprobe/company-registry-lookup (id `plainprobe/company-registry-lookup`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-registry-lookup/run-sync-get-dataset-items
+  - Example input: `{"queries": ["NO:923609016", "FR:Michelin", "FI01120389"], "withLei": true, "withRiskSignals": true}`
+  - Price (pay per event, USD, per Apify event name): company_record $0.003; Actor start $0.00005. Failures are not charged.
+- [Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)](https://plainprobe.github.io/tools/document-to-markdown/): Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.
+  - Apify Actor: https://apify.com/plainprobe/document-to-markdown (id `plainprobe/document-to-markdown`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~document-to-markdown/run-sync-get-dataset-items
+  - Example input: `{"urls": [{"url": "https://arxiv.org/pdf/1706.03762"}], "chunking": true}`
+  - Price (pay per event, USD, per Apify event name): document_converted $0.004; extra_page $0.0001; ocr_page $0.002; Actor start $0.00005. Failures are not charged.
+- [Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS](https://plainprobe.github.io/tools/domain-intelligence/): One JSON report per domain: technologies with evidence, DNS, e-mail provider, SPF/DKIM/DMARC grade with fixes, SSL and domain expiry. $0.003 per domain.
+  - Apify Actor: https://apify.com/plainprobe/domain-tech-stack-intelligence (id `plainprobe/domain-tech-stack-intelligence`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~domain-tech-stack-intelligence/run-sync-get-dataset-items
+  - Example input: `{"domains": ["ovh.com", "https://www.bbc.co.uk/news"], "monitor": false}`
+  - Price (pay per event, USD, per Apify event name): domain_report $0.003; Actor start $0.00005. Failures are not charged.
+- [Sitemap URL Extractor: All URLs, lastmod, hreflang](https://plainprobe.github.io/tools/sitemap-url-extractor/): List every URL in a website's XML sitemaps (indexes, .gz) with lastmod, hreflang and images, filter by date, monitor new pages. $0.10 per 1,000 URLs.
+  - Apify Actor: https://apify.com/plainprobe/sitemap-url-extractor (id `plainprobe/sitemap-url-extractor`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items
+  - Example input: `{"sites": ["www.ovh.com"], "maxUrlsPerSite": 100}`
+  - Price (pay per event, USD, per Apify event name): url_extracted $0.0001; Actor start $0.00005. Failures are not charged.
+- [Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links](https://plainprobe.github.io/tools/bulk-url-status-checker/): Check up to 10,000 URLs per run: HTTP status, broken or ok verdict, full redirect chain, final URL and response time as JSON. $0.50 per 1,000 URLs.
+  - Apify Actor: https://apify.com/plainprobe/bulk-url-status-checker (id `plainprobe/bulk-url-status-checker`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items
+  - Example input: `{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}`
+  - Price (pay per event, USD, per Apify event name): url_checked $0.0005; Actor start $0.00005. Failures are not charged.
+- [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/): YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
+  - Apify Actor: https://apify.com/plainprobe/youtube-transcript-ai (id `plainprobe/youtube-transcript-ai`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items
+  - Example input: `{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}`
+  - Price (pay per event, USD, per Apify event name): transcript $0.002; Actor start $0.00005. Failures are not charged.
+- [Website Contact & Email Finder: Emails, Phones, Socials](https://plainprobe.github.io/tools/website-contact-finder/): Find the public e-mails, phones (E.164), social profiles and contact page of any website, with MX-checked e-mails and GDPR notes. $3 per 1,000 sites.
+  - Apify Actor: https://apify.com/plainprobe/website-contact-finder (id `plainprobe/website-contact-finder`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items
+  - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
+  - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
+- [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
+
+## Use from an AI agent
+
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder
+- One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
+- Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
+- Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
+
+## Pay per call with x402
+
+- Base URL: https://plainprobe-x402.plainprobe.workers.dev ; protocol x402 v2, USDC on Base (eip155:8453); OpenAPI 3.1: https://plainprobe.github.io/openapi.json
+- `GET /v1/identity?domain=<domain>`: verified legal entity behind a website. $0.01 per verified identity.
+- `GET /v1/company?country=<FR|NO|FI>&id=<number>` or `?lei=<LEI>`: official register record. $0.01 per record found.
+- `GET /v1/vat?vat=<EU VAT number>`: VIES validation. $0.01 per definite answer.
+- `GET /v1/domain?domain=<domain>`: DNS, e-mail security grade, registration, technologies. $0.01 per report.
+- `GET /v1/status?urls=<url,url,...>`: HTTP status and redirects for up to 10 URLs. $0.01 per call.
+- An unpaid call returns 402 with payment requirements in the PAYMENT-REQUIRED header. Invalid input, not found and errors are not charged.
+
 ## https://plainprobe.github.io/
 
 Updated 5 December 2026 
@@ -297,12 +373,40 @@ Updated 5 December 2026
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
 
+ Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
+
  Connect through MCP
- Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):
+ Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at https://mcp.apify.com , which exposes each Actor as a tool with its input schema. The tools URL parameter selects which Actors load. It accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the Apify Console ). The same server is listed in the official MCP registry as io.github.Plainprobe/plainprobe-actors .
+
+ Claude (claude.ai and Claude Desktop)
+ Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
+ https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder 
+
+ Claude Desktop (JSON config, local server)
+ Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
  {
  "mcpServers": {
- "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
+ "plainprobe": {
+ "command": "npx",
+ "args": [
+ "-y",
+ "@apify/actors-mcp-server",
+ "--tools",
+ "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+ ],
+ "env": {
+ "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+ }
+ }
+ }
+} 
+
+ Cursor (.cursor/mcp.json)
+ Remote server with a Bearer token. Without the headers block, Cursor can use OAuth.
+ {
+ "mcpServers": {
+ "plainprobe": {
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -310,16 +414,55 @@ Updated 5 December 2026
  }
 } 
 
- The agent then sees each tool with its input schema and can call it.
+ VS Code and GitHub Copilot (.vscode/mcp.json)
+ Remote HTTP server; VS Code asks you to sign in with Apify.
+ {
+ "servers": {
+ "plainprobe": {
+ "type": "http",
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+ }
+ }
+} 
+
+ The agent then sees each tool with its input schema and can call it; results are read from the run's dataset.
 
  Call the REST API
- curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
+
+ curl: run Website Contact & Email Finder: Emails, Phones, Socials and get the results
+ One synchronous call that returns the dataset items ( run-sync-get-dataset-items ). Replace $APIFY_TOKEN with your token. Every other Actor works the same way: change the Actor name and the input from its tool page .
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items" \
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
- -d '{"urls": ["https://example.com"]}' 
- The response is the list of results. For long batches, start an asynchronous run and read the dataset when it finishes.
+ -d '{"websites": ["apify.com", "python.org", "www.service-public.fr"]}' 
+
+ For long batches, start an asynchronous run and read the dataset when it finishes.
+
+ LangChain and CrewAI
+
+ LangChain (ApifyActorsTool)
+ Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build.
+ # pip install langchain-apify
+import os
+from langchain_apify import ApifyActorsTool
+
+os.environ["APIFY_TOKEN"] = "YOUR_APIFY_TOKEN"
+
+tool = ApifyActorsTool("plainprobe/website-contact-finder")
+result = tool.invoke(input={"run_input": {"websites": ["apify.com", "python.org", "www.service-public.fr"]}})
+print(result) 
+
+ CrewAI (ApifyActorsTool)
+ The CrewAI tool uses the Apify integration of langchain-apify and reads the token from APIFY_API_TOKEN . In an agent, pass tools=[tool] and omit run_input .
+ # pip install 'crewai[tools]' langchain-apify
+# export APIFY_API_TOKEN='YOUR_APIFY_TOKEN'
+from crewai_tools import ApifyActorsTool
+
+tool = ApifyActorsTool(actor_name="plainprobe/website-contact-finder")
+results = tool.run(run_input={"websites": ["apify.com", "python.org", "www.service-public.fr"]})
+print(results) 
 
  Pay per call with x402, without an account
- Five of these services are also sold over HTTP with the x402 protocol: the agent calls the endpoint, receives 402 Payment Required with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: https://plainprobe-x402.plainprobe.workers.dev (OpenAPI at /openapi.json ).
+ Five of these services are also sold over HTTP with the x402 protocol: the agent calls the endpoint, receives 402 Payment Required with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: https://plainprobe-x402.plainprobe.workers.dev . OpenAPI 3.1 description: /openapi.json (also served at /openapi.json on the service itself).
 
  Endpoint What it returns Price 
 
@@ -332,6 +475,10 @@ Updated 5 December 2026
  GET /v1/domain?domain= DNS, e-mail security grade, registration, technologies $0.01 per report 
 
  GET /v1/status?urls= HTTP status and redirect chain for up to 10 URLs $0.01 per call 
+
+ See the price before paying
+ An unpaid request returns 402 with the payment requirements in the PAYMENT-REQUIRED response header. An x402 client library pays and retries automatically.
+ curl -i "https://plainprobe-x402.plainprobe.workers.dev/v1/identity?domain=supercell.com" 
 
  What an agent can rely on
  Every field is always present; unknown values are null .
@@ -904,7 +1051,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"websites": ["qonto.com", "supercell.com", "hetzner.com"]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1041,7 +1188,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": ["https://example.com", "https://www.python.org"], "device": "mobile", "fullPage": true, "format": "png"}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-screenshot-monitor . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1188,7 +1335,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "https://www.python.org"}], "maxPagesPerSite": 5, "checkLinks": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1325,7 +1472,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"queries": ["552032534", "55203253400703", "Michelin"], "maxResultsPerName": 3, "activeOnly": true, "checkVat": true, "bodacc": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/french-company-profile . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/french-company-profile . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1470,7 +1617,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"queries": ["NO:923609016", "FR:Michelin", "FI01120389"], "withLei": true, "withRiskSignals": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/company-registry-lookup . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-registry-lookup . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1610,7 +1757,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "https://arxiv.org/pdf/1706.03762"}], "chunking": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/document-to-markdown . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/document-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1758,7 +1905,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"domains": ["ovh.com", "https://www.bbc.co.uk/news"], "monitor": false}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/domain-tech-stack-intelligence . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/domain-tech-stack-intelligence . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -1894,7 +2041,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"sites": ["www.ovh.com"], "maxUrlsPerSite": 100}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/sitemap-url-extractor . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/sitemap-url-extractor . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -2015,7 +2162,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/bulk-url-status-checker . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/bulk-url-status-checker . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -2156,7 +2303,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/youtube-transcript-ai . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -2307,7 +2454,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"websites": ["apify.com", "python.org", "www.service-public.fr"]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/website-contact-finder . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-contact-finder . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -2444,7 +2591,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"brand": "Plausible", "brandDomain": "plausible.io", "competitors": ["Fathom", "Matomo", "Google Analytics"], "questions": ["What is the best privacy-friendly alternative to Google Analytics?"], "engines": ["gemini"], "geminiApiKey": "<your key>"}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/ai-brand-visibility-tracker . See For AI agents .
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/ai-brand-visibility-tracker . See For AI agents .
 
  No-code : Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
 
@@ -12778,7 +12925,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"queries": ["552032534", "55203253400703", "Michelin"], "maxResultsPerName": 3, "activeOnly": true, "checkVat": true, "bodacc": true}' 
 
- Agents IA (MCP) : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : https://mcp.apify.com/?actors=plainprobe/french-company-profile . Voir For AI agents (en anglais).
+ Agents IA (MCP) : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : https://mcp.apify.com?tools=plainprobe/french-company-profile . Voir For AI agents (en anglais).
 
  Sans code : workflow n8n prêt à importer , ainsi que Make ou Zapier via leurs intégrations Apify (Run Actor, puis Get dataset items) : mise en place en 3 étapes (en anglais).
 
@@ -12910,7 +13057,7 @@ Updated 5 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"websites": ["qonto.com", "supercell.com", "hetzner.com"]}' 
 
- Agents IA (MCP) : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain . Voir For AI agents (en anglais).
+ Agents IA (MCP) : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . Voir For AI agents (en anglais).
 
  Sans code : workflow n8n prêt à importer , ainsi que Make ou Zapier via leurs intégrations Apify (Run Actor, puis Get dataset items) : mise en place en 3 étapes (en anglais).
 

@@ -10,6 +10,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Plainprobe Tools for AI Agents (MCP & API)", "url": "https://plainprobe.github.io/for-ai-agents/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "For AI agents", "item": "https://plainprobe.github.io/for-ai-agents/"}]}</script>
@@ -21,30 +22,78 @@
 <p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
 <div class="hero"><h1>Plainprobe for AI agents</h1>
 <div class="answer">Every Plainprobe tool runs on Apify and can be called by an AI agent through the Apify MCP server or the Apify REST API. Inputs are documented JSON, outputs are stable JSON with null for missing values, errors are typed and not charged, and each result includes its source and a timestamp.</div></div>
-<section><h2>Tools</h2><div class="tablew"><table><tr><th>Tool</th><th>Apify Actor</th><th>Price</th></tr><tr><td><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain</a></td><td><code>plainprobe/company-enrichment-by-domain</code></td><td>from $0.005 per company</td></tr><tr><td><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor</a></td><td><code>plainprobe/website-screenshot-monitor</code></td><td>from $0.002 per screenshot</td></tr><tr><td><a href="/tools/website-seo-ai-audit/">Website SEO &amp; AI Readiness Audit</a></td><td><code>plainprobe/website-seo-ai-readiness-audit</code></td><td>from $0.003 per page</td></tr><tr><td><a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name</a></td><td><code>plainprobe/french-company-profile</code></td><td>from $0.005 per company profile</td></tr><tr><td><a href="/tools/company-registry-lookup/">Company Registry Lookup (FR, NO, FI, EE + LEI)</a></td><td><code>plainprobe/company-registry-lookup</code></td><td>from $0.003 per company</td></tr><tr><td><a href="/tools/document-to-markdown/">Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR)</a></td><td><code>plainprobe/document-to-markdown</code></td><td>from $0.004 per document</td></tr><tr><td><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</a></td><td><code>plainprobe/domain-tech-stack-intelligence</code></td><td>from $0.003 per domain</td></tr><tr><td><a href="/tools/sitemap-url-extractor/">Sitemap URL Extractor: All URLs, lastmod, hreflang</a></td><td><code>plainprobe/sitemap-url-extractor</code></td><td>from $0.0001 per URL</td></tr><tr><td><a href="/tools/bulk-url-status-checker/">Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links</a></td><td><code>plainprobe/bulk-url-status-checker</code></td><td>from $0.0005 per URL</td></tr><tr><td><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT</a></td><td><code>plainprobe/youtube-transcript-ai</code></td><td>from $0.002 per transcript</td></tr><tr><td><a href="/tools/website-contact-finder/">Website Contact &amp; Email Finder: Emails, Phones, Socials</a></td><td><code>plainprobe/website-contact-finder</code></td><td>from $0.003 per website</td></tr><tr><td><a href="/tools/ai-brand-visibility/">AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini</a></td><td><code>plainprobe/ai-brand-visibility-tracker</code></td><td>from $0.003 per answer</td></tr></table></div></section>
-<section><h2>Connect through MCP</h2><p>Point any MCP client to the Apify MCP server with the Plainprobe tools enabled. Example configuration (the exact format depends on your client; the Apify MCP server also supports OAuth sign-in):</p><pre><code>{
+<section><h2>Tools</h2><div class="tablew"><table><tr><th>Tool</th><th>Apify Actor</th><th>Price</th></tr><tr><td><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain</a></td><td><code>plainprobe/company-enrichment-by-domain</code></td><td>from $0.005 per company</td></tr><tr><td><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor</a></td><td><code>plainprobe/website-screenshot-monitor</code></td><td>from $0.002 per screenshot</td></tr><tr><td><a href="/tools/website-seo-ai-audit/">Website SEO &amp; AI Readiness Audit</a></td><td><code>plainprobe/website-seo-ai-readiness-audit</code></td><td>from $0.003 per page</td></tr><tr><td><a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name</a></td><td><code>plainprobe/french-company-profile</code></td><td>from $0.005 per company profile</td></tr><tr><td><a href="/tools/company-registry-lookup/">Company Registry Lookup (FR, NO, FI, EE + LEI)</a></td><td><code>plainprobe/company-registry-lookup</code></td><td>from $0.003 per company</td></tr><tr><td><a href="/tools/document-to-markdown/">Document to Markdown &amp; JSON (PDF, DOCX, PPTX, HTML, OCR)</a></td><td><code>plainprobe/document-to-markdown</code></td><td>from $0.004 per document</td></tr><tr><td><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</a></td><td><code>plainprobe/domain-tech-stack-intelligence</code></td><td>from $0.003 per domain</td></tr><tr><td><a href="/tools/sitemap-url-extractor/">Sitemap URL Extractor: All URLs, lastmod, hreflang</a></td><td><code>plainprobe/sitemap-url-extractor</code></td><td>from $0.0001 per URL</td></tr><tr><td><a href="/tools/bulk-url-status-checker/">Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links</a></td><td><code>plainprobe/bulk-url-status-checker</code></td><td>from $0.0005 per URL</td></tr><tr><td><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT</a></td><td><code>plainprobe/youtube-transcript-ai</code></td><td>from $0.002 per transcript</td></tr><tr><td><a href="/tools/website-contact-finder/">Website Contact &amp; Email Finder: Emails, Phones, Socials</a></td><td><code>plainprobe/website-contact-finder</code></td><td>from $0.003 per website</td></tr><tr><td><a href="/tools/ai-brand-visibility/">AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini</a></td><td><code>plainprobe/ai-brand-visibility-tracker</code></td><td>from $0.003 per answer</td></tr></table></div>
+<p class="small">Machine-readable: <a href="/llms.txt">/llms.txt</a> (every Actor with its Apify URL, run-sync URL, example input and price), <a href="/.well-known/mcp/server-card.json">MCP server card</a>, <a href="/openapi.json">OpenAPI for the x402 service</a>, <a href="/guides/feed.xml">Atom feed of guides</a>.</p></section>
+<section id="mcp"><h2>Connect through MCP</h2><p>Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at <code>https://mcp.apify.com</code>, which exposes each Actor as a tool with its input schema. The <code>tools</code> URL parameter selects which Actors load. It accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the <a href="https://console.apify.com/settings/integrations">Apify Console</a>). The same server is listed in the official MCP registry as <code>io.github.Plainprobe/plainprobe-actors</code>.</p>
+<h3>Claude (claude.ai and Claude Desktop)</h3><p>Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use <code>https://mcp.apify.com?tools=plainprobe/website-contact-finder</code>).</p><pre class="copy"><code>https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder</code></pre>
+<h3>Claude Desktop (JSON config, local server)</h3><p>Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.</p><pre class="copy"><code>{
   &quot;mcpServers&quot;: {
-    &quot;apify&quot;: {
-      &quot;url&quot;: &quot;https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder&quot;,
+    &quot;plainprobe&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;@apify/actors-mcp-server&quot;,
+        &quot;--tools&quot;,
+        &quot;plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Cursor (.cursor/mcp.json)</h3><p>Remote server with a Bearer token. Without the headers block, Cursor can use OAuth.</p><pre class="copy"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;plainprobe&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
       }
     }
   }
 }</code></pre>
-<p>The agent then sees each tool with its input schema and can call it.</p></section>
-<section><h2>Call the REST API</h2><pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"urls": ["https://example.com"]}'</code></pre><p>The response is the list of results. For long batches, start an asynchronous run and read the dataset when it finishes.</p></section>
-<section><h2>Pay per call with x402, without an account</h2><p>Five of these services are also sold over HTTP with the <a href="https://www.x402.org/">x402</a> protocol: the agent calls the endpoint, receives <code>402 Payment Required</code> with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: <code>https://plainprobe-x402.plainprobe.workers.dev</code> (OpenAPI at <code>/openapi.json</code>).</p>
+<h3>VS Code and GitHub Copilot (.vscode/mcp.json)</h3><p>Remote HTTP server; VS Code asks you to sign in with Apify.</p><pre class="copy"><code>{
+  &quot;servers&quot;: {
+    &quot;plainprobe&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder&quot;
+    }
+  }
+}</code></pre>
+<p>The agent then sees each tool with its input schema and can call it; results are read from the run's dataset.</p></section>
+<section id="rest"><h2>Call the REST API</h2>
+<h3>curl: run Website Contact &amp; Email Finder: Emails, Phones, Socials and get the results</h3><p>One synchronous call that returns the dataset items (<code>run-sync-get-dataset-items</code>). Replace <code>$APIFY_TOKEN</code> with your token. Every other Actor works the same way: change the Actor name and the input from its <a href="/tools/website-contact-finder/">tool page</a>.</p><pre class="copy"><code>curl -X POST &quot;https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;websites&quot;: [&quot;apify.com&quot;, &quot;python.org&quot;, &quot;www.service-public.fr&quot;]}&#x27;</code></pre>
+<p>For long batches, start an asynchronous run and read the dataset when it finishes.</p></section>
+<section id="frameworks"><h2>LangChain and CrewAI</h2>
+<h3>LangChain (ApifyActorsTool)</h3><p>Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build.</p><pre class="copy"><code># pip install langchain-apify
+import os
+from langchain_apify import ApifyActorsTool
+
+os.environ[&quot;APIFY_TOKEN&quot;] = &quot;YOUR_APIFY_TOKEN&quot;
+
+tool = ApifyActorsTool(&quot;plainprobe/website-contact-finder&quot;)
+result = tool.invoke(input={&quot;run_input&quot;: {&quot;websites&quot;: [&quot;apify.com&quot;, &quot;python.org&quot;, &quot;www.service-public.fr&quot;]}})
+print(result)</code></pre>
+<h3>CrewAI (ApifyActorsTool)</h3><p>The CrewAI tool uses the Apify integration of <code>langchain-apify</code> and reads the token from <code>APIFY_API_TOKEN</code>. In an agent, pass <code>tools=[tool]</code> and omit <code>run_input</code>.</p><pre class="copy"><code># pip install &#x27;crewai[tools]&#x27; langchain-apify
+# export APIFY_API_TOKEN=&#x27;YOUR_APIFY_TOKEN&#x27;
+from crewai_tools import ApifyActorsTool
+
+tool = ApifyActorsTool(actor_name=&quot;plainprobe/website-contact-finder&quot;)
+results = tool.run(run_input={&quot;websites&quot;: [&quot;apify.com&quot;, &quot;python.org&quot;, &quot;www.service-public.fr&quot;]})
+print(results)</code></pre></section>
+<section id="x402"><h2>Pay per call with x402, without an account</h2><p>Five of these services are also sold over HTTP with the <a href="https://www.x402.org/">x402</a> protocol: the agent calls the endpoint, receives <code>402 Payment Required</code> with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: <code>https://plainprobe-x402.plainprobe.workers.dev</code>. OpenAPI 3.1 description: <a href="/openapi.json">/openapi.json</a> (also served at <code>/openapi.json</code> on the service itself).</p>
 <div class="tablew"><table><tr><th>Endpoint</th><th>What it returns</th><th>Price</th></tr>
 <tr><td><code>GET /v1/identity?domain=</code></td><td>The legal entity behind a website, verified in official registries (FR, NO, FI, CZ), EU VIES or GLEIF</td><td>$0.01 per verified identity</td></tr>
 <tr><td><code>GET /v1/company?country=&amp;id=</code></td><td>Official register record (FR, NO, FI) or LEI lookup</td><td>$0.01 per record found</td></tr>
 <tr><td><code>GET /v1/vat?vat=</code></td><td>EU VAT number valid or not (VIES)</td><td>$0.01 per definite answer</td></tr>
 <tr><td><code>GET /v1/domain?domain=</code></td><td>DNS, e-mail security grade, registration, technologies</td><td>$0.01 per report</td></tr>
-<tr><td><code>GET /v1/status?urls=</code></td><td>HTTP status and redirect chain for up to 10 URLs</td><td>$0.01 per call</td></tr></table></div></section>
+<tr><td><code>GET /v1/status?urls=</code></td><td>HTTP status and redirect chain for up to 10 URLs</td><td>$0.01 per call</td></tr></table></div>
+<h3>See the price before paying</h3><p>An unpaid request returns <code>402</code> with the payment requirements in the <code>PAYMENT-REQUIRED</code> response header. An x402 client library pays and retries automatically.</p><pre class="copy"><code>curl -i &quot;https://plainprobe-x402.plainprobe.workers.dev/v1/identity?domain=supercell.com&quot;</code></pre></section>
 <section><h2>What an agent can rely on</h2><ul class="clean"><li>Every field is always present; unknown values are <code>null</code>.</li><li>Errors are items with a stable <code>error</code> code and a readable <code>message</code>; they are never charged.</li><li>One bad input never stops a batch.</li><li>Each result carries its source and an ISO 8601 UTC timestamp.</li><li>No personal data is returned, and no protection is bypassed.</li></ul></section>
 <section><h2>Machine-readable summary</h2><p><a href="/llms.txt">/llms.txt</a> lists the tools and pages; <a href="/llms-full.txt">/llms-full.txt</a> contains the full text of the site.</p></section>
+<script>document.querySelectorAll("pre.copy").forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent="Copy";b.className="copybtn";b.onclick=function(){navigator.clipboard.writeText(p.innerText.replace(/Copy$/,"")).then(function(){b.textContent="Copied"})};p.appendChild(b)})</script>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>

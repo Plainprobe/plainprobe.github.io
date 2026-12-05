@@ -1,0 +1,783 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Plainprobe company registry, EU VAT, domain intelligence and URL status",
+    "version": "1.4.0",
+    "description": "Five paid x402 endpoints: /v1/identity (verified legal entity behind a website), /v1/company (official European company registers: FR, NO, FI, plus LEI), /v1/vat (EU VAT number validation via VIES), /v1/domain (DNS, e-mail security, registration, technologies) and /v1/status (HTTP status, verdict and redirect chain for up to 10 URLs). Only successful results are charged; invalid input, not found and errors are free. Each operation describes its own pricing."
+  },
+  "servers": [
+    {
+      "url": "https://plainprobe-x402.plainprobe.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/company": {
+      "get": {
+        "operationId": "lookupCompany",
+        "summary": "Look up a company in an official European register",
+        "description": "Paid with x402 ($0.01 in USDC per found record). Without a valid PAYMENT-SIGNATURE header (x402 v2; X-PAYMENT for v1 clients) the server answers 402 with the payment requirements in the PAYMENT-REQUIRED header. Invalid input (400) and rate limiting (429) are answered before payment; not found (404) and registry errors (422, 502, 504) are never charged.",
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FR",
+                "NO",
+                "FI"
+              ]
+            },
+            "description": "ISO 3166-1 alpha-2 country of the register (with id)"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "description": "National registration number: FR SIREN/SIRET, NO organisation number, FI Business ID"
+          },
+          {
+            "name": "lei",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9]{20}$"
+            },
+            "description": "Legal Entity Identifier, instead of country + id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Record found (charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required: x402 payment requirements"
+          },
+          "404": {
+            "description": "No record for this identifier (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unsupported country or rejected input (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited, retry after 60 s (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Registry error (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Registry timeout (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/vat": {
+      "get": {
+        "operationId": "checkVat",
+        "summary": "Validate an EU VAT number with VIES",
+        "description": "Paid with x402 ($0.01 in USDC per definite answer, valid or not), same payment flow as /v1/company. Malformed numbers, non-EU prefixes and French numbers with a wrong check key (400) and rate limiting (429) are answered before payment; a busy or unavailable national database (503, status \"unknown\") and VIES errors (502) are never charged. Name and address are not returned.",
+        "parameters": [
+          {
+            "name": "vat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "description": "VAT number with its 2-letter prefix, e.g. FI01120389"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Definite answer: valid true or false (charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VatCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed number, country not in VIES or wrong French check key (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VatCheck"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required: x402 payment requirements"
+          },
+          "429": {
+            "description": "Rate limited, retry after 60 s (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VatCheck"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "VIES error (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VatCheck"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "National database busy or down: status unknown, retry later (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VatCheck"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "operationId": "checkUrlStatus",
+        "summary": "HTTP status, verdict and redirect chain for up to 10 URLs",
+        "description": "Paid with x402 ($0.01 in USDC per call), charged only when at least one URL received an HTTP answer. For large lists use the Apify Actor plainprobe/bulk-url-status-checker.",
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 to 10 absolute http(s) URLs, comma-separated"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "At least one URL answered (charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UrlStatus"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input (not charged)"
+          },
+          "402": {
+            "description": "Payment required: x402 payment requirements"
+          },
+          "429": {
+            "description": "Rate limited, retry after 60 s (not charged)"
+          },
+          "502": {
+            "description": "No URL answered: blocked, DNS or network errors (not charged)"
+          }
+        }
+      }
+    },
+    "/v1/identity": {
+      "get": {
+        "operationId": "verifyWebsiteIdentity",
+        "summary": "Verified legal entity behind a website",
+        "description": "Paid with x402 ($0.01 in USDC per verified identity), same payment flow as /v1/company. Invalid domain (400) and rate limiting (429) are answered before payment; nothing verifiable (404), blocked or robots-disallowed site (422), errors (502) and timeouts (504) are never charged.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 253
+            },
+            "description": "Company website domain or URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Identity verified in an official source (charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Identity"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid domain (not charged)"
+          },
+          "402": {
+            "description": "Payment required: x402 payment requirements"
+          },
+          "404": {
+            "description": "No verifiable identity on this website (not charged)"
+          },
+          "422": {
+            "description": "Site blocks automated visits or robots.txt disallows it (not charged)"
+          },
+          "429": {
+            "description": "Rate limited, retry after 60 s (not charged)"
+          },
+          "502": {
+            "description": "Upstream error (not charged)"
+          },
+          "504": {
+            "description": "Timeout (not charged)"
+          }
+        }
+      }
+    },
+    "/v1/domain": {
+      "get": {
+        "operationId": "analyzeDomain",
+        "summary": "DNS, e-mail security, registration and technologies of a domain",
+        "description": "Paid with x402 ($0.01 in USDC per successful report), same payment flow as /v1/company. Invalid domain (400) and rate limiting (429) are answered before payment; non-existent domain (404) and errors (502, 504) are never charged. SSL certificate details are not included here.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 253
+            },
+            "description": "Domain name or URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report (charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid domain (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required: x402 payment requirements"
+          },
+          "404": {
+            "description": "Domain does not exist (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited, retry after 60 s (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "DNS or upstream error (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Timeout (not charged)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Result": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "not_found",
+              "failed"
+            ]
+          },
+          "legalName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "companyStatus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "identifiers": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "registeredAddress": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "lei": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "riskSignals": {
+            "type": "array"
+          },
+          "source": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "Identity": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "not_verified",
+              "failed"
+            ],
+            "description": "ok = identity verified in an official source (charged); not_verified = nothing verifiable found (free); failed = invalid input, blocked or unreachable site (free)"
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "legalName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verification": {
+            "type": "string",
+            "enum": [
+              "official_registry",
+              "eu_vat",
+              "registry_name_match",
+              "declared_only",
+              "name_only",
+              "none"
+            ]
+          },
+          "confidence": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "nameConsistent": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "registry": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "{country, legalName, nationalId, idScheme, vatNumber, lei, companyStatus, incorporationDate, registeredAddress, activity, riskSignals, source}"
+          },
+          "vat": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "{number, valid, status} from EU VIES"
+          },
+          "identifiers": {
+            "type": "array",
+            "description": "[{type, value, country, foundOn}] identifiers published on the website"
+          },
+          "legalNoticeUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "array"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "DomainReport": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "failed"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "registrableDomain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dns": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "homepage": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "technologies": {
+            "type": [
+              "array",
+              "object",
+              "null"
+            ]
+          },
+          "securityHeaders": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "registration": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "array"
+          },
+          "checkedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "VatCheck": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unknown",
+              "failed"
+            ],
+            "description": "ok = definite answer (charged); unknown = national database busy or down (free, retry later); failed = rejected input or VIES error (free)"
+          },
+          "input": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "VIES country code (Greece is EL)"
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "null",
+            "description": "Always null on this endpoint (privacy)"
+          },
+          "address": {
+            "type": "null",
+            "description": "Always null on this endpoint (privacy)"
+          },
+          "source": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "valid",
+          "source",
+          "checkedAt"
+        ]
+      },
+      "UrlStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "failed"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "verdict": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "broken",
+                    "refused",
+                    "server_error",
+                    "other",
+                    "error"
+                  ]
+                },
+                "finalUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "redirectCount": {
+                  "type": "integer"
+                },
+                "redirects": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "contentType": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "responseTimeMs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "error": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "checkedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
