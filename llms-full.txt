@@ -58,10 +58,20 @@
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
 - [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
+- [URL to Markdown: clean page text for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+  - Apify Actor: https://apify.com/plainprobe/url-to-markdown (id `plainprobe/url-to-markdown`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items
+  - Example input: `{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}`
+  - Price (pay per event, USD, per Apify event name): page $0.001. Failures are not charged.
+- [Company Hiring Signals: open jobs by domain](https://plainprobe.github.io/tools/company-hiring-signals/): Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.
+  - Apify Actor: https://apify.com/plainprobe/company-hiring-signals (id `plainprobe/company-hiring-signals`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items
+  - Example input: `{"domains": ["stripe.com", "notion.so", "doctolib.fr"], "keywords": ["data", "sales"], "includeJobs": false}`
+  - Price (pay per event, USD, per Apify event name): company $0.003; job $0.0002. Failures are not charged.
 
 ## Use from an AI agent
 
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
@@ -87,7 +97,7 @@ Updated 5 December 2026
  See the tools Connect an AI agent 
 
  Which tools does Plainprobe offer?
- 11 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+ 13 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
  Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
@@ -101,6 +111,8 @@ Updated 5 December 2026
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Clear verdict: ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart $0.0005 per URL Finding dead links in an export, a sitemap or a link database 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
+ URL to Markdown: clean page text for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
+ Company Hiring Signals: open jobs by domain Board found for you: links on the home and careers pages first, then a checked name guess; confidence high or medium $0.003 per company Scoring sales accounts by hiring activity (a buying signal) 
 
  How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors , and with well-known paid tools: alternatives to paid tools .
  On the Apify Store Company Enrichment by Domain 
@@ -138,6 +150,12 @@ Updated 5 December 2026
  Details, benchmarks and pricing → 
  Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
  Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions via official APIs: brand mentions, position, competitors, cited sources. $0.003 per answer.
+ Details, benchmarks and pricing → 
+ On the Apify Store URL to Markdown: clean page text for LLMs and RAG 
+ Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+ Details, benchmarks and pricing → 
+ On the Apify Store Company Hiring Signals: open jobs by domain 
+ Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.
  Details, benchmarks and pricing → 
 
  Why trust the results?
@@ -348,6 +366,30 @@ Updated 5 December 2026
 
  Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
+ Tool details → 
+
+ How does URL to Markdown: clean page text for LLMs and RAG compare?
+ Measured on 30 public URLs, 4 December 2026. Pages with content: Plainprobe 25 / 30, apify/web-fetch 30 / 30, apify/rag-web-browser 25 / 30; Time for 30 URLs: Plainprobe 16 s, apify/web-fetch 136 s, apify/rag-web-browser 135 s.
+ Benchmark: 30 public URLs, 4 December 2026
+ Plainprobe apify/web-fetch apify/rag-web-browser 
+ Pages with content 25 / 30 30 / 30 25 / 30 
+ Time for 30 URLs 16 s 136 s 135 s 
+ Price per 1,000 pages $1.00 (failures free) $1.50 $2.28 
+
+ The same 30 URLs (articles, docs, product pages, JavaScript sites) run once on the Apify platform with each tool's default settings.
+ Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.
+ Tool details → 
+
+ How does Company Hiring Signals: open jobs by domain compare?
+ Measured on 30 European and US companies, 4 December 2026. Companies with jobs found: Plainprobe 26 / 30, factpipe/ats-jobs-feed 25 / 30, fantastic-jobs/career-site-job-listing-api 17 / 30; Time: Plainprobe 16 s, factpipe/ats-jobs-feed 144 s, fantastic-jobs/career-site-job-listing-api 6 s.
+ Benchmark: 30 European and US companies, 4 December 2026
+ Plainprobe factpipe/ats-jobs-feed fantastic-jobs/career-site-job-listing-api 
+ Companies with jobs found 26 / 30 25 / 30 17 / 30 
+ Time 16 s 144 s 6 s 
+ Cost for these 30 companies $0.08 (3,197 jobs summarised) $0.38 for 76 jobs ~$38 to list all 3,197 jobs 
+
+ The same 30 company domains run once on the Apify platform.
+ Where others do better: job-listing tools cover career sites this one does not read (Workday, custom sites) and return full job descriptions. Plainprobe is cheaper for a company-level view: how many jobs, which roles, how recent.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -372,6 +414,8 @@ Updated 5 December 2026
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
+ URL to Markdown: clean page text for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page 
+ Company Hiring Signals: open jobs by domain plainprobe/company-hiring-signals from $0.003 per company 
 
  Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
 
@@ -380,7 +424,7 @@ Updated 5 December 2026
 
  Claude (claude.ai and Claude Desktop)
  Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
- https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder 
+ https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
 
  Claude Desktop (JSON config, local server)
  Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
@@ -392,7 +436,7 @@ Updated 5 December 2026
  "-y",
  "@apify/actors-mcp-server",
  "--tools",
- "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+ "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  ],
  "env": {
  "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -406,7 +450,7 @@ Updated 5 December 2026
  {
  "mcpServers": {
  "plainprobe": {
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -420,7 +464,7 @@ Updated 5 December 2026
  "servers": {
  "plainprobe": {
  "type": "http",
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  }
  }
 } 
@@ -643,6 +687,8 @@ Updated 5 December 2026
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links n8n workflow (JSON) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
+ URL to Markdown: clean page text for LLMs and RAG n8n workflow (JSON) 
+ Company Hiring Signals: open jobs by domain n8n workflow (JSON) 
 
  The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID plainprobe/ACTOR .
 
@@ -931,6 +977,22 @@ Updated 5 December 2026
 
  Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
+ URL to Markdown: clean page text for LLMs and RAG: 30 public URLs, 4 December 2026
+ Plainprobe apify/web-fetch apify/rag-web-browser 
+ Pages with content 25 / 30 30 / 30 25 / 30 
+ Time for 30 URLs 16 s 136 s 135 s 
+ Price per 1,000 pages $1.00 (failures free) $1.50 $2.28 
+
+ The same 30 URLs (articles, docs, product pages, JavaScript sites) run once on the Apify platform with each tool's default settings.
+ Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.
+ Company Hiring Signals: open jobs by domain: 30 European and US companies, 4 December 2026
+ Plainprobe factpipe/ats-jobs-feed fantastic-jobs/career-site-job-listing-api 
+ Companies with jobs found 26 / 30 25 / 30 17 / 30 
+ Time 16 s 144 s 6 s 
+ Cost for these 30 companies $0.08 (3,197 jobs summarised) $0.38 for 76 jobs ~$38 to list all 3,197 jobs 
+
+ The same 30 company domains run once on the Apify platform.
+ Where others do better: job-listing tools cover career sites this one does not read (Workday, custom sites) and return full job descriptions. Plainprobe is cheaper for a company-level view: how many jobs, which roles, how recent.
 
  What method was used?
  Public Store API readings for the snapshot, and identical inputs run the same day on Apify for the benchmarks.
@@ -2606,6 +2668,232 @@ Updated 5 December 2026
  Yes: set a monitor name, schedule the run, and add a webhook to receive the changes.
 
  Launching on the Apify Store soon
+
+## https://plainprobe.github.io/tools/url-to-markdown/
+
+Updated 5 December 2026 
+
+ URL to Markdown: clean page text for LLMs and RAG
+
+ Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does URL to Markdown return?
+ URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ Main content only navigation, footers and banners removed; contentMode full keeps the whole page 
+ JavaScript when needed renderJs auto uses a browser only for pages that need one 
+ Metadata title, author, publishedAt, language, wordCount, tokenEstimate 
+ Three formats markdown, text or html, with an optional character cap per page 
+ Polite robots.txt respected, no captcha or bot-protection bypass 
+ Typed errors ROBOTS_DISALLOWED, ACCESS_DENIED, NOT_FOUND, TIMEOUT and more: free rows 
+
+ How does it perform against the most used alternatives?
+ Measured on 30 public URLs, 4 December 2026. Pages with content: Plainprobe 25 / 30, apify/web-fetch 30 / 30, apify/rag-web-browser 25 / 30; Time for 30 URLs: Plainprobe 16 s, apify/web-fetch 136 s, apify/rag-web-browser 135 s.
+ Benchmark: 30 public URLs, 4 December 2026
+ Plainprobe apify/web-fetch apify/rag-web-browser 
+ Pages with content 25 / 30 30 / 30 25 / 30 
+ Time for 30 URLs 16 s 136 s 135 s 
+ Price per 1,000 pages $1.00 (failures free) $1.50 $2.28 
+
+ The same 30 URLs (articles, docs, product pages, JavaScript sites) run once on the Apify platform with each tool's default settings.
+ Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.
+
+ When should you use it, and when not?
+ Use it for feeding web pages into an LLM prompt or a RAG index and similar jobs; do not use it for crawling a whole website by following links (start from a sitemap instead).
+ Feeding web pages into an LLM prompt or a RAG index
+ Giving an AI agent a reliable 'read this URL' tool
+ Archiving articles as Markdown with their metadata
+
+ When not to use it
+ Crawling a whole website by following links (start from a sitemap instead)
+ Pages behind a login, a paywall or a captcha
+ PDF and Office files (use Document to Markdown)
+
+ How much does it cost?
+ $0.001 per page (one page with readable content), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ page One page with readable content $0.001 
+
+ Failed, blocked and empty pages are free. 1,000 pages cost $1.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "urls": [
+ "https://www.python.org/about/",
+ "https://en.wikipedia.org/wiki/Large_language_model"
+ ],
+ "contentMode": "main",
+ "formats": [
+ "markdown"
+ ],
+ "renderJs": "auto"
+} 
+ Output (one item per result, shortened)
+ {
+ "url": "https://www.python.org/about/",
+ "status": "ok",
+ "httpStatus": 200,
+ "title": "About Python",
+ "language": "en",
+ "markdown": "# About Python ...",
+ "wordCount": 412,
+ "tokenEstimate": 560,
+ "renderedWithBrowser": false,
+ "truncated": false,
+ "error": null
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ Why fewer words than the raw page?
+ Navigation, footers and banners are removed so the text fits in fewer tokens. Set contentMode to full to keep everything.
+
+ Does it handle JavaScript websites?
+ Yes: with renderJs auto, pages that need a browser are rendered with one, the others are fetched directly.
+
+ How many URLs per run?
+ Up to 1,000. For a whole site, list its URLs with Sitemap URL Extractor first.
+
+ Am I charged for failed pages?
+ No: blocked, empty and failed pages are free and come back with a typed error code.
+
+ Related tools
+ Sitemap URL Extractor: All URLs, lastmod, hreflang : Need every URL of a site first? Sitemap URL Extractor lists them from robots.txt and sitemaps, ready to pass to URL to Markdown.
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) : Files instead of web pages? Document to Markdown converts PDF, Word, PowerPoint and Excel files to Markdown.
+
+ Try it on Apify
+
+## https://plainprobe.github.io/tools/company-hiring-signals/
+
+Updated 5 December 2026 
+
+ Company Hiring Signals: open jobs by domain
+
+ Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company's job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS's official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does Company Hiring Signals return?
+ Company Hiring Signals returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ Board found for you links on the home and careers pages first, then a checked name guess; confidence high or medium 
+ Official ATS APIs Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio public job-board APIs 
+ Company profile jobCount, postedLast7Days, postedLast30Days, remoteShare, functions, seniority, departments, countries 
+ Keyword counts keywordJobCount and keywordTitles for terms like 'kubernetes' or 'SDR' 
+ Optional job list every job normalised: title, department, location, country, remote, postedAt, url 
+ Typed errors NO_BOARD_FOUND, BOARD_NOT_FOUND, ACCESS_DENIED, RATE_LIMITED: free rows, one bad domain never fails the run 
+
+ How does it perform against the most used alternatives?
+ Measured on 30 European and US companies, 4 December 2026. Companies with jobs found: Plainprobe 26 / 30, factpipe/ats-jobs-feed 25 / 30, fantastic-jobs/career-site-job-listing-api 17 / 30; Time: Plainprobe 16 s, factpipe/ats-jobs-feed 144 s, fantastic-jobs/career-site-job-listing-api 6 s.
+ Benchmark: 30 European and US companies, 4 December 2026
+ Plainprobe factpipe/ats-jobs-feed fantastic-jobs/career-site-job-listing-api 
+ Companies with jobs found 26 / 30 25 / 30 17 / 30 
+ Time 16 s 144 s 6 s 
+ Cost for these 30 companies $0.08 (3,197 jobs summarised) $0.38 for 76 jobs ~$38 to list all 3,197 jobs 
+
+ The same 30 company domains run once on the Apify platform.
+ Where others do better: job-listing tools cover career sites this one does not read (Workday, custom sites) and return full job descriptions. Plainprobe is cheaper for a company-level view: how many jobs, which roles, how recent.
+
+ When should you use it, and when not?
+ Use it for scoring sales accounts by hiring activity (a buying signal) and similar jobs; do not use it for searching jobs across the web by keyword.
+ Scoring sales accounts by hiring activity (a buying signal)
+ Tracking competitors' headcount growth by function
+ Giving an AI agent a 'is this company hiring?' tool
+
+ When not to use it
+ Searching jobs across the web by keyword
+ Companies that post jobs only on their own site, Workday or LinkedIn
+ Collecting recruiter names or contact details
+
+ How much does it cost?
+ $0.003 per company (one company whose board was found and read), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ company One company whose board was found and read $0.003 
+ job One job returned, only with includeJobs $0.0002 
+
+ No board, invalid domain and errors are free. 1,000 companies cost $3.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "doctolib.fr"
+ ],
+ "keywords": [
+ "data",
+ "sales"
+ ],
+ "includeJobs": false
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "notion.so",
+ "status": "ok",
+ "ats": "ashby",
+ "boardUrl": "https://jobs.ashbyhq.com/notion",
+ "jobCount": 177,
+ "postedLast7Days": 14,
+ "postedLast30Days": 62,
+ "remoteShare": 0.12,
+ "functions": {
+ "engineering": 48,
+ "sales": 41,
+ "data": 9
+ },
+ "keywordJobCount": 33,
+ "error": null
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"domains": ["stripe.com", "notion.so", "doctolib.fr"], "keywords": ["data", "sales"], "includeJobs": false}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-hiring-signals . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ Where does the data come from?
+ From the official public job-board APIs each ATS provides. Company pages are only read to find the board link, honouring robots.txt.
+
+ Is there personal data?
+ No: no recruiter names or contacts, only job postings.
+
+ What if a company has no board?
+ The row says no_board_found and is free. Workday boards are detected and linked but not read.
+
+ Can I pass the board myself?
+ Yes: boards like greenhouse:stripe or a board URL skip detection.
+
+ Related tools
+ Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number, VAT and public contacts for the same domains.
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS : Want the tech stack as well? Domain Intelligence returns the technologies, DNS and hosting of each domain.
+
+ Try it on Apify
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
@@ -9576,6 +9864,8 @@ Updated 5 December 2026
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
  Make · Zapier · All integrations · AI agents (MCP)
@@ -10483,6 +10773,156 @@ Updated 5 December 2026
 
  Same tool in other platforms: Make · Zapier · all n8n workflows
 
+## https://plainprobe.github.io/integrations/n8n/url-to-markdown/
+
+Updated 5 December 2026 
+
+ Web pages as clean Markdown, $1 per 1,000 in n8n
+
+ Run URL to Markdown: clean page text for LLMs and RAG from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in urls. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/url-to-markdown and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "urls": [
+ "https://www.python.org/about/",
+ "https://en.wikipedia.org/wiki/Large_language_model"
+ ],
+ "contentMode": "main",
+ "formats": [
+ "markdown"
+ ],
+ "renderJs": "auto"
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+ status column B: HTTP status 
+
+ {
+ "url": "https://www.python.org/about/",
+ "status": "ok",
+ "httpStatus": 200,
+ "title": "About Python",
+ "language": "en",
+ "markdown": "# About Python ...",
+ "wordCount": 412,
+ "tokenEstimate": 560,
+ "renderedWithBrowser": false,
+ "truncated": false,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+
+ Questions about web pages as clean markdown, $1 per 1,000 in n8n
+ How much does web pages as clean markdown, $1 per 1,000 cost when run from n8n?
+ $0.001 per page (one page with readable content), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
+
+## https://plainprobe.github.io/integrations/n8n/company-hiring-signals/
+
+Updated 5 December 2026 
+
+ Who is hiring, how much and for what in n8n
+
+ Run Company Hiring Signals: open jobs by domain from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-hiring-signals and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "doctolib.fr"
+ ],
+ "keywords": [
+ "data",
+ "sales"
+ ],
+ "includeJobs": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "notion.so",
+ "status": "ok",
+ "ats": "ashby",
+ "boardUrl": "https://jobs.ashbyhq.com/notion",
+ "jobCount": 177,
+ "postedLast7Days": 14,
+ "postedLast30Days": 62,
+ "remoteShare": 0.12,
+ "functions": {
+ "engineering": 48,
+ "sales": 41,
+ "data": 9
+ },
+ "keywordJobCount": 33,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per company (one company whose board was found and read), billed by Apify per successful result, with no subscription. No board, invalid domain and errors are free. 1,000 companies cost $3.
+ Full details, benchmark and pricing table: Company Hiring Signals: open jobs by domain .
+
+ Questions about who is hiring, how much and for what in n8n
+ How much does who is hiring, how much and for what cost when run from n8n?
+ $0.003 per company (one company whose board was found and read), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per company, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
+
 ## https://plainprobe.github.io/integrations/make/
 
 Updated 5 December 2026 
@@ -10515,6 +10955,8 @@ Updated 5 December 2026
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
  n8n · Zapier · All integrations · AI agents (MCP)
@@ -11400,6 +11842,152 @@ Updated 5 December 2026
 
  Same tool in other platforms: n8n · Zapier · all Make workflows
 
+## https://plainprobe.github.io/integrations/make/url-to-markdown/
+
+Updated 5 December 2026 
+
+ Web pages as clean Markdown, $1 per 1,000 in Make
+
+ Run URL to Markdown: clean page text for LLMs and RAG from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/url-to-markdown, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "urls": [
+ "https://www.python.org/about/",
+ "https://en.wikipedia.org/wiki/Large_language_model"
+ ],
+ "contentMode": "main",
+ "formats": [
+ "markdown"
+ ],
+ "renderJs": "auto"
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+ status column B: HTTP status 
+
+ {
+ "url": "https://www.python.org/about/",
+ "status": "ok",
+ "httpStatus": 200,
+ "title": "About Python",
+ "language": "en",
+ "markdown": "# About Python ...",
+ "wordCount": 412,
+ "tokenEstimate": 560,
+ "renderedWithBrowser": false,
+ "truncated": false,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+
+ Questions about web pages as clean markdown, $1 per 1,000 in Make
+ How much does web pages as clean markdown, $1 per 1,000 cost when run from Make?
+ $0.001 per page (one page with readable content), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
+
+## https://plainprobe.github.io/integrations/make/company-hiring-signals/
+
+Updated 5 December 2026 
+
+ Who is hiring, how much and for what in Make
+
+ Run Company Hiring Signals: open jobs by domain from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-hiring-signals, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "doctolib.fr"
+ ],
+ "keywords": [
+ "data",
+ "sales"
+ ],
+ "includeJobs": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "notion.so",
+ "status": "ok",
+ "ats": "ashby",
+ "boardUrl": "https://jobs.ashbyhq.com/notion",
+ "jobCount": 177,
+ "postedLast7Days": 14,
+ "postedLast30Days": 62,
+ "remoteShare": 0.12,
+ "functions": {
+ "engineering": 48,
+ "sales": 41,
+ "data": 9
+ },
+ "keywordJobCount": 33,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per company (one company whose board was found and read), billed by Apify per successful result, with no subscription. No board, invalid domain and errors are free. 1,000 companies cost $3.
+ Full details, benchmark and pricing table: Company Hiring Signals: open jobs by domain .
+
+ Questions about who is hiring, how much and for what in Make
+ How much does who is hiring, how much and for what cost when run from Make?
+ $0.003 per company (one company whose board was found and read), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per company, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
+
 ## https://plainprobe.github.io/integrations/zapier/
 
 Updated 5 December 2026 
@@ -11432,6 +12020,8 @@ Updated 5 December 2026
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
  n8n · Make · All integrations · AI agents (MCP)
@@ -12325,6 +12915,154 @@ Updated 5 December 2026
 
  Can I use Zapier without the Apify app?
  Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
+
+## https://plainprobe.github.io/integrations/zapier/url-to-markdown/
+
+Updated 5 December 2026 
+
+ Web pages as clean Markdown, $1 per 1,000 in Zapier
+
+ Run URL to Markdown: clean page text for LLMs and RAG from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/url-to-markdown and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "urls": [
+ "https://www.python.org/about/",
+ "https://en.wikipedia.org/wiki/Large_language_model"
+ ],
+ "contentMode": "main",
+ "formats": [
+ "markdown"
+ ],
+ "renderJs": "auto"
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+ status column B: HTTP status 
+
+ {
+ "url": "https://www.python.org/about/",
+ "status": "ok",
+ "httpStatus": 200,
+ "title": "About Python",
+ "language": "en",
+ "markdown": "# About Python ...",
+ "wordCount": 412,
+ "tokenEstimate": 560,
+ "renderedWithBrowser": false,
+ "truncated": false,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+
+ Questions about web pages as clean markdown, $1 per 1,000 in Zapier
+ How much does web pages as clean markdown, $1 per 1,000 cost when run from Zapier?
+ $0.001 per page (one page with readable content), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
+
+## https://plainprobe.github.io/integrations/zapier/company-hiring-signals/
+
+Updated 5 December 2026 
+
+ Who is hiring, how much and for what in Zapier
+
+ Run Company Hiring Signals: open jobs by domain from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-hiring-signals and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "doctolib.fr"
+ ],
+ "keywords": [
+ "data",
+ "sales"
+ ],
+ "includeJobs": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "notion.so",
+ "status": "ok",
+ "ats": "ashby",
+ "boardUrl": "https://jobs.ashbyhq.com/notion",
+ "jobCount": 177,
+ "postedLast7Days": 14,
+ "postedLast30Days": 62,
+ "remoteShare": 0.12,
+ "functions": {
+ "engineering": 48,
+ "sales": 41,
+ "data": 9
+ },
+ "keywordJobCount": 33,
+ "error": null
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per company (one company whose board was found and read), billed by Apify per successful result, with no subscription. No board, invalid domain and errors are free. 1,000 companies cost $3.
+ Full details, benchmark and pricing table: Company Hiring Signals: open jobs by domain .
+
+ Questions about who is hiring, how much and for what in Zapier
+ How much does who is hiring, how much and for what cost when run from Zapier?
+ $0.003 per company (one company whose board was found and read), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per company, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
 
  Same tool in other platforms: n8n · Make · all Zapier workflows
 

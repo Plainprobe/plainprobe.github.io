@@ -18,6 +18,8 @@ https://plainprobe.github.io/tools/bulk-url-status-checker/
 https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 https://plainprobe.github.io/tools/website-contact-finder/
 https://plainprobe.github.io/tools/ai-brand-visibility/
+https://plainprobe.github.io/tools/url-to-markdown/
+https://plainprobe.github.io/tools/company-hiring-signals/
 https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
@@ -117,6 +119,8 @@ https://plainprobe.github.io/integrations/n8n/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/n8n/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/n8n/website-contact-finder/
+https://plainprobe.github.io/integrations/n8n/url-to-markdown/
+https://plainprobe.github.io/integrations/n8n/company-hiring-signals/
 https://plainprobe.github.io/integrations/make/
 https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
 https://plainprobe.github.io/integrations/make/website-screenshot/
@@ -129,6 +133,8 @@ https://plainprobe.github.io/integrations/make/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/make/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/make/website-contact-finder/
+https://plainprobe.github.io/integrations/make/url-to-markdown/
+https://plainprobe.github.io/integrations/make/company-hiring-signals/
 https://plainprobe.github.io/integrations/zapier/
 https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
 https://plainprobe.github.io/integrations/zapier/website-screenshot/
@@ -141,6 +147,8 @@ https://plainprobe.github.io/integrations/zapier/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/zapier/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/zapier/website-contact-finder/
+https://plainprobe.github.io/integrations/zapier/url-to-markdown/
+https://plainprobe.github.io/integrations/zapier/company-hiring-signals/
 https://plainprobe.github.io/alternatives/screenshotone-alternative/
 https://plainprobe.github.io/alternatives/hunter-io-alternative/
 https://plainprobe.github.io/alternatives/builtwith-alternative/

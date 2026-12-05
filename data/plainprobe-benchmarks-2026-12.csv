@@ -134,3 +134,21 @@ Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026
 "Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,plainprobe/website-contact-finder,$0.14
 "Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,vdrmota/contact-info-scraper,$0.90
 "Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,automation-lab/website-contact-finder,$0.21
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,plainprobe/url-to-markdown,25 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/web-fetch,30 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/rag-web-browser,25 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,plainprobe/url-to-markdown,16 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/web-fetch,136 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/rag-web-browser,135 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",plainprobe/url-to-markdown,$1.00 (failures free)
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/web-fetch,$1.50
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/rag-web-browser,$2.28
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,plainprobe/company-hiring-signals,26 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,factpipe/ats-jobs-feed,25 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,fantastic-jobs/career-site-job-listing-api,17 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,plainprobe/company-hiring-signals,16 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,factpipe/ats-jobs-feed,144 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,fantastic-jobs/career-site-job-listing-api,6 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,plainprobe/company-hiring-signals,"$0.08 (3,197 jobs summarised)"
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,factpipe/ats-jobs-feed,$0.38 for 76 jobs
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,fantastic-jobs/career-site-job-listing-api,"~$38 to list all 3,197 jobs"

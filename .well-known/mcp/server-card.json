@@ -8,7 +8,7 @@
   "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder"
+    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
   },
   "authentication": {
     "required": true,
@@ -89,6 +89,18 @@
       "title": "Website Contact & Email Finder: Emails, Phones, Socials",
       "documentationUrl": "https://plainprobe.github.io/tools/website-contact-finder/",
       "actor": "plainprobe/website-contact-finder"
+    },
+    {
+      "name": "plainprobe--url-to-markdown",
+      "title": "URL to Markdown: clean page text for LLMs and RAG",
+      "documentationUrl": "https://plainprobe.github.io/tools/url-to-markdown/",
+      "actor": "plainprobe/url-to-markdown"
+    },
+    {
+      "name": "plainprobe--company-hiring-signals",
+      "title": "Company Hiring Signals: open jobs by domain",
+      "documentationUrl": "https://plainprobe.github.io/tools/company-hiring-signals/",
+      "actor": "plainprobe/company-hiring-signals"
     }
   ],
   "registry": {

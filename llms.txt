@@ -59,9 +59,19 @@
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
 - [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
+- [URL to Markdown: clean page text for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+  - Apify Actor: https://apify.com/plainprobe/url-to-markdown (id `plainprobe/url-to-markdown`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items
+  - Example input: `{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}`
+  - Price (pay per event, USD, per Apify event name): page $0.001. Failures are not charged.
+- [Company Hiring Signals: open jobs by domain](https://plainprobe.github.io/tools/company-hiring-signals/): Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.
+  - Apify Actor: https://apify.com/plainprobe/company-hiring-signals (id `plainprobe/company-hiring-signals`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items
+  - Example input: `{"domains": ["stripe.com", "notion.so", "doctolib.fr"], "keywords": ["data", "sales"], "includeJobs": false}`
+  - Price (pay per event, USD, per Apify event name): company $0.003; job $0.0002. Failures are not charged.
 
 ## Use from an AI agent
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/

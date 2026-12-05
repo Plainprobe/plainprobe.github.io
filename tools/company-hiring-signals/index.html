@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
+<title>Company Hiring Signals: open jobs by domain | Plainprobe</title>
+<meta name="description" content="Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.">
+<link rel="canonical" href="https://plainprobe.github.io/tools/company-hiring-signals/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Company Hiring Signals: open jobs by domain | Plainprobe"><meta property="og:description" content="Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.">
+<meta property="og:url" content="https://plainprobe.github.io/tools/company-hiring-signals/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Real example output of Company Hiring Signals: open jobs by domain">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Real example output of Company Hiring Signals: open jobs by domain">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Company Hiring Signals: open jobs by domain", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Who is hiring, how much and for what", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company's job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS's official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.", "url": "https://plainprobe.github.io/tools/company-hiring-signals/", "image": "https://plainprobe.github.io/assets/og-default.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": [{"@type": "Offer", "name": "company: One company whose board was found and read", "price": "0.003", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apify.com/plainprobe/company-hiring-signals"}, {"@type": "Offer", "name": "job: One job returned, only with includeJobs", "price": "0.0002", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://apify.com/plainprobe/company-hiring-signals"}], "sameAs": ["https://apify.com/plainprobe/company-hiring-signals"], "installUrl": "https://apify.com/plainprobe/company-hiring-signals", "softwareHelp": {"@type": "WebPage", "url": "https://plainprobe.github.io/tools/company-hiring-signals/#for-ai-agents"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the data come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the official public job-board APIs each ATS provides. Company pages are only read to find the board link, honouring robots.txt."}}, {"@type": "Question", "name": "Is there personal data?", "acceptedAnswer": {"@type": "Answer", "text": "No: no recruiter names or contacts, only job postings."}}, {"@type": "Question", "name": "What if a company has no board?", "acceptedAnswer": {"@type": "Answer", "text": "The row says no_board_found and is free. Workday boards are detected and linked but not read."}}, {"@type": "Question", "name": "Can I pass the board myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: boards like greenhouse:stripe or a board URL skip detection."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Company Hiring Signals: open jobs by domain | Plainprobe", "url": "https://plainprobe.github.io/tools/company-hiring-signals/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "Who is hiring, how much and for what", "item": "https://plainprobe.github.io/tools/company-hiring-signals/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/#tools">Tools</a> / Who is hiring, how much and for what</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+
+<div class="hero"><h1>Company Hiring Signals: open jobs by domain</h1>
+<div class="answer">Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company&#x27;s job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS&#x27;s official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.</div>
+<a class="btn" href="https://apify.com/plainprobe/company-hiring-signals?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a><a class="btn ghost" href="#for-ai-agents">Use it from an AI agent</a>
+
+</div>
+
+<section><h2>What does Company Hiring Signals return?</h2><p>Company Hiring Signals returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.</p><div class="tablew"><table><tr><th>Board found for you</th><td>links on the home and careers pages first, then a checked name guess; confidence high or medium</td></tr><tr><th>Official ATS APIs</th><td>Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio public job-board APIs</td></tr><tr><th>Company profile</th><td>jobCount, postedLast7Days, postedLast30Days, remoteShare, functions, seniority, departments, countries</td></tr><tr><th>Keyword counts</th><td>keywordJobCount and keywordTitles for terms like &#x27;kubernetes&#x27; or &#x27;SDR&#x27;</td></tr><tr><th>Optional job list</th><td>every job normalised: title, department, location, country, remote, postedAt, url</td></tr><tr><th>Typed errors</th><td>NO_BOARD_FOUND, BOARD_NOT_FOUND, ACCESS_DENIED, RATE_LIMITED: free rows, one bad domain never fails the run</td></tr></table></div></section>
+<section id="benchmark"><h2>How does it perform against the most used alternatives?</h2><p>Measured on 30 European and US companies, 4 December 2026. Companies with jobs found: Plainprobe 26 / 30, factpipe/ats-jobs-feed 25 / 30, fantastic-jobs/career-site-job-listing-api 17 / 30; Time: Plainprobe 16 s, factpipe/ats-jobs-feed 144 s, fantastic-jobs/career-site-job-listing-api 6 s.</p><p class="small muted">Benchmark: 30 European and US companies, 4 December 2026</p><div class="tablew"><table><tr><th></th><th class="us">Plainprobe</th><th class="">factpipe/ats-jobs-feed</th><th class="">fantastic-jobs/career-site-job-listing-api</th></tr><tr><th>Companies with jobs found</th><td class="us">26 / 30</td><td class="">25 / 30</td><td class="">17 / 30</td></tr><tr><th>Time</th><td class="us">16 s</td><td class="">144 s</td><td class="">6 s</td></tr><tr><th>Cost for these 30 companies</th><td class="us">$0.08 (3,197 jobs summarised)</td><td class="">$0.38 for 76 jobs</td><td class="">~$38 to list all 3,197 jobs</td></tr></table></div><p class="small muted">The same 30 company domains run once on the Apify platform.</p><p class="small">Where others do better: job-listing tools cover career sites this one does not read (Workday, custom sites) and return full job descriptions. Plainprobe is cheaper for a company-level view: how many jobs, which roles, how recent.</p></section>
+
+<section><h2>When should you use it, and when not?</h2><p>Use it for scoring sales accounts by hiring activity (a buying signal) and similar jobs; do not use it for searching jobs across the web by keyword.</p><ul class="clean"><li>Scoring sales accounts by hiring activity (a buying signal)</li><li>Tracking competitors&#x27; headcount growth by function</li><li>Giving an AI agent a &#x27;is this company hiring?&#x27; tool</li></ul>
+<h3>When not to use it</h3><ul class="clean"><li>Searching jobs across the web by keyword</li><li>Companies that post jobs only on their own site, Workday or LinkedIn</li><li>Collecting recruiter names or contact details</li></ul></section>
+<section><h2>How much does it cost?</h2><p>$0.003 per company (one company whose board was found and read), paid per result on the Apify platform with no subscription; failed items are not charged.</p><div class="tablew"><table><tr><th>Event</th><th>When</th><th>Price</th></tr><tr><td><code>company</code></td><td>One company whose board was found and read</td><td><strong>$0.003</strong></td></tr><tr><td><code>job</code></td><td>One job returned, only with includeJobs</td><td><strong>$0.0002</strong></td></tr></table></div><p class="muted">No board, invalid domain and errors are free. 1,000 companies cost $3.</p></section>
+<section><h2>What do the input and output look like?</h2><p>The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.</p><h3>Input</h3><pre><code>{
+  &quot;domains&quot;: [
+    &quot;stripe.com&quot;,
+    &quot;notion.so&quot;,
+    &quot;doctolib.fr&quot;
+  ],
+  &quot;keywords&quot;: [
+    &quot;data&quot;,
+    &quot;sales&quot;
+  ],
+  &quot;includeJobs&quot;: false
+}</code></pre><h3>Output (one item per result, shortened)</h3><pre><code>{
+  &quot;domain&quot;: &quot;notion.so&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;ats&quot;: &quot;ashby&quot;,
+  &quot;boardUrl&quot;: &quot;https://jobs.ashbyhq.com/notion&quot;,
+  &quot;jobCount&quot;: 177,
+  &quot;postedLast7Days&quot;: 14,
+  &quot;postedLast30Days&quot;: 62,
+  &quot;remoteShare&quot;: 0.12,
+  &quot;functions&quot;: {
+    &quot;engineering&quot;: 48,
+    &quot;sales&quot;: 41,
+    &quot;data&quot;: 9
+  },
+  &quot;keywordJobCount&quot;: 33,
+  &quot;error&quot;: null
+}</code></pre></section>
+<section id="for-ai-agents"><h2>How do I call it from code, an AI agent or n8n?</h2>
+<p>Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.</p>
+<p><strong>API</strong> (returns the results directly):</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-hiring-signals/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;domains&quot;: [&quot;stripe.com&quot;, &quot;notion.so&quot;, &quot;doctolib.fr&quot;], &quot;keywords&quot;: [&quot;data&quot;, &quot;sales&quot;], &quot;includeJobs&quot;: false}'</code></pre>
+<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com?tools=plainprobe/company-hiring-signals</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
+<p><strong>No-code</strong>: <a href="/templates/n8n/company-hiring-signals.json" download>ready-to-import n8n workflow</a>, and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): <a href="/integrations/">setup in 3 steps</a>.</p></section>
+<section><h2>What do people often ask?</h2><details><summary>Where does the data come from?</summary><p>From the official public job-board APIs each ATS provides. Company pages are only read to find the board link, honouring robots.txt.</p></details><details><summary>Is there personal data?</summary><p>No: no recruiter names or contacts, only job postings.</p></details><details><summary>What if a company has no board?</summary><p>The row says no_board_found and is free. Workday boards are detected and linked but not read.</p></details><details><summary>Can I pass the board myself?</summary><p>Yes: boards like greenhouse:stripe or a board URL skip detection.</p></details></section>
+<section><h2>Related tools</h2><ul class="clean"><li><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain</a>: Need the legal entity too? Company Enrichment by Domain adds the legal name, company number, VAT and public contacts for the same domains.</li><li><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</a>: Want the tech stack as well? Domain Intelligence returns the technologies, DNS and hosting of each domain.</li></ul></section>
+<p><a class="btn" href="https://apify.com/plainprobe/company-hiring-signals?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>
