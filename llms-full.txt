@@ -480,6 +480,15 @@ Updated 5 December 2026
  Measured claims: every benchmark has a date and a method, and says where alternatives do better.
  Failed or blocked items are never charged.
 
+ What you will find here
+ Tools : one page per tool with price, input and output examples, limits and FAQ.
+ Guides and use cases : how to do a concrete data task, with real outputs.
+ Integrations : n8n, Make and Zapier setups; For AI agents : MCP and API.
+ Benchmarks and comparisons : dated measurements, including where other tools do better.
+
+ How tools are priced
+ All tools run on Apify and are billed by Apify per successful result (pay per event). There is no Plainprobe account or subscription: you use your own Apify account, which includes a monthly free usage credit.
+
  Contact and support
  Questions, bugs and feature requests: use the Issues tab of the tool on the Apify Store , or open an issue on GitHub .
 

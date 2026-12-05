@@ -62,6 +62,9 @@
 - [How to Extract Text from a PDF in n8n (Scans, Tables and URLs)](https://plainprobe.github.io/guides/pdf-to-text-in-n8n/): Get the text of PDFs in n8n: the built-in Extract From File node for simple files, one HTTP Request node for URLs, scans (OCR), tables and RAG chunks. Free workflow template.
 - [How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)](https://plainprobe.github.io/guides/check-broken-links-in-n8n/): Check hundreds of URLs for 404s, server errors and redirect chains from n8n with one HTTP Request node, then alert or write the dead links to a sheet. Free workflow template.
 
+## Integrations, comparisons and about
+- [About Plainprobe](https://plainprobe.github.io/about/): who publishes the site, what it offers, principles and contact.
+
 ## Optional
 - [Apify Store profile](https://apify.com/plainprobe)
 - [GitHub](https://github.com/plainprobe)
