@@ -27,6 +27,7 @@ https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 https://plainprobe.github.io/guides/find-website-technology-stack/
 https://plainprobe.github.io/guides/verify-european-company/
 https://plainprobe.github.io/guides/find-company-behind-a-website/
+https://plainprobe.github.io/guides/find-company-vat-number-from-website/
 https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 https://plainprobe.github.io/guides/monitor-website-changes/
 https://plainprobe.github.io/guides/find-broken-links-on-a-website/
