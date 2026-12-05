@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enrich Company Domains with Legal Name, VAT and Contacts</title>
+<meta name="description" content="Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Enrich Company Domains with Legal Name, VAT and Contacts"><meta property="og:description" content="Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Enrich Company Domains with Legal Name, VAT and Contacts", "description": "Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Export the domains from your CRM or spreadsheet and paste them into Websites (duplicates are removed)."}, {"@type": "HowToStep", "position": 2, "text": "Keep Include contacts and Include domain profile on to get e-mails, phones, social profiles, email provider and technologies."}, {"@type": "HowToStep", "position": 3, "text": "Map company.legalName, identity.registry.nationalId or identity.vat.number, contacts.primaryEmail and technologies to your CRM fields, and keep identity.verification to know which names come from an official source."}, {"@type": "HowToStep", "position": 4, "text": "Rows with status blocked, unreachable or no_data are free: keep them for a manual check."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is charged?", "acceptedAnswer": {"@type": "Answer", "text": "$0.005 per website where a legal identity or a public business contact was found ($5.00 per 1,000 on the Apify free plan). Invalid, unreachable, blocked, duplicate and empty websites are free."}}, {"@type": "Question", "name": "Does it return personal data?", "acceptedAnswer": {"@type": "Answer", "text": "Only business contacts that companies publish about themselves, such as a contact e-mail or phone number; no directors' names. The legal basis is legitimate interest; you are responsible for how you use the results: respect the right to object and offer an unsubscribe link in any prospecting e-mail."}}, {"@type": "Question", "name": "Does it give headcount or revenue?", "acceptedAnswer": {"@type": "Answer", "text": "No. It reports what the website and official sources state. For firmographic estimates, use a commercial data provider."}}, {"@type": "Question", "name": "Can I enrich from company names instead of domains?", "acceptedAnswer": {"@type": "Answer", "text": "No, the input is the website. To look a company up by name or number, use Company Registry Lookup."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Enrich Company Domains with Legal Name, VAT and Contacts", "url": "https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Enrich Company Domains with Legal Name, VAT and Contacts", "item": "https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Enrich Company Domains with Legal Name, VAT and Contacts</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Enrich Company Domains with Legal Name, VAT and Contacts</h1><div class="answer">A CRM or lead list often holds only a domain per company. Sales, billing and data teams need the legal name, a company or VAT number, a business contact and a few technical signals, without guessing the legal entity from the brand.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-with-legal-name-and-vat">Try it now on Apify</a> <span class="small muted">Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Export the domains from your CRM or spreadsheet and paste them into <strong>Websites</strong> (duplicates are removed).</li><li>Keep <strong>Include contacts</strong> and <strong>Include domain profile</strong> on to get e-mails, phones, social profiles, email provider and technologies.</li><li>Map <code>company.legalName</code>, <code>identity.registry.nationalId</code> or <code>identity.vat.number</code>, <code>contacts.primaryEmail</code> and <code>technologies</code> to your CRM fields, and keep <code>identity.verification</code> to know which names come from an official source.</li><li>Rows with status <code>blocked</code>, <code>unreachable</code> or <code>no_data</code> are free: keep them for a manual check.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;websites&quot;: [
+    &quot;doctolib.fr&quot;,
+    &quot;qonto.com&quot;,
+    &quot;alan.com&quot;,
+    &quot;swile.co&quot;,
+    &quot;backmarket.fr&quot;,
+    &quot;malt.fr&quot;,
+    &quot;lydia-app.com&quot;,
+    &quot;pennylane.com&quot;,
+    &quot;contentsquare.com&quot;,
+    &quot;ledger.com&quot;,
+    &quot;hetzner.com&quot;,
+    &quot;ionos.de&quot;,
+    &quot;personio.de&quot;,
+    &quot;n26.com&quot;,
+    &quot;celonis.com&quot;,
+    &quot;otto.de&quot;,
+    &quot;bring.no&quot;,
+    &quot;finn.no&quot;,
+    &quot;vipps.no&quot;,
+    &quot;kahoot.com&quot;,
+    &quot;supercell.com&quot;,
+    &quot;wolt.com&quot;,
+    &quot;rovio.com&quot;,
+    &quot;bol.com&quot;,
+    &quot;mollie.com&quot;,
+    &quot;adyen.com&quot;,
+    &quot;odoo.com&quot;,
+    &quot;showpad.com&quot;,
+    &quot;satispay.com&quot;,
+    &quot;glovoapp.com&quot;
+  ]
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Benchmark run of 5 December 2026 (started 03:57 UTC) on 30 European company websites, with the Actor&#x27;s enrichment code run outside Apify (so there is no Apify run ID), 6 websites in parallel, median 2.7 s per website. Each item is the benchmark&#x27;s summary of one output row (raw file: benchmarks/results-2026-12-05.json in the Actor&#x27;s source); lydia-app.com redirected to sumeria.eu, the domain shown in the results. Two named personal e-mail addresses and one sample address from a form placeholder are not shown on this page. 30 item(s); the first 4 are shown below.</p>
+<p>21 of 30 domains came back with a legal name and 14 with a company or VAT number confirmed by an official source; 21 with a public business e-mail; technologies were detected for 30. 26 rows were enriched, which at $0.005 each comes to $0.13; the 4 blocked or unreachable websites are free.</p><div class="tablew"><table><tr><th>Domain</th><th>Status</th><th>Legal name</th><th>Company or VAT number</th><th>Primary e-mail</th><th>Technologies</th></tr><tr><td>malt.fr</td><td>blocked</td><td></td><td></td><td></td><td>4</td></tr><tr><td>qonto.com</td><td>ok</td><td>QONTO (QONTO)</td><td>819489626</td><td></td><td>15</td></tr><tr><td>swile.co</td><td>ok</td><td>SWILE (SWILE)</td><td>824012173</td><td>dpo@swile.co</td><td>18</td></tr><tr><td>backmarket.fr</td><td>ok</td><td>JUNG S.A.S (BACK MARKET) (J.G)</td><td>804049476</td><td>[not shown: sample address from a form placeholder]</td><td>13</td></tr><tr><td>contentsquare.com</td><td>ok</td><td>Content Square SAS</td><td></td><td>contact-fr@contentsquare.com</td><td>21</td></tr><tr><td>doctolib.fr</td><td>ok</td><td>DOCTOLIB</td><td>794598813</td><td>contact.dataprivacy@doctolib.fr</td><td>7</td></tr><tr><td>ledger.com</td><td>ok</td><td>Ledger SAS</td><td></td><td>media@ledger.com</td><td>11</td></tr><tr><td>personio.de</td><td>unreachable</td><td></td><td></td><td></td><td>13</td></tr><tr><td>hetzner.com</td><td>ok</td><td>Hetzner Online GmbH</td><td>DE812871812</td><td>abuse@hetzner.com</td><td>5</td></tr><tr><td>celonis.com</td><td>ok</td><td></td><td></td><td>info@celonis.com</td><td>16</td></tr><tr><td>n26.com</td><td>ok</td><td>Upvest Securities GmbH</td><td></td><td>presse@n26.com</td><td>9</td></tr><tr><td>bring.no</td><td>ok</td><td>POSTEN BRING AS</td><td>984661185</td><td></td><td>7</td></tr><tr><td>ionos.de</td><td>ok</td><td>IONOS SE</td><td>DE815563912</td><td>info@ionos.de</td><td>5</td></tr><tr><td>finn.no</td><td>ok</td><td></td><td></td><td></td><td>9</td></tr><tr><td>kahoot.com</td><td>ok</td><td>Kahoot!</td><td></td><td>schools@kahoot.com</td><td>18</td></tr><tr><td>otto.de</td><td>ok</td><td>Otto GmbH</td><td>DE340596305</td><td>barrierefrei@otto.de</td><td>9</td></tr><tr><td>vipps.no</td><td>ok</td><td>VIPPS MOBILEPAY AS</td><td>918713867</td><td>[not shown: named personal address]</td><td>9</td></tr><tr><td>alan.com</td><td>ok</td><td>ALAN</td><td>818353070</td><td>contact@alan.com</td><td>6</td></tr><tr><td>supercell.com</td><td>ok</td><td>Supercell Oy</td><td>2336509-6</td><td>legal-requests@supercell.com</td><td>13</td></tr><tr><td>rovio.com</td><td>ok</td><td>Rovio Entertainment Ltd.</td><td></td><td>legal@rovio.com</td><td>14</td></tr><tr><td>bol.com</td><td>blocked</td><td></td><td></td><td></td><td>11</td></tr><tr><td>mollie.com</td><td>ok</td><td>Mollie B.V.</td><td></td><td>[not shown: named personal address]</td><td>12</td></tr><tr><td>wolt.com</td><td>ok</td><td></td><td></td><td>support@wolt.com</td><td>25</td></tr><tr><td>adyen.com</td><td>ok</td><td>ADYEN N.V.</td><td>NL817154243B01</td><td>ir@adyen.com</td><td>16</td></tr><tr><td>glovoapp.com</td><td>blocked</td><td></td><td></td><td></td><td>14</td></tr><tr><td>satispay.com</td><td>ok</td><td>Satispay Europe S.A.</td><td></td><td>business@satispay.com</td><td>13</td></tr><tr><td>showpad.com</td><td>ok</td><td></td><td></td><td>press@showpad.com</td><td>11</td></tr><tr><td>odoo.com</td><td>ok</td><td></td><td></td><td></td><td>3</td></tr><tr><td>pennylane.com</td><td>ok</td><td>PENNYLANE</td><td>880265921</td><td>contact@pennylane.com</td><td>20</td></tr><tr><td>sumeria.eu</td><td>ok</td><td>LYDIA SOLUTIONS</td><td>534479589</td><td>contact@sumeria.eu</td><td>9</td></tr></table></div><pre><code>[
+  {
+    &quot;domain&quot;: &quot;malt.fr&quot;,
+    &quot;status&quot;: &quot;blocked&quot;,
+    &quot;brand&quot;: null,
+    &quot;legalName&quot;: null,
+    &quot;id&quot;: null,
+    &quot;email&quot;: null,
+    &quot;tech&quot;: 4
+  },
+  {
+    &quot;domain&quot;: &quot;qonto.com&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;brand&quot;: &quot;Qonto&quot;,
+    &quot;legalName&quot;: &quot;QONTO (QONTO)&quot;,
+    &quot;id&quot;: &quot;819489626&quot;,
+    &quot;email&quot;: null,
+    &quot;tech&quot;: 15
+  },
+  {
+    &quot;domain&quot;: &quot;swile.co&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;brand&quot;: &quot;Swile&quot;,
+    &quot;legalName&quot;: &quot;SWILE (SWILE)&quot;,
+    &quot;id&quot;: &quot;824012173&quot;,
+    &quot;email&quot;: &quot;dpo@swile.co&quot;,
+    &quot;tech&quot;: 18
+  },
+  {
+    &quot;domain&quot;: &quot;backmarket.fr&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;brand&quot;: &quot;Back Market&quot;,
+    &quot;legalName&quot;: &quot;JUNG S.A.S (BACK MARKET) (J.G)&quot;,
+    &quot;id&quot;: &quot;804049476&quot;,
+    &quot;email&quot;: &quot;[not shown: sample address from a form placeholder]&quot;,
+    &quot;tech&quot;: 13
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-with-legal-name-and-vat">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>What is charged?</summary><p>$0.005 per website where a legal identity or a public business contact was found ($5.00 per 1,000 on the Apify free plan). Invalid, unreachable, blocked, duplicate and empty websites are free.</p></details><details><summary>Does it return personal data?</summary><p>Only business contacts that companies publish about themselves, such as a contact e-mail or phone number; no directors&#x27; names. The legal basis is legitimate interest; you are responsible for how you use the results: respect the right to object and offer an unsubscribe link in any prospecting e-mail.</p></details><details><summary>Does it give headcount or revenue?</summary><p>No. It reports what the website and official sources state. For firmographic estimates, use a commercial data provider.</p></details><details><summary>Can I enrich from company names instead of domains?</summary><p>No, the input is the website. To look a company up by name or number, use Company Registry Lookup.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/verify-supplier-legal-entity-from-website/">Verify the Legal Entity of Suppliers from Their Websites (KYB)</a></li><li><a href="/use-cases/enrich-company-domains-for-a-crm/">Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)</a></li><li><a href="/use-cases/find-email-address-from-domain-name/">Find the E-mail Address of a Domain Name</a></li><li><a href="/guides/find-company-behind-a-website/">How to Find the Company Behind a Website (Legal Name, VAT)</a></li><li><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain: features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/clearbit-alternative/">Clearbit alternative</a>.</p>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

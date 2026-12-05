@@ -14,7 +14,7 @@ Updated 5 December 2026
  11 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
- Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian and Finnish registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
+ Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
  Website Screenshot & Visual Change Monitor Capture modes: Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector $0.002 per screenshot Visual QA of many pages after a release 
  Website SEO & AI Readiness Audit Five scores: Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published $0.003 per page Auditing a portfolio of client or company websites at once 
  French Company Data by SIREN, SIRET or Name Any identifier: SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call $0.005 per company profile Supplier and customer checks (KYB): is the company active, since when, what legal form 
@@ -91,6 +91,7 @@ Updated 5 December 2026
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
  How to Verify a European Company: Registry Number, VAT and LEI 
+ How to Find the Company Behind a Website (Legal Name, VAT) 
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  How to Monitor a Website for Changes (Screenshots and Text Diffs) 
  How to Find Broken Links on a Website (and Which Errors Matter) 
@@ -356,6 +357,9 @@ Updated 5 December 2026
 
  How to Verify a European Company: Registry Number, VAT and LEI 
  Check that a company in France, Norway, Finland or Estonia exists and is active: registry number formats, free official registers, VIES, LEI and bulk checks.
+
+ How to Find the Company Behind a Website (Legal Name, VAT) 
+ Find the legal entity behind a website: legal notices by country, which IDs to look for (SIREN, USt-IdNr, Y-tunnus, KvK) and how to verify them officially.
 
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  List every page of a website from its XML sitemaps: where to find them, sitemap indexes and .gz files, lastmod dates, new pages since a date, and a benchmark.
@@ -779,14 +783,14 @@ Updated 5 December 2026
 
  Company Enrichment by Domain
 
- Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway and Finland, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.
+ Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.
 
  Try it on Apify Use it from an AI agent 
 
  What does Company Enrichment by Domain return?
  Company Enrichment by Domain returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
- Official verification Company numbers read on the website are checked live in the French, Norwegian and Finnish registries; VAT numbers in EU VIES; LEIs in GLEIF 
- Identifiers from 12 countries SIREN/SIRET, EU VAT for 27 states, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, KvK, KBO, LEI, each validated by format and checksum 
+ Official verification Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF 
+ Identifiers from 13 countries SIREN/SIRET, EU VAT for 27 states, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, IČO, KvK, KBO, LEI, each validated by format and checksum 
  Says how sure it is verification level, confidence 0 to 100, nameConsistent flag when the official name differs from the brand, plain-English evidence 
  Group-aware When a site lists several entities, all are checked and the one named like the brand is returned; the others go to relatedEntities 
  Contacts and tech Public e-mails with MX check, E.164 phones, social profiles, email provider, SPF/DMARC, domain age, technologies 
@@ -816,7 +820,7 @@ Updated 5 December 2026
  Headcount, revenue or funding estimates (use a firmographics provider)
  Named employees or decision makers
  Registry lookups by company name or number (use Company Registry Lookup)
- Registry verification outside FR, NO and FI (other EU countries are checked through VAT only)
+ Registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only)
 
  How much does it cost?
  $0.005 per company (one website with a legal identity or a public business contact found), paid per result on the Apify platform with no subscription; failed items are not charged.
@@ -867,7 +871,7 @@ Updated 5 December 2026
  },
  "domainProfile": {
  "emailProvider": "Google Workspace",
- "dmarcPolicy": "reject"
+ "dmarcPolicy": "quarantine"
  }
 } 
 
@@ -890,7 +894,7 @@ Updated 5 December 2026
  When verification is official_registry or eu_vat, the name comes from a government source, matched through a number the company publishes on its own website. With declared_only or name_only it is what the website says: check nameConsistent and evidence before relying on it.
 
  Which countries are verified in a registry?
- France, Norway and Finland by company number, and every EU member state through VIES when the website publishes a VAT number. German, Austrian, Dutch, Belgian and UK numbers are validated by format and returned as declared.
+ France, Norway, Finland and the Czech Republic by company number, and every EU member state through VIES when the website publishes a VAT number. German, Austrian, Dutch, Belgian and UK numbers are validated by format and returned as declared.
 
  What happens when a website blocks robots?
  The row comes back as blocked, free, with the domain profile (email provider, domain age). Bot protections are never bypassed.
@@ -898,10 +902,18 @@ Updated 5 December 2026
  Does it return personal data?
  Only business contacts the company publishes, such as a contact e-mail or phone number; no directors or employees. Users are responsible for GDPR-compliant use: legitimate interest, right to object, unsubscribe link in prospecting.
 
+ Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
+
  Try it on Apify 
+
+ Use cases with real examples
+ Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Enrich Company Domains with Legal Name, VAT and Contacts 
 
  Compared with paid tools
  Fair comparisons with dated prices, including when the paid tool is the better choice: Clearbit alternative .
+
+ Version française de cette page
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
@@ -1321,7 +1333,9 @@ Updated 5 December 2026
  Bulk SIREN Lookup from a CSV (French Company Data) 
  Check if a French Company Is Closed or in Insolvency (BODACC) 
  Find the SIREN Number of a French Company by Name 
- Get and Validate the French VAT Number from a SIREN
+ Get and Validate the French VAT Number from a SIREN 
+
+ Version française de cette page
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
@@ -1453,7 +1467,11 @@ Updated 5 December 2026
  Is it affiliated with the registers?
  No. Plainprobe is independent and only reads their public open data.
 
+ Related tools
+ Company Enrichment by Domain : Start from a website instead of a name or number: Company Enrichment by Domain reads the legal notice, finds the published company or VAT number and checks it in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF.
+
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
+ Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
  Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
  Guide: How to Look Up a Finnish Company (PRH Business ID API) 
@@ -2286,6 +2304,9 @@ Updated 5 December 2026
  Am I charged per page?
  No: one flat price per website with at least one contact found.
 
+ Related tools
+ Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number and VAT checked in official registers and EU VIES to the same public business contacts.
+
  Guide: How to Find the Contact E-mail and Phone of a Website 
  Guide: How to Find E-mails From a List of Websites (Bulk, CSV Export) 
 
@@ -2871,6 +2892,122 @@ Updated 5 December 2026
  French Company Data by SIREN, SIRET or Name 
 
  Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+
+## https://plainprobe.github.io/guides/find-company-behind-a-website/
+
+Updated 5 December 2026 
+
+ How to Find the Company Behind a Website (Legal Name, VAT)
+ To find the company behind a website, open its legal notice (mentions légales in France, Impressum in Germany and Austria, aviso legal in Spain, note legali in Italy; in other countries the footer, the terms and the privacy policy), copy the legal name and the company or VAT number it publishes, then confirm that number in an official source: the national business register, EU VIES for a VAT number and GLEIF for an LEI. Compare the official name with the brand, because they often differ: sumeria.eu is run by LYDIA SOLUTIONS. On 30 European company websites tested on 5 December 2026, this method confirmed the legal entity of 14 in an official source; 4 refused automated visits.
+
+ Step by step
+ Open the legal notice : Look for a link named mentions légales, Impressum, imprint, legal notice, aviso legal or note legali, usually in the footer. If there is none, read the footer, the terms of sale and the privacy policy.
+ Copy the identifiers : Note the exact legal name, the legal form and every number: company number (SIREN, HRB, Companies House, org.nr, Y-tunnus, KvK), VAT number and LEI.
+ Check the format : Validate each number's length and check digit before any lookup; this catches typos and numbers that are not company numbers.
+ Confirm in an official source : Look the company number up in the national business register, the VAT number in EU VIES and the LEI in GLEIF. Read the status: active, in liquidation or dissolved.
+ Compare name and brand : Check that the official name is the entity you expect to deal with. When the website names a different company than the brand, find out why before signing or paying.
+
+ Where the legal notice lives, country by country
+ Across the EU, the E-Commerce Directive (2000/31/EC, article 5) requires an online service provider to publish its name, geographic address, e-mail address, trade register and registration number, and VAT number. Each country names the page differently:
+ Country Where to look What you usually find 
+ France Mentions légales (required by the LCEN law), often /mentions-legales Raison sociale, legal form, share capital, RCS city and SIREN, VAT number 
+ Germany, Austria Impressum (§ 5 DDG in Germany, ECG in Austria), often /impressum Company name and legal form, register court and HRB/HRA number (FN in Austria), USt-IdNr (UID in Austria) 
+ United Kingdom Footer, Legal or terms page (company disclosure rules) Registered name, company number, registered office, place of registration 
+ Spain Aviso legal (LSSI law) Razón social, CIF/NIF, Registro Mercantil entry 
+ Italy Note legali and the footer Ragione sociale and partita IVA, usually in the footer of every page 
+ Netherlands, Belgium Footer, colofon , terms or privacy page KvK number and BTW number; Belgian enterprise number (KBO/BCE) 
+ Nordic countries No fixed page: footer, privacy policy, terms, web shop pages Org.nr (Norway), Y-tunnus (Finland), MVA or VAT number 
+
+ Two other places help everywhere: the privacy policy , which must name the data controller under article 13 of the GDPR, and the Organization markup (JSON-LD) in the page source, which sometimes carries legalName , vatID or taxID . The number is not always on the main site: Supercell's Finnish Business ID appears on store.supercell.com , not on its legal documents page.
+
+ Which identifiers to look for
+ Identifier Country Format Real example (5 December 2026) 
+ SIREN (SIRET, RCS) France 9 digits with a Luhn check digit; SIRET = SIREN + 5 digits Qonto: 819489626 
+ Handelsregister Germany Court + HRB or HRA + number Hetzner Online GmbH: HRB 6089 
+ USt-IdNr Germany DE + 9 digits Hetzner: DE812871812 
+ Firmenbuchnummer, UID Austria FN + digits + letter; ATU + 8 digits 
+ Companies House number United Kingdom 8 characters (digits, or 2 letters + 6 digits) 
+ Organisasjonsnummer Norway 9 digits, modulus 11; VAT form NO + number + MVA Vipps MobilePay: 918713867 
+ Y-tunnus (Business ID) Finland 7 digits, hyphen, check digit; VAT FI + 8 digits Supercell Oy: 2336509-6, VAT FI23365096 
+ KvK number, BTW Netherlands 8 digits; VAT NL + 9 digits + B + 2 digits Adyen: NL817154243B01 
+ Enterprise number Belgium 10 digits; the VAT number is BE + the same digits 
+ Partita IVA, CIF/NIF Italy, Spain 11 digits; 9 characters starting or ending with a letter 
+ IČO Czech Republic 8 digits; VAT (DIČ) CZ + the IČO for companies Apify Technologies s.r.o.: 04788290 
+ Registry code Estonia 8 digits 
+ LEI Worldwide 20 characters (ISO 17442) Supercell Oy: 743700MSCHABJ4XW2532 
+
+ Check the length and the check digit before any lookup. A legal notice is full of other numbers (phone numbers, share capital, postcodes), and a random 9-digit number is not a SIREN until its Luhn check passes and the register knows it. More on formats: validate a SIREN or SIRET and validate an EU VAT number .
+
+ Verify the identifiers in official sources
+ National register : France, Annuaire des Entreprises or the free Recherche d'entreprises API; Norway, the Brønnøysund Register Centre; Finland, PRH / YTJ open data; Czech Republic, the ARES register; Estonia, the e-Business Register; United Kingdom, Companies House; Germany, the common register portal handelsregister.de; Netherlands, KvK. Read the exact legal name, the status, the incorporation date and the registered address.
+ EU VIES for a VAT number: valid or not for intra-EU trade. Some countries also return the name and address; for Hetzner's DE812871812, VIES answered valid with no name, as it does for German numbers. VIES is sometimes unavailable: in our test it did not answer for 3 of 30 websites, so retry before concluding.
+ GLEIF for an LEI: the record links to the national register and shows the renewal status. Supercell Oy's LEI had not been renewed (next renewal date 28 July 2026), a small signal worth knowing in a KYB file.
+ A number confirmed in an official source settles the legal identity; a name read on a page does not. Background on each register: How to verify a European company ; LEI details: LEI lookup .
+
+ Pitfalls seen on 30 real company websites
+ We ran the method on 30 European company websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain) on 5 December 2026. What went wrong, and what to do about it:
+ The brand is not the legal name. sumeria.eu is operated by LYDIA SOLUTIONS (SIREN 534479589), backmarket.fr by JUNG S.A.S, bring.no by POSTEN BRING AS, vipps.no by VIPPS MOBILEPAY AS. Match on the number; flag the cases where the official name does not resemble the brand, as sumeria.eu does.
+ The page names another company. The legal name read on n26.com was Upvest Securities GmbH, which does not match the brand. Group and partner websites often list several entities (the operator, a parent, a payment or investment partner): pick the one named like the brand and keep the others aside rather than taking the first name on the page.
+ No number at all. Of the 26 websites that could be read, 5 published no legal identity we could find (celonis.com, finn.no, wolt.com, showpad.com, odoo.com) and 6 only a legal name without a number. For those, search the register by exact name and confirm with the address.
+ Websites that refuse robots. malt.fr, bol.com and glovoapp.com answered with bot protection and personio.de with HTTP 429 (too many requests). Read them by hand in a browser; do not try to get around the protection.
+ Directory tools that match the wrong domain. A tool that looks companies up in a commercial directory returned another company for 5 of the 30 domains: alan.com came back as alan-agency.com, malt.fr as axhotelsmalta.com, bring.no as getbring.com, otto.de as otto-js.com and bol.com as bolstr.com. Always check that the domain in the answer is the domain you asked about.
+
+ Do it in one call: the supercell.com example
+ Plainprobe Company Enrichment by Domain runs the steps above for each website: it reads the home page and the legal, contact and about pages (10 pages per site by default, robots.txt respected), validates every identifier it finds, checks it in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF, and says how sure it is. Input:
+ {"websites": ["supercell.com"]} 
+ Real output of 5 December 2026, shortened:
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {"name": "Supercell", "legalName": "Supercell Oy", "legalNameSource": "official_registry", "country": "FI"},
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "identifiers": [{"type": "FI_YTUNNUS", "value": "2336509-6", "foundOn": "https://store.supercell.com/"}],
+ "registry": {
+ "legalName": "Supercell Oy",
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "registeredAddress": {"street": "Jätkäsaarenlaituri 1", "postalCode": "00180", "city": "HELSINKI", "country": "FI"},
+ "riskSignals": [{"code": "LEI_LAPSED", "detail": "LEI 743700MSCHABJ4XW2532 was not renewed (next renewal date 2026-07-28)"}],
+ "source": {"name": "Finnish Patent and Registration Office (PRH), YTJ open data", "licence": "CC BY 4.0"}
+ },
+ "evidence": ["FI-YTUNNUS 2336509-6 published on the website and found in the official registry"]
+ },
+ "contacts": {"primaryEmail": "legal-requests@supercell.com"},
+ "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
+} 
+ The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number or name, Company Registry Lookup queries the registers directly.
+ Worked examples on the same 30 websites: verify the legal entity of a supplier list and enrich a list of company domains with legal name, VAT and contacts .
+
+ Personal data
+ Legal notices identify companies, but they can also name people (a publication director, a sole trader). Keep to what you need: the legal entity and business contacts the company publishes. If you store contact details, your legal basis is usually legitimate interest under the GDPR; record it, honour the right to object and offer an unsubscribe link in any prospecting e-mail. Company Enrichment by Domain returns business contacts only and no directors' names; you remain responsible for how you use the results.
+
+ FAQ
+ How do I find out which company is behind a website?
+ Open the legal notice (mentions légales, Impressum, imprint, aviso legal, note legali) or, when there is none, the footer, the terms of sale and the privacy policy, which must name the data controller under the GDPR. Copy the legal name and the company or VAT number, then confirm the number in the official business register of the country, in EU VIES for a VAT number and in GLEIF for an LEI.
+
+ Is the WHOIS record of the domain enough?
+ No. Since the GDPR, registrant names are redacted in most WHOIS and RDAP answers, and the registrant can be an agency or a group company. The domain record gives dates and the registrar; the legal identity comes from the legal notice and an official register.
+
+ Why is the legal name different from the brand?
+ Brands are trade names; the legal entity can have another name. In our 5 December 2026 test, sumeria.eu is operated by LYDIA SOLUTIONS, backmarket.fr by JUNG S.A.S and bring.no by POSTEN BRING AS. Match on the company number, not on the name.
+
+ How do I check that a European VAT number is valid?
+ Use VIES, the free service of the European Commission. It says whether the number is registered for intra-EU trade; some member states also return the registered name and address, others (Germany, for example) only valid or invalid. UK (GB) and Norwegian VAT numbers are not in VIES.
+
+ What if the website blocks automated visitors?
+ Open it in a normal browser and read the legal notice by hand. In our test, 4 of 30 company websites refused automated visits (bot protection or HTTP 429); a responsible tool reports them as blocked instead of getting around the protection.
+
+ Related tool
+ Company Enrichment by Domain 
+ Company Registry Lookup (FR, NO, FI, EE + LEI) 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
@@ -4359,7 +4496,7 @@ Updated 5 December 2026
 Updated 5 December 2026 
 
  Use cases
- 45 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+ 47 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
@@ -4505,6 +4642,13 @@ Updated 5 December 2026
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
  Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
  Check suppliers in several European registers in one run: legal name, status, VAT, LEI and risk signals from official open data. Real 3-country example.
+
+ Company Enrichment by Domain 
+ Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ From a list of supplier websites to legal names and company or VAT numbers confirmed in official registers and EU VIES. Real results on 30 European sites.
+
+ Enrich Company Domains with Legal Name, VAT and Contacts 
+ Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
 
@@ -7644,6 +7788,7 @@ Updated 5 December 2026
  Related
  Find the Tech Stack of a List of Websites (Bulk, CSV) 
  Find the Social Media Profiles of a Company from Its Website 
+ Enrich Company Domains with Legal Name, VAT and Contacts 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices 
 
@@ -8804,10 +8949,289 @@ Updated 5 December 2026
  Related
  Check if a French Company Is Closed or in Insolvency (BODACC) 
  Get and Validate the French VAT Number from a SIREN 
+ Verify the Legal Entity of Suppliers from Their Websites (KYB) 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Company Registry Lookup (FR, NO, FI, EE + LEI): features, benchmark and prices 
 
  Comparing options? OpenCorporates alternative , Clearbit alternative .
+
+## https://plainprobe.github.io/use-cases/verify-supplier-legal-entity-from-website/
+
+Updated 5 December 2026 
+
+ Verify the Legal Entity of Suppliers from Their Websites (KYB)
+ Supplier onboarding (KYB) starts with a website and needs the registered legal entity behind it: the exact name, the company number, a valid VAT number and an active status, each from an official source rather than from what the website says.
+
+ Try it now on Apify Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free 
+
+ How to do it, step by step
+ Paste the supplier websites into Websites , one domain or URL per line (up to 5,000 per run).
+ Run with the default settings: the legal notice, contact and about pages are read, and every company or VAT number found is checked in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF.
+ Sort on identity.verification : official_registry and eu_vat are confirmed by a government source, registry_name_match by exact legal name, declared_only and name_only are what the website says, none means nothing was found.
+ Review by hand every row with nameConsistent: false , a companyStatus other than active, a risk signal, or a verification below your threshold.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "doctolib.fr",
+ "qonto.com",
+ "alan.com",
+ "swile.co",
+ "backmarket.fr",
+ "malt.fr",
+ "lydia-app.com",
+ "pennylane.com",
+ "contentsquare.com",
+ "ledger.com",
+ "hetzner.com",
+ "ionos.de",
+ "personio.de",
+ "n26.com",
+ "celonis.com",
+ "otto.de",
+ "bring.no",
+ "finn.no",
+ "vipps.no",
+ "kahoot.com",
+ "supercell.com",
+ "wolt.com",
+ "rovio.com",
+ "bol.com",
+ "mollie.com",
+ "adyen.com",
+ "odoo.com",
+ "showpad.com",
+ "satispay.com",
+ "glovoapp.com"
+ ]
+} 
+
+ Real result
+ Benchmark run of 5 December 2026 (started 03:57 UTC) on 30 European company websites, with the Actor's enrichment code run outside Apify (so there is no Apify run ID), 6 websites in parallel, median 2.7 s per website. Each item is the benchmark's summary of one output row (raw file: benchmarks/results-2026-12-05.json in the Actor's source); lydia-app.com redirected to sumeria.eu, the domain shown in the results. Two named personal e-mail addresses and one sample address from a form placeholder are not shown on this page. 30 item(s); the first 4 are shown below.
+
+ official_registry , confirmed in a national register through the number published on the website: 9 . qonto.com → QONTO (QONTO) (819489626); swile.co → SWILE (SWILE) (824012173); backmarket.fr → JUNG S.A.S (BACK MARKET) (J.G) (804049476); doctolib.fr → DOCTOLIB (794598813); vipps.no → VIPPS MOBILEPAY AS (918713867); alan.com → ALAN (818353070); supercell.com → Supercell Oy (2336509-6); pennylane.com → PENNYLANE (880265921); sumeria.eu → LYDIA SOLUTIONS (534479589)
+ registry_name_match , found in a national register by its exact legal name: 1 . bring.no → POSTEN BRING AS (984661185)
+ eu_vat , VAT number published on the website and confirmed valid by EU VIES: 4 . hetzner.com → Hetzner Online GmbH (DE812871812); ionos.de → IONOS SE (DE815563912); otto.de → Otto GmbH (DE340596305); adyen.com → ADYEN N.V. (NL817154243B01)
+ declared_only , legal name stated on the website, not confirmed: 1 . n26.com → Upvest Securities GmbH
+ name_only , legal name on the website, no company or VAT number found: 6 . contentsquare.com → Content Square SAS; ledger.com → Ledger SAS; kahoot.com → Kahoot!; rovio.com → Rovio Entertainment Ltd.; mollie.com → Mollie B.V.; satispay.com → Satispay Europe S.A.
+ none , no legal identity found: 9 . malt.fr [blocked]; personio.de [unreachable]; celonis.com; finn.no; bol.com [blocked]; wolt.com; glovoapp.com [blocked]; showpad.com; odoo.com
+ 14 of 30 legal identities were confirmed by an official source. sumeria.eu has nameConsistent: false : the register names LYDIA SOLUTIONS, not the brand Sumeria, so the row needs a human look. The 4 websites that refused automated visits (malt.fr, personio.de, bol.com, glovoapp.com) were returned as blocked or unreachable and are not charged.
+ [
+ {
+ "domain": "malt.fr",
+ "status": "blocked",
+ "legalName": null,
+ "verification": "none",
+ "id": null,
+ "consistent": null,
+ "errors": [
+ "PAGE_BLOCKED",
+ "BOT_PROTECTION"
+ ]
+ },
+ {
+ "domain": "qonto.com",
+ "status": "ok",
+ "legalName": "QONTO (QONTO)",
+ "verification": "official_registry",
+ "id": "819489626",
+ "consistent": true,
+ "errors": []
+ },
+ {
+ "domain": "swile.co",
+ "status": "ok",
+ "legalName": "SWILE (SWILE)",
+ "verification": "official_registry",
+ "id": "824012173",
+ "consistent": true,
+ "errors": [
+ "RDAP_NOT_AVAILABLE"
+ ]
+ },
+ {
+ "domain": "backmarket.fr",
+ "status": "ok",
+ "legalName": "JUNG S.A.S (BACK MARKET) (J.G)",
+ "verification": "official_registry",
+ "id": "804049476",
+ "consistent": true,
+ "errors": []
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Which countries are checked in a register?
+ France, Norway, Finland and the Czech Republic by company number, and every EU member state through VIES when the website publishes a VAT number. German, Austrian, Dutch, Belgian and UK numbers are validated by format and checksum and returned as declared.
+
+ What does nameConsistent false mean?
+ The official name found through the published number does not resemble the brand on the website. It is not an error: sumeria.eu is run by LYDIA SOLUTIONS. It is a row to read before approving the supplier.
+
+ Are blocked websites charged?
+ No. Websites that refuse automated visitors come back as blocked or unreachable and are free; bot protections are never bypassed.
+
+ Does it replace a full KYB check?
+ No. It establishes the legal entity and its register status from official sources; ownership, sanctions and financial checks need other sources.
+
+ Related
+ Enrich Company Domains with Legal Name, VAT and Contacts 
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ How to Find the Company Behind a Website (Legal Name, VAT) 
+ Company Enrichment by Domain: features, benchmark and prices 
+
+ Comparing options? Clearbit alternative .
+
+## https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/
+
+Updated 5 December 2026 
+
+ Enrich Company Domains with Legal Name, VAT and Contacts
+ A CRM or lead list often holds only a domain per company. Sales, billing and data teams need the legal name, a company or VAT number, a business contact and a few technical signals, without guessing the legal entity from the brand.
+
+ Try it now on Apify Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free 
+
+ How to do it, step by step
+ Export the domains from your CRM or spreadsheet and paste them into Websites (duplicates are removed).
+ Keep Include contacts and Include domain profile on to get e-mails, phones, social profiles, email provider and technologies.
+ Map company.legalName , identity.registry.nationalId or identity.vat.number , contacts.primaryEmail and technologies to your CRM fields, and keep identity.verification to know which names come from an official source.
+ Rows with status blocked , unreachable or no_data are free: keep them for a manual check.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "doctolib.fr",
+ "qonto.com",
+ "alan.com",
+ "swile.co",
+ "backmarket.fr",
+ "malt.fr",
+ "lydia-app.com",
+ "pennylane.com",
+ "contentsquare.com",
+ "ledger.com",
+ "hetzner.com",
+ "ionos.de",
+ "personio.de",
+ "n26.com",
+ "celonis.com",
+ "otto.de",
+ "bring.no",
+ "finn.no",
+ "vipps.no",
+ "kahoot.com",
+ "supercell.com",
+ "wolt.com",
+ "rovio.com",
+ "bol.com",
+ "mollie.com",
+ "adyen.com",
+ "odoo.com",
+ "showpad.com",
+ "satispay.com",
+ "glovoapp.com"
+ ]
+} 
+
+ Real result
+ Benchmark run of 5 December 2026 (started 03:57 UTC) on 30 European company websites, with the Actor's enrichment code run outside Apify (so there is no Apify run ID), 6 websites in parallel, median 2.7 s per website. Each item is the benchmark's summary of one output row (raw file: benchmarks/results-2026-12-05.json in the Actor's source); lydia-app.com redirected to sumeria.eu, the domain shown in the results. Two named personal e-mail addresses and one sample address from a form placeholder are not shown on this page. 30 item(s); the first 4 are shown below.
+
+ 21 of 30 domains came back with a legal name and 14 with a company or VAT number confirmed by an official source; 21 with a public business e-mail; technologies were detected for 30. 26 rows were enriched, which at $0.005 each comes to $0.13; the 4 blocked or unreachable websites are free.
+ Domain Status Legal name Company or VAT number Primary e-mail Technologies 
+ malt.fr blocked 4 
+ qonto.com ok QONTO (QONTO) 819489626 15 
+ swile.co ok SWILE (SWILE) 824012173 dpo@swile.co 18 
+ backmarket.fr ok JUNG S.A.S (BACK MARKET) (J.G) 804049476 [not shown: sample address from a form placeholder] 13 
+ contentsquare.com ok Content Square SAS contact-fr@contentsquare.com 21 
+ doctolib.fr ok DOCTOLIB 794598813 contact.dataprivacy@doctolib.fr 7 
+ ledger.com ok Ledger SAS media@ledger.com 11 
+ personio.de unreachable 13 
+ hetzner.com ok Hetzner Online GmbH DE812871812 abuse@hetzner.com 5 
+ celonis.com ok info@celonis.com 16 
+ n26.com ok Upvest Securities GmbH presse@n26.com 9 
+ bring.no ok POSTEN BRING AS 984661185 7 
+ ionos.de ok IONOS SE DE815563912 info@ionos.de 5 
+ finn.no ok 9 
+ kahoot.com ok Kahoot! schools@kahoot.com 18 
+ otto.de ok Otto GmbH DE340596305 barrierefrei@otto.de 9 
+ vipps.no ok VIPPS MOBILEPAY AS 918713867 [not shown: named personal address] 9 
+ alan.com ok ALAN 818353070 contact@alan.com 6 
+ supercell.com ok Supercell Oy 2336509-6 legal-requests@supercell.com 13 
+ rovio.com ok Rovio Entertainment Ltd. legal@rovio.com 14 
+ bol.com blocked 11 
+ mollie.com ok Mollie B.V. [not shown: named personal address] 12 
+ wolt.com ok support@wolt.com 25 
+ adyen.com ok ADYEN N.V. NL817154243B01 ir@adyen.com 16 
+ glovoapp.com blocked 14 
+ satispay.com ok Satispay Europe S.A. business@satispay.com 13 
+ showpad.com ok press@showpad.com 11 
+ odoo.com ok 3 
+ pennylane.com ok PENNYLANE 880265921 contact@pennylane.com 20 
+ sumeria.eu ok LYDIA SOLUTIONS 534479589 contact@sumeria.eu 9 
+
+ [
+ {
+ "domain": "malt.fr",
+ "status": "blocked",
+ "brand": null,
+ "legalName": null,
+ "id": null,
+ "email": null,
+ "tech": 4
+ },
+ {
+ "domain": "qonto.com",
+ "status": "ok",
+ "brand": "Qonto",
+ "legalName": "QONTO (QONTO)",
+ "id": "819489626",
+ "email": null,
+ "tech": 15
+ },
+ {
+ "domain": "swile.co",
+ "status": "ok",
+ "brand": "Swile",
+ "legalName": "SWILE (SWILE)",
+ "id": "824012173",
+ "email": "dpo@swile.co",
+ "tech": 18
+ },
+ {
+ "domain": "backmarket.fr",
+ "status": "ok",
+ "brand": "Back Market",
+ "legalName": "JUNG S.A.S (BACK MARKET) (J.G)",
+ "id": "804049476",
+ "email": "[not shown: sample address from a form placeholder]",
+ "tech": 13
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What is charged?
+ $0.005 per website where a legal identity or a public business contact was found ($5.00 per 1,000 on the Apify free plan). Invalid, unreachable, blocked, duplicate and empty websites are free.
+
+ Does it return personal data?
+ Only business contacts that companies publish about themselves, such as a contact e-mail or phone number; no directors' names. The legal basis is legitimate interest; you are responsible for how you use the results: respect the right to object and offer an unsubscribe link in any prospecting e-mail.
+
+ Does it give headcount or revenue?
+ No. It reports what the website and official sources state. For firmographic estimates, use a commercial data provider.
+
+ Can I enrich from company names instead of domains?
+ No, the input is the website. To look a company up by name or number, use Company Registry Lookup.
+
+ Related
+ Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ Find the E-mail Address of a Domain Name 
+ How to Find the Company Behind a Website (Legal Name, VAT) 
+ Company Enrichment by Domain: features, benchmark and prices 
+
+ Comparing options? Clearbit alternative .
 
 ## https://plainprobe.github.io/integrations/n8n/
 
@@ -8852,7 +9276,7 @@ Updated 5 December 2026
 
  company enrichment by domain in n8n
 
- Run Company Enrichment by Domain from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+ Run Company Enrichment by Domain from n8n for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
 
  Download the n8n workflow (JSON) 
  Apify Store page 
@@ -8861,7 +9285,7 @@ Updated 5 December 2026
  Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items.
  Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
  Set the input. Edit the JSON body of the HTTP Request node: put your own values in websites. Click Test workflow; each result comes back as one n8n item.
- Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Send results to HubSpot. Add an If node (status equals ok) and then a HubSpot node, and map the fields listed in the table below.
  Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
  Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-enrichment-by-domain and the same input.
 
@@ -8875,11 +9299,10 @@ Updated 5 December 2026
  ]
 } 
 
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+ Which output fields to map to HubSpot
+ Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
 
  Result field Where it goes 
- status column B: HTTP status 
 
  {
  "domain": "supercell.com",
@@ -8912,12 +9335,12 @@ Updated 5 December 2026
  },
  "domainProfile": {
  "emailProvider": "Google Workspace",
- "dmarcPolicy": "reject"
+ "dmarcPolicy": "quarantine"
  }
 } 
 
  A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+ Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
 
  What it costs
  $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
@@ -9792,14 +10215,14 @@ Updated 5 December 2026
 
  company enrichment by domain in Make
 
- Run Company Enrichment by Domain from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+ Run Company Enrichment by Domain from Make for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
 
  Apify Store page 
 
  Steps
  Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-enrichment-by-domain, paste the input JSON below and set Run synchronously to Yes.
  Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Send results to HubSpot. Add a filter (status equals ok) and a HubSpot module, and map the fields listed in the table below.
  Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
  Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
 
@@ -9813,11 +10236,10 @@ Updated 5 December 2026
  ]
 } 
 
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+ Which output fields to map to HubSpot
+ Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
 
  Result field Where it goes 
- status column B: HTTP status 
 
  {
  "domain": "supercell.com",
@@ -9850,12 +10272,12 @@ Updated 5 December 2026
  },
  "domainProfile": {
  "emailProvider": "Google Workspace",
- "dmarcPolicy": "reject"
+ "dmarcPolicy": "quarantine"
  }
 } 
 
  A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+ Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
 
  What it costs
  $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
@@ -10710,7 +11132,7 @@ Updated 5 December 2026
 
  company enrichment by domain in Zapier
 
- Run Company Enrichment by Domain from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+ Run Company Enrichment by Domain from Zapier for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
 
  Apify Store page 
 
@@ -10718,7 +11140,7 @@ Updated 5 December 2026
  Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
  Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-enrichment-by-domain and paste the input JSON below.
  Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Send results to HubSpot. Add a Filter by Zapier step (status equals ok) and a HubSpot action, and map the fields listed in the table below.
  Turn the Zap on. Test each step, then publish the Zap.
  Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
 
@@ -10732,11 +11154,10 @@ Updated 5 December 2026
  ]
 } 
 
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+ Which output fields to map to HubSpot
+ Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
 
  Result field Where it goes 
- status column B: HTTP status 
 
  {
  "domain": "supercell.com",
@@ -10769,12 +11190,12 @@ Updated 5 December 2026
  },
  "domainProfile": {
  "emailProvider": "Google Workspace",
- "dmarcPolicy": "reject"
+ "dmarcPolicy": "quarantine"
  }
 } 
 
  A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+ Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
 
  What it costs
  $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
@@ -12135,7 +12556,7 @@ Updated 5 December 2026
  Comptes annuels complets (seuls le chiffre d'affaires et le résultat net sont publiés en open data)
 
  Combien ça coûte ?
- 0,005 $ par fiche d'entreprise renvoyée, payés au résultat sur la plateforme Apify, sans abonnement ; les éléments en échec ne sont pas facturés.
+ 0,005 $ par fiche d'entreprise renvoyée, payés au résultat sur la plateforme Apify, sans abonnement ; les éléments en échec ne sont pas facturés. Sur l'Apify Store, le prix s'affiche en dollars : $0.005 par fiche d'entreprise.
  Événement Quand Prix 
  profile Une fiche d'entreprise renvoyée 0,005 $ 
  vat_check Numéro de TVA vérifié auprès de VIES (option, uniquement sur une réponse définitive) 0,004 $ 
@@ -12212,8 +12633,139 @@ Updated 5 December 2026
  Elles suivent les registres officiels, généralement mis à jour chaque jour. Chaque résultat indique la date de mise à jour de la source.
 
  Guide : Comment vérifier une entreprise française par son SIREN ou son SIRET 
-
  Guide : Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code) 
+ Vous partez du site web de l'entreprise ? Enrichissement d'entreprise par domaine trouve son SIREN ou son numéro de TVA dans les mentions légales et le vérifie.
+
+ Essayer sur Apify
+
+## https://plainprobe.github.io/fr/outils/enrichissement-entreprise-par-domaine/
+
+Updated 5 December 2026 
+
+ English version 
+
+ Enrichissement d'entreprise par domaine : entité légale vérifiée, TVA et contacts
+
+ Plainprobe Enrichissement d'entreprise par domaine (Company Enrichment by Domain) est un outil payé au résultat sur la plateforme Apify : à partir du site web d'une entreprise, il lit les mentions légales et les pages contact et « à propos », repère les identifiants publiés (SIREN, TVA, USt-IdNr, Y-tunnus, org.nr, IČO, KvK, LEI…), les vérifie en direct dans les registres officiels de France, de Norvège, de Finlande et de République tchèque, dans le service européen VIES et dans GLEIF, puis ajoute les coordonnées professionnelles publiques, le fournisseur de messagerie et les technologies du site. Chaque site donne une ligne JSON avec un score de confiance et la source de chaque information. Le prix est de 0,005 $ par entreprise enrichie ; les sites vides, bloqués ou injoignables sont gratuits.
+
+ Essayer sur Apify L'utiliser depuis un agent IA 
+
+ Que renvoie l'outil ?
+ L'outil renvoie un élément JSON par site web, avec tous les champs toujours présents (null lorsqu'une valeur est inconnue) et des erreurs typées, non facturées, en cas d'échec. Le tableau détaille le contenu de chaque résultat.
+ Vérification officielle Les numéros d'entreprise lus sur le site sont vérifiés en direct dans les registres français, norvégien, finlandais et tchèque ; les numéros de TVA dans VIES ; les LEI dans GLEIF 
+ Identifiants de 13 pays SIREN/SIRET, TVA des 27 États membres, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, IČO, KvK, KBO, LEI, chacun contrôlé par son format et sa clé 
+ Niveau de certitude Niveau de vérification, confiance de 0 à 100, indicateur nameConsistent lorsque le nom officiel diffère de la marque, justification en clair 
+ Sites de groupe Quand un site cite plusieurs entités, toutes sont vérifiées et celle qui porte le nom de la marque est renvoyée ; les autres figurent dans relatedEntities 
+ Contacts et technologies E-mails publics avec contrôle du serveur de messagerie (MX), téléphones au format E.164, réseaux sociaux, fournisseur de messagerie, SPF et DMARC, âge du domaine, technologies 
+ Facturation honnête Un seul événement par entreprise enrichie ; les sites invalides, injoignables, bloqués, en double ou vides sont gratuits 
+
+ Comment se compare-t-il aux autres outils ?
+ Mesuré le 5 décembre 2026 sur les mêmes 30 sites d'entreprises européennes (France, Allemagne, Norvège, Finlande, Pays-Bas, Belgique, Italie, Espagne), chaque outil avec ses réglages par défaut, à la même heure.
+ Plainprobe foxlabs/company-enrichment haketa/impressum-legal-notice-extractor 
+ Numéro d'entreprise ou TVA confirmé par une source officielle 14 / 30 0 (non fourni) 0 (recopié, non vérifié) 
+ Lignes décrivant une autre entreprise 0 5 / 30 2 / 30 
+ Lignes avec une raison sociale 21 / 30 30 / 30 10 / 30 
+ Sites avec un e-mail public 22 / 30 non fourni 11 / 30 
+ Prix pour 1 000 5,00 $ par entreprise enrichie, échecs gratuits 1,00 $ par ligne 2,50 $ par ligne 
+
+ Là où les autres font mieux : foxlabs/company-enrichment renvoie un nom pour chaque requête et ajoute des estimations d'effectifs, de chiffre d'affaires et de levées de fonds tirées d'un annuaire commercial, ce que Plainprobe ne fournit pas, et coûte moins cher par ligne ; mais sur cet échantillon, 5 requêtes sur 30 ont renvoyé une entreprise d'un autre domaine (par exemple alan.com devenu alan-agency.com). Plainprobe renvoie moins de raisons sociales, car il ne rapporte que ce que le site ou une source officielle indique.
+
+ Quand l'utiliser, et quand ne pas l'utiliser ?
+ Utilisez-le pour vérifier l'entité légale d'un fournisseur à partir de son site (KYB) et les tâches similaires ; ne l'utilisez pas pour obtenir des estimations d'effectifs, de chiffre d'affaires ou de levées de fonds.
+ Vérification de fournisseurs (KYB) à partir de leur site : entité légale, numéro d'entreprise, validité de la TVA, statut
+ Enrichissement d'un CRM ou d'une liste de prospects : du domaine à la raison sociale, au pays, aux contacts et aux technologies en un seul appel
+ Repérage des entreprises radiées, des numéros de TVA invalides et des LEI non renouvelés dans une liste de domaines
+ Permettre à un agent IA de répondre à « qui est derrière ce site ? » avec des faits sourcés
+
+ Quand ne pas l'utiliser
+ Estimations d'effectifs, de chiffre d'affaires ou de levées de fonds (utilisez un fournisseur de données firmographiques)
+ Salariés nommés ou décideurs
+ Recherche dans un registre par nom ou par numéro (utilisez Company Registry Lookup ou Données d'entreprises françaises)
+ Vérification en registre hors de France, de Norvège, de Finlande et de République tchèque (les autres pays de l'UE sont vérifiés par la TVA seulement)
+
+ Combien ça coûte ?
+ 0,005 $ par entreprise enrichie, payés au résultat sur la plateforme Apify, sans abonnement ; les sites où rien n'est trouvé ne sont pas facturés. Sur l'Apify Store, le prix s'affiche en dollars : $0.005 par entreprise enrichie.
+ Événement Quand Prix 
+ company-enriched Un site pour lequel une identité légale ou un contact professionnel public a été trouvé 0,005 $ 
+
+ 4,50 $, 4,00 $ et 3,50 $ les 1 000 sur les offres Apify Bronze, Silver et Gold. Les 25 premières entreprises enrichies de chaque compte sont gratuites jusqu'au 31 janvier 2027. Vitesse habituelle : 2 à 5 secondes par site.
+ Prix et fiabilité des autres outils de l'Apify Store : comparatif complet (en anglais).
+
+ À quoi ressemblent l'entrée et la sortie ?
+ L'entrée est un petit objet JSON comme celui ci-dessous ; chaque résultat est un élément JSON dans le jeu de données de l'exécution.
+ Entrée
+ {
+ "websites": [
+ "qonto.com",
+ "supercell.com",
+ "hetzner.com"
+ ]
+} 
+ Sortie (un élément par résultat, abrégé)
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {
+ "name": "Supercell",
+ "legalName": "Supercell Oy",
+ "legalNameSource": "official_registry",
+ "country": "FI"
+ },
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "registry": {
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "riskSignals": [
+ {
+ "code": "LEI_LAPSED"
+ }
+ ]
+ }
+ },
+ "contacts": {
+ "primaryEmail": "legal-requests@supercell.com"
+ },
+ "domainProfile": {
+ "emailProvider": "Google Workspace",
+ "dmarcPolicy": "quarantine"
+ }
+} 
+
+ Comment l'appeler depuis du code, un agent IA ou n8n ?
+
+ Appelez l'API Apify avec votre jeton, connectez un client MCP au serveur MCP d'Apify, ou importez le workflow n8n prêt à l'emploi.
+
+ API (renvoie directement les résultats) :
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"websites": ["qonto.com", "supercell.com", "hetzner.com"]}' 
+
+ Agents IA (MCP) : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain . Voir For AI agents (en anglais).
+
+ Sans code : workflow n8n prêt à importer , ainsi que Make ou Zapier via leurs intégrations Apify (Run Actor, puis Get dataset items) : mise en place en 3 étapes (en anglais).
+
+ Questions fréquentes
+ La raison sociale est-elle garantie ?
+ Lorsque verification vaut official_registry ou eu_vat, le nom provient d'une source publique officielle, retrouvée grâce à un numéro que l'entreprise publie sur son propre site. Avec declared_only ou name_only, c'est ce que dit le site : regardez nameConsistent et evidence avant de vous y fier.
+
+ Quels pays sont vérifiés dans un registre ?
+ La France, la Norvège, la Finlande et la République tchèque par numéro d'entreprise, et tous les États membres de l'UE via VIES lorsque le site publie un numéro de TVA. Les numéros allemands, autrichiens, néerlandais, belges et britanniques sont contrôlés par leur format et renvoyés comme déclarés.
+
+ Que se passe-t-il quand un site bloque les robots ?
+ La ligne revient avec le statut blocked, gratuite, avec le profil du domaine (fournisseur de messagerie, âge du domaine). Les protections anti-robots ne sont jamais contournées.
+
+ L'outil renvoie-t-il des données personnelles ?
+ Seulement les coordonnées professionnelles que l'entreprise publie elle-même, comme un e-mail ou un téléphone de contact ; ni dirigeants ni salariés. La base légale est l'intérêt légitime au sens du RGPD ; vous êtes responsable de l'usage des résultats : respectez le droit d'opposition et proposez un lien de désinscription dans tout e-mail de prospection.
+
+ Guide : How to Find the Company Behind a Website (en anglais) 
+ Outils associés : Données d'entreprises françaises pour interroger directement le registre français par SIREN ou par nom.
 
  Essayer sur Apify
 
