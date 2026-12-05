@@ -11,9 +11,10 @@ Updated 5 December 2026
  See the tools Connect an AI agent 
 
  Which tools does Plainprobe offer?
- 10 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+ 11 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
+ Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian and Finnish registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
  Website Screenshot & Visual Change Monitor Capture modes: Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector $0.002 per screenshot Visual QA of many pages after a release 
  Website SEO & AI Readiness Audit Five scores: Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published $0.003 per page Auditing a portfolio of client or company websites at once 
  French Company Data by SIREN, SIRET or Name Any identifier: SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call $0.005 per company profile Supplier and customer checks (KYB): is the company active, since when, what legal form 
@@ -26,6 +27,9 @@ Updated 5 December 2026
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
 
  How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors , and with well-known paid tools: alternatives to paid tools .
+ On the Apify Store Company Enrichment by Domain 
+ Domain to verified company: legal name and number checked in official registries and EU VIES, VAT, LEI, status, contacts and tech stack. $0.005, misses free.
+ Details, benchmarks and pricing → 
  On the Apify Store Website Screenshot & Visual Change Monitor 
  Screenshot hundreds of websites in one run: full page or mobile, PNG, WebP or PDF, cookie banners hidden, change alerts. $0.002 per screenshot.
  Details, benchmarks and pricing → 
@@ -136,6 +140,20 @@ Updated 5 December 2026
 
  Benchmarks
  How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
+
+ How does Company Enrichment by Domain compare?
+ Measured on 30 European company websites, 5 December 2026. Company number or VAT confirmed by an official source: Plainprobe 14 / 30, foxlabs/company-enrichment 0 (not provided), haketa/impressum-legal-notice-extractor 0 (copied, not checked); Rows describing a different company: Plainprobe 0, foxlabs/company-enrichment 5 / 30, haketa/impressum-legal-notice-extractor 2 / 30.
+ Benchmark: 30 European company websites, 5 December 2026
+ Plainprobe foxlabs/company-enrichment haketa/impressum-legal-notice-extractor 
+ Company number or VAT confirmed by an official source 14 / 30 0 (not provided) 0 (copied, not checked) 
+ Rows describing a different company 0 5 / 30 2 / 30 
+ Rows with a legal name 21 / 30 30 / 30 10 / 30 
+ Websites with a public e-mail 22 / 30 Not provided 11 / 30 
+ Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
+
+ Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
+ Tool details → 
 
  How does Website Screenshot & Visual Change Monitor compare?
  Measured on 100 public websites, 1 December 2026. Reachable sites captured: Plainprobe 89 / 89, apify/screenshot-url 88 / 89, cheapapi/website-screenshot-api 87 / 89; Sites that block automated browsers (11): Plainprobe Detected, typed error, not charged, apify/screenshot-url 3 returned as normal screenshots of the block page, 8 missing, cheapapi/website-screenshot-api All 11 returned as normal screenshots.
@@ -264,6 +282,7 @@ Updated 5 December 2026
 
  Tools
  Tool Apify Actor Price 
+ Company Enrichment by Domain plainprobe/company-enrichment-by-domain from $0.005 per company 
  Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot 
  Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page 
  French Company Data by SIREN, SIRET or Name plainprobe/french-company-profile from $0.005 per company profile 
@@ -281,7 +300,7 @@ Updated 5 December 2026
  {
  "mcpServers": {
  "apify": {
- "url": "https://mcp.apify.com/?actors=plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
+ "url": "https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -443,6 +462,7 @@ Updated 5 December 2026
  Replace the manual trigger with a Schedule Trigger to run it daily.
 
  Tool Template 
+ Company Enrichment by Domain n8n workflow (JSON) 
  Website Screenshot & Visual Change Monitor n8n workflow (JSON) 
  Website SEO & AI Readiness Audit n8n workflow (JSON) 
  French Company Data by SIREN, SIRET or Name n8n workflow (JSON) 
@@ -646,6 +666,16 @@ Updated 5 December 2026
 
  How do Plainprobe Actors compare on identical inputs?
  Each table below compares one Plainprobe Actor with the most used alternatives on the same inputs, run on Apify the same day; each says where the alternatives do better.
+ Company Enrichment by Domain: 30 European company websites, 5 December 2026
+ Plainprobe foxlabs/company-enrichment haketa/impressum-legal-notice-extractor 
+ Company number or VAT confirmed by an official source 14 / 30 0 (not provided) 0 (copied, not checked) 
+ Rows describing a different company 0 5 / 30 2 / 30 
+ Rows with a legal name 21 / 30 30 / 30 10 / 30 
+ Websites with a public e-mail 22 / 30 Not provided 11 / 30 
+ Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
+
+ Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
  Website Screenshot & Visual Change Monitor: 100 public websites, 1 December 2026
  Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
  Reachable sites captured 89 / 89 88 / 89 87 / 89 
@@ -742,6 +772,136 @@ Updated 5 December 2026
  Yes: the CSV files are free to reuse with a link to this page. Figures change every day; the date of each reading is in the files.
 
  Sources: prices, users, ratings and run counts read on the public Apify Store API on 4 December 2026 ( CSV ); "in our test" figures come from the dated benchmark on each tool page. Prices are those of the Apify free plan; paid plans are often cheaper per result. Successful public runs count runs by all users of the Actor, including aborted ones as unsuccessful.
+
+## https://plainprobe.github.io/tools/company-enrichment-by-domain/
+
+Updated 5 December 2026 
+
+ Company Enrichment by Domain
+
+ Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway and Finland, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does Company Enrichment by Domain return?
+ Company Enrichment by Domain returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ Official verification Company numbers read on the website are checked live in the French, Norwegian and Finnish registries; VAT numbers in EU VIES; LEIs in GLEIF 
+ Identifiers from 12 countries SIREN/SIRET, EU VAT for 27 states, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, KvK, KBO, LEI, each validated by format and checksum 
+ Says how sure it is verification level, confidence 0 to 100, nameConsistent flag when the official name differs from the brand, plain-English evidence 
+ Group-aware When a site lists several entities, all are checked and the one named like the brand is returned; the others go to relatedEntities 
+ Contacts and tech Public e-mails with MX check, E.164 phones, social profiles, email provider, SPF/DMARC, domain age, technologies 
+ Honest billing One event per enriched company; invalid, unreachable, blocked, duplicate and empty websites are free 
+
+ How does it perform against the most used alternatives?
+ Measured on 30 European company websites, 5 December 2026. Company number or VAT confirmed by an official source: Plainprobe 14 / 30, foxlabs/company-enrichment 0 (not provided), haketa/impressum-legal-notice-extractor 0 (copied, not checked); Rows describing a different company: Plainprobe 0, foxlabs/company-enrichment 5 / 30, haketa/impressum-legal-notice-extractor 2 / 30.
+ Benchmark: 30 European company websites, 5 December 2026
+ Plainprobe foxlabs/company-enrichment haketa/impressum-legal-notice-extractor 
+ Company number or VAT confirmed by an official source 14 / 30 0 (not provided) 0 (copied, not checked) 
+ Rows describing a different company 0 5 / 30 2 / 30 
+ Rows with a legal name 21 / 30 30 / 30 10 / 30 
+ Websites with a public e-mail 22 / 30 Not provided 11 / 30 
+ Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
+
+ Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
+
+ When should you use it, and when not?
+ Use it for KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status and similar jobs; do not use it for headcount, revenue or funding estimates (use a firmographics provider).
+ KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status
+ CRM and lead enrichment: domain to legal name, country, contacts and tech stack in one call
+ Spotting dissolved companies, invalid VAT numbers and lapsed LEIs in a list of domains
+ Letting an AI agent answer "who is behind this website?" with sourced facts
+
+ When not to use it
+ Headcount, revenue or funding estimates (use a firmographics provider)
+ Named employees or decision makers
+ Registry lookups by company name or number (use Company Registry Lookup)
+ Registry verification outside FR, NO and FI (other EU countries are checked through VAT only)
+
+ How much does it cost?
+ $0.005 per company (one website with a legal identity or a public business contact found), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ company-enriched One website with a legal identity or a public business contact found $0.005 
+
+ $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "websites": [
+ "qonto.com",
+ "supercell.com",
+ "hetzner.com"
+ ]
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {
+ "name": "Supercell",
+ "legalName": "Supercell Oy",
+ "legalNameSource": "official_registry",
+ "country": "FI"
+ },
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "registry": {
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "riskSignals": [
+ {
+ "code": "LEI_LAPSED"
+ }
+ ]
+ }
+ },
+ "contacts": {
+ "primaryEmail": "legal-requests@supercell.com"
+ },
+ "domainProfile": {
+ "emailProvider": "Google Workspace",
+ "dmarcPolicy": "reject"
+ }
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"websites": ["qonto.com", "supercell.com", "hetzner.com"]}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com/?actors=plainprobe/company-enrichment-by-domain . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ Is the legal name guaranteed to be right?
+ When verification is official_registry or eu_vat, the name comes from a government source, matched through a number the company publishes on its own website. With declared_only or name_only it is what the website says: check nameConsistent and evidence before relying on it.
+
+ Which countries are verified in a registry?
+ France, Norway and Finland by company number, and every EU member state through VIES when the website publishes a VAT number. German, Austrian, Dutch, Belgian and UK numbers are validated by format and returned as declared.
+
+ What happens when a website blocks robots?
+ The row comes back as blocked, free, with the domain profile (email provider, domain age). Bot protections are never bypassed.
+
+ Does it return personal data?
+ Only business contacts the company publishes, such as a contact e-mail or phone number; no directors or employees. Users are responsible for GDPR-compliant use: legitimate interest, right to object, unsubscribe link in prospecting.
+
+ Try it on Apify 
+
+ Compared with paid tools
+ Fair comparisons with dated prices, including when the paid tool is the better choice: Clearbit alternative .
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
@@ -8671,6 +8831,7 @@ Updated 5 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
@@ -8684,6 +8845,95 @@ Updated 5 December 2026
 
  Other platforms
  Make · Zapier · All integrations · AI agents (MCP)
+
+## https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
+
+Updated 5 December 2026 
+
+ company enrichment by domain in n8n
+
+ Run Company Enrichment by Domain from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in websites. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-enrichment-by-domain and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "websites": [
+ "qonto.com",
+ "supercell.com",
+ "hetzner.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {
+ "name": "Supercell",
+ "legalName": "Supercell Oy",
+ "legalNameSource": "official_registry",
+ "country": "FI"
+ },
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "registry": {
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "riskSignals": [
+ {
+ "code": "LEI_LAPSED"
+ }
+ ]
+ }
+ },
+ "contacts": {
+ "primaryEmail": "legal-requests@supercell.com"
+ },
+ "domainProfile": {
+ "emailProvider": "Google Workspace",
+ "dmarcPolicy": "reject"
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
+ Full details, benchmark and pricing table: Company Enrichment by Domain .
+
+ Questions about company enrichment by domain in n8n
+ How much does company enrichment by domain cost when run from n8n?
+ $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
 
 ## https://plainprobe.github.io/integrations/n8n/website-screenshot/
 
@@ -9521,6 +9771,7 @@ Updated 5 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
@@ -9534,6 +9785,93 @@ Updated 5 December 2026
 
  Other platforms
  n8n · Zapier · All integrations · AI agents (MCP)
+
+## https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
+
+Updated 5 December 2026 
+
+ company enrichment by domain in Make
+
+ Run Company Enrichment by Domain from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-enrichment-by-domain, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "websites": [
+ "qonto.com",
+ "supercell.com",
+ "hetzner.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {
+ "name": "Supercell",
+ "legalName": "Supercell Oy",
+ "legalNameSource": "official_registry",
+ "country": "FI"
+ },
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "registry": {
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "riskSignals": [
+ {
+ "code": "LEI_LAPSED"
+ }
+ ]
+ }
+ },
+ "contacts": {
+ "primaryEmail": "legal-requests@supercell.com"
+ },
+ "domainProfile": {
+ "emailProvider": "Google Workspace",
+ "dmarcPolicy": "reject"
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
+ Full details, benchmark and pricing table: Company Enrichment by Domain .
+
+ Questions about company enrichment by domain in Make
+ How much does company enrichment by domain cost when run from Make?
+ $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
 
 ## https://plainprobe.github.io/integrations/make/website-screenshot/
 
@@ -10351,6 +10689,7 @@ Updated 5 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
@@ -10364,6 +10703,94 @@ Updated 5 December 2026
 
  Other platforms
  n8n · Make · All integrations · AI agents (MCP)
+
+## https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
+
+Updated 5 December 2026 
+
+ company enrichment by domain in Zapier
+
+ Run Company Enrichment by Domain from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-enrichment-by-domain and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "websites": [
+ "qonto.com",
+ "supercell.com",
+ "hetzner.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "supercell.com",
+ "status": "ok",
+ "company": {
+ "name": "Supercell",
+ "legalName": "Supercell Oy",
+ "legalNameSource": "official_registry",
+ "country": "FI"
+ },
+ "identity": {
+ "verification": "official_registry",
+ "confidence": 95,
+ "nameConsistent": true,
+ "registry": {
+ "nationalId": "2336509-6",
+ "vatNumber": "FI23365096",
+ "lei": "743700MSCHABJ4XW2532",
+ "companyStatus": "active",
+ "incorporationDate": "2010-07-16",
+ "riskSignals": [
+ {
+ "code": "LEI_LAPSED"
+ }
+ ]
+ }
+ },
+ "contacts": {
+ "primaryEmail": "legal-requests@supercell.com"
+ },
+ "domainProfile": {
+ "emailProvider": "Google Workspace",
+ "dmarcPolicy": "reject"
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
+ Full details, benchmark and pricing table: Company Enrichment by Domain .
+
+ Questions about company enrichment by domain in Zapier
+ How much does company enrichment by domain cost when run from Zapier?
+ $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
 
 ## https://plainprobe.github.io/integrations/zapier/website-screenshot/
 
@@ -11580,7 +12007,7 @@ Updated 5 December 2026
 
  How to try Plainprobe
  Read the Company Registry Lookup (FR, NO, FI, EE + LEI) page for features, benchmarks and input examples, or run it on the Apify Store: Company Registry Lookup (FR, NO, FI, EE + LEI) on Apify .
- Related Plainprobe tools cover other parts of the job: Domain Intelligence API reports the tech stack and e-mail setup of a company's domain; Website Contact & Email Finder returns the contact details a company publishes on its own website.
+ Related Plainprobe tools cover other parts of the job: Company Enrichment by Domain starts from a domain, like Clearbit: verified legal entity, VAT, contacts and tech stack in one call; Domain Intelligence API reports the tech stack and e-mail setup of a company's domain; Website Contact & Email Finder returns the contact details a company publishes on its own website.
 
  Frequently asked questions
  Is there a Clearbit alternative that works without HubSpot?

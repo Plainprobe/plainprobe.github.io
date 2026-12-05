@@ -1,4 +1,19 @@
 tool,benchmark,metric,actor,value
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,plainprobe/company-enrichment-by-domain,14 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,foxlabs/company-enrichment,0 (not provided)
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,haketa/impressum-legal-notice-extractor,"0 (copied, not checked)"
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,plainprobe/company-enrichment-by-domain,0
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,foxlabs/company-enrichment,5 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,haketa/impressum-legal-notice-extractor,2 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,plainprobe/company-enrichment-by-domain,21 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,foxlabs/company-enrichment,30 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,haketa/impressum-legal-notice-extractor,10 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,plainprobe/company-enrichment-by-domain,22 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,foxlabs/company-enrichment,Not provided
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,haketa/impressum-legal-notice-extractor,11 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",plainprobe/company-enrichment-by-domain,"$5.00 per enriched company, misses free"
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",foxlabs/company-enrichment,$1.00 per record
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",haketa/impressum-legal-notice-extractor,$2.50 per row
 Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,plainprobe/website-screenshot-monitor,89 / 89
 Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,apify/screenshot-url,88 / 89
 Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,cheapapi/website-screenshot-api,87 / 89
