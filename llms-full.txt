@@ -154,7 +154,7 @@ Updated 5 December 2026
  Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
 
  Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
- Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states. Also measured on the same 30 websites: datagleaner/company-enrichment-by-domain, an Actor with a similar name, returned 7 legal names, 13 websites with an e-mail and no company or VAT number, for $2 per 1,000 enriched rows; it adds logos and social profiles.
  Tool details → 
 
  How does Website Screenshot & Visual Change Monitor compare?
@@ -698,7 +698,7 @@ Updated 5 December 2026
  Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
 
  Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
- Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states. Also measured on the same 30 websites: datagleaner/company-enrichment-by-domain, an Actor with a similar name, returned 7 legal names, 13 websites with an e-mail and no company or VAT number, for $2 per 1,000 enriched rows; it adds logos and social profiles.
  Website Screenshot & Visual Change Monitor: 100 public websites, 1 December 2026
  Plainprobe apify/screenshot-url cheapapi/website-screenshot-api 
  Reachable sites captured 89 / 89 88 / 89 87 / 89 
@@ -826,7 +826,7 @@ Updated 5 December 2026
  Price per 1,000 $5.00 per enriched company, misses free $1.00 per record $2.50 per row 
 
  Same 30 websites (France, Germany, Norway, Finland, Netherlands, Belgium, Italy, Spain), each tool with its default settings, run the same hour on 5 December 2026. Every name was checked against the domain it came from.
- Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states.
+ Where others do better: foxlabs/company-enrichment returns a name for every query and adds headcount, revenue and funding estimates from a commercial directory, which Plainprobe does not provide, and it costs less per row. Plainprobe returns fewer legal names because it only reports what the website or an official source states. Also measured on the same 30 websites: datagleaner/company-enrichment-by-domain, an Actor with a similar name, returned 7 legal names, 13 websites with an e-mail and no company or VAT number, for $2 per 1,000 enriched rows; it adds logos and social profiles.
 
  When should you use it, and when not?
  Use it for KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status and similar jobs; do not use it for headcount, revenue or funding estimates (use a firmographics provider).
