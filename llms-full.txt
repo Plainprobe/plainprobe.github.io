@@ -433,6 +433,8 @@ Updated 5 December 2026
 
  Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
 
+ Step-by-step pages for each tool: n8n · Make · Zapier . Comparing with a paid tool? See alternatives .
+
  n8n: import a ready workflow
  Download the workflow of the tool you need.
  In n8n, open a new workflow, then … menu > Import from File (or paste the JSON into the canvas).
