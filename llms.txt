@@ -63,6 +63,11 @@
 - [How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)](https://plainprobe.github.io/guides/check-broken-links-in-n8n/): Check hundreds of URLs for 404s, server errors and redirect chains from n8n with one HTTP Request node, then alert or write the dead links to a sheet. Free workflow template.
 
 ## Integrations, comparisons and about
+- [n8n integration](https://plainprobe.github.io/integrations/n8n/): step-by-step n8n workflows for each tool, with ready-to-import JSON.
+- [Make integration](https://plainprobe.github.io/integrations/make/): Make (Integromat) scenarios for each tool.
+- [Zapier integration](https://plainprobe.github.io/integrations/zapier/): Zapier setup for each tool through the Apify app.
+- [Alternatives to paid tools](https://plainprobe.github.io/alternatives/): factual comparisons with well-known paid tools, with dated prices and when each one fits better.
+- [Données d'entreprises françaises (FR)](https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/): French version of the French company data tool page.
 - [About Plainprobe](https://plainprobe.github.io/about/): who publishes the site, what it offers, principles and contact.
 
 ## Optional

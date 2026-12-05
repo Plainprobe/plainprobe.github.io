@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API données d&#x27;entreprises françaises : SIREN, SIRET, TVA | Plainprobe</title>
+<meta name="description" content="Vérifiez une entreprise française par SIREN, SIRET ou nom : statut, code NAF, siège, chiffre d&#x27;affaires, TVA vérifiée via VIES, alertes BODACC. Open data officielle, 0,005 $.">
+<link rel="canonical" href="https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/"><link rel="alternate" hreflang="en" href="https://plainprobe.github.io/tools/french-company-data/"><link rel="alternate" hreflang="fr" href="https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/"><link rel="alternate" hreflang="x-default" href="https://plainprobe.github.io/tools/french-company-data/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="API données d&#x27;entreprises françaises : SIREN, SIRET, TVA | Plainprobe"><meta property="og:description" content="Vérifiez une entreprise française par SIREN, SIRET ou nom : statut, code NAF, siège, chiffre d&#x27;affaires, TVA vérifiée via VIES, alertes BODACC. Open data officielle, 0,005 $.">
+<meta property="og:url" content="https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Données d'entreprises françaises par SIREN, SIRET ou nom", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Apify platform)", "description": "Plainprobe Données d'entreprises françaises est un outil payé au résultat sur la plateforme Apify : à partir d'un SIREN, d'un SIRET ou d'une raison sociale, il renvoie la fiche officielle d'une entreprise française (statut juridique, code NAF, siège, tranche d'effectif, chiffre d'affaires publié et numéro de TVA), avec en option la validation de la TVA en direct auprès du service européen VIES et des indicateurs de procédure collective issus du BODACC. Les données proviennent de l'open data public français (Licence Ouverte Etalab 2.0) et aucune donnée personnelle n'est renvoyée. Le prix est de 0,005 $ par fiche ; les entreprises introuvables et les entrées invalides sont gratuites.", "url": "https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/", "image": "https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/french-company-profile-hero.png", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}, "offers": {"@type": "Offer", "price": "0.005", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "0.005", "priceCurrency": "USD", "unitText": "company profile"}, "availability": "https://schema.org/InStock", "url": "https://apify.com/plainprobe/french-company-profile"}, "inLanguage": "fr"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "D'où viennent les données ?", "acceptedAnswer": {"@type": "Answer", "text": "De l'API publique de recherche d'entreprises (DINUM), construite sur le répertoire SIRENE de l'INSEE et le registre national des entreprises (RNE), sous Licence Ouverte Etalab 2.0. La vérification de TVA utilise le service européen VIES ; les annonces légales proviennent de l'open data du BODACC."}}, {"@type": "Question", "name": "Pourquoi la raison sociale vaut-elle null pour certains résultats ?", "acceptedAnswer": {"@type": "Answer", "text": "L'entreprise est une entreprise individuelle. Le nom d'une personne physique est une donnée personnelle et n'est pas renvoyé."}}, {"@type": "Question", "name": "Pourquoi une vérification de TVA est-elle « unavailable » ?", "acceptedAnswer": {"@type": "Answer", "text": "VIES ou le serveur de l'État membre était saturé malgré plusieurs tentatives. Rien ne vous est facturé ; réessayez plus tard. Le serveur VIES français est souvent saturé la nuit (heure de Paris)."}}, {"@type": "Question", "name": "Les données sont-elles à jour ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles suivent les registres officiels, généralement mis à jour chaque jour. Chaque résultat indique la date de mise à jour de la source."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "API données d'entreprises françaises : SIREN, SIRET, TVA | Plainprobe", "url": "https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Outils", "item": "https://plainprobe.github.io/#tools"}, {"@type": "ListItem", "position": 3, "name": "Données d'entreprises (SIREN)", "item": "https://plainprobe.github.io/fr/outils/donnees-entreprises-francaises/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Accueil</a> / <a href="/#tools">Outils</a> / Données d&#x27;entreprises (SIREN)</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<p class="small"><a href="/tools/french-company-data/" hreflang="en" lang="en">English version</a></p>
+<div class="hero"><h1>Données d&#x27;entreprises françaises par SIREN, SIRET ou nom</h1>
+<div class="answer">Plainprobe Données d&#x27;entreprises françaises est un outil payé au résultat sur la plateforme Apify : à partir d&#x27;un SIREN, d&#x27;un SIRET ou d&#x27;une raison sociale, il renvoie la fiche officielle d&#x27;une entreprise française (statut juridique, code NAF, siège, tranche d&#x27;effectif, chiffre d&#x27;affaires publié et numéro de TVA), avec en option la validation de la TVA en direct auprès du service européen VIES et des indicateurs de procédure collective issus du BODACC. Les données proviennent de l&#x27;open data public français (Licence Ouverte Etalab 2.0) et aucune donnée personnelle n&#x27;est renvoyée. Le prix est de 0,005 $ par fiche ; les entreprises introuvables et les entrées invalides sont gratuites.</div>
+<a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&amp;utm_medium=site">Essayer sur Apify</a><a class="btn ghost" href="#agents-ia">L'utiliser depuis un agent IA</a>
+</div>
+<img class="hero-img" src="https://api.apify.com/v2/key-value-stores/DPjBqgP8luDMRsd1N/records/french-company-profile-hero.png" alt="Exemple réel de résultat de Données d&#x27;entreprises françaises par SIREN, SIRET ou nom" loading="lazy">
+<section><h2>Que renvoie l'outil ?</h2><p>L'outil renvoie un élément JSON par fiche d'entreprise, avec tous les champs toujours présents (null lorsqu'une valeur est inconnue) et des erreurs typées, non facturées, en cas d'échec. Le tableau détaille le contenu de chaque résultat.</p><div class="tablew"><table><tr><th>Tout identifiant</th><td>SIREN (9 chiffres), SIRET (14 chiffres) ou raison sociale, contrôlés localement avant tout appel</td></tr><tr><th>Fiche officielle</th><td>Statut, date de création, forme juridique, code NAF, catégorie d&#x27;entreprise, tranche d&#x27;effectif, établissements, siège avec coordonnées GPS</td></tr><tr><th>Données financières</th><td>Chiffre d&#x27;affaires et résultat net par année, lorsqu&#x27;ils sont publiés en open data</td></tr><tr><th>TVA</th><td>Numéro de TVA officiel ou calculé, validation en direct auprès de VIES en option</td></tr><tr><th>Annonces légales</th><td>Synthèse BODACC en option, avec le nombre de procédures collectives</td></tr><tr><th>Provenance</th><td>Source, date de mise à jour de la source et heure de collecte sur chaque résultat ; les valeurs manquantes valent null, elles ne sont jamais omises</td></tr></table></div></section>
+<section><h2>Quand l'utiliser, et quand ne pas l'utiliser ?</h2><p>Utilisez-le pour la vérification de fournisseurs et de clients et les tâches similaires ; ne l'utilisez pas pour obtenir les dirigeants, associés ou bénéficiaires effectifs.</p><ul class="clean"><li>Vérification de fournisseurs et de clients (KYB) : l&#x27;entreprise est-elle active, depuis quand, sous quelle forme juridique</li><li>Enrichissement d&#x27;une liste de SIREN ou de SIRET avec l&#x27;activité, la taille et la localisation</li><li>Obtention et vérification du numéro de TVA intracommunautaire d&#x27;une entreprise française</li><li>Repérage des procédures collectives avant de signer un contrat</li></ul>
+<h3>Quand ne pas l'utiliser</h3><ul class="clean"><li>Dirigeants, associés ou bénéficiaires effectifs (volontairement non renvoyés : données personnelles)</li><li>Entreprises situées hors de France</li><li>Comptes annuels complets (seuls le chiffre d&#x27;affaires et le résultat net sont publiés en open data)</li></ul></section>
+<section><h2>Combien ça coûte ?</h2><p>0,005 $ par fiche d'entreprise renvoyée, payés au résultat sur la plateforme Apify, sans abonnement ; les éléments en échec ne sont pas facturés.</p><div class="tablew"><table><tr><th>Événement</th><th>Quand</th><th>Prix</th></tr><tr><td><code>profile</code></td><td>Une fiche d&#x27;entreprise renvoyée</td><td><strong>0,005 $</strong></td></tr><tr><td><code>vat_check</code></td><td>Numéro de TVA vérifié auprès de VIES (option, uniquement sur une réponse définitive)</td><td><strong>0,004 $</strong></td></tr><tr><td><code>bodacc</code></td><td>Annonces BODACC et indicateurs de procédure collective (option)</td><td><strong>0,003 $</strong></td></tr><tr><td><code>Actor start</code></td><td>Une fois par exécution</td><td><strong>0,00005 $</strong></td></tr></table></div><p class="muted">Les entreprises introuvables et les entrées invalides sont gratuites, de même qu'une réponse VIES indisponible. 100 fiches avec vérification de TVA coûtent environ 0,90 $.</p><p class="small">Prix et fiabilité des autres outils de l'Apify Store : <a href="/compare/#french-company-data">comparatif complet</a> (en anglais).</p></section>
+<section><h2>À quoi ressemblent l'entrée et la sortie ?</h2><p>L'entrée est un petit objet JSON comme celui ci-dessous ; chaque résultat est un élément JSON dans le jeu de données de l'exécution.</p><h3>Entrée</h3><pre><code>{
+  &quot;queries&quot;: [
+    &quot;552032534&quot;,
+    &quot;55203253400703&quot;,
+    &quot;Michelin&quot;
+  ],
+  &quot;maxResultsPerName&quot;: 3,
+  &quot;activeOnly&quot;: true,
+  &quot;checkVat&quot;: true,
+  &quot;bodacc&quot;: true
+}</code></pre><h3>Sortie (un élément par résultat, abrégé)</h3><pre><code>{
+  &quot;query&quot;: &quot;552032534&quot;,
+  &quot;siren&quot;: &quot;552032534&quot;,
+  &quot;vat_number&quot;: &quot;FR27552032534&quot;,
+  &quot;name&quot;: &quot;DANONE&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;created_on&quot;: &quot;1955-01-01&quot;,
+  &quot;legal_form_code&quot;: &quot;5599&quot;,
+  &quot;naf_code&quot;: &quot;70.10Z&quot;,
+  &quot;headcount_range&quot;: &quot;1000-1999&quot;,
+  &quot;head_office&quot;: {
+    &quot;siret&quot;: &quot;55203253400703&quot;,
+    &quot;postal_code&quot;: &quot;75009&quot;,
+    &quot;city&quot;: &quot;PARIS&quot;
+  },
+  &quot;financials&quot;: [
+    {
+      &quot;year&quot;: 2025,
+      &quot;revenue_eur&quot;: 27376000000
+    }
+  ],
+  &quot;source&quot;: &quot;recherche-entreprises.api.gouv.fr (Etalab Open Licence 2.0)&quot;
+}</code></pre></section>
+<section id="agents-ia"><h2>Comment l'appeler depuis du code, un agent IA ou n8n ?</h2>
+<p>Appelez l'API Apify avec votre jeton, connectez un client MCP au serveur MCP d'Apify, ou importez le workflow n8n prêt à l'emploi.</p>
+<p><strong>API</strong> (renvoie directement les résultats) :</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{&quot;queries&quot;: [&quot;552032534&quot;, &quot;55203253400703&quot;, &quot;Michelin&quot;], &quot;maxResultsPerName&quot;: 3, &quot;activeOnly&quot;: true, &quot;checkVat&quot;: true, &quot;bodacc&quot;: true}'</code></pre>
+<p><strong>Agents IA (MCP)</strong> : connectez n'importe quel client MCP (Claude, Cursor, VS Code et d'autres) au serveur MCP d'Apify avec cet outil activé : <code>https://mcp.apify.com/?actors=plainprobe/french-company-profile</code>. Voir <a href="/for-ai-agents/">For AI agents</a> (en anglais).</p>
+<p><strong>Sans code</strong> : <a href="/templates/n8n/french-company-data.json" download>workflow n8n prêt à importer</a>, ainsi que Make ou Zapier via leurs intégrations Apify (Run Actor, puis Get dataset items) : <a href="/integrations/">mise en place en 3 étapes</a> (en anglais).</p></section>
+<section><h2>Questions fréquentes</h2><details><summary>D&#x27;où viennent les données ?</summary><p>De l&#x27;API publique de recherche d&#x27;entreprises (DINUM), construite sur le répertoire SIRENE de l&#x27;INSEE et le registre national des entreprises (RNE), sous Licence Ouverte Etalab 2.0. La vérification de TVA utilise le service européen VIES ; les annonces légales proviennent de l&#x27;open data du BODACC.</p></details><details><summary>Pourquoi la raison sociale vaut-elle null pour certains résultats ?</summary><p>L&#x27;entreprise est une entreprise individuelle. Le nom d&#x27;une personne physique est une donnée personnelle et n&#x27;est pas renvoyé.</p></details><details><summary>Pourquoi une vérification de TVA est-elle « unavailable » ?</summary><p>VIES ou le serveur de l&#x27;État membre était saturé malgré plusieurs tentatives. Rien ne vous est facturé ; réessayez plus tard. Le serveur VIES français est souvent saturé la nuit (heure de Paris).</p></details><details><summary>Les données sont-elles à jour ?</summary><p>Elles suivent les registres officiels, généralement mis à jour chaque jour. Chaque résultat indique la date de mise à jour de la source.</p></details></section>
+<p>Guide : <a href="/fr/guides/verifier-entreprise-siren-siret/">Comment vérifier une entreprise française par son SIREN ou son SIRET</a></p>
+<p>Guide : <a href="/fr/guides/valider-numero-siren-siret/">Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code)</a></p>
+<p><a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&amp;utm_medium=site">Essayer sur Apify</a></p>
+
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

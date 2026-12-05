@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>French company data (SIREN) in Zapier | Plainprobe</title>
+<meta name="description" content="Run french company data (siren) from Zapier: setup steps, input JSON, field mapping to Airtable and a scheduled recipe. $0.005 per company profile.">
+<link rel="canonical" href="https://plainprobe.github.io/integrations/zapier/french-company-data/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="French company data (SIREN) in Zapier | Plainprobe"><meta property="og:description" content="Run french company data (siren) from Zapier: setup steps, input JSON, field mapping to Airtable and a scheduled recipe. $0.005 per company profile.">
+<meta property="og:url" content="https://plainprobe.github.io/integrations/zapier/french-company-data/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "French company data (SIREN) in Zapier", "description": "Run french company data (siren) from Zapier: setup steps, input JSON, field mapping to Airtable and a scheduled recipe. $0.005 per company profile.", "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0.005"}, "tool": [{"@type": "HowToTool", "name": "Zapier"}, {"@type": "HowToTool", "name": "Apify account"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Choose a trigger", "text": "Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input."}, {"@type": "HowToStep", "position": 2, "name": "Run the Actor", "text": "Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/french-company-profile and paste the input JSON below."}, {"@type": "HowToStep", "position": 3, "name": "Get the results", "text": "Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields."}, {"@type": "HowToStep", "position": 4, "name": "Send results to Airtable", "text": "Add a Filter by Zapier step (siren is not empty) and a Airtable action, and map the fields listed in the table below."}, {"@type": "HowToStep", "position": 5, "name": "Turn the Zap on", "text": "Test each step, then publish the Zap."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does french company data (siren) cost when run from Zapier?", "acceptedAnswer": {"@type": "Answer", "text": "$0.005 per company profile (one company profile returned), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged."}}, {"@type": "Question", "name": "Can I send several items in one Zapier run?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put all of them in the queries list of the input; one Actor run returns one result per company profile, and Zapier handles them as separate items."}}, {"@type": "Question", "name": "Can I use Zapier without the Apify app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "French company data (SIREN) in Zapier | Plainprobe", "url": "https://plainprobe.github.io/integrations/zapier/french-company-data/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Zapier", "item": "https://plainprobe.github.io/integrations/zapier/"}, {"@type": "ListItem", "position": 4, "name": "French company data (SIREN)", "item": "https://plainprobe.github.io/integrations/zapier/french-company-data/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / <a href="/integrations/zapier/">Zapier</a> / French company data (SIREN)</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>French company data (SIREN) in Zapier</h1>
+<div class="answer">Run <a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name</a> from Zapier for enriching a lead or supplier list with official French registry data. The tool runs on Apify as <code>plainprobe/french-company-profile</code>, returns one JSON item per company profile and costs $0.005 per company profile; failed items are not charged.</div>
+<a class="btn ghost" href="https://apify.com/plainprobe/french-company-profile">Apify Store page</a></div>
+<section><h2>Steps</h2><ol><li><strong>Choose a trigger.</strong> Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.</li><li><strong>Run the Actor.</strong> Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/french-company-profile and paste the input JSON below.</li><li><strong>Get the results.</strong> Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.</li><li><strong>Send results to Airtable.</strong> Add a Filter by Zapier step (siren is not empty) and a Airtable action, and map the fields listed in the table below.</li><li><strong>Turn the Zap on.</strong> Test each step, then publish the Zap.</li></ol><p>Alternative: <strong>Webhooks by Zapier</strong>, event POST, URL <code>https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items</code>, header <code>Authorization: Bearer YOUR_APIFY_TOKEN</code>, payload type JSON with the input above. The response is the array of results.</p></section>
+<section><h2>Input to paste</h2><p>The input is a JSON object; replace the example values with your own.</p><pre><code>{
+  &quot;queries&quot;: [
+    &quot;552032534&quot;,
+    &quot;55203253400703&quot;,
+    &quot;Michelin&quot;
+  ],
+  &quot;maxResultsPerName&quot;: 3,
+  &quot;activeOnly&quot;: true,
+  &quot;checkVat&quot;: true,
+  &quot;bodacc&quot;: true
+}</code></pre></section>
+<section><h2>Which output fields to map to Airtable</h2><p>Each result contains these fields (shortened example below). A useful mapping to Airtable, with HubSpot as another common destination:</p>
+<div class="tablew"><table><tr><th>Result field</th><th>Where it goes</th></tr><tr><td><code>siren</code></td><td>primary field: SIREN</td></tr><tr><td><code>name</code></td><td>company name</td></tr><tr><td><code>status</code></td><td>single select: active or closed</td></tr><tr><td><code>naf_code</code></td><td>industry code</td></tr><tr><td><code>headcount_range</code></td><td>size band</td></tr></table></div>
+<pre><code>{
+  &quot;query&quot;: &quot;552032534&quot;,
+  &quot;siren&quot;: &quot;552032534&quot;,
+  &quot;vat_number&quot;: &quot;FR27552032534&quot;,
+  &quot;name&quot;: &quot;DANONE&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;created_on&quot;: &quot;1955-01-01&quot;,
+  &quot;legal_form_code&quot;: &quot;5599&quot;,
+  &quot;naf_code&quot;: &quot;70.10Z&quot;,
+  &quot;headcount_range&quot;: &quot;1000-1999&quot;,
+  &quot;head_office&quot;: {
+    &quot;siret&quot;: &quot;55203253400703&quot;,
+    &quot;postal_code&quot;: &quot;75009&quot;,
+    &quot;city&quot;: &quot;PARIS&quot;
+  },
+  &quot;financials&quot;: [
+    {
+      &quot;year&quot;: 2025,
+      &quot;revenue_eur&quot;: 27376000000
+    }
+  ],
+  &quot;source&quot;: &quot;recherche-entreprises.api.gouv.fr (Etalab Open Licence 2.0)&quot;
+}</code></pre></section>
+<section><h2>A scheduled workflow you can copy</h2><p>Every night, read the new rows of an Airtable table where your team types French company names or SIREN numbers, look them up, and write back the official name, status, NAF code, VAT number and head-office address.</p></section>
+<section><h2>What it costs</h2><p>$0.005 per company profile (one company profile returned), billed by Apify per successful result, with no subscription. Not-found and invalid inputs are free; an unavailable VIES answer is free. 100 profiles with VAT check cost about $0.90.</p><p>Full details, benchmark and pricing table: <a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name</a>.</p></section>
+<section><h2>Questions about french company data (siren) in Zapier</h2><details><summary>How much does french company data (siren) cost when run from Zapier?</summary><p>$0.005 per company profile (one company profile returned), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.</p></details><details><summary>Can I send several items in one Zapier run?</summary><p>Yes. Put all of them in the queries list of the input; one Actor run returns one result per company profile, and Zapier handles them as separate items.</p></details><details><summary>Can I use Zapier without the Apify app?</summary><p>Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~french-company-profile/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.</p></details></section>
+<p class="small">Same tool in other platforms: <a href="/integrations/n8n/french-company-data/">n8n</a> · <a href="/integrations/make/french-company-data/">Make</a> · <a href="/integrations/zapier/">all Zapier workflows</a></p>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

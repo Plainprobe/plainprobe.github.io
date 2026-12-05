@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech stack, e-mail security and expiry for any domain in n8n | Plainprobe</title>
+<meta name="description" content="Run tech stack, e-mail security and expiry for any domain from n8n: setup steps, input, field mapping and a scheduled recipe. $0.003 per domain.">
+<link rel="canonical" href="https://plainprobe.github.io/integrations/n8n/domain-intelligence/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Tech stack, e-mail security and expiry for any domain in n8n | Plainprobe"><meta property="og:description" content="Run tech stack, e-mail security and expiry for any domain from n8n: setup steps, input, field mapping and a scheduled recipe. $0.003 per domain.">
+<meta property="og:url" content="https://plainprobe.github.io/integrations/n8n/domain-intelligence/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Tech stack, e-mail security and expiry for any domain in n8n", "description": "Run tech stack, e-mail security and expiry for any domain from n8n: setup steps, input, field mapping and a scheduled recipe. $0.003 per domain.", "estimatedCost": {"@type": "MonetaryAmount", "currency": "USD", "value": "0.003"}, "tool": [{"@type": "HowToTool", "name": "n8n"}, {"@type": "HowToTool", "name": "Apify account"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Import the workflow", "text": "Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~domain-tech-stack-intelligence/run-sync-get-dataset-items."}, {"@type": "HowToStep", "position": 2, "name": "Add your Apify token", "text": "Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node."}, {"@type": "HowToStep", "position": 3, "name": "Set the input", "text": "Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item."}, {"@type": "HowToStep", "position": 4, "name": "Send results to Google Sheets", "text": "Add an If node (status equals ok) and then a Google Sheets node, and map the fields listed in the table below."}, {"@type": "HowToStep", "position": 5, "name": "Schedule it", "text": "Replace the manual trigger with a Schedule Trigger node and activate the workflow."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does tech stack, e-mail security and expiry for any domain cost when run from n8n?", "acceptedAnswer": {"@type": "Answer", "text": "$0.003 per domain (one full report for one distinct domain), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged."}}, {"@type": "Question", "name": "Can I send several items in one n8n run?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put all of them in the domains list of the input; one Actor run returns one result per domain, and n8n handles them as separate items."}}, {"@type": "Question", "name": "Do I need the Apify community node?", "acceptedAnswer": {"@type": "Answer", "text": "No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Tech stack, e-mail security and expiry for any domain in n8n | Plainprobe", "url": "https://plainprobe.github.io/integrations/n8n/domain-intelligence/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "n8n", "item": "https://plainprobe.github.io/integrations/n8n/"}, {"@type": "ListItem", "position": 4, "name": "Tech stack, e-mail security and expiry for any domain", "item": "https://plainprobe.github.io/integrations/n8n/domain-intelligence/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / <a href="/integrations/n8n/">n8n</a> / Tech stack, e-mail security and expiry for any domain</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Tech stack, e-mail security and expiry for any domain in n8n</h1>
+<div class="answer">Run <a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</a> from n8n for monitoring certificate and domain expiry, e-mail authentication and the tech stack of many domains. The tool runs on Apify as <code>plainprobe/domain-tech-stack-intelligence</code>, returns one JSON item per domain and costs $0.003 per domain; failed items are not charged.</div>
+<p><a class="btn" href="/templates/n8n/domain-intelligence.json" download>Download the n8n workflow (JSON)</a></p><a class="btn ghost" href="https://apify.com/plainprobe/domain-tech-stack-intelligence">Apify Store page</a></div>
+<section><h2>Steps</h2><ol><li><strong>Import the workflow.</strong> Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~domain-tech-stack-intelligence/run-sync-get-dataset-items.</li><li><strong>Add your Apify token.</strong> Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API &amp; Integrations) and select it in the HTTP Request node.</li><li><strong>Set the input.</strong> Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item.</li><li><strong>Send results to Google Sheets.</strong> Add an If node (status equals ok) and then a Google Sheets node, and map the fields listed in the table below.</li><li><strong>Schedule it.</strong> Replace the manual trigger with a Schedule Trigger node and activate the workflow.</li></ol><p>Alternative: if you installed the Apify community node, use its operation <strong>Run an Actor and get dataset</strong> with the Actor <code>plainprobe/domain-tech-stack-intelligence</code> and the same input.</p></section>
+<section><h2>Input to paste</h2><p>The input is a JSON object; replace the example values with your own.</p><pre><code>{
+  &quot;domains&quot;: [
+    &quot;ovh.com&quot;,
+    &quot;https://www.bbc.co.uk/news&quot;
+  ],
+  &quot;monitor&quot;: false
+}</code></pre></section>
+<section><h2>Which output fields to map to Google Sheets</h2><p>Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:</p>
+<div class="tablew"><table><tr><th>Result field</th><th>Where it goes</th></tr><tr><td><code>domain</code></td><td>column A: domain</td></tr><tr><td><code>ssl</code></td><td>SSL expiry date</td></tr><tr><td><code>registration</code></td><td>domain expiry date</td></tr><tr><td><code>email</code></td><td>SPF / DMARC status</td></tr><tr><td><code>technologies</code></td><td>detected technologies (joined as text)</td></tr></table></div>
+<pre><code>{
+  &quot;domain&quot;: &quot;ovh.com&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;email&quot;: {
+    &quot;provider&quot;: &quot;OVHcloud&quot;,
+    &quot;score&quot;: 45
+  },
+  &quot;ssl&quot;: {
+    &quot;issuer&quot;: &quot;Let&#x27;s Encrypt&quot;,
+    &quot;validTo&quot;: &quot;2027-02-26T09:18:02.000Z&quot;,
+    &quot;daysRemaining&quot;: 86
+  },
+  &quot;registration&quot;: {
+    &quot;registrar&quot;: &quot;OVH sas&quot;,
+    &quot;expiresAt&quot;: &quot;2033-02-08T05:00:00.000Z&quot;
+  },
+  &quot;technologies&quot;: [
+    {
+      &quot;name&quot;: &quot;Drupal&quot;,
+      &quot;category&quot;: &quot;CMS&quot;,
+      &quot;version&quot;: null,
+      &quot;evidence&quot;: &quot;html: /sites/default/files/&quot;
+    }
+  ],
+  &quot;securityHeaders&quot;: {
+    &quot;score&quot;: 30
+  },
+  &quot;errors&quot;: []
+}</code></pre></section>
+<section><h2>A scheduled workflow you can copy</h2><p>Every Monday at 06:00, check all the domains you manage, write one row per domain to Google Sheets, and post to Slack the domains whose SSL certificate or registration expires within 30 days.</p></section>
+<section><h2>What it costs</h2><p>$0.003 per domain (one full report for one distinct domain), billed by Apify per successful result, with no subscription. Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.</p><p>Full details, benchmark and pricing table: <a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS</a>.</p></section>
+<section><h2>Questions about tech stack, e-mail security and expiry for any domain in n8n</h2><details><summary>How much does tech stack, e-mail security and expiry for any domain cost when run from n8n?</summary><p>$0.003 per domain (one full report for one distinct domain), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.</p></details><details><summary>Can I send several items in one n8n run?</summary><p>Yes. Put all of them in the domains list of the input; one Actor run returns one result per domain, and n8n handles them as separate items.</p></details><details><summary>Do I need the Apify community node?</summary><p>No. The template uses n8n&#x27;s built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.</p></details></section>
+<p class="small">Same tool in other platforms: <a href="/integrations/make/domain-intelligence/">Make</a> · <a href="/integrations/zapier/domain-intelligence/">Zapier</a> · <a href="/integrations/n8n/">all n8n workflows</a></p>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>
