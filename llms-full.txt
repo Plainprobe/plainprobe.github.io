@@ -394,7 +394,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Plainprobe for AI agents
 
@@ -420,7 +420,7 @@ Updated 5 December 2026
  Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
 
  Connect through MCP
- Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at https://mcp.apify.com , which exposes each Actor as a tool with its input schema. The tools URL parameter selects which Actors load. It accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the Apify Console ). The same server is listed in the official MCP registry as io.github.Plainprobe/plainprobe-actors .
+ Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at https://mcp.apify.com , which exposes each Actor as a tool with its input schema. The tools URL parameter selects which Actors load. It accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the Apify Console ). The same server is listed in the official MCP registry as io.github.Plainprobe/plainprobe-actors and on Glama .
 
  Claude (claude.ai and Claude Desktop)
  Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
