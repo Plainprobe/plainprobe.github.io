@@ -790,7 +790,7 @@ Updated 5 December 2026
  What does Company Enrichment by Domain return?
  Company Enrichment by Domain returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Official verification Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF 
- Identifiers from 13 countries SIREN/SIRET, EU VAT for 27 states, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, IČO, KvK, KBO, LEI, each validated by format and checksum 
+ Identifiers from 15 countries SIREN/SIRET, EU VAT for 27 states, HRB, FN, Companies House, org.nr, Y-tunnus, registrikood, IČO, CVR, Swedish org.nr, KvK, KBO, LEI, each validated by format and checksum; Belgian, Danish and Swedish numbers are also checked in VIES 
  Says how sure it is verification level, confidence 0 to 100, nameConsistent flag when the official name differs from the brand, plain-English evidence 
  Group-aware When a site lists several entities, all are checked and the one named like the brand is returned; the others go to relatedEntities 
  Contacts and tech Public e-mails with MX check, E.164 phones, social profiles, email provider, SPF/DMARC, domain age, technologies 
