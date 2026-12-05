@@ -309,13 +309,28 @@ Updated 5 December 2026
  }
 } 
 
- The agent then sees each tool with its input schema and can call it. Add plainprobe/website-seo-ai-readiness-audit to the list once it is public.
+ The agent then sees each tool with its input schema and can call it.
 
  Call the REST API
  curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": ["https://example.com"]}' 
  The response is the list of results. For long batches, start an asynchronous run and read the dataset when it finishes.
+
+ Pay per call with x402, without an account
+ Five of these services are also sold over HTTP with the x402 protocol: the agent calls the endpoint, receives 402 Payment Required with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: https://plainprobe-x402.plainprobe.workers.dev (OpenAPI at /openapi.json ).
+
+ Endpoint What it returns Price 
+
+ GET /v1/identity?domain= The legal entity behind a website, verified in official registries (FR, NO, FI, CZ), EU VIES or GLEIF $0.01 per verified identity 
+
+ GET /v1/company?country=&id= Official register record (FR, NO, FI) or LEI lookup $0.01 per record found 
+
+ GET /v1/vat?vat= EU VAT number valid or not (VIES) $0.01 per definite answer 
+
+ GET /v1/domain?domain= DNS, e-mail security grade, registration, technologies $0.01 per report 
+
+ GET /v1/status?urls= HTTP status and redirect chain for up to 10 URLs $0.01 per call 
 
  What an agent can rely on
  Every field is always present; unknown values are null .

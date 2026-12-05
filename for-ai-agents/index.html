@@ -32,10 +32,17 @@
     }
   }
 }</code></pre>
-<p>The agent then sees each tool with its input schema and can call it. Add <code>plainprobe/website-seo-ai-readiness-audit</code> to the list once it is public.</p></section>
+<p>The agent then sees each tool with its input schema and can call it.</p></section>
 <section><h2>Call the REST API</h2><pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
   -d '{"urls": ["https://example.com"]}'</code></pre><p>The response is the list of results. For long batches, start an asynchronous run and read the dataset when it finishes.</p></section>
+<section><h2>Pay per call with x402, without an account</h2><p>Five of these services are also sold over HTTP with the <a href="https://www.x402.org/">x402</a> protocol: the agent calls the endpoint, receives <code>402 Payment Required</code> with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: <code>https://plainprobe-x402.plainprobe.workers.dev</code> (OpenAPI at <code>/openapi.json</code>).</p>
+<div class="tablew"><table><tr><th>Endpoint</th><th>What it returns</th><th>Price</th></tr>
+<tr><td><code>GET /v1/identity?domain=</code></td><td>The legal entity behind a website, verified in official registries (FR, NO, FI, CZ), EU VIES or GLEIF</td><td>$0.01 per verified identity</td></tr>
+<tr><td><code>GET /v1/company?country=&amp;id=</code></td><td>Official register record (FR, NO, FI) or LEI lookup</td><td>$0.01 per record found</td></tr>
+<tr><td><code>GET /v1/vat?vat=</code></td><td>EU VAT number valid or not (VIES)</td><td>$0.01 per definite answer</td></tr>
+<tr><td><code>GET /v1/domain?domain=</code></td><td>DNS, e-mail security grade, registration, technologies</td><td>$0.01 per report</td></tr>
+<tr><td><code>GET /v1/status?urls=</code></td><td>HTTP status and redirect chain for up to 10 URLs</td><td>$0.01 per call</td></tr></table></div></section>
 <section><h2>What an agent can rely on</h2><ul class="clean"><li>Every field is always present; unknown values are <code>null</code>.</li><li>Errors are items with a stable <code>error</code> code and a readable <code>message</code>; they are never charged.</li><li>One bad input never stops a batch.</li><li>Each result carries its source and an ISO 8601 UTC timestamp.</li><li>No personal data is returned, and no protection is bypassed.</li></ul></section>
 <section><h2>Machine-readable summary</h2><p><a href="/llms.txt">/llms.txt</a> lists the tools and pages; <a href="/llms-full.txt">/llms-full.txt</a> contains the full text of the site.</p></section>
 </main>
