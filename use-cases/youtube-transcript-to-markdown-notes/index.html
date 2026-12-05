@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Transcript to Markdown Notes (Obsidian, Notion)</title>
+<meta name="description" content="Turn a YouTube video into a Markdown note with title, channel, date, chapters as headings and timestamped paragraphs. Paste into Obsidian, Notion or a wiki.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="YouTube Transcript to Markdown Notes (Obsidian, Notion)"><meta property="og:description" content="Turn a YouTube video into a Markdown note with title, channel, date, chapters as headings and timestamped paragraphs. Paste into Obsidian, Notion or a wiki.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "YouTube Transcript to Markdown Notes (Obsidian, Notion)", "description": "Turn a YouTube video into a Markdown note with title, channel, date, chapters as headings and timestamped paragraphs. Paste into Obsidian, Notion or a wiki.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the video URL and turn on Include Markdown."}, {"@type": "HowToStep", "position": 2, "text": "Run; the markdown field has a header (channel, date, duration, URL), one ## heading per chapter and timestamped paragraphs."}, {"@type": "HowToStep", "position": 3, "text": "Save it as title.md in your Obsidian vault, or paste it into Notion (it converts Markdown)."}, {"@type": "HowToStep", "position": 4, "text": "Optional: ask an AI model to add a summary at the top."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does every video have chapters?", "acceptedAnswer": {"@type": "Answer", "text": "Only when the creator added them. Without chapters the note is a single section with timestamped paragraphs."}}, {"@type": "Question", "name": "Can I do a whole playlist?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; each video gives its own markdown field."}}, {"@type": "Question", "name": "Are timestamps links?", "acceptedAnswer": {"@type": "Answer", "text": "They are written as [m:ss] markers; add https://youtu.be/ID?t=SECONDS links if your notes app supports them."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "YouTube Transcript to Markdown Notes (Obsidian, Notion)", "url": "https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "YouTube Transcript to Markdown Notes", "item": "https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / YouTube Transcript to Markdown Notes</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>YouTube Transcript to Markdown Notes (Obsidian, Notion)</h1><div class="answer">A transcript is more useful as a note: a heading per chapter, the source link and date at the top, and timestamps you can click. Building that by hand takes longer than watching the video.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-markdown-notes">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the video URL and turn on <strong>Include Markdown</strong>.</li><li>Run; the <code>markdown</code> field has a header (channel, date, duration, URL), one <code>##</code> heading per chapter and timestamped paragraphs.</li><li>Save it as <code>title.md</code> in your Obsidian vault, or paste it into Notion (it converts Markdown).</li><li>Optional: ask an AI model to add a summary at the top.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;videos&quot;: [
+    &quot;https://www.youtube.com/watch?v=Ilg3gGewQ5U&quot;
+  ],
+  &quot;includeMarkdown&quot;: true,
+  &quot;includeChunks&quot;: false,
+  &quot;includeSegments&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>2dXU1Uck25oWCOhDR</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 3.7 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>The note for “Backpropagation, intuitively | Deep Learning Chapter 3” has 4 chapter headings and 13,224 characters.</p><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;Ilg3gGewQ5U&quot;,
+    &quot;title&quot;: &quot;Backpropagation, intuitively | Deep Learning Chapter 3&quot;,
+    &quot;markdown&quot;: &quot;# Backpropagation, intuitively | Deep Learning Chapter 3\n\n**Channel:** 3Blue1Brown  \n**Published:** 2017-11-03T07:03:37-07:00  \n**Duration:** 12:47  \n**URL:** https://www.youtube.com/watch?v=Ilg3gGewQ5U  \n**Transcript language:** en (manual)\n\n## Introduction [0:00]\n\n[0:04] Here, we tackle backpropagation, the core algorithm behind how neural networks learn. After a quick recap for where we are, the first thing I&#x27;ll do is an intuitive walkthrough for what the algorithm is actually doing, without any reference to the formulas. Then, for those of you who do want to dive into the math, the next vi…&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-markdown-notes">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Does every video have chapters?</summary><p>Only when the creator added them. Without chapters the note is a single section with timestamped paragraphs.</p></details><details><summary>Can I do a whole playlist?</summary><p>Yes; each video gives its own markdown field.</p></details><details><summary>Are timestamps links?</summary><p>They are written as [m:ss] markers; add https://youtu.be/ID?t=SECONDS links if your notes app supports them.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-playlist-transcripts/">Get Transcripts of a Whole YouTube Playlist</a></li><li><a href="/use-cases/youtube-transcript-to-text/">YouTube Transcript to Text: Clean Plain Text from Any Video</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

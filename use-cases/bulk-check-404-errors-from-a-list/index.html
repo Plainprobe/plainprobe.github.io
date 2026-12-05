@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bulk Check a List of URLs for 404 Errors</title>
+<meta name="description" content="Paste a list of URLs and find which ones return 404 or 410, in seconds, with a verdict per URL and the list exported to CSV. Real 6-URL example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Bulk Check a List of URLs for 404 Errors"><meta property="og:description" content="Paste a list of URLs and find which ones return 404 or 410, in seconds, with a verdict per URL and the list exported to CSV. Real 6-URL example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Bulk Check a List of URLs for 404 Errors", "description": "Paste a list of URLs and find which ones return 404 or 410, in seconds, with a verdict per URL and the list exported to CSV. Real 6-URL example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the URLs, one per line (CSV column copy works)."}, {"@type": "HowToStep", "position": 2, "text": "Run; results keep the input order."}, {"@type": "HowToStep", "position": 3, "text": "Filter verdict = broken for 4xx pages; server_error for 5xx."}, {"@type": "HowToStep", "position": 4, "text": "Export as CSV and fix or remove the dead links."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between 404 and 410?", "acceptedAnswer": {"@type": "Answer", "text": "404 means not found; 410 means gone on purpose. Both are verdict broken."}}, {"@type": "Question", "name": "Does it use HEAD or GET?", "acceptedAnswer": {"@type": "Answer", "text": "GET, like a browser: some servers answer HEAD requests wrongly, so GET gives the status people actually get."}}, {"@type": "Question", "name": "Price?", "acceptedAnswer": {"@type": "Answer", "text": "$0.50 per 1,000 URLs that answered; DNS failures and timeouts are free."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bulk Check a List of URLs for 404 Errors", "url": "https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Bulk Check a List of URLs for 404 Errors", "item": "https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Bulk Check a List of URLs for 404 Errors</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Bulk Check a List of URLs for 404 Errors</h1><div class="answer">Product feeds, link lists, citations and old campaigns accumulate dead URLs. Opening them one by one is slow; browser extensions stop at a few hundred.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/bulk-url-status-checker?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=bulk-check-404-errors-from-a-list">Try it now on Apify</a> <span class="small muted">Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links · $0.0005 per one url that received an http answer · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the URLs, one per line (CSV column copy works).</li><li>Run; results keep the input order.</li><li>Filter <code>verdict = broken</code> for 4xx pages; <code>server_error</code> for 5xx.</li><li>Export as CSV and fix or remove the dead links.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://www.python.org/about/&quot;,
+    &quot;https://www.python.org/this-page-is-gone&quot;,
+    &quot;https://docs.python.org/3/library/os.html&quot;,
+    &quot;https://docs.python.org/3/library/nonexistent-module.html&quot;,
+    &quot;https://pypi.org/project/requests/&quot;,
+    &quot;https://pypi.org/project/this-package-does-not-exist-xyz/&quot;
+  ]
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>2TBheaTqR6vEyKnwI</code> on 2026-12-05: status SUCCEEDED, 6 item(s), 1.7 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><code>https://www.python.org/about/</code> → 200 <strong>ok</strong></li><li><code>https://www.python.org/this-page-is-gone</code> → 404 <strong>broken</strong></li><li><code>https://docs.python.org/3/library/os.html</code> → 200 <strong>ok</strong></li><li><code>https://docs.python.org/3/library/nonexistent-module.html</code> → 404 <strong>broken</strong></li><li><code>https://pypi.org/project/requests/</code> → 200 <strong>ok</strong></li><li><code>https://pypi.org/project/this-package-does-not-exist-xyz/</code> → 200 <strong>ok</strong></li></ul><p>6 URLs checked in 1.7 s of run time.</p><pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.python.org/about/&quot;,
+    &quot;status&quot;: 200,
+    &quot;verdict&quot;: &quot;ok&quot;,
+    &quot;finalUrl&quot;: &quot;https://www.python.org/about/&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 137
+  },
+  {
+    &quot;url&quot;: &quot;https://www.python.org/this-page-is-gone&quot;,
+    &quot;status&quot;: 404,
+    &quot;verdict&quot;: &quot;broken&quot;,
+    &quot;finalUrl&quot;: &quot;https://www.python.org/this-page-is-gone&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 264
+  },
+  {
+    &quot;url&quot;: &quot;https://docs.python.org/3/library/os.html&quot;,
+    &quot;status&quot;: 200,
+    &quot;verdict&quot;: &quot;ok&quot;,
+    &quot;finalUrl&quot;: &quot;https://docs.python.org/3/library/os.html&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 127
+  },
+  {
+    &quot;url&quot;: &quot;https://docs.python.org/3/library/nonexistent-module.html&quot;,
+    &quot;status&quot;: 404,
+    &quot;verdict&quot;: &quot;broken&quot;,
+    &quot;finalUrl&quot;: &quot;https://docs.python.org/3/library/nonexistent-module.html&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 108
+  },
+  {
+    &quot;url&quot;: &quot;https://pypi.org/project/requests/&quot;,
+    &quot;status&quot;: 200,
+    &quot;verdict&quot;: &quot;ok&quot;,
+    &quot;finalUrl&quot;: &quot;https://pypi.org/project/requests/&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 87
+  },
+  {
+    &quot;url&quot;: &quot;https://pypi.org/project/this-package-does-not-exist-xyz/&quot;,
+    &quot;status&quot;: 200,
+    &quot;verdict&quot;: &quot;ok&quot;,
+    &quot;finalUrl&quot;: &quot;https://pypi.org/project/this-package-does-not-exist-xyz/&quot;,
+    &quot;redirects&quot;: [],
+    &quot;redirectCount&quot;: 0,
+    &quot;responseTimeMs&quot;: 117
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/bulk-url-status-checker?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=bulk-check-404-errors-from-a-list">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>What is the difference between 404 and 410?</summary><p>404 means not found; 410 means gone on purpose. Both are verdict broken.</p></details><details><summary>Does it use HEAD or GET?</summary><p>GET, like a browser: some servers answer HEAD requests wrongly, so GET gives the status people actually get.</p></details><details><summary>Price?</summary><p>$0.50 per 1,000 URLs that answered; DNS failures and timeouts are free.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/blocked-link-or-dead-link/">403 or 404? Tell a Blocked Link from a Dead Link</a></li><li><a href="/use-cases/check-redirect-chains-after-a-site-migration/">Check Redirect Chains After a Site Migration</a></li><li><a href="/guides/check-broken-links-in-n8n/">How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)</a></li><li><a href="/tools/bulk-url-status-checker/">Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

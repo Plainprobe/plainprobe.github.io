@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Changes on a Competitor&#x27;s Pricing Page</title>
+<meta name="description" content="Get alerted when a competitor changes its pricing page: daily capture, changed-pixel percentage, diff image and the text lines added or removed. Real example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Track Changes on a Competitor&#x27;s Pricing Page"><meta property="og:description" content="Get alerted when a competitor changes its pricing page: daily capture, changed-pixel percentage, diff image and the text lines added or removed. Real example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Track Changes on a Competitor's Pricing Page", "description": "Get alerted when a competitor changes its pricing page: daily capture, changed-pixel percentage, diff image and the text lines added or removed. Real example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the pricing page URLs and set Mode to monitor."}, {"@type": "HowToStep", "position": 2, "text": "Set a threshold (e.g. 0.5 % of pixels) to ignore tiny visual noise."}, {"@type": "HowToStep", "position": 3, "text": "Schedule the run daily in Apify; the first run is the baseline."}, {"@type": "HowToStep", "position": 4, "text": "Alert on monitor.changed, and read monitor.text.added / removed to see what changed."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will rotating banners trigger alerts?", "acceptedAnswer": {"@type": "Answer", "text": "Raise the threshold, hide the element with Hide selectors, or capture only the pricing table with a CSS selector."}}, {"@type": "Question", "name": "Can I get a webhook?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, set Webhook URL; it is called when a change passes the threshold."}}, {"@type": "Question", "name": "Cost of daily monitoring?", "acceptedAnswer": {"@type": "Answer", "text": "About $0.004 per page per day: $0.002 for the capture plus $0.002 for the comparison."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Track Changes on a Competitor's Pricing Page", "url": "https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Track Changes on a Competitor's Pricing Page", "item": "https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Track Changes on a Competitor&#x27;s Pricing Page</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Track Changes on a Competitor&#x27;s Pricing Page</h1><div class="answer">Price changes, new plans and removed features show up first on pricing pages. Checking them by hand is easy to forget; generic change monitors fire on every rotating banner.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=track-competitor-pricing-page-changes">Try it now on Apify</a> <span class="small muted">Website Screenshot &amp; Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Enter the pricing page URLs and set <strong>Mode</strong> to <code>monitor</code>.</li><li>Set a threshold (e.g. 0.5 % of pixels) to ignore tiny visual noise.</li><li>Schedule the run daily in Apify; the first run is the baseline.</li><li>Alert on <code>monitor.changed</code>, and read <code>monitor.text.added</code> / <code>removed</code> to see what changed.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://n8n.io/pricing/&quot;
+  ],
+  &quot;mode&quot;: &quot;monitor&quot;,
+  &quot;monitorStoreName&quot;: &quot;usecase-pricing-demo&quot;
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>9A7f2eZt5B2Qb9gC6</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 19.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<figure><img src="/assets/usecases/track-competitor-pricing-page-changes-0.webp" alt="Screenshot of https://n8n.io/pricing/ taken by the Actor" loading="lazy" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px"><figcaption class="small muted">https://n8n.io/pricing/, desktop 1366×768, png, captured 2026-12-05 02:10 UTC in 1.0 s</figcaption></figure><p>Second run against the baseline: 0.3292 % of pixels differ, below the 0.5 % threshold, so <code>changed</code> is false; the text comparison still lists 1 removed line(s), so you can decide what matters.</p><pre><code>[
+  {
+    &quot;url&quot;: &quot;https://n8n.io/pricing/&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;monitor&quot;: {
+      &quot;baselineCapturedAt&quot;: &quot;2026-12-05T01:58:30.456Z&quot;,
+      &quot;changed&quot;: false,
+      &quot;changedPercent&quot;: 0.3292,
+      &quot;sizeChanged&quot;: false,
+      &quot;thresholdPercent&quot;: 0.5,
+      &quot;diffImageUrl&quot;: &quot;https://api.apify.com/v2/key-value-stores/ZCoD8LnHtWMujpnMv/records/00000-n8n-io-pricing--diff.png?signature=1ezEo0Vsysp3Z6p0WjAsK&quot;,
+      &quot;text&quot;: {
+        &quot;changed&quot;: true,
+        &quot;addedCount&quot;: 0,
+        &quot;removedCount&quot;: 1,
+        &quot;added&quot;: [],
+        &quot;removed&quot;: [
+          &quot;n8n Plans and Pricing - n8n.io&quot;
+        ]
+      }
+    }
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=track-competitor-pricing-page-changes">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Will rotating banners trigger alerts?</summary><p>Raise the threshold, hide the element with Hide selectors, or capture only the pricing table with a CSS selector.</p></details><details><summary>Can I get a webhook?</summary><p>Yes, set Webhook URL; it is called when a change passes the threshold.</p></details><details><summary>Cost of daily monitoring?</summary><p>About $0.004 per page per day: $0.002 for the capture plus $0.002 for the comparison.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/find-recently-updated-pages-of-a-website/">Find the Recently Updated Pages of Any Website</a></li><li><a href="/use-cases/website-thumbnail-api/">Website Thumbnail API: WebP Previews of Any URL</a></li><li><a href="/guides/monitor-website-changes/">How to Monitor a Website for Changes (Screenshots and Text Diffs)</a></li><li><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

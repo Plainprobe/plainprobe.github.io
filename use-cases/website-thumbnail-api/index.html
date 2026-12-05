@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Thumbnail API: WebP Previews of Any URL</title>
+<meta name="description" content="Generate light WebP thumbnails of websites for directories, link previews and dashboards. Real captures, sizes in KB, and the input to reuse.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/website-thumbnail-api/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Website Thumbnail API: WebP Previews of Any URL"><meta property="og:description" content="Generate light WebP thumbnails of websites for directories, link previews and dashboards. Real captures, sizes in KB, and the input to reuse.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/website-thumbnail-api/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Website Thumbnail API: WebP Previews of Any URL", "description": "Generate light WebP thumbnails of websites for directories, link previews and dashboards. Real captures, sizes in KB, and the input to reuse.", "step": [{"@type": "HowToStep", "position": 1, "text": "List the URLs."}, {"@type": "HowToStep", "position": 2, "text": "Set Format to webp and Quality around 70."}, {"@type": "HowToStep", "position": 3, "text": "Run; each item has an imageUrl you can download or hotlink from your storage."}, {"@type": "HowToStep", "position": 4, "text": "Resize on your side if you need several thumbnail sizes."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long are image URLs valid?", "acceptedAnswer": {"@type": "Answer", "text": "Images live in your Apify storage; copy them to your own bucket for permanent hosting."}}, {"@type": "Question", "name": "Cookie banners?", "acceptedAnswer": {"@type": "Answer", "text": "Common consent platforms are hidden by CSS; nothing is clicked."}}, {"@type": "Question", "name": "Price?", "acceptedAnswer": {"@type": "Answer", "text": "$0.002 per viewport screenshot; failed and blocked pages are free."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Website Thumbnail API: WebP Previews of Any URL", "url": "https://plainprobe.github.io/use-cases/website-thumbnail-api/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Website Thumbnail API: WebP Previews of Any URL", "item": "https://plainprobe.github.io/use-cases/website-thumbnail-api/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Website Thumbnail API: WebP Previews of Any URL</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Website Thumbnail API: WebP Previews of Any URL</h1><div class="answer">Directories, link-in-bio pages and internal dashboards need a preview image per URL. PNG screenshots are heavy; you want small WebP files with a stable URL.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=website-thumbnail-api">Try it now on Apify</a> <span class="small muted">Website Screenshot &amp; Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>List the URLs.</li><li>Set <strong>Format</strong> to <code>webp</code> and <strong>Quality</strong> around 70.</li><li>Run; each item has an <code>imageUrl</code> you can download or hotlink from your storage.</li><li>Resize on your side if you need several thumbnail sizes.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://n8n.io&quot;,
+    &quot;https://www.python.org&quot;
+  ],
+  &quot;format&quot;: &quot;webp&quot;,
+  &quot;quality&quot;: 70
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>mDcNEpKdhMCR3x1jO</code> on 2026-12-05: status SUCCEEDED, 2 item(s), 6.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<figure><img src="/assets/usecases/website-thumbnail-api-0.webp" alt="Screenshot of https://www.python.org/ taken by the Actor" loading="lazy" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px"><figcaption class="small muted">https://www.python.org/, desktop 1366×768, webp, captured 2026-12-05 01:58 UTC in 1.4 s</figcaption></figure><figure><img src="/assets/usecases/website-thumbnail-api-1.webp" alt="Screenshot of https://n8n.io/ taken by the Actor" loading="lazy" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px"><figcaption class="small muted">https://n8n.io/, desktop 1366×768, webp, captured 2026-12-05 01:58 UTC in 3.1 s</figcaption></figure><p>https://www.python.org/: 27 KB, https://n8n.io/: 46 KB.</p><pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.python.org/&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;device&quot;: &quot;desktop&quot;,
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1366,
+      &quot;height&quot;: 768
+    },
+    &quot;format&quot;: &quot;webp&quot;,
+    &quot;bytes&quot;: 28020,
+    &quot;title&quot;: &quot;Welcome to Python.org&quot;,
+    &quot;durationMs&quot;: 1427
+  },
+  {
+    &quot;url&quot;: &quot;https://n8n.io/&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;device&quot;: &quot;desktop&quot;,
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 1366,
+      &quot;height&quot;: 768
+    },
+    &quot;format&quot;: &quot;webp&quot;,
+    &quot;bytes&quot;: 48064,
+    &quot;title&quot;: &quot;AI Workflow Automation Platform - n8n&quot;,
+    &quot;durationMs&quot;: 3087
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=website-thumbnail-api">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>How long are image URLs valid?</summary><p>Images live in your Apify storage; copy them to your own bucket for permanent hosting.</p></details><details><summary>Cookie banners?</summary><p>Common consent platforms are hidden by CSS; nothing is clicked.</p></details><details><summary>Price?</summary><p>$0.002 per viewport screenshot; failed and blocked pages are free.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/mobile-screenshot-of-a-website/">Take a Mobile Screenshot of a Website (iPhone Size)</a></li><li><a href="/use-cases/dark-mode-screenshot-of-a-website/">Take Dark Mode Screenshots of Websites</a></li><li><a href="/guides/bulk-website-screenshots/">How to Screenshot Websites in Bulk (2026 Guide)</a></li><li><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

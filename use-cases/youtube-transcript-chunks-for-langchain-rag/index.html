@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Transcript Chunks for LangChain or LlamaIndex RAG</title>
+<meta name="description" content="Get YouTube transcripts already split into chunks with start and end times and chapter names, ready to embed in LangChain, LlamaIndex or any vector store.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="YouTube Transcript Chunks for LangChain or LlamaIndex RAG"><meta property="og:description" content="Get YouTube transcripts already split into chunks with start and end times and chapter names, ready to embed in LangChain, LlamaIndex or any vector store.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "YouTube Transcript Chunks for LangChain or LlamaIndex RAG", "description": "Get YouTube transcripts already split into chunks with start and end times and chapter names, ready to embed in LangChain, LlamaIndex or any vector store.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the video URLs; keep Include chunks on."}, {"@type": "HowToStep", "position": 2, "text": "Set Chunk max characters (1,000 to 1,500 suits most embedding models)."}, {"@type": "HowToStep", "position": 3, "text": "For each item, turn every chunk into a document: page_content = chunk.text, metadata = videoId, start, end, chapter."}, {"@type": "HowToStep", "position": 4, "text": "Each chunk also has a url that opens the video at the chunk's first second, for citations."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why not split the text myself?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but you lose the timing of each passage. The Actor builds chunks from the timed captions and keeps start, end, chapter and a deep link per chunk."}}, {"@type": "Question", "name": "Which chunk size should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Around 1,000 characters (roughly 200 tokens) works well for retrieval; use larger chunks if your model has a long context and you retrieve few chunks."}}, {"@type": "Question", "name": "Does it work with LlamaIndex?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: build TextNode objects with the same text and metadata."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "YouTube Transcript Chunks for LangChain or LlamaIndex RAG", "url": "https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "YouTube Transcript Chunks for LangChain or LlamaIndex RAG", "item": "https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / YouTube Transcript Chunks for LangChain or LlamaIndex RAG</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>YouTube Transcript Chunks for LangChain or LlamaIndex RAG</h1><div class="answer">Feeding a raw transcript to a text splitter loses the timestamps, so your RAG answers cannot link to the moment in the video. Chunks should keep start, end and chapter as metadata.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-chunks-for-langchain-rag">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the video URLs; keep <strong>Include chunks</strong> on.</li><li>Set <strong>Chunk max characters</strong> (1,000 to 1,500 suits most embedding models).</li><li>For each item, turn every chunk into a document: <code>page_content = chunk.text</code>, metadata = <code>videoId</code>, <code>start</code>, <code>end</code>, <code>chapter</code>.</li><li>Each chunk also has a <code>url</code> that opens the video at the chunk's first second, for citations.</li></ol><pre><code>from langchain_core.documents import Document
+docs = [Document(page_content=c["text"],
+                 metadata={"source": f"https://youtu.be/{v['videoId']}?t={int(c['start'])}", "chapter": c["chapter"]})
+        for v in items if v["status"] == "ok" for c in v["chunks"]]</code></pre>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;videos&quot;: [
+    &quot;https://www.youtube.com/watch?v=wjZofJX0v4M&quot;
+  ],
+  &quot;includeChunks&quot;: true,
+  &quot;chunkMaxChars&quot;: 1000,
+  &quot;includeSegments&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>b08zT1Y5M5ZmpiyXc</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 4.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>The 27-minute video gave 35 chunks of at most 1,000 characters; each chunk carries its start and end time and its chapter (first chunk: “Predict, sample, repeat”).</p><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;wjZofJX0v4M&quot;,
+    &quot;title&quot;: &quot;Transformers, the tech behind LLMs | Deep Learning Chapter 5&quot;,
+    &quot;wordCount&quot;: 5137,
+    &quot;chunks&quot;: [
+      {
+        &quot;index&quot;: 0,
+        &quot;start&quot;: 0,
+        &quot;end&quot;: 54.183,
+        &quot;chapter&quot;: &quot;Predict, sample, repeat&quot;,
+        &quot;text&quot;: &quot;The initials GPT stand for Generative Pretrained Transformer. So that first word is straightforward enough, these are bots that generate new text. Pretrained refers to how the model went through a process of learning from a massive amount of data, and the prefix insinuates that there&#x27;s more room to …&quot;,
+        &quot;charCount&quot;: 963,
+        &quot;url&quot;: &quot;https://www.youtube.com/watch?v=wjZofJX0v4M&amp;t=0s&quot;
+      },
+      {
+        &quot;index&quot;: 1,
+        &quot;start&quot;: 54.183,
+        &quot;end&quot;: 107.551,
+        &quot;chapter&quot;: &quot;Predict, sample, repeat&quot;,
+        &quot;text&quot;: &quot;producing synthetic speech just from text. All those tools that took the world by storm in 2022 like DALL-E and Midjourney that take in a text description and produce an image are based on transformers. Even if I can&#x27;t quite get it to understand what a pi creature is supposed to be, I&#x27;m still blown …&quot;,
+        &quot;charCount&quot;: 967,
+        &quot;url&quot;: &quot;https://www.youtube.com/watch?v=wjZofJX0v4M&amp;t=54s&quot;
+      },
+      &quot;… 33 more&quot;
+    ]
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-chunks-for-langchain-rag">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Why not split the text myself?</summary><p>You can, but you lose the timing of each passage. The Actor builds chunks from the timed captions and keeps start, end, chapter and a deep link per chunk.</p></details><details><summary>Which chunk size should I use?</summary><p>Around 1,000 characters (roughly 200 tokens) works well for retrieval; use larger chunks if your model has a long context and you retrieve few chunks.</p></details><details><summary>Does it work with LlamaIndex?</summary><p>Yes: build TextNode objects with the same text and metadata.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-in-python/">Get a YouTube Transcript in Python (with Timestamps)</a></li><li><a href="/use-cases/pdf-chunks-for-a-vector-database/">Split a PDF into Chunks for a Vector Database (with Page Numbers)</a></li><li><a href="/use-cases/web-page-to-markdown-for-rag/">Convert a Web Page to Markdown for RAG (Main Content Only)</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the Tech Stack of a List of Websites (Bulk, CSV)</title>
+<meta name="description" content="Detect the CMS, e-commerce platform, analytics, CDN and SaaS tools of many websites in one run, with the evidence for each detection. Real example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Find the Tech Stack of a List of Websites (Bulk, CSV)"><meta property="og:description" content="Detect the CMS, e-commerce platform, analytics, CDN and SaaS tools of many websites in one run, with the evidence for each detection. Real example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Find the Tech Stack of a List of Websites (Bulk, CSV)", "description": "Detect the CMS, e-commerce platform, analytics, CDN and SaaS tools of many websites in one run, with the evidence for each detection. Real example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the domains in Domains."}, {"@type": "HowToStep", "position": 2, "text": "Keep Check technologies on; turn off SSL and registration checks if you only want the stack."}, {"@type": "HowToStep", "position": 3, "text": "Run; technologies lists name, category and evidence (the script, header or DNS record that proves it)."}, {"@type": "HowToStep", "position": 4, "text": "Export to CSV and filter by category."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is this different from Wappalyzer or BuiltWith?", "acceptedAnswer": {"@type": "Answer", "text": "It works in bulk through an API, shows the evidence for each detection, and adds tools proven by DNS records that page-based detectors miss."}}, {"@type": "Question", "name": "Does it load the page in a browser?", "acceptedAnswer": {"@type": "Answer", "text": "It reads the HTML and headers of the home page plus DNS; heavy client-side apps may reveal less."}}, {"@type": "Question", "name": "Price?", "acceptedAnswer": {"@type": "Answer", "text": "Per domain report; see the tool page."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Find the Tech Stack of a List of Websites (Bulk, CSV)", "url": "https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Find the Tech Stack of a List of Websites", "item": "https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Find the Tech Stack of a List of Websites</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Find the Tech Stack of a List of Websites (Bulk, CSV)</h1><div class="answer">Browser extensions show the stack of one site at a time. For lead lists, market maps or due diligence you need the stack of hundreds of domains in a table, with proof.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=tech-stack-of-a-list-of-websites">Try it now on Apify</a> <span class="small muted">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the domains in <strong>Domains</strong>.</li><li>Keep <strong>Check technologies</strong> on; turn off SSL and registration checks if you only want the stack.</li><li>Run; <code>technologies</code> lists name, category and <code>evidence</code> (the script, header or DNS record that proves it).</li><li>Export to CSV and filter by category.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;domains&quot;: [
+    &quot;allbirds.com&quot;,
+    &quot;gymshark.com&quot;,
+    &quot;n8n.io&quot;
+  ],
+  &quot;checkSsl&quot;: false,
+  &quot;checkRegistration&quot;: false,
+  &quot;checkDkim&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>Xk4DAbWmqzkgFkVIK</code> on 2026-12-05: status SUCCEEDED, 3 item(s), 2.4 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>gymshark.com</strong>: Shopify, Cloudflare, Google Search Console, Microsoft 365, Meta Business, Atlassian, Adobe, Apple Business, Zoom, Figma, OneTrust, OpenAI, Anthropic, Jamf, Mixpanel, HackerOne</li><li><strong>n8n.io</strong>: Nuxt, Vue.js, Tailwind CSS, Google Tag Manager, Cloudflare, Google Search Console, Microsoft 365, Notion, HubSpot, Anthropic, Cursor, HackerOne</li><li><strong>allbirds.com</strong>: Shopify, Google Tag Manager, Cloudflare, Microsoft Clarity, Google Search Console, Microsoft 365, DocuSign, Apple Business, Miro, Cursor</li></ul><pre><code>[
+  {
+    &quot;domain&quot;: &quot;gymshark.com&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Shopify&quot;,
+        &quot;category&quot;: &quot;E-commerce&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;script: https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Cloudflare&quot;,
+        &quot;category&quot;: &quot;CDN&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header server: cloudflare&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Google Search Console&quot;,
+        &quot;category&quot;: &quot;SEO&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;dns txt: google-site-verification&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Microsoft 365&quot;,
+        &quot;category&quot;: &quot;Productivity suite&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;dns txt: MS&quot;
+      },
+      &quot;… 12 more&quot;
+    ],
+    &quot;homepage&quot;: {
+      &quot;finalUrl&quot;: &quot;https://us.checkout.gymshark.com/&quot;,
+      &quot;httpStatus&quot;: 200,
+      &quot;blocked&quot;: false
+    }
+  },
+  {
+    &quot;domain&quot;: &quot;n8n.io&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Nuxt&quot;,
+        &quot;category&quot;: &quot;JavaScript framework&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: /_nuxt/&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Vue.js&quot;,
+        &quot;category&quot;: &quot;JavaScript framework&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: data-v-13b492f1&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Tailwind CSS&quot;,
+        &quot;category&quot;: &quot;UI framework&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: tailwindcss&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Google Tag Manager&quot;,
+        &quot;category&quot;: &quot;Tag manager&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: googletagmanager.com/gtm.js?id=&quot;
+      },
+      &quot;… 8 more&quot;
+    ],
+    &quot;homepage&quot;: {
+      &quot;finalUrl&quot;: &quot;https://n8n.io/&quot;,
+      &quot;httpStatus&quot;: 200,
+      &quot;blocked&quot;: false
+    }
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=tech-stack-of-a-list-of-websites">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>How is this different from Wappalyzer or BuiltWith?</summary><p>It works in bulk through an API, shows the evidence for each detection, and adds tools proven by DNS records that page-based detectors miss.</p></details><details><summary>Does it load the page in a browser?</summary><p>It reads the HTML and headers of the home page plus DNS; heavy client-side apps may reveal less.</p></details><details><summary>Price?</summary><p>Per domain report; see the tool page.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/detect-wordpress-or-shopify-in-bulk/">Detect Which Websites Use WordPress or Shopify (Bulk Check)</a></li><li><a href="/use-cases/find-saas-tools-a-company-uses/">Find the SaaS Tools a Company Uses (from Its DNS Records)</a></li><li><a href="/guides/find-website-technology-stack/">How to Find What Technology a Website Uses: Stack, DNS, SSL</a></li><li><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detect Which Websites Use WordPress or Shopify (Bulk Check)</title>
+<meta name="description" content="Check a list of domains and find which run WordPress, Shopify or another CMS, with the evidence. Useful for agencies, plugin sellers and market research.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Detect Which Websites Use WordPress or Shopify (Bulk Check)"><meta property="og:description" content="Check a list of domains and find which run WordPress, Shopify or another CMS, with the evidence. Useful for agencies, plugin sellers and market research.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Detect Which Websites Use WordPress or Shopify (Bulk Check)", "description": "Check a list of domains and find which run WordPress, Shopify or another CMS, with the evidence. Useful for agencies, plugin sellers and market research.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the domains."}, {"@type": "HowToStep", "position": 2, "text": "Run with technologies on."}, {"@type": "HowToStep", "position": 3, "text": "Filter technologies on category CMS or E-commerce."}, {"@type": "HowToStep", "position": 4, "text": "Sites with neither run a custom or headless stack."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it detect headless WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the front end exposes WordPress traces (wp-content paths, REST links). A fully headless front end usually hides it."}}, {"@type": "Question", "name": "Shopify Plus?", "acceptedAnswer": {"@type": "Answer", "text": "It detects Shopify; the plan is not public."}}, {"@type": "Question", "name": "Other platforms?", "acceptedAnswer": {"@type": "Answer", "text": "Webflow, Wix, Squarespace, Drupal, Magento, PrestaShop and others are detected the same way."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Detect Which Websites Use WordPress or Shopify (Bulk Check)", "url": "https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Detect Which Websites Use WordPress or Shopify", "item": "https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Detect Which Websites Use WordPress or Shopify</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Detect Which Websites Use WordPress or Shopify (Bulk Check)</h1><div class="answer">Agencies and plugin or theme sellers target sites by platform. You need to know, for each domain in a list, whether it runs WordPress, Shopify or something else.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=detect-wordpress-or-shopify-in-bulk">Try it now on Apify</a> <span class="small muted">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the domains.</li><li>Run with technologies on.</li><li>Filter <code>technologies</code> on category <code>CMS</code> or <code>E-commerce</code>.</li><li>Sites with neither run a custom or headless stack.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;domains&quot;: [
+    &quot;techcrunch.com&quot;,
+    &quot;kyliecosmetics.com&quot;,
+    &quot;bbc.co.uk&quot;,
+    &quot;wired.com&quot;
+  ],
+  &quot;checkSsl&quot;: false,
+  &quot;checkRegistration&quot;: false,
+  &quot;checkDkim&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>JetSqhT76Y5RaZbf4</code> on 2026-12-05: status SUCCEEDED, 4 item(s), 9.2 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>techcrunch.com</strong>: WordPress</li><li><strong>wired.com</strong>: nothing detected</li><li><strong>bbc.co.uk</strong>: nothing detected</li><li><strong>kyliecosmetics.com</strong>: Shopify</li></ul><p>Two of the four sites run neither WordPress nor Shopify on their home page; they use their own publishing stack.</p><pre><code>[
+  {
+    &quot;domain&quot;: &quot;techcrunch.com&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;WordPress&quot;,
+        &quot;category&quot;: &quot;CMS&quot;,
+        &quot;version&quot;: &quot;6.9.12&quot;,
+        &quot;evidence&quot;: &quot;meta generator: WordPress 6.9.12&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Google Tag Manager&quot;,
+        &quot;category&quot;: &quot;Tag manager&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: googletagmanager.com/gtm.js?id=&quot;
+      },
+      {
+        &quot;name&quot;: &quot;reCAPTCHA&quot;,
+        &quot;category&quot;: &quot;Security&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;script: https://www.google.com/recaptcha/api.js?render=6LcKaMEUAAAAACNhMymsVMHg25lFfksvZZO9EMTZ&amp;amp;ver=0.1.0&quot;
+      },
+      &quot;… 11 more&quot;
+    ]
+  },
+  {
+    &quot;domain&quot;: &quot;wired.com&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Google Tag Manager&quot;,
+        &quot;category&quot;: &quot;Tag manager&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: googletagmanager.com/ns.html?id=GTM-&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Cloudflare&quot;,
+        &quot;category&quot;: &quot;CDN&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header server: cloudflare&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Amazon CloudFront&quot;,
+        &quot;category&quot;: &quot;CDN&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header x-amz-cf-id: quvWREfiis5bLAUEXSI-9opjshgDQAQXN3q8QwXEeoeuvqP0incRvw==&quot;
+      },
+      &quot;… 11 more&quot;
+    ]
+  },
+  {
+    &quot;domain&quot;: &quot;bbc.co.uk&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Fastly&quot;,
+        &quot;category&quot;: &quot;CDN&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header x-served-by: cache-iad-kcgs7200081-IAD&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Varnish&quot;,
+        &quot;category&quot;: &quot;Cache&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header via: 1.1 BBC-GTM, 1.1 Belfrage, 1.1 varnish&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Google Search Console&quot;,
+        &quot;category&quot;: &quot;SEO&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;dns txt: google-site-verification&quot;
+      },
+      &quot;… 6 more&quot;
+    ]
+  },
+  {
+    &quot;domain&quot;: &quot;kyliecosmetics.com&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Shopify&quot;,
+        &quot;category&quot;: &quot;E-commerce&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;script: https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Vue.js&quot;,
+        &quot;category&quot;: &quot;JavaScript framework&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: vue.js&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Google Tag Manager&quot;,
+        &quot;category&quot;: &quot;Tag manager&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: googletagmanager.com/ns.html?id=GTM-&quot;
+      },
+      &quot;… 6 more&quot;
+    ]
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=detect-wordpress-or-shopify-in-bulk">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Can it detect headless WordPress?</summary><p>Only if the front end exposes WordPress traces (wp-content paths, REST links). A fully headless front end usually hides it.</p></details><details><summary>Shopify Plus?</summary><p>It detects Shopify; the plan is not public.</p></details><details><summary>Other platforms?</summary><p>Webflow, Wix, Squarespace, Drupal, Magento, PrestaShop and others are detected the same way.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/tech-stack-of-a-list-of-websites/">Find the Tech Stack of a List of Websites (Bulk, CSV)</a></li><li><a href="/use-cases/enrich-company-domains-for-a-crm/">Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)</a></li><li><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

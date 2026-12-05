@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transcribe the Top YouTube Search Results for a Keyword</title>
+<meta name="description" content="Search YouTube for a keyword and get the transcripts of the top videos in one run: research a topic, compare tutorials or feed an AI summary.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Transcribe the Top YouTube Search Results for a Keyword"><meta property="og:description" content="Search YouTube for a keyword and get the transcripts of the top videos in one run: research a topic, compare tutorials or feed an AI summary.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Transcribe the Top YouTube Search Results for a Keyword", "description": "Search YouTube for a keyword and get the transcripts of the top videos in one run: research a topic, compare tutorials or feed an AI summary.", "step": [{"@type": "HowToStep", "position": 1, "text": "Put your keywords in Search queries (one per line); leave Videos empty."}, {"@type": "HowToStep", "position": 2, "text": "Set how many results per query to transcribe."}, {"@type": "HowToStep", "position": 3, "text": "Run; each item is one video with its channel, date and text."}, {"@type": "HowToStep", "position": 4, "text": "Send the texts to an AI model to compare or summarise them."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which results are used?", "acceptedAnswer": {"@type": "Answer", "text": "The top video results of YouTube search for the query, in YouTube's order; playlists and channels in the results are skipped."}}, {"@type": "Question", "name": "Can I search in another language?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; write the query in that language and set Preferred languages accordingly."}}, {"@type": "Question", "name": "Are ads or Shorts included?", "acceptedAnswer": {"@type": "Answer", "text": "Ads are never included; only video results are taken."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Transcribe the Top YouTube Search Results for a Keyword", "url": "https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Transcribe the Top YouTube Search Results for a Keyword", "item": "https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Transcribe the Top YouTube Search Results for a Keyword</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Transcribe the Top YouTube Search Results for a Keyword</h1><div class="answer">To learn what the top videos on a topic actually say (for content research, competitive analysis or a summary), you would search, open each video and copy its transcript by hand.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-search-results-to-transcripts">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Put your keywords in <strong>Search queries</strong> (one per line); leave Videos empty.</li><li>Set how many results per query to transcribe.</li><li>Run; each item is one video with its channel, date and text.</li><li>Send the texts to an AI model to compare or summarise them.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;searchQueries&quot;: [
+    &quot;n8n ai agent tutorial&quot;
+  ],
+  &quot;maxVideosPerSource&quot;: 3,
+  &quot;includeChunks&quot;: false,
+  &quot;includeSegments&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>436rfye4v4T9ASaGS</code> on 2026-12-05: status SUCCEEDED, 3 item(s), 5.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>Query “n8n ai agent tutorial”:</p><ul><li><strong>n8n Tutorial for Beginners 2026: How to Build AI Agents</strong> (11 min): 2,670 words, auto captions in <code>en</code>, 0 chapters</li><li><strong>n8n AI Agent Tutorial for Beginners 2026 - Step by Step</strong> (23 min): 4,310 words, manual captions in <code>en</code>, 18 chapters</li><li><strong>n8n Tutorial for Beginners in 2026: How to Build AI Agents</strong> (17 min): 3,972 words, auto captions in <code>en</code>, 0 chapters</li></ul><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;TKnaDGpN7Ns&quot;,
+    &quot;title&quot;: &quot;n8n Tutorial for Beginners 2026: How to Build AI Agents&quot;,
+    &quot;channelName&quot;: &quot;Youri van Hofwegen&quot;,
+    &quot;publishDate&quot;: &quot;2025-12-04T07:00:54-08:00&quot;,
+    &quot;wordCount&quot;: 2670
+  },
+  {
+    &quot;videoId&quot;: &quot;PfdnYe2690E&quot;,
+    &quot;title&quot;: &quot;n8n AI Agent Tutorial for Beginners 2026 - Step by Step&quot;,
+    &quot;channelName&quot;: &quot;Metics Media&quot;,
+    &quot;publishDate&quot;: &quot;2025-07-21T06:00:46-07:00&quot;,
+    &quot;wordCount&quot;: 4310
+  },
+  {
+    &quot;videoId&quot;: &quot;xl7Y49yLPDs&quot;,
+    &quot;title&quot;: &quot;n8n Tutorial for Beginners in 2026: How to Build AI Agents&quot;,
+    &quot;channelName&quot;: &quot;Youri van Hofwegen&quot;,
+    &quot;publishDate&quot;: &quot;2026-10-13T06:43:02-07:00&quot;,
+    &quot;wordCount&quot;: 3972
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-search-results-to-transcripts">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Which results are used?</summary><p>The top video results of YouTube search for the query, in YouTube&#x27;s order; playlists and channels in the results are skipped.</p></details><details><summary>Can I search in another language?</summary><p>Yes; write the query in that language and set Preferred languages accordingly.</p></details><details><summary>Are ads or Shorts included?</summary><p>Ads are never included; only video results are taken.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-in-another-language/">Get a YouTube Transcript in French, Spanish or Any Language</a></li><li><a href="/use-cases/youtube-channel-transcripts-in-bulk/">Download All Transcripts of a YouTube Channel in Bulk</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

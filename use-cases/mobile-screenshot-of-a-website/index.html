@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take a Mobile Screenshot of a Website (iPhone Size)</title>
+<meta name="description" content="Capture how a website looks on a phone: mobile viewport, touch rendering and retina pixel density, in bulk. Real capture of a news site.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Take a Mobile Screenshot of a Website (iPhone Size)"><meta property="og:description" content="Capture how a website looks on a phone: mobile viewport, touch rendering and retina pixel density, in bulk. Real capture of a news site.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Take a Mobile Screenshot of a Website (iPhone Size)", "description": "Capture how a website looks on a phone: mobile viewport, touch rendering and retina pixel density, in bulk. Real capture of a news site.", "step": [{"@type": "HowToStep", "position": 1, "text": "List the URLs."}, {"@type": "HowToStep", "position": 2, "text": "Set Device to mobile (or custom with your own width and pixel density)."}, {"@type": "HowToStep", "position": 3, "text": "Turn on Full page for the whole scroll."}, {"@type": "HowToStep", "position": 4, "text": "Run and compare against the desktop captures."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which phone does mobile emulate?", "acceptedAnswer": {"@type": "Answer", "text": "A 390-pixel-wide viewport at 3× density with touch enabled, like recent iPhones."}}, {"@type": "Question", "name": "Is it a real device?", "acceptedAnswer": {"@type": "Answer", "text": "It is Chromium emulating a phone, which renders the site's mobile layout."}}, {"@type": "Question", "name": "Tablets?", "acceptedAnswer": {"@type": "Answer", "text": "Use device tablet."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Take a Mobile Screenshot of a Website (iPhone Size)", "url": "https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Take a Mobile Screenshot of a Website", "item": "https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Take a Mobile Screenshot of a Website</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Take a Mobile Screenshot of a Website (iPhone Size)</h1><div class="answer">Most traffic is mobile, yet QA and competitor reviews are often done on desktop. You need true phone renderings, with the mobile layout and touch behaviour.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=mobile-screenshot-of-a-website">Try it now on Apify</a> <span class="small muted">Website Screenshot &amp; Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>List the URLs.</li><li>Set <strong>Device</strong> to <code>mobile</code> (or <code>custom</code> with your own width and pixel density).</li><li>Turn on <strong>Full page</strong> for the whole scroll.</li><li>Run and compare against the desktop captures.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;urls&quot;: [
+    &quot;https://www.lemonde.fr&quot;
+  ],
+  &quot;device&quot;: &quot;mobile&quot;
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>Hz8cRKmkkmJayNUlc</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 5.0 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<figure><img src="/assets/usecases/mobile-screenshot-of-a-website-0.webp" alt="Screenshot of https://www.lemonde.fr/ taken by the Actor" loading="lazy" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:6px;max-height:640px"><figcaption class="small muted">https://www.lemonde.fr/, mobile 390×844, png, captured 2026-12-05 01:58 UTC in 1.8 s</figcaption></figure><pre><code>[
+  {
+    &quot;url&quot;: &quot;https://www.lemonde.fr/&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;device&quot;: &quot;mobile&quot;,
+    &quot;viewport&quot;: {
+      &quot;width&quot;: 390,
+      &quot;height&quot;: 844
+    },
+    &quot;format&quot;: &quot;png&quot;,
+    &quot;title&quot;: &quot;Le Monde in English – World news, culture and opinion&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=mobile-screenshot-of-a-website">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Which phone does mobile emulate?</summary><p>A 390-pixel-wide viewport at 3× density with touch enabled, like recent iPhones.</p></details><details><summary>Is it a real device?</summary><p>It is Chromium emulating a phone, which renders the site&#x27;s mobile layout.</p></details><details><summary>Tablets?</summary><p>Use device tablet.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/website-thumbnail-api/">Website Thumbnail API: WebP Previews of Any URL</a></li><li><a href="/use-cases/dark-mode-screenshot-of-a-website/">Take Dark Mode Screenshots of Websites</a></li><li><a href="/guides/website-screenshots-in-n8n/">How to Take Website Screenshots in n8n (and Get Change Alerts)</a></li><li><a href="/tools/website-screenshot/">Website Screenshot &amp; Visual Change Monitor: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

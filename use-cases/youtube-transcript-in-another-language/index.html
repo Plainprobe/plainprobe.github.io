@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a YouTube Transcript in French, Spanish or Any Language</title>
+<meta name="description" content="Choose the caption language of YouTube transcripts (manual or automatic), with a fallback when it does not exist. Real example with French cooking videos.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Get a YouTube Transcript in French, Spanish or Any Language"><meta property="og:description" content="Choose the caption language of YouTube transcripts (manual or automatic), with a fallback when it does not exist. Real example with French cooking videos.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Get a YouTube Transcript in French, Spanish or Any Language", "description": "Choose the caption language of YouTube transcripts (manual or automatic), with a fallback when it does not exist. Real example with French cooking videos.", "step": [{"@type": "HowToStep", "position": 1, "text": "Set Preferred languages in order, for example fr then en."}, {"@type": "HowToStep", "position": 2, "text": "Keep Language fallback on to get another track rather than nothing."}, {"@type": "HowToStep", "position": 3, "text": "Turn on Prefer automatic captions only if you want the automatic track over a manual one."}, {"@type": "HowToStep", "position": 4, "text": "Check language, captionType and languageMatched on each item."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if the language I want does not exist?", "acceptedAnswer": {"@type": "Answer", "text": "With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged."}}, {"@type": "Question", "name": "Does it translate?", "acceptedAnswer": {"@type": "Answer", "text": "No. It returns caption tracks that exist on YouTube, including YouTube's automatic captions in the spoken language."}}, {"@type": "Question", "name": "How do I know which languages a video has?", "acceptedAnswer": {"@type": "Answer", "text": "availableLanguages lists every track with its code and whether it is manual or automatic."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Get a YouTube Transcript in French, Spanish or Any Language", "url": "https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Get a YouTube Transcript in French, Spanish or Any Language", "item": "https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Get a YouTube Transcript in French, Spanish or Any Language</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Get a YouTube Transcript in French, Spanish or Any Language</h1><div class="answer">Most transcript tools return English or whatever comes first. For French, Spanish or German videos, or for videos that offer several caption tracks, you need to choose the language and know which one you got.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-another-language">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Set <strong>Preferred languages</strong> in order, for example <code>fr</code> then <code>en</code>.</li><li>Keep <strong>Language fallback</strong> on to get another track rather than nothing.</li><li>Turn on <strong>Prefer automatic captions</strong> only if you want the automatic track over a manual one.</li><li>Check <code>language</code>, <code>captionType</code> and <code>languageMatched</code> on each item.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;searchQueries&quot;: [
+    &quot;recette pâte à crêpes&quot;
+  ],
+  &quot;maxVideosPerSource&quot;: 2,
+  &quot;preferredLanguages&quot;: [
+    &quot;fr&quot;
+  ],
+  &quot;includeChunks&quot;: false,
+  &quot;includeSegments&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>XWfNkWgMGAIERrf61</code> on 2026-12-05: status SUCCEEDED, 2 item(s), 5.0 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>Query “recette pâte à crêpes”, preferred language <code>fr</code>:</p><ul><li><strong>La recette des crêpes par un maître-crêpier - HD - Savoir Cuisiner</strong> (4 min): 908 words, auto captions in <code>fr</code>, 0 chapters</li><li><strong>🥞 Ma pâte à crêpes</strong> (4 min): 698 words, manual captions in <code>fr</code>, 0 chapters</li></ul><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;p-XOehv3j20&quot;,
+    &quot;title&quot;: &quot;La recette des crêpes par un maître-crêpier - HD - Savoir Cuisiner&quot;,
+    &quot;language&quot;: &quot;fr&quot;,
+    &quot;languageName&quot;: &quot;French (auto-generated)&quot;,
+    &quot;captionType&quot;: &quot;auto&quot;,
+    &quot;availableLanguages&quot;: [
+      {
+        &quot;code&quot;: &quot;fr&quot;,
+        &quot;name&quot;: &quot;French (auto-generated)&quot;,
+        &quot;type&quot;: &quot;auto&quot;
+      }
+    ],
+    &quot;text&quot;: &quot;bonjour je vais vous présenter aujourd&#x27;hui une recette de pâte à crêpes très très connu en bretagne très simple très facile à réaliser et c&#x27;est celle que nous utilisons ici et que nous présentons à nos stagiaires à l&#x27;éco…&quot;
+  },
+  {
+    &quot;videoId&quot;: &quot;LrRnrL8Nnhk&quot;,
+    &quot;title&quot;: &quot;🥞 Ma pâte à crêpes&quot;,
+    &quot;language&quot;: &quot;fr&quot;,
+    &quot;languageName&quot;: &quot;French&quot;,
+    &quot;captionType&quot;: &quot;manual&quot;,
+    &quot;availableLanguages&quot;: [
+      {
+        &quot;code&quot;: &quot;fr&quot;,
+        &quot;name&quot;: &quot;French&quot;,
+        &quot;type&quot;: &quot;manual&quot;
+      },
+      {
+        &quot;code&quot;: &quot;fr&quot;,
+        &quot;name&quot;: &quot;French (auto-generated)&quot;,
+        &quot;type&quot;: &quot;auto&quot;
+      }
+    ],
+    &quot;text&quot;: &quot;Salut à tous, aujourd&#x27;hui je vais vous apprendre à faire un appareil à crêpes. Et oui, les crêpes c&#x27;est toujours simple, facile à faire et ça fait toujours plaisir à partager avec les enfants l&#x27;après-midi. Moi en tout ca…&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-another-language">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>What if the language I want does not exist?</summary><p>With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged.</p></details><details><summary>Does it translate?</summary><p>No. It returns caption tracks that exist on YouTube, including YouTube&#x27;s automatic captions in the spoken language.</p></details><details><summary>How do I know which languages a video has?</summary><p>availableLanguages lists every track with its code and whether it is manual or automatic.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-to-srt-subtitles/">Download a YouTube Transcript as SRT or VTT Subtitles</a></li><li><a href="/use-cases/youtube-search-results-to-transcripts/">Transcribe the Top YouTube Search Results for a Keyword</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

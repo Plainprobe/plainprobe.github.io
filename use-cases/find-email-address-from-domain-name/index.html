@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the E-mail Address of a Domain Name</title>
+<meta name="description" content="Given only a domain name, get the e-mail addresses its website publishes, checked against the domain&#x27;s mail servers. What you get and what you will not.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Find the E-mail Address of a Domain Name"><meta property="og:description" content="Given only a domain name, get the e-mail addresses its website publishes, checked against the domain&#x27;s mail servers. What you get and what you will not.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Find the E-mail Address of a Domain Name", "description": "Given only a domain name, get the e-mail addresses its website publishes, checked against the domain's mail servers. What you get and what you will not.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the domain names; no need for https:// or www."}, {"@type": "HowToStep", "position": 2, "text": "Run; the website is found from the domain and its contact and legal pages are read."}, {"@type": "HowToStep", "position": 3, "text": "Prefer addresses with mx: true and domainMatch: true: they belong to the domain and the domain receives mail."}, {"@type": "HowToStep", "position": 4, "text": "If status is no_contacts, use the contactFormUrl or the social profiles instead."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it verify the mailbox exists?", "acceptedAnswer": {"@type": "Answer", "text": "It checks that the domain has working mail servers (MX). It does not probe individual mailboxes, which servers treat as abuse."}}, {"@type": "Question", "name": "Can it find the e-mail of a specific person?", "acceptedAnswer": {"@type": "Answer", "text": "Only if that person's address is published on the website. It does not guess name patterns."}}, {"@type": "Question", "name": "Why not just use info@?", "acceptedAnswer": {"@type": "Answer", "text": "Many domains do not have it, and mail to a non-existent address hurts your sender reputation."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Find the E-mail Address of a Domain Name", "url": "https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Find the E-mail Address of a Domain Name", "item": "https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Find the E-mail Address of a Domain Name</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Find the E-mail Address of a Domain Name</h1><div class="answer">You know a company&#x27;s domain (from a signup, an invoice or a list) and need a way to write to it. Guessing info@domain bounces when the address does not exist.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-email-address-from-domain-name">Try it now on Apify</a> <span class="small muted">Website Contact &amp; Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Enter the domain names; no need for https:// or www.</li><li>Run; the website is found from the domain and its contact and legal pages are read.</li><li>Prefer addresses with <code>mx: true</code> and <code>domainMatch: true</code>: they belong to the domain and the domain receives mail.</li><li>If status is <code>no_contacts</code>, use the <code>contactFormUrl</code> or the social profiles instead.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;websites&quot;: [
+    &quot;signal.org&quot;,
+    &quot;fsf.org&quot;,
+    &quot;basecamp.com&quot;
+  ],
+  &quot;emailTypes&quot;: &quot;generic_only&quot;
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>DF9uvmGgKN9LHQG8s</code> on 2026-12-05: status SUCCEEDED, 3 item(s), 2.7 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>signal.org</strong>: status <code>ok</code>, primary e-mail press@signal.org, phone none, social profiles: bluesky, github, instagram, twitter, contact page not found</li><li><strong>basecamp.com</strong>: status <code>no_contacts</code>, primary e-mail none, phone none, social profiles: none, contact page not found</li><li><strong>fsf.org</strong>: status <code>ok</code>, primary e-mail info@fsf.org, phone +16175425942, social profiles: bluesky, contact page https://www.fsf.org/about/contact/</li></ul><p>One domain publishes no address at all: it is returned as <code>no_contacts</code> and not charged, rather than with a guessed address.</p><pre><code>[
+  {
+    &quot;domain&quot;: &quot;signal.org&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;primaryEmail&quot;: &quot;press@signal.org&quot;,
+    &quot;emails&quot;: [
+      {
+        &quot;email&quot;: &quot;press@signal.org&quot;,
+        &quot;type&quot;: &quot;generic&quot;,
+        &quot;domainMatch&quot;: true,
+        &quot;freeProvider&quot;: false,
+        &quot;disposable&quot;: false,
+        &quot;mx&quot;: true,
+        &quot;deliverability&quot;: &quot;mx_found&quot;,
+        &quot;method&quot;: &quot;cloudflare&quot;,
+        &quot;foundOn&quot;: [
+          &quot;https://signal.org/&quot;,
+          &quot;https://signal.org/legal/&quot;,
+          &quot;… 1 more&quot;
+        ]
+      }
+    ],
+    &quot;contactPageUrl&quot;: null
+  },
+  {
+    &quot;domain&quot;: &quot;basecamp.com&quot;,
+    &quot;status&quot;: &quot;no_contacts&quot;,
+    &quot;primaryEmail&quot;: null,
+    &quot;emails&quot;: [],
+    &quot;contactPageUrl&quot;: null
+  },
+  {
+    &quot;domain&quot;: &quot;fsf.org&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;primaryEmail&quot;: &quot;info@fsf.org&quot;,
+    &quot;emails&quot;: [
+      {
+        &quot;email&quot;: &quot;info@fsf.org&quot;,
+        &quot;type&quot;: &quot;generic&quot;,
+        &quot;domainMatch&quot;: true,
+        &quot;freeProvider&quot;: false,
+        &quot;disposable&quot;: false,
+        &quot;mx&quot;: true,
+        &quot;deliverability&quot;: &quot;mx_found&quot;,
+        &quot;method&quot;: &quot;text&quot;,
+        &quot;foundOn&quot;: [
+          &quot;https://www.fsf.org/about/contact/&quot;,
+          &quot;https://www.fsf.org/about/ways-to-donate/&quot;
+        ]
+      },
+      {
+        &quot;email&quot;: &quot;sales@fsf.org&quot;,
+        &quot;type&quot;: &quot;generic&quot;,
+        &quot;domainMatch&quot;: true,
+        &quot;freeProvider&quot;: false,
+        &quot;disposable&quot;: false,
+        &quot;mx&quot;: true,
+        &quot;deliverability&quot;: &quot;mx_found&quot;,
+        &quot;method&quot;: &quot;mailto&quot;,
+        &quot;foundOn&quot;: [
+          &quot;https://shop.fsf.org/&quot;
+        ]
+      }
+    ],
+    &quot;contactPageUrl&quot;: &quot;https://www.fsf.org/about/contact/&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-email-address-from-domain-name">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Does it verify the mailbox exists?</summary><p>It checks that the domain has working mail servers (MX). It does not probe individual mailboxes, which servers treat as abuse.</p></details><details><summary>Can it find the e-mail of a specific person?</summary><p>Only if that person&#x27;s address is published on the website. It does not guess name patterns.</p></details><details><summary>Why not just use info@?</summary><p>Many domains do not have it, and mail to a non-existent address hurts your sender reputation.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/extract-emails-from-a-website/">Extract E-mail Addresses from a Website (Contact and Legal Pages)</a></li><li><a href="/use-cases/check-dmarc-for-a-list-of-domains/">Check DMARC and SPF for a List of Domains (Bulk)</a></li><li><a href="/tools/website-contact-finder/">Website Contact &amp; Email Finder: Emails, Phones, Socials: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

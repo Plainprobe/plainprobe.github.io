@@ -2,7 +2,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -132,7 +132,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/benchmarks/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Benchmarks
  How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
@@ -256,7 +256,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Plainprobe for AI agents
 
@@ -309,7 +309,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Guides
  Practical answers with the free options included and real numbers where we have them.
@@ -427,7 +427,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/integrations/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  n8n and Make templates
 
@@ -466,7 +466,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/about/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  About Plainprobe
  Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed.
@@ -485,7 +485,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/compare/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Plainprobe vs the most used Apify Actors
 
@@ -598,7 +598,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/data/apify-actor-benchmarks/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Apify Actor benchmark data: success rate, speed and cost (December 2026)
 
@@ -734,7 +734,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Website Screenshot & Visual Change Monitor
 
@@ -863,11 +863,17 @@ Updated 4 December 2026
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Take Website Screenshots in n8n (and Get Change Alerts) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Website Thumbnail API: WebP Previews of Any URL 
+ Take a Mobile Screenshot of a Website (iPhone Size) 
+ Track Changes on a Competitor's Pricing Page 
+ Take Dark Mode Screenshots of Websites
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Website SEO & AI Readiness Audit
 
@@ -1002,11 +1008,16 @@ Updated 4 December 2026
  Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
  Guide: How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Find Pages with Missing or Duplicate Meta Descriptions 
+ Find Missing Titles, H1s and Canonicals Across a Website 
+ SEO Audit API for Client Reports (JSON Scores and Fixes)
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  French Company Data by SIREN, SIRET or Name
 
@@ -1127,11 +1138,17 @@ Updated 4 December 2026
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Bulk SIREN Lookup from a CSV (French Company Data) 
+ Check if a French Company Is Closed or in Insolvency (BODACC) 
+ Find the SIREN Number of a French Company by Name 
+ Get and Validate the French VAT Number from a SIREN
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
@@ -1266,11 +1283,14 @@ Updated 4 December 2026
  Guide: How to Look Up an Estonian Company (e-Business Register Open Data) 
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
@@ -1394,11 +1414,17 @@ Updated 4 December 2026
  Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
  Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ Extract the Text of a PDF Form Page by Page as JSON
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
@@ -1538,11 +1564,18 @@ Updated 4 December 2026
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
  Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Find the Tech Stack of a List of Websites (Bulk, CSV) 
+ Detect Which Websites Use WordPress or Shopify (Bulk Check) 
+ Check DMARC and SPF for a List of Domains (Bulk) 
+ Find the SaaS Tools a Company Uses (from Its DNS Records) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Sitemap URL Extractor: All URLs, lastmod, hreflang
 
@@ -1659,11 +1692,17 @@ Updated 4 December 2026
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Convert a Sitemap.xml to CSV (All URLs with lastmod) 
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Find the Recently Updated Pages of Any Website 
+ List All Blog Posts of a Website (from Its Sitemap)
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
@@ -1771,11 +1810,16 @@ Updated 4 December 2026
  Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check Broken Links in Bulk in n8n (Status Codes and Redirects) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Check Redirect Chains After a Site Migration 
+ Bulk Check a List of URLs for 404 Errors 
+ 403 or 404? Tell a Blocked Link from a Dead Link
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -1902,11 +1946,24 @@ Updated 4 December 2026
  Guide: How to Get a YouTube Transcript for AI and RAG 
  Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ YouTube Transcript to Text: Clean Plain Text from Any Video 
+ Download a YouTube Transcript as SRT or VTT Subtitles 
+ YouTube Transcript API Blocked on a Server (RequestBlocked Fix) 
+ Get a YouTube Transcript in Python (with Timestamps) 
+ Download All Transcripts of a YouTube Channel in Bulk 
+ Get Transcripts of a Whole YouTube Playlist 
+ YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
+ Transcribe the Top YouTube Search Results for a Keyword 
+ Get a YouTube Transcript in French, Spanish or Any Language 
+ YouTube Transcript to Markdown Notes (Obsidian, Notion) 
+ Get YouTube Transcripts in Make.com (Formerly Integromat)
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Website Contact & Email Finder: Emails, Phones, Socials
 
@@ -2037,11 +2094,19 @@ Updated 4 December 2026
  Guide: How to Find the Contact E-mail and Phone of a Website 
  Guide: How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Find the Phone Numbers of Company Websites (E.164 Format) 
+ Find the Social Media Profiles of a Company from Its Website 
+ Get E-mails for a Google Sheet of Websites (No Code) 
+ Find the E-mail Address of a Domain Name 
+ Find the Contact Page and Contact Form URL of Websites
 
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Launching soon 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
@@ -2158,7 +2223,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find the Contact E-mail and Phone of a Website
  To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
@@ -2207,7 +2272,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Get a YouTube Transcript for AI and RAG
  To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
@@ -2253,7 +2318,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Screenshot Websites in Bulk (2026 Guide)
  To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
@@ -2319,7 +2384,7 @@ with sync_playwright() as p:
 
 ## https://plainprobe.github.io/guides/check-french-company-siren/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
@@ -2368,7 +2433,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
  AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
@@ -2416,7 +2481,7 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
@@ -2480,7 +2545,7 @@ open("paper.md", "w").write(md)
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
@@ -2537,7 +2602,7 @@ dig +short MX example.com # mail provider
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
@@ -2597,7 +2662,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
  The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
@@ -2653,7 +2718,7 @@ curl -sI https://example.com/sitemap_index.xml
 
 ## https://plainprobe.github.io/guides/monitor-website-changes/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Monitor a Website for Changes (Screenshots and Text Diffs)
  To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
@@ -2696,7 +2761,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
@@ -2745,7 +2810,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
@@ -2798,7 +2863,7 @@ done < urls.txt
 
 ## https://plainprobe.github.io/guides/check-if-a-website-is-down/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
@@ -2848,7 +2913,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Convert a URL to PDF (One Page or Thousands)
  To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
@@ -2894,7 +2959,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 ## https://plainprobe.github.io/guides/convert-docx-to-markdown/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
@@ -2938,7 +3003,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
@@ -2989,7 +3054,7 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
@@ -3032,7 +3097,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
@@ -3080,7 +3145,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
@@ -3123,7 +3188,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up an Estonian Company (e-Business Register Open Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
@@ -3168,7 +3233,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Convert HTML and Web Pages to Markdown (for LLMs too)
  To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
@@ -3221,7 +3286,7 @@ print(markdownify(str(main), heading_style='ATX'))
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
@@ -3269,7 +3334,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
@@ -3311,7 +3376,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
@@ -3357,7 +3422,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/check-website-security-headers/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
@@ -3408,7 +3473,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/dkim-record-lookup/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
@@ -3451,7 +3516,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/create-llms-txt-file/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Create and Check an llms.txt File (with Real Examples)
  To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
@@ -3516,7 +3581,7 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 ## https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
@@ -3584,7 +3649,7 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/test-robots-txt/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
  Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
@@ -3639,7 +3704,7 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/check-core-web-vitals/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
  Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
@@ -3693,7 +3758,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/extract-tables-from-pdf/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Extract Tables from a PDF (Measured on a Real Paper)
  To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
@@ -3743,7 +3808,7 @@ with pdfplumber.open("report.pdf") as pdf:
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
  A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
@@ -3800,7 +3865,7 @@ def valid_siret(s: str) -> bool:
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Get YouTube Transcripts in n8n (Free Workflow Template)
  To get YouTube transcripts in n8n, add one HTTP Request node that POSTs the video, playlist or channel URLs to the run-sync-get-dataset-items endpoint of a transcript Actor on Apify, with your Apify token in a Header Auth credential. Each video comes back as one n8n item with the text, timestamped segments, RAG chunks and metadata, ready for an AI node, Google Sheets or Notion. A free template is below.
@@ -3850,7 +3915,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Find E-mails From a List of Websites (Bulk, With CSV Export)
  To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
@@ -3900,7 +3965,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/website-screenshots-in-n8n/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Take Website Screenshots in n8n (and Get Change Alerts)
  To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
@@ -3942,7 +4007,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
  To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
@@ -3984,7 +4049,7 @@ Updated 4 December 2026
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
-Updated 4 December 2026 
+Updated 5 December 2026 
 
  How to Check Broken Links in Bulk in n8n (Status Codes and Redirects)
  To check a list of links in n8n, send all the URLs in one HTTP Request node to a bulk URL status Actor on Apify. Each URL comes back in the same order with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain and the final URL. Filter on the verdict with an IF node and send the dead links to Slack, e-mail or Google Sheets.
@@ -4022,3 +4087,4376 @@ Updated 4 December 2026
 
  Related tool
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
+
+## https://plainprobe.github.io/use-cases/
+
+Updated 5 December 2026 
+
+ Use cases
+ 45 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ YouTube Transcript to Text: Clean Plain Text from Any Video 
+ Turn a YouTube video into clean plain text without timestamps or caption fragments. Real example on a 19-minute video, input JSON and cost.
+
+ Download a YouTube Transcript as SRT or VTT Subtitles 
+ Get the captions of a YouTube video as an SRT or WebVTT subtitle file, with real timings, for editing, translation or burning into a clip.
+
+ YouTube Transcript API Blocked on a Server (RequestBlocked Fix) 
+ youtube-transcript-api works on your laptop but fails on AWS, GCP or a VPS with RequestBlocked or IpBlocked? Why it happens and a hosted alternative that works.
+
+ Get a YouTube Transcript in Python (with Timestamps) 
+ Fetch YouTube transcripts from Python with the apify-client package: text, timestamped segments and chapters as JSON. Working code and a real 1-hour example.
+
+ Download All Transcripts of a YouTube Channel in Bulk 
+ Get the transcripts of the latest videos of a YouTube channel in one run from its @handle: titles, dates and full text as JSON or CSV. Real example.
+
+ Get Transcripts of a Whole YouTube Playlist 
+ Paste a playlist URL and get every video's transcript in playlist order, with chapters and word counts. Ideal for courses and lecture series.
+
+ YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
+ Get YouTube transcripts already split into chunks with start and end times and chapter names, ready to embed in LangChain, LlamaIndex or any vector store.
+
+ Transcribe the Top YouTube Search Results for a Keyword 
+ Search YouTube for a keyword and get the transcripts of the top videos in one run: research a topic, compare tutorials or feed an AI summary.
+
+ Get a YouTube Transcript in French, Spanish or Any Language 
+ Choose the caption language of YouTube transcripts (manual or automatic), with a fallback when it does not exist. Real example with French cooking videos.
+
+ YouTube Transcript to Markdown Notes (Obsidian, Notion) 
+ Turn a YouTube video into a Markdown note with title, channel, date, chapters as headings and timestamped paragraphs. Paste into Obsidian, Notion or a wiki.
+
+ Get YouTube Transcripts in Make.com (Formerly Integromat) 
+ Add YouTube transcripts to a Make scenario with the Apify app: run the Actor, get dataset items, send the text to OpenAI, Notion or Google Docs.
+
+ Website Contact & Email Finder: Emails, Phones, Socials 
+ Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Find the e-mail addresses a website publishes on its contact, legal and footer pages, including obfuscated ones, with an MX check. Real example and GDPR notes.
+
+ Find the Phone Numbers of Company Websites (E.164 Format) 
+ Get the phone numbers companies publish on their websites, normalised to international E.164 format. Real example on French sites.
+
+ Find the Social Media Profiles of a Company from Its Website 
+ Get the LinkedIn, X (Twitter), YouTube, Facebook and Instagram profiles a company links from its own website, for a list of domains. Real example.
+
+ Get E-mails for a Google Sheet of Websites (No Code) 
+ Fill a Google Sheets column with the public e-mail, phone and contact page of each website in your list, with Apify and a few clicks. Real 3-site example.
+
+ Find the E-mail Address of a Domain Name 
+ Given only a domain name, get the e-mail addresses its website publishes, checked against the domain's mail servers. What you get and what you will not.
+
+ Find the Contact Page and Contact Form URL of Websites 
+ Get the contact page and contact form URLs of a list of websites, even when no e-mail is published. For partnerships, PR and support requests.
+
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
+ Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Convert PDFs to Markdown from Python with one API call: headings, lists and tables kept, OCR for scans, page count and word count. Real 16-page paper example.
+
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ Turn web pages into clean Markdown without menus, headers and footers, split into chunks for a vector store. Real example on a Wikipedia article.
+
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ Get PDF chunks with headings and page numbers as metadata, ready for Pinecone, Qdrant, pgvector or Chroma. Real example on the original RAG paper.
+
+ Extract the Text of a PDF Form Page by Page as JSON 
+ Get the text of each page of a PDF form or report as JSON, with tables as records, to feed a parser or an AI extractor. Real example on IRS Form W-9.
+
+ Sitemap URL Extractor: All URLs, lastmod, hreflang 
+ Convert a Sitemap.xml to CSV (All URLs with lastmod) 
+ Export every URL of a website's sitemap to CSV or Excel with lastmod, changefreq and priority, nested sitemap indexes included. Real example.
+
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Follow a sitemap index into all its child sitemaps (pages, posts, images, videos, news) and get one clean list of URLs. Real example on WordPress.org.
+
+ Find the Recently Updated Pages of Any Website 
+ List the pages a website changed since a given date, from the lastmod dates of its sitemap. Track competitors' new pages and updates without crawling.
+
+ List All Blog Posts of a Website (from Its Sitemap) 
+ Get the full list of a site's blog posts or articles with their dates, filtered by URL pattern, from its sitemap. Real example on the Cloudflare blog.
+
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
+ Check Redirect Chains After a Site Migration 
+ Verify that old URLs redirect in one hop to the right new page after a migration or an HTTPS switch: full chain, final URL and status per URL. Real example.
+
+ Bulk Check a List of URLs for 404 Errors 
+ Paste a list of URLs and find which ones return 404 or 410, in seconds, with a verdict per URL and the list exported to CSV. Real 6-URL example.
+
+ 403 or 404? Tell a Blocked Link from a Dead Link 
+ Link checkers flag pages that only block bots as broken. See how to separate real dead links (404, 410) from refusals (401, 403, 429) and server errors.
+
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Find the Tech Stack of a List of Websites (Bulk, CSV) 
+ Detect the CMS, e-commerce platform, analytics, CDN and SaaS tools of many websites in one run, with the evidence for each detection. Real example.
+
+ Detect Which Websites Use WordPress or Shopify (Bulk Check) 
+ Check a list of domains and find which run WordPress, Shopify or another CMS, with the evidence. Useful for agencies, plugin sellers and market research.
+
+ Check DMARC and SPF for a List of Domains (Bulk) 
+ Audit the DMARC policy, SPF and mail provider of many domains in one run: p=none, quarantine or reject, SPF softfail, score and issues. Real 3-domain example.
+
+ Find the SaaS Tools a Company Uses (from Its DNS Records) 
+ Companies verify their domain with SaaS vendors through DNS TXT records. Read them to see which tools a company uses: Microsoft 365, Atlassian, OpenAI.
+
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ One call per domain returns the tech stack, mail provider and DMARC, SSL certificate and domain registration dates: firmographic signals for your CRM.
+
+ Website SEO & AI Readiness Audit 
+ Find Pages with Missing or Duplicate Meta Descriptions 
+ Audit the pages of a website for missing, duplicate or too long meta descriptions and titles, with the list of pages to fix. Real example on python.org.
+
+ Find Missing Titles, H1s and Canonicals Across a Website 
+ Audit a site for missing titles, H1s, canonical tags, lang attributes and Open Graph tags in one run, with the pages to fix. Real example on n8n.io.
+
+ SEO Audit API for Client Reports (JSON Scores and Fixes) 
+ Audit client sites for SEO and AI readiness from n8n, Make or code: scores and prioritised fixes as JSON for your reports. Real example on ghost.org.
+
+ Website Screenshot & Visual Change Monitor 
+ Website Thumbnail API: WebP Previews of Any URL 
+ Generate light WebP thumbnails of websites for directories, link previews and dashboards. Real captures, sizes in KB, and the input to reuse.
+
+ Take a Mobile Screenshot of a Website (iPhone Size) 
+ Capture how a website looks on a phone: mobile viewport, touch rendering and retina pixel density, in bulk. Real capture of a news site.
+
+ Track Changes on a Competitor's Pricing Page 
+ Get alerted when a competitor changes its pricing page: daily capture, changed-pixel percentage, diff image and the text lines added or removed. Real example.
+
+ Take Dark Mode Screenshots of Websites 
+ Capture websites in dark mode with prefers-color-scheme: dark, for design reviews, docs and marketing visuals. Real captures and the setting to use.
+
+ French Company Data by SIREN, SIRET or Name 
+ Bulk SIREN Lookup from a CSV (French Company Data) 
+ Paste a column of SIREN or SIRET numbers and get each French company's name, status, VAT number, activity, size and head office from official data.
+
+ Check if a French Company Is Closed or in Insolvency (BODACC) 
+ See whether a French company is still active and whether it went through receivership or liquidation, from Sirene and the official BODACC notices.
+
+ Find the SIREN Number of a French Company by Name 
+ Type a French company name and get its SIREN, SIRET of the head office, VAT number and address, with filters by département and activity to avoid homonyms.
+
+ Get and Validate the French VAT Number from a SIREN 
+ Compute the French intra-EU VAT number (FR + key + SIREN) of a company and check it against the EU VIES service, in bulk. Real example.
+
+ Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ Check suppliers in several European registers in one run: legal name, status, VAT, LEI and risk signals from official open data. Real 3-country example.
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
+
+Updated 5 December 2026 
+
+ YouTube Transcript to Text: Clean Plain Text from Any Video
+ Copying the transcript panel of YouTube gives you one line per caption fragment, timestamps in the middle of sentences and [Music] tags. For reading, quoting or pasting into an AI model you want the spoken words as normal paragraphs.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Open the Actor and paste the video URL in Videos (watch, youtu.be or Shorts links all work).
+ Leave Clean text on: it joins caption fragments into sentences and removes tags such as [Music].
+ Turn off chunks and segments if you only need the text: the item gets smaller and easier to export.
+ Run, then copy the text field or export the dataset as CSV, Excel or JSON.
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=aircAruvnKk"
+ ],
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run POrrmBAVGXZbeZQxb on 2026-12-05: status SUCCEEDED, 1 item(s), 5.4 s of run time. Output shortened for reading (long text cut with “…”).
+
+ One item for the video:
+ But what is a neural network? | Deep learning chapter 1 (18 min): 3,357 words, manual captions in en , 12 chapters
+ The text field is the whole talk as running text; chapters keeps the creator's chapter titles with start times if you need structure later.
+ [
+ {
+ "videoId": "aircAruvnKk",
+ "title": "But what is a neural network? | Deep learning chapter 1",
+ "channelName": "3Blue1Brown",
+ "durationSeconds": 1120,
+ "language": "en",
+ "captionType": "manual",
+ "wordCount": 3357,
+ "text": "This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3. And I want you to take a moment to appreciate how crazy it is that brai…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it work when the video has only automatic captions?
+ Yes. Manual captions are preferred when they exist; otherwise the automatic ones are used and the item says captionType auto.
+
+ Can I get the text without signing in to YouTube?
+ Yes. Only public captions are read and no account is used. Age-restricted and members-only videos are reported as such, free.
+
+ What if a video has no captions at all?
+ The item comes back with status no_captions and is not charged. The Actor does not download or transcribe audio.
+
+ Related
+ Download a YouTube Transcript as SRT or VTT Subtitles 
+ YouTube Transcript to Markdown Notes (Obsidian, Notion) 
+ Get a YouTube Transcript in Python (with Timestamps) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/
+
+Updated 5 December 2026 
+
+ Download a YouTube Transcript as SRT or VTT Subtitles
+ Video editors, translators and accessibility teams need the captions of a video as a subtitle file with timings (SRT for most editors, VTT for the web), not as loose text.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Paste the video URL in Videos .
+ Turn on Include SRT and/or Include VTT .
+ Pick the caption language in Preferred languages (for example en , es ); fallback to another language is on by default.
+ Run, then save the srt or vtt field as a .srt / .vtt file.
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+ ],
+ "includeSrt": true,
+ "includeVtt": true,
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run MJfveFx8XcDQFzsJg on 2026-12-05: status SUCCEEDED, 1 item(s), 3.9 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The 19-second test video returned an SRT with 6 cues and the matching VTT, both from the manual English captions. Timings are the caption timings published on YouTube, not re-aligned.
+ [
+ {
+ "videoId": "jNQXAC9IVRw",
+ "title": "Me at the zoo",
+ "language": "en",
+ "captionType": "manual",
+ "srt": "1\n00:00:01,200 --> 00:00:03,360\nAll right, so here we are, in front of the elephants\n\n2\n00:00:05,318 --> 00:00:07,974\nthe cool thing about these guys is that they have really...\n\n3\n00:00:07,974 --> 00:00:12,616\nreally really long trunks\n\n4\n00:00:12,616 --> 00:00:14,367\nand that's cool\n\n5\n00:00:14,421 --> 00:00:15,733\n(baaaaaaaaa…",
+ "vtt": "WEBVTT\n\n00:00:01.200 --> 00:00:03.360\nAll right, so here we are, in front of the elephants\n\n00:00:05.318 --> 00:00:07.974\nthe cool thing about these guys is that they have really...\n\n00:00:07.974 --> 00:00:12.616\nreally really long trunks\n\n00:00:12.616 --> 00:00:14.367\nand that's cool\n\n00:00:14.421 --> 00:00:15.733\n(baaaaaaaaaaa…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Is SRT or VTT better?
+ SRT is accepted by almost every desktop editor (Premiere, DaVinci Resolve, CapCut). VTT is the web standard for the HTML video element and supports styling.
+
+ Can I get subtitles in another language?
+ Yes, when the video has captions in that language (manual or automatic). The item lists availableLanguages so you can see what exists.
+
+ Does it translate subtitles?
+ No. It returns the captions that exist on YouTube; translate the SRT with your own tool if needed.
+
+ Related
+ YouTube Transcript to Text: Clean Plain Text from Any Video 
+ Get a YouTube Transcript in French, Spanish or Any Language 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-api-blocked-on-cloud-server/
+
+Updated 5 December 2026 
+
+ YouTube Transcript API Blocked on a Server (RequestBlocked Fix)
+ Open-source transcript libraries work from a home connection, then fail once deployed: YouTube refuses requests from cloud IP ranges and the library raises RequestBlocked, IpBlocked or TooManyRequests. Rotating proxies yourself is fragile and costs more than the transcripts.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Keep your code; replace only the fetch step by one HTTP call to the Actor (example below).
+ Send the video URLs or IDs in videos ; several at once are processed in parallel.
+ Read status on each item: ok , no_captions , private , unavailable ; failed items are not charged.
+ Cache the results on your side if you call the same video often.
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"videos": ["https://youtu.be/kCc8FmEb1nY"]}' 
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://youtu.be/kCc8FmEb1nY"
+ ],
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run eO1MhXCOF4hiEg5H8 on 2026-12-05: status SUCCEEDED, 1 item(s), 3.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Run from Apify's cloud, as a deployed app would be:
+ Let's build GPT: from scratch, in code, spelled out. (116 min): 20,767 words, auto captions in en , 0 chapters
+ The two-hour video came back in 3.7 s, without any proxy setting on the caller's side.
+ [
+ {
+ "videoId": "kCc8FmEb1nY",
+ "title": "Let's build GPT: from scratch, in code, spelled out.",
+ "channelName": "Andrej Karpathy",
+ "durationSeconds": 6980,
+ "language": "en",
+ "captionType": "auto",
+ "wordCount": 20767,
+ "text": "Hi everyone. So by now you have probably heard of ChatGPT. It has taken the world and the AI community by storm. And it is a system that allows you to interact with an AI and give it text-based tasks. So for example, we …"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Why does youtube-transcript-api work locally but not on my server?
+ YouTube treats traffic from data-centre IP ranges (AWS, GCP, Azure, most VPS) much more strictly than home connections, so the same request is blocked once deployed.
+
+ Do I need my own proxies with the Actor?
+ No. The Actor handles the network side; you send video URLs and get JSON.
+
+ Is this a way around YouTube's rules?
+ It reads only public captions, without an account and without downloading videos. Check that your use of the text respects the rights of the creators.
+
+ Related
+ Get a YouTube Transcript in Python (with Timestamps) 
+ Download All Transcripts of a YouTube Channel in Bulk 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-in-python/
+
+Updated 5 December 2026 
+
+ Get a YouTube Transcript in Python (with Timestamps)
+ You want transcripts inside a Python script or notebook, with timestamps for citations, and code that keeps working when it runs on a server.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ pip install apify-client and create a free Apify token (Settings > API & Integrations).
+ Call the Actor with the code below; segments gives start times in seconds for each caption.
+ Iterate over the dataset items; each one is a video with status , text , segments and chapters .
+ Store the videoId with your data so you can link back to https://youtu.be/ID?t=SECONDS .
+ from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("plainprobe/youtube-transcript-ai").call(
+ run_input={"videos": ["https://www.youtube.com/watch?v=zjkBMFhNj_g"], "includeChunks": False})
+for video in client.dataset(run["default_dataset_id"]).iterate_items():
+ print(video["status"], video["title"], video["wordCount"])
+ for seg in video["segments"][:3]:
+ print(seg["start"], seg["text"]) 
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+ ],
+ "includeChunks": false
+} 
+
+ Real result
+ Run Z3Mslzd6t1AcxcAnd on 2026-12-05: status SUCCEEDED, 1 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).
+
+ [1hr Talk] Intro to Large Language Models (59 min): 12,151 words, auto captions in en , 21 chapters
+ 1,704 timestamped segments came back with the text, in 2.6 s of run time.
+ [
+ {
+ "videoId": "zjkBMFhNj_g",
+ "title": "[1hr Talk] Intro to Large Language Models",
+ "durationSeconds": 3588,
+ "wordCount": 12151,
+ "chapters": [
+ {
+ "start": 0,
+ "title": "Intro: Large Language Model (LLM) talk",
+ "end": 20
+ },
+ {
+ "start": 20,
+ "title": "LLM Inference",
+ "end": 257
+ },
+ {
+ "start": 257,
+ "title": "LLM Training",
+ "end": 538
+ },
+ "… 18 more"
+ ],
+ "segments": [
+ {
+ "start": 0.16,
+ "dur": 4.08,
+ "text": "hi everyone so recently I gave a"
+ },
+ {
+ "start": 2.28,
+ "dur": 4.119,
+ "text": "30-minute talk on large language models"
+ },
+ {
+ "start": 4.24,
+ "dur": 4.24,
+ "text": "just kind of like an intro talk um"
+ },
+ "… 1701 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Is there a free option?
+ The open-source youtube-transcript-api package is free and fine on a home connection. The Actor is the paid option for servers and batches; the first 100 transcripts per Apify account are free until 31 January 2027.
+
+ Can I call it asynchronously?
+ Yes: client.actor(...).start() returns at once; read the dataset when the run finishes, or use a webhook.
+
+ What do segments look like?
+ Each segment has start and end in seconds and the caption text, so you can cite an exact moment.
+
+ Related
+ YouTube Transcript API Blocked on a Server (RequestBlocked Fix) 
+ YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
+
+Updated 5 December 2026 
+
+ Download All Transcripts of a YouTube Channel in Bulk
+ Researching a creator, building a knowledge base from a channel or tracking what a competitor says means reading dozens of videos. Copying transcripts one by one does not scale.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Paste the channel URL ( https://www.youtube.com/@handle or /channel/UC… ) in Videos .
+ Set Max videos per playlist, channel or search (newest first).
+ Keep chunks on if the text goes to a vector database; turn them off for a CSV export.
+ Schedule the run weekly on Apify to collect new uploads.
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/@3blue1brown"
+ ],
+ "maxVideosPerSource": 3,
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run aXfq639vsus1HG8ML on 2026-12-05: status SUCCEEDED, 3 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The newest 3 videos of the channel:
+ We've been asking: “What if AI solved the Riemann Hypothesis?” (13 min): 2,422 words, manual captions in en , 13 chapters
+ This algorithm changed how I think about compression | Compression is Intelligence, part 3 (37 min): 7,076 words, manual captions in en , 7 chapters
+ There's never been a better time to go into math (40 min): 8,859 words, manual captions in en , 7 chapters
+ [
+ {
+ "videoId": "zqzk43bSdDI",
+ "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+ "publishDate": "2026-11-21T18:02:12-08:00",
+ "durationSeconds": 818,
+ "wordCount": 2422,
+ "captionType": "manual"
+ },
+ {
+ "videoId": "qbsb9DpdZ6s",
+ "title": "This algorithm changed how I think about compression | Compression is Intelligence, part 3",
+ "publishDate": "2026-11-17T08:43:16-08:00",
+ "durationSeconds": 2245,
+ "wordCount": 7076,
+ "captionType": "manual"
+ },
+ {
+ "videoId": "LKrwhjOI8Nc",
+ "title": "There's never been a better time to go into math",
+ "publishDate": "2026-10-16T09:15:20-07:00",
+ "durationSeconds": 2444,
+ "wordCount": 8859,
+ "captionType": "manual"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How many videos can I take from one channel?
+ Set the limit as high as you need; each transcript is charged once and videos without captions are free.
+
+ Are Shorts and live streams included?
+ The channel's video list is used; any listed video with captions is transcribed, the others come back with a status and are free.
+
+ Can I get only new videos?
+ Run it on a schedule with a small limit and keep the videoId values you already have.
+
+ Related
+ Get Transcripts of a Whole YouTube Playlist 
+ Transcribe the Top YouTube Search Results for a Keyword 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/
+
+Updated 5 December 2026 
+
+ Get Transcripts of a Whole YouTube Playlist
+ Courses and lecture series live in playlists. To build notes, a study guide or a searchable index you need every episode's text, in order.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Paste the playlist URL ( youtube.com/playlist?list=… ) in Videos .
+ Set the maximum number of videos to take from it.
+ Run; items come back in playlist order with title , chapters and text .
+ Export as JSON for code, or Markdown (turn on Include Markdown ) for a notes app.
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"
+ ],
+ "maxVideosPerSource": 3,
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run kFraz2xDlgmtrz2w3 on 2026-12-05: status SUCCEEDED, 3 item(s), 14.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ First 3 videos of the 3Blue1Brown deep-learning playlist:
+ But what is a neural network? | Deep learning chapter 1 (18 min): 3,357 words, manual captions in en , 12 chapters
+ Gradient descent, how neural networks learn | Deep Learning Chapter 2 (20 min): 3,602 words, manual captions in en , 11 chapters
+ Backpropagation, intuitively | Deep Learning Chapter 3 (12 min): 2,223 words, manual captions in en , 5 chapters
+ [
+ {
+ "videoId": "aircAruvnKk",
+ "title": "But what is a neural network? | Deep learning chapter 1",
+ "durationSeconds": 1120,
+ "wordCount": 3357,
+ "chapters": [
+ {
+ "start": 0,
+ "title": "Introduction example",
+ "end": 67
+ },
+ {
+ "start": 67,
+ "title": "Series preview",
+ "end": 162
+ },
+ {
+ "start": 162,
+ "title": "What are neurons?",
+ "end": 215
+ },
+ "… 9 more"
+ ]
+ },
+ {
+ "videoId": "IHZwWFHWa-w",
+ "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+ "durationSeconds": 1233,
+ "wordCount": 3602,
+ "chapters": [
+ {
+ "start": 0,
+ "title": "Introduction",
+ "end": 30
+ },
+ {
+ "start": 30,
+ "title": "Recap",
+ "end": 109
+ },
+ {
+ "start": 109,
+ "title": "Using training data",
+ "end": 181
+ },
+ "… 8 more"
+ ]
+ },
+ {
+ "videoId": "Ilg3gGewQ5U",
+ "title": "Backpropagation, intuitively | Deep Learning Chapter 3",
+ "durationSeconds": 767,
+ "wordCount": 2223,
+ "chapters": [
+ {
+ "start": 0,
+ "title": "Introduction",
+ "end": 23
+ },
+ {
+ "start": 23,
+ "title": "Recap",
+ "end": 187
+ },
+ {
+ "start": 187,
+ "title": "Intuitive walkthrough example",
+ "end": 573
+ },
+ "… 2 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it keep the playlist order?
+ Yes, videos are expanded in the order of the playlist.
+
+ Can I mix playlists and single videos?
+ Yes, put any mix of video, playlist and channel URLs in the same list.
+
+ Private or unlisted playlists?
+ Private playlists cannot be read. Unlisted ones work if you have the link.
+
+ Related
+ Download All Transcripts of a YouTube Channel in Bulk 
+ YouTube Transcript to Markdown Notes (Obsidian, Notion) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/
+
+Updated 5 December 2026 
+
+ YouTube Transcript Chunks for LangChain or LlamaIndex RAG
+ Feeding a raw transcript to a text splitter loses the timestamps, so your RAG answers cannot link to the moment in the video. Chunks should keep start, end and chapter as metadata.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Paste the video URLs; keep Include chunks on.
+ Set Chunk max characters (1,000 to 1,500 suits most embedding models).
+ For each item, turn every chunk into a document: page_content = chunk.text , metadata = videoId , start , end , chapter .
+ Each chunk also has a url that opens the video at the chunk's first second, for citations.
+ from langchain_core.documents import Document
+docs = [Document(page_content=c["text"],
+ metadata={"source": f"https://youtu.be/{v['videoId']}?t={int(c['start'])}", "chapter": c["chapter"]})
+ for v in items if v["status"] == "ok" for c in v["chunks"]] 
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=wjZofJX0v4M"
+ ],
+ "includeChunks": true,
+ "chunkMaxChars": 1000,
+ "includeSegments": false
+} 
+
+ Real result
+ Run b08zT1Y5M5ZmpiyXc on 2026-12-05: status SUCCEEDED, 1 item(s), 4.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The 27-minute video gave 35 chunks of at most 1,000 characters; each chunk carries its start and end time and its chapter (first chunk: “Predict, sample, repeat”).
+ [
+ {
+ "videoId": "wjZofJX0v4M",
+ "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+ "wordCount": 5137,
+ "chunks": [
+ {
+ "index": 0,
+ "start": 0,
+ "end": 54.183,
+ "chapter": "Predict, sample, repeat",
+ "text": "The initials GPT stand for Generative Pretrained Transformer. So that first word is straightforward enough, these are bots that generate new text. Pretrained refers to how the model went through a process of learning from a massive amount of data, and the prefix insinuates that there's more room to …",
+ "charCount": 963,
+ "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=0s"
+ },
+ {
+ "index": 1,
+ "start": 54.183,
+ "end": 107.551,
+ "chapter": "Predict, sample, repeat",
+ "text": "producing synthetic speech just from text. All those tools that took the world by storm in 2022 like DALL-E and Midjourney that take in a text description and produce an image are based on transformers. Even if I can't quite get it to understand what a pi creature is supposed to be, I'm still blown …",
+ "charCount": 967,
+ "url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=54s"
+ },
+ "… 33 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Why not split the text myself?
+ You can, but you lose the timing of each passage. The Actor builds chunks from the timed captions and keeps start, end, chapter and a deep link per chunk.
+
+ Which chunk size should I use?
+ Around 1,000 characters (roughly 200 tokens) works well for retrieval; use larger chunks if your model has a long context and you retrieve few chunks.
+
+ Does it work with LlamaIndex?
+ Yes: build TextNode objects with the same text and metadata.
+
+ Related
+ Get a YouTube Transcript in Python (with Timestamps) 
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/
+
+Updated 5 December 2026 
+
+ Transcribe the Top YouTube Search Results for a Keyword
+ To learn what the top videos on a topic actually say (for content research, competitive analysis or a summary), you would search, open each video and copy its transcript by hand.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Put your keywords in Search queries (one per line); leave Videos empty.
+ Set how many results per query to transcribe.
+ Run; each item is one video with its channel, date and text.
+ Send the texts to an AI model to compare or summarise them.
+
+ The exact input used for the example below:
+ {
+ "searchQueries": [
+ "n8n ai agent tutorial"
+ ],
+ "maxVideosPerSource": 3,
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run 436rfye4v4T9ASaGS on 2026-12-05: status SUCCEEDED, 3 item(s), 5.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Query “n8n ai agent tutorial”:
+ n8n Tutorial for Beginners 2026: How to Build AI Agents (11 min): 2,670 words, auto captions in en , 0 chapters
+ n8n AI Agent Tutorial for Beginners 2026 - Step by Step (23 min): 4,310 words, manual captions in en , 18 chapters
+ n8n Tutorial for Beginners in 2026: How to Build AI Agents (17 min): 3,972 words, auto captions in en , 0 chapters
+ [
+ {
+ "videoId": "TKnaDGpN7Ns",
+ "title": "n8n Tutorial for Beginners 2026: How to Build AI Agents",
+ "channelName": "Youri van Hofwegen",
+ "publishDate": "2025-12-04T07:00:54-08:00",
+ "wordCount": 2670
+ },
+ {
+ "videoId": "PfdnYe2690E",
+ "title": "n8n AI Agent Tutorial for Beginners 2026 - Step by Step",
+ "channelName": "Metics Media",
+ "publishDate": "2025-07-21T06:00:46-07:00",
+ "wordCount": 4310
+ },
+ {
+ "videoId": "xl7Y49yLPDs",
+ "title": "n8n Tutorial for Beginners in 2026: How to Build AI Agents",
+ "channelName": "Youri van Hofwegen",
+ "publishDate": "2026-10-13T06:43:02-07:00",
+ "wordCount": 3972
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Which results are used?
+ The top video results of YouTube search for the query, in YouTube's order; playlists and channels in the results are skipped.
+
+ Can I search in another language?
+ Yes; write the query in that language and set Preferred languages accordingly.
+
+ Are ads or Shorts included?
+ Ads are never included; only video results are taken.
+
+ Related
+ Get a YouTube Transcript in French, Spanish or Any Language 
+ Download All Transcripts of a YouTube Channel in Bulk 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/
+
+Updated 5 December 2026 
+
+ Get a YouTube Transcript in French, Spanish or Any Language
+ Most transcript tools return English or whatever comes first. For French, Spanish or German videos, or for videos that offer several caption tracks, you need to choose the language and know which one you got.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Set Preferred languages in order, for example fr then en .
+ Keep Language fallback on to get another track rather than nothing.
+ Turn on Prefer automatic captions only if you want the automatic track over a manual one.
+ Check language , captionType and languageMatched on each item.
+
+ The exact input used for the example below:
+ {
+ "searchQueries": [
+ "recette pâte à crêpes"
+ ],
+ "maxVideosPerSource": 2,
+ "preferredLanguages": [
+ "fr"
+ ],
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run XWfNkWgMGAIERrf61 on 2026-12-05: status SUCCEEDED, 2 item(s), 5.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Query “recette pâte à crêpes”, preferred language fr :
+ La recette des crêpes par un maître-crêpier - HD - Savoir Cuisiner (4 min): 908 words, auto captions in fr , 0 chapters
+ 🥞 Ma pâte à crêpes (4 min): 698 words, manual captions in fr , 0 chapters
+ [
+ {
+ "videoId": "p-XOehv3j20",
+ "title": "La recette des crêpes par un maître-crêpier - HD - Savoir Cuisiner",
+ "language": "fr",
+ "languageName": "French (auto-generated)",
+ "captionType": "auto",
+ "availableLanguages": [
+ {
+ "code": "fr",
+ "name": "French (auto-generated)",
+ "type": "auto"
+ }
+ ],
+ "text": "bonjour je vais vous présenter aujourd'hui une recette de pâte à crêpes très très connu en bretagne très simple très facile à réaliser et c'est celle que nous utilisons ici et que nous présentons à nos stagiaires à l'éco…"
+ },
+ {
+ "videoId": "LrRnrL8Nnhk",
+ "title": "🥞 Ma pâte à crêpes",
+ "language": "fr",
+ "languageName": "French",
+ "captionType": "manual",
+ "availableLanguages": [
+ {
+ "code": "fr",
+ "name": "French",
+ "type": "manual"
+ },
+ {
+ "code": "fr",
+ "name": "French (auto-generated)",
+ "type": "auto"
+ }
+ ],
+ "text": "Salut à tous, aujourd'hui je vais vous apprendre à faire un appareil à crêpes. Et oui, les crêpes c'est toujours simple, facile à faire et ça fait toujours plaisir à partager avec les enfants l'après-midi. Moi en tout ca…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What if the language I want does not exist?
+ With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged.
+
+ Does it translate?
+ No. It returns caption tracks that exist on YouTube, including YouTube's automatic captions in the spoken language.
+
+ How do I know which languages a video has?
+ availableLanguages lists every track with its code and whether it is manual or automatic.
+
+ Related
+ Download a YouTube Transcript as SRT or VTT Subtitles 
+ Transcribe the Top YouTube Search Results for a Keyword 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/
+
+Updated 5 December 2026 
+
+ YouTube Transcript to Markdown Notes (Obsidian, Notion)
+ A transcript is more useful as a note: a heading per chapter, the source link and date at the top, and timestamps you can click. Building that by hand takes longer than watching the video.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ Paste the video URL and turn on Include Markdown .
+ Run; the markdown field has a header (channel, date, duration, URL), one ## heading per chapter and timestamped paragraphs.
+ Save it as title.md in your Obsidian vault, or paste it into Notion (it converts Markdown).
+ Optional: ask an AI model to add a summary at the top.
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=Ilg3gGewQ5U"
+ ],
+ "includeMarkdown": true,
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run 2dXU1Uck25oWCOhDR on 2026-12-05: status SUCCEEDED, 1 item(s), 3.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The note for “Backpropagation, intuitively | Deep Learning Chapter 3” has 4 chapter headings and 13,224 characters.
+ [
+ {
+ "videoId": "Ilg3gGewQ5U",
+ "title": "Backpropagation, intuitively | Deep Learning Chapter 3",
+ "markdown": "# Backpropagation, intuitively | Deep Learning Chapter 3\n\n**Channel:** 3Blue1Brown \n**Published:** 2017-11-03T07:03:37-07:00 \n**Duration:** 12:47 \n**URL:** https://www.youtube.com/watch?v=Ilg3gGewQ5U \n**Transcript language:** en (manual)\n\n## Introduction [0:00]\n\n[0:04] Here, we tackle backpropagation, the core algorithm behind how neural networks learn. After a quick recap for where we are, the first thing I'll do is an intuitive walkthrough for what the algorithm is actually doing, without any reference to the formulas. Then, for those of you who do want to dive into the math, the next vi…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does every video have chapters?
+ Only when the creator added them. Without chapters the note is a single section with timestamped paragraphs.
+
+ Can I do a whole playlist?
+ Yes; each video gives its own markdown field.
+
+ Are timestamps links?
+ They are written as [m:ss] markers; add https://youtu.be/ID?t=SECONDS links if your notes app supports them.
+
+ Related
+ Get Transcripts of a Whole YouTube Playlist 
+ YouTube Transcript to Text: Clean Plain Text from Any Video 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/youtube-transcript-in-make-com/
+
+Updated 5 December 2026 
+
+ Get YouTube Transcripts in Make.com (Formerly Integromat)
+ Make has no built-in module that returns a YouTube transcript. Scenarios that summarise videos or turn them into posts need the text as a variable.
+
+ Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
+
+ How to do it, step by step
+ In Make, add the Apify app > Run an Actor ; Actor plainprobe/youtube-transcript-ai , Run synchronously = Yes.
+ Input JSON: {"videos": ["{{1.url}}"], "includeChunks": false, "includeSegments": false} where 1.url comes from your trigger (RSS of a channel, a sheet, a form).
+ Add Apify > Get Dataset Items with the run's dataset ID.
+ Map text and title to the next module (OpenAI, Google Docs, Notion).
+
+ The exact input used for the example below:
+ {
+ "videos": [
+ "https://www.youtube.com/watch?v=IHZwWFHWa-w"
+ ],
+ "includeChunks": false,
+ "includeSegments": false
+} 
+
+ Real result
+ Run A91lbniGwpzZnXhBy on 2026-12-05: status SUCCEEDED, 1 item(s), 7.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Gradient descent, how neural networks learn | Deep Learning Chapter 2 (20 min): 3,602 words, manual captions in en , 11 chapters
+ The run took 7.7 s, well within Make's synchronous limit.
+ [
+ {
+ "videoId": "IHZwWFHWa-w",
+ "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+ "channelName": "3Blue1Brown",
+ "durationSeconds": 1233,
+ "language": "en",
+ "captionType": "manual",
+ "wordCount": 3602,
+ "text": "Last video I laid out the structure of a neural network. I'll give a quick recap here so that it's fresh in our minds, and then I have two main goals for this video. The first is to introduce the idea of gradient descent…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Do I need code?
+ No; the Apify app in Make covers it with two modules.
+
+ How do I trigger it on new uploads?
+ Use Make's RSS module on https://www.youtube.com/feeds/videos.xml?channel_id=UC… and pass each new link to the Actor.
+
+ What does it cost?
+ A Make operation per module plus the Actor's price per transcript; videos without captions are free.
+
+ Related
+ YouTube Transcript to Text: Clean Plain Text from Any Video 
+ Download All Transcripts of a YouTube Channel in Bulk 
+ How to Get YouTube Transcripts in n8n (Free Workflow Template) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/extract-emails-from-a-website/
+
+Updated 5 December 2026 
+
+ Extract E-mail Addresses from a Website (Contact and Legal Pages)
+ Addresses are rarely on the home page: they sit on the contact page, the imprint or legal notice, or behind Cloudflare e-mail protection and “name [at] domain” spellings that copy-paste and simple regex miss.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ Enter the website (domain or URL) in Websites .
+ Keep Max pages per site around 10: the Actor reads the home page, then contact, about and legal pages first.
+ Choose E-mail types : all, or generic only (info@, contact@) for privacy-friendly prospecting.
+ Read emails (on the site's domain, with an MX check) and otherEmails (other domains, such as a data-protection provider).
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "mozilla.org"
+ ],
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run XCzdfWaYzUsiwZcRf on 2026-12-05: status SUCCEEDED, 1 item(s), 2.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ mozilla.org : status ok , primary e-mail none, phone none, social profiles: bluesky, instagram, linkedin, tiktok, youtube, facebook, contact page https://www.mozilla.org/en-US/contact/
+ Large sites often publish no generic address at all and send people to forms: the item then still gives the contact page and the social profiles.
+ [
+ {
+ "domain": "mozilla.org",
+ "status": "ok",
+ "companyName": "Mozilla",
+ "primaryEmail": null,
+ "primaryPhone": null,
+ "emails": [],
+ "phones": [],
+ "socials": {
+ "bluesky": [
+ "https://bsky.app/profile/mozilla.org",
+ "https://bsky.app/profile/firefox.com"
+ ],
+ "instagram": [
+ "https://www.instagram.com/mozilla",
+ "https://www.instagram.com/firefox"
+ ],
+ "linkedin": [
+ "https://www.linkedin.com/company/mozilla-corporation",
+ "https://www.linkedin.com/in/msurman"
+ ],
+ "tiktok": [
+ "https://www.tiktok.com/@mozilla",
+ "https://www.tiktok.com/@firefox"
+ ],
+ "youtube": [
+ "https://www.youtube.com/user/firefoxchannel"
+ ],
+ "facebook": [
+ "https://facebook.com/mozilla"
+ ]
+ },
+ "contactPageUrl": "https://www.mozilla.org/en-US/contact/",
+ "contactFormUrl": null,
+ "otherEmails": [
+ {
+ "email": "team@dealer.com",
+ "domainMatch": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "foundOn": [
+ "https://www.mozilla.org/en-US/about/leadership/"
+ ]
+ },
+ {
+ "email": "trademark-permissions@mozilla.com",
+ "domainMatch": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "foundOn": [
+ "https://www.mozilla.org/en-US/contact/"
+ ]
+ }
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it guess addresses like firstname@domain?
+ No. Only addresses published on the site are returned, with the page where each was found.
+
+ Is this legal under GDPR?
+ Collecting addresses an organisation publishes is possible on the basis of legitimate interest, but you must inform the people you contact, honour objections and never send unsolicited bulk e-mail where the law forbids it. You are responsible for your use.
+
+ Why is an address in otherEmails?
+ It belongs to another domain (for example an outsourced privacy officer or a mailing-list host); it is kept apart so it does not pollute your main field.
+
+ Related
+ Find the E-mail Address of a Domain Name 
+ Get E-mails for a Google Sheet of Websites (No Code) 
+ How to Find the Contact E-mail and Phone of a Website 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/
+
+Updated 5 December 2026 
+
+ Find the Phone Numbers of Company Websites (E.164 Format)
+ Phone numbers are written in dozens of national formats (01 53 73 22 22, +33 (0)1…, 0800 …). To load them into a CRM or a dialer you need one standard format and the country.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ List the websites in Websites .
+ Set Default country (ISO code such as FR , DE , US ) so national numbers without +prefix are read correctly.
+ Run; primaryPhone is the main number, phones lists all with type and source page.
+ Sites that block automated visits come back as blocked and are not charged.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "www.ademe.fr",
+ "www.cnil.fr"
+ ],
+ "defaultCountry": "FR",
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run LX645h43G5kxNHSbw on 2026-12-05: status SUCCEEDED, 2 item(s), 3.1 s of run time. Output shortened for reading (long text cut with “…”).
+
+ ademe.fr : status blocked , primary e-mail none, phone none, social profiles: none, contact page not found
+ cnil.fr : status ok , primary e-mail none, phone +33153732222, social profiles: twitter, linkedin, contact page https://www.cnil.fr/fr/saisir-la-cnil/nous-contacter
+ One of the two sites refused automated visits; the Actor reports it as blocked instead of returning an empty success, and does not try to bypass the protection.
+ [
+ {
+ "domain": "ademe.fr",
+ "status": "blocked",
+ "companyName": null,
+ "primaryEmail": null,
+ "primaryPhone": null,
+ "emails": [],
+ "phones": [],
+ "socials": {},
+ "contactPageUrl": null,
+ "contactFormUrl": null,
+ "error": {
+ "code": "BOT_PROTECTION",
+ "message": "the site refused automated access (HTTP 403, bot protection); no bypass is attempted"
+ }
+ },
+ {
+ "domain": "cnil.fr",
+ "status": "ok",
+ "companyName": null,
+ "primaryEmail": null,
+ "primaryPhone": "+33153732222",
+ "emails": [],
+ "phones": [
+ {
+ "number": "+33153732222",
+ "international": "+33 1 53 73 22 22",
+ "country": "FR",
+ "type": "FIXED_LINE",
+ "isFax": false,
+ "method": "labelled",
+ "foundOn": [
+ "https://www.cnil.fr/fr/mentions-legales",
+ "https://www.cnil.fr/fr/saisir-la-cnil/nous-contacter",
+ "https://www.cnil.fr/fr/accessibilite"
+ ]
+ }
+ ],
+ "socials": {
+ "twitter": [
+ "https://x.com/cnil",
+ "https://x.com/CNIL"
+ ],
+ "linkedin": [
+ "https://fr.linkedin.com/company/cnil---commission-nationale-de-l%27informatique-et-des-libert-s"
+ ]
+ },
+ "contactPageUrl": "https://www.cnil.fr/fr/saisir-la-cnil/nous-contacter",
+ "contactFormUrl": null,
+ "error": null
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What is E.164?
+ The international format: a plus sign, the country code and the number without spaces, e.g. +33153732222. CRMs and dialers accept it everywhere.
+
+ Does it find mobile numbers of employees?
+ It returns only numbers published on the site; most are switchboards or support lines.
+
+ Are blocked sites charged?
+ No; only websites where contacts were found are charged.
+
+ Related
+ Find the Social Media Profiles of a Company from Its Website 
+ Find the Contact Page and Contact Form URL of Websites 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-social-media-profiles-of-a-website/
+
+Updated 5 December 2026 
+
+ Find the Social Media Profiles of a Company from Its Website
+ Searching LinkedIn or X by company name returns homonyms and fan pages. The reliable source is the company's own website, which links its official profiles, usually in the footer.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ Put the company domains in Websites .
+ Run with the default settings; the footer and contact pages are read.
+ Use the socials object: one list per network (linkedin, twitter, youtube, facebook, instagram, github, tiktok…).
+ Join on domain to enrich your CRM or lead list.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "n8n.io",
+ "zapier.com"
+ ],
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run QZYzRzNfC7YfvPv5Z on 2026-12-05: status SUCCEEDED, 2 item(s), 3.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ zapier.com : status ok , primary e-mail none, phone none, social profiles: github, facebook, linkedin, twitter, youtube, instagram, contact page https://zapier.com/apps/categories/contacts
+ n8n.io : status ok , primary e-mail legal@n8n.io, phone none, social profiles: twitter, linkedin, youtube, facebook, instagram, github, contact page https://n8n.io/contact/
+ [
+ {
+ "domain": "zapier.com",
+ "companyName": "Zapier",
+ "socials": {
+ "github": [
+ "https://github.com/zapier"
+ ],
+ "facebook": [
+ "https://www.facebook.com/ZapierApp",
+ "https://facebook.com/ZapierApp"
+ ],
+ "linkedin": [
+ "https://www.linkedin.com/company/zapier",
+ "https://linkedin.com/company/zapier"
+ ],
+ "twitter": [
+ "https://x.com/zapier"
+ ],
+ "youtube": [
+ "https://www.youtube.com/user/ZapierApp",
+ "https://youtube.com/@ZapierApp"
+ ],
+ "instagram": [
+ "https://instagram.com/zapier"
+ ]
+ }
+ },
+ {
+ "domain": "n8n.io",
+ "companyName": "n8n",
+ "socials": {
+ "twitter": [
+ "https://x.com/n8n_io"
+ ],
+ "linkedin": [
+ "https://www.linkedin.com/company/n8n"
+ ],
+ "youtube": [
+ "https://www.youtube.com/c/n8n-io"
+ ],
+ "facebook": [
+ "https://www.facebook.com/n8nio"
+ ],
+ "instagram": [
+ "https://www.instagram.com/n8n.io"
+ ],
+ "github": [
+ "https://github.com/n8n-io"
+ ]
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Are the profiles verified?
+ They are the links the company publishes on its own website, which is the best public proof that they are official.
+
+ Does it scrape the social networks?
+ No. It only reads the company website; it never logs in to or scrapes LinkedIn, X or Facebook.
+
+ What if a site links a share button instead of a profile?
+ Share and intent links are filtered out; only profile URLs are kept.
+
+ Related
+ Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/emails-from-a-google-sheet-of-websites/
+
+Updated 5 December 2026 
+
+ Get E-mails for a Google Sheet of Websites (No Code)
+ You have a spreadsheet with a column of websites and want the next columns filled with each organisation's public e-mail and phone, without opening every site.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ Copy the website column and paste it into the Actor's Websites field (one per line).
+ Run; one row per website comes back in the same order.
+ Export as CSV or Excel from the Output tab, or use Apify's Google Sheets integration to write rows directly.
+ Use VLOOKUP / XLOOKUP on the domain to bring primaryEmail next to your original rows.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "djangoproject.com",
+ "postgresql.org",
+ "debian.org"
+ ],
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run Myhgh4R8awcjR5Zw0 on 2026-12-05: status SUCCEEDED, 3 item(s), 3.1 s of run time. Output shortened for reading (long text cut with “…”).
+
+ djangoproject.com : status ok , primary e-mail none, phone none, social profiles: github, twitter, bluesky, linkedin, contact page https://www.djangoproject.com/contact/foundation/
+ debian.org : status ok , primary e-mail debian-events-eu@lists.debian.org, phone none, social profiles: github, bluesky, contact page https://www.debian.org/contact
+ postgresql.org : status ok , primary e-mail press@postgresql.org, phone none, social profiles: none, contact page https://www.postgresql.org/about/contact/
+ [
+ {
+ "domain": "djangoproject.com",
+ "status": "ok",
+ "primaryEmail": null,
+ "emails": []
+ },
+ {
+ "domain": "debian.org",
+ "status": "ok",
+ "primaryEmail": "debian-events-eu@lists.debian.org",
+ "emails": [
+ {
+ "email": "debian-events-eu@lists.debian.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "mailto",
+ "foundOn": [
+ "https://www.debian.org/contact"
+ ]
+ },
+ {
+ "email": "events@debian.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "mailto",
+ "foundOn": [
+ "https://www.debian.org/contact"
+ ]
+ },
+ "… 3 more"
+ ]
+ },
+ {
+ "domain": "postgresql.org",
+ "status": "ok",
+ "primaryEmail": "press@postgresql.org",
+ "emails": [
+ {
+ "email": "press@postgresql.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "mailto",
+ "foundOn": [
+ "https://www.postgresql.org/about/press/"
+ ]
+ },
+ {
+ "email": "security@postgresql.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "mailto",
+ "foundOn": [
+ "https://www.postgresql.org/about/contact/",
+ "https://www.postgresql.org/about/governance/"
+ ]
+ },
+ "… 1 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How many sites can I process?
+ Thousands per run; for very large lists start the run asynchronously and download the result when it ends.
+
+ Will the order match my sheet?
+ Each row has the input value, so join on it rather than relying on order.
+
+ Do sites without contacts cost anything?
+ No; only websites where at least one contact was found are charged.
+
+ Related
+ Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Find the Phone Numbers of Company Websites (E.164 Format) 
+ How to Find E-mails From a List of Websites (Bulk, With CSV Export) 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/
+
+Updated 5 December 2026 
+
+ Find the E-mail Address of a Domain Name
+ You know a company's domain (from a signup, an invoice or a list) and need a way to write to it. Guessing info@domain bounces when the address does not exist.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ Enter the domain names; no need for https:// or www.
+ Run; the website is found from the domain and its contact and legal pages are read.
+ Prefer addresses with mx: true and domainMatch: true : they belong to the domain and the domain receives mail.
+ If status is no_contacts , use the contactFormUrl or the social profiles instead.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "signal.org",
+ "fsf.org",
+ "basecamp.com"
+ ],
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run DF9uvmGgKN9LHQG8s on 2026-12-05: status SUCCEEDED, 3 item(s), 2.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ signal.org : status ok , primary e-mail press@signal.org, phone none, social profiles: bluesky, github, instagram, twitter, contact page not found
+ basecamp.com : status no_contacts , primary e-mail none, phone none, social profiles: none, contact page not found
+ fsf.org : status ok , primary e-mail info@fsf.org, phone +16175425942, social profiles: bluesky, contact page https://www.fsf.org/about/contact/
+ One domain publishes no address at all: it is returned as no_contacts and not charged, rather than with a guessed address.
+ [
+ {
+ "domain": "signal.org",
+ "status": "ok",
+ "primaryEmail": "press@signal.org",
+ "emails": [
+ {
+ "email": "press@signal.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "cloudflare",
+ "foundOn": [
+ "https://signal.org/",
+ "https://signal.org/legal/",
+ "… 1 more"
+ ]
+ }
+ ],
+ "contactPageUrl": null
+ },
+ {
+ "domain": "basecamp.com",
+ "status": "no_contacts",
+ "primaryEmail": null,
+ "emails": [],
+ "contactPageUrl": null
+ },
+ {
+ "domain": "fsf.org",
+ "status": "ok",
+ "primaryEmail": "info@fsf.org",
+ "emails": [
+ {
+ "email": "info@fsf.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "text",
+ "foundOn": [
+ "https://www.fsf.org/about/contact/",
+ "https://www.fsf.org/about/ways-to-donate/"
+ ]
+ },
+ {
+ "email": "sales@fsf.org",
+ "type": "generic",
+ "domainMatch": true,
+ "freeProvider": false,
+ "disposable": false,
+ "mx": true,
+ "deliverability": "mx_found",
+ "method": "mailto",
+ "foundOn": [
+ "https://shop.fsf.org/"
+ ]
+ }
+ ],
+ "contactPageUrl": "https://www.fsf.org/about/contact/"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it verify the mailbox exists?
+ It checks that the domain has working mail servers (MX). It does not probe individual mailboxes, which servers treat as abuse.
+
+ Can it find the e-mail of a specific person?
+ Only if that person's address is published on the website. It does not guess name patterns.
+
+ Why not just use info@?
+ Many domains do not have it, and mail to a non-existent address hurts your sender reputation.
+
+ Related
+ Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Check DMARC and SPF for a List of Domains (Bulk) 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/
+
+Updated 5 December 2026 
+
+ Find the Contact Page and Contact Form URL of Websites
+ More and more organisations publish a form instead of an address. To reach them (press, partnership, a data request) you need the right page, in many languages: contact, contact-us, nous-contacter, kontakt.
+
+ Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
+
+ How to do it, step by step
+ List the websites.
+ Run; contactPageUrl is the page linked as contact, contactFormUrl the page that holds a form.
+ Open the form URLs, or give them to your team as a task list.
+ Keep primaryEmail when there is one; forms are the fallback.
+
+ The exact input used for the example below:
+ {
+ "websites": [
+ "www.inria.fr",
+ "ghost.org"
+ ],
+ "emailTypes": "generic_only"
+} 
+
+ Real result
+ Run 3rAqf0pta7yeJFpoQ on 2026-12-05: status SUCCEEDED, 2 item(s), 2.4 s of run time. Output shortened for reading (long text cut with “…”).
+
+ ghost.org : status ok , primary e-mail hello@ghost.org, phone none, social profiles: github, contact page https://ghost.org/contact/
+ inria.fr : status ok , primary e-mail none, phone none, social profiles: bluesky, contact page https://www.inria.fr/contact-us
+ [
+ {
+ "domain": "ghost.org",
+ "status": "ok",
+ "contactPageUrl": "https://ghost.org/contact/",
+ "contactFormUrl": null,
+ "primaryEmail": "hello@ghost.org"
+ },
+ {
+ "domain": "inria.fr",
+ "status": "ok",
+ "contactPageUrl": "https://www.inria.fr/contact-us",
+ "contactFormUrl": null,
+ "primaryEmail": null
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it fill in the forms?
+ No. It finds them; sending messages is up to you and must respect the site's terms.
+
+ Which languages are recognised?
+ Contact and legal-notice links in English, French, German (Kontakt, Impressum), Spanish and Portuguese, plus URL patterns such as /contact.
+
+ Is a site with only a form charged?
+ Yes: a website is charged when any public contact was found (e-mail, phone, contact page or form, social profile); sites with nothing are free.
+
+ Related
+ Find the Phone Numbers of Company Websites (E.164 Format) 
+ Find the E-mail Address of a Domain Name 
+ Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/
+
+Updated 5 December 2026 
+
+ Convert a PDF to Markdown in Python (Headings and Tables Kept)
+ PyPDF and pdfminer give you text without structure: headings become plain lines and tables turn into loose words. Markdown keeps the structure that LLMs and search need.
+
+ Try it now on Apify Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) · $0.004 per one document converted, first 50 pages included · failed items are free 
+
+ How to do it, step by step
+ pip install apify-client .
+ Send the PDF URL(s) with the code below; local files can be uploaded to an Apify key-value store or any public URL first.
+ Read markdown for the whole document, pages for per-page text and tables.
+ Check ocrPages : pages without a text layer are read with OCR and charged separately.
+ from apify_client import ApifyClient
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("plainprobe/document-to-markdown").call(
+ run_input={"urls": ["https://arxiv.org/pdf/1810.04805"], "includePages": False})
+doc = next(client.dataset(run["default_dataset_id"]).iterate_items())
+open("bert.md", "w").write(doc["markdown"]) 
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://arxiv.org/pdf/1810.04805"
+ ],
+ "includePages": false
+} 
+
+ Real result
+ Run 4hh8iBHTF3zzugofH on 2026-12-05: status SUCCEEDED, 1 item(s), 6.1 s of run time. Output shortened for reading (long text cut with “…”).
+
+ “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”: 16 pages, 10,752 words, 0 OCR pages, converted in 2.6 s.
+ [
+ {
+ "url": "https://arxiv.org/pdf/1810.04805",
+ "status": "ok",
+ "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+ "pageCount": 16,
+ "wordCount": 10752,
+ "ocrPages": 0,
+ "markdown": "## BERT: Pre-training of Deep Bidirectional Transformers for\n\n## Language Understanding\n\nJacob Devlin Ming-Wei Chang\n\nKenton Lee Kristina Toutanova\n\nGoogle AI Language\n{jacobdevlin,mingweichang,kentonl,kristout}@google.com\n\nAbstract\n\nWe introduce a new language representation\nmodel called BERT, which stands for\nBidirectional Encoder Representations from\nTransformers. Unlike recent language represe…",
+ "chunks": null
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Is there a free way?
+ Yes: libraries such as pymupdf4llm or markitdown run locally. Use the Actor when you have many files, scans that need OCR, or a server without heavy dependencies.
+
+ What about scanned PDFs?
+ Pages without text are read with Tesseract OCR automatically (ocr: auto) and reported in ocrPages.
+
+ Which other formats work?
+ DOCX, PPTX, HTML and images (PNG, JPEG, TIFF, read with OCR), with the same output fields.
+
+ Related
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ Extract the Text of a PDF Form Page by Page as JSON 
+ How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/
+
+Updated 5 December 2026 
+
+ Convert a Web Page to Markdown for RAG (Main Content Only)
+ Raw HTML is mostly navigation, scripts and boilerplate. Embedding it wastes tokens and pollutes retrieval; you want the article itself, as Markdown, in chunks.
+
+ Try it now on Apify Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) · $0.004 per one document converted, first 50 pages included · failed items are free 
+
+ How to do it, step by step
+ Put the page URLs in URLs .
+ Turn on HTML main content only to drop nav, header, footer and aside blocks.
+ Turn on Chunking and set the chunk size in words.
+ Embed each chunk with its url and headings as metadata.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+ ],
+ "htmlMainContentOnly": true,
+ "chunking": true,
+ "includePages": false
+} 
+
+ Real result
+ Run yPSEi0ykF3geIB0ut on 2026-12-05: status SUCCEEDED, 1 item(s), 4.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The article came back as 4,011 words of Markdown in 22 chunks, links kept as absolute URLs.
+ [
+ {
+ "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+ "status": "ok",
+ "format": "html",
+ "title": "Retrieval-augmented generation - Wikipedia",
+ "wordCount": 4011,
+ "markdown": "[Jump to content](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#bodyContent)\n\nFrom Wikipedia, the free encyclopedia\n\nType of information retrieval using LLMs\n\nRetrieval-augmented generation (RAG) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[[1]](h…",
+ "chunks": [
+ {
+ "index": 0,
+ "text": "[Jump to content](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#bodyContent)\n\nFrom Wikipedia, the free encyclopedia\n\nType of information retrieval using LLMs\n\nRetrieval-augmented generation (RAG) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[[1]](h…",
+ "word_count": 298,
+ "headings": [],
+ "page_start": 1,
+ "page_end": 1
+ },
+ {
+ "index": 1,
+ "text": "[[edit](https://en.wikipedia.org/w/index.php?title=Retrieval-augmented_generation&action=edit&section=1)]\n\nLLMs can provide incorrect information. For example, when Google first demonstrated its LLM tool \"Bard\" (later re-branded to [Google Gemini](https://en.wikipedia.org/wiki/Google_Gemini)), the LLM provided incorrect information about the [James Webb Space Telescope](https://en.wikipedia.org/wi…",
+ "word_count": 210,
+ "headings": [
+ "RAG and LLM limitations"
+ ],
+ "page_start": 1,
+ "page_end": 1
+ },
+ "… 20 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it run JavaScript?
+ No; it converts the HTML the server sends. Pages that build their content in the browser return little text and should be rendered first.
+
+ Why keep links?
+ Links are context for the model and let answers cite sources; strip them later if you prefer.
+
+ Can it crawl a whole site?
+ It converts the URLs you give. To list every page of a site first, use the sitemap extractor and pass its URLs.
+
+ Related
+ YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ Convert a Sitemap.xml to CSV (All URLs with lastmod) 
+ How to Convert HTML and Web Pages to Markdown (for LLMs too) 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/
+
+Updated 5 December 2026 
+
+ Split a PDF into Chunks for a Vector Database (with Page Numbers)
+ A good RAG pipeline cites the page an answer comes from. Generic splitters cut across headings and lose the page numbers.
+
+ Try it now on Apify Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) · $0.004 per one document converted, first 50 pages included · failed items are free 
+
+ How to do it, step by step
+ Send the PDF URLs with Chunking on.
+ Set Chunk max words (250–400) and overlap (about 40 words).
+ For each chunk, store text as content and headings , page_start , page_end and the document URL as metadata.
+ Show the page in your answers: “source: paper.pdf, p. 4”.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://arxiv.org/pdf/2005.11401"
+ ],
+ "chunking": true,
+ "chunkMaxWords": 250,
+ "includePages": false,
+ "maxPages": 20
+} 
+
+ Real result
+ Run Xksd7EosAp2y9XFcx on 2026-12-05: status SUCCEEDED, 1 item(s), 5.5 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 19 pages became 64 chunks of at most 250 words, each with its heading path and page range.
+ [
+ {
+ "url": "https://arxiv.org/pdf/2005.11401",
+ "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+ "pageCount": 19,
+ "wordCount": 10297,
+ "chunks": [
+ {
+ "index": 0,
+ "text": "Patrick Lewis†‡, Ethan Perez(cid:63),\n\nAleksandra Piktus†, Fabio Petroni†, Vladimir Karpukhin†, Naman Goyal†, Heinrich Küttler†,\n\nMike Lewis†, Wen-tau Yih†, Tim Rocktäschel†‡, Sebastian Riedel†‡, Douwe Kiela†\n\n†Facebook AI Research; ‡University College London; (cid:63)New York University;\nplewis@fb.…",
+ "word_count": 35,
+ "headings": [
+ "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+ ],
+ "page_start": 1,
+ "page_end": 1
+ },
+ {
+ "index": 1,
+ "text": "Patrick Lewis†‡, Ethan Perez(cid:63), Aleksandra Piktus†, Fabio Petroni†, Vladimir Karpukhin†, Naman Goyal†, Heinrich Küttler†, Mike Lewis†, Wen-tau Yih†, Tim Rocktäschel†‡, Sebastian Riedel†‡, Douwe Kiela† †Facebook AI Research; ‡University College London; (cid:63)New York University; plewis@fb.com…",
+ "word_count": 250,
+ "headings": [
+ "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+ ],
+ "page_start": 1,
+ "page_end": 1
+ },
+ "… 62 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What overlap should I use?
+ 10 to 15 % of the chunk size keeps sentences that straddle a boundary retrievable from both sides.
+
+ Are tables chunked?
+ Tables stay whole inside a chunk as Markdown, and are also available as JSON per page.
+
+ Long documents?
+ The first 50 pages are included in the document price; extra pages cost $0.0001 each.
+
+ Related
+ Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/pdf-form-to-json/
+
+Updated 5 December 2026 
+
+ Extract the Text of a PDF Form Page by Page as JSON
+ To extract fields from forms, invoices or reports with code or an LLM, you need each page's text separately (so you know where a value is), plus tables as rows.
+
+ Try it now on Apify Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) · $0.004 per one document converted, first 50 pages included · failed items are free 
+
+ How to do it, step by step
+ Send the PDF URL with Include pages on.
+ Each page comes back with its markdown and tables (header + rows as JSON).
+ Give one page at a time to your extractor or LLM prompt: fewer tokens, fewer mistakes.
+ Keep the page number with each extracted value for review.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
+ ],
+ "includePages": true
+} 
+
+ Real result
+ Run ztCUJYtKax0hI4w7C on 2026-12-05: status SUCCEEDED, 1 item(s), 5.4 s of run time. Output shortened for reading (long text cut with “…”).
+
+ “Form W-9 (Rev. March 2024)”: 6 pages, 6,311 words, one pages entry per page.
+ [
+ {
+ "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+ "title": "Form W-9 (Rev. March 2024)",
+ "pageCount": 6,
+ "wordCount": 6311,
+ "pages": [
+ {
+ "page": 1,
+ "markdown": "# W-9\n\n# Request for Taxpayer\n\nForm Give form to the\n\n## (Rev. March 2024) Identification Number and Certification requester. Do not\n\nDepartment of the Treasury send to the IRS.\nGo to www.irs.gov/FormW9 for instructions and the latest information.\nInternal Revenue Service\nBefore you begin. For guidance related to the purpose of Form W-9, see Purpos…",
+ "tables": [],
+ "ocr": null
+ },
+ "… 5 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it read filled-in form values?
+ It reads the text drawn on the page. Values typed into interactive form fields may not be part of the page text; check a filled sample first.
+
+ Scanned forms?
+ Yes, with OCR; check the per-page confidence before trusting numbers.
+
+ Is my document stored?
+ Files are processed in the run and the result stays in your own Apify storage.
+
+ Related
+ Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Split a PDF into Chunks for a Vector Database (with Page Numbers) 
+ How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR): features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/sitemap-xml-to-csv/
+
+Updated 5 December 2026 
+
+ Convert a Sitemap.xml to CSV (All URLs with lastmod)
+ A sitemap is XML, often split into an index and several child files (sometimes gzipped). For an SEO audit, a migration or a content inventory you want one flat table.
+
+ Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
+
+ How to do it, step by step
+ Enter the website in Sites (the sitemap is found from robots.txt or the usual paths), or the sitemap URL itself in Sitemap URLs .
+ Set Max URLs per site .
+ Run, then export the dataset as CSV or Excel.
+ Filter on sitemap to see which child file each URL came from.
+
+ The exact input used for the example below:
+ {
+ "sites": [
+ "www.postgresql.org"
+ ],
+ "maxUrlsPerSite": 50
+} 
+
+ Real result
+ Run nzDtStDO5qxqd0QBr on 2026-12-05: status SUCCEEDED, 50 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 50 URLs returned from 1 sitemap file(s) ( sitemap.xml ); 0 carry a lastmod date.
+ [
+ {
+ "url": "https://www.postgresql.org/",
+ "lastmod": null,
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://www.postgresql.org/sitemap.xml"
+ },
+ {
+ "url": "https://www.postgresql.org/community/",
+ "lastmod": null,
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://www.postgresql.org/sitemap.xml"
+ },
+ {
+ "url": "https://www.postgresql.org/support/versioning/",
+ "lastmod": null,
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://www.postgresql.org/sitemap.xml"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What if the site has no sitemap?
+ The site row says NO_SITEMAP_FOUND with the paths tried; nothing is charged.
+
+ Gzipped sitemaps?
+ Yes, .xml.gz files are decompressed automatically.
+
+ Does it crawl pages that are not in the sitemap?
+ No, it reads sitemaps only; that is what makes it fast and cheap.
+
+ Related
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Find the Recently Updated Pages of Any Website 
+ How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/extract-urls-from-a-sitemap-index/
+
+Updated 5 December 2026 
+
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps)
+ Large sites publish a sitemap index pointing to dozens of child sitemaps by type. Online converters often read only the first level and return a list of sitemap files, not pages.
+
+ Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
+
+ How to do it, step by step
+ Enter the site or the index URL.
+ Run; child sitemaps are followed recursively, duplicates removed.
+ Use include / exclude (regular expressions) to keep only part of the site.
+ Image and video sitemaps are read too; images counts the images listed for a URL.
+
+ The exact input used for the example below:
+ {
+ "sites": [
+ "wordpress.org"
+ ],
+ "maxUrlsPerSite": 50
+} 
+
+ Real result
+ Run GvWK3Ak3lpLksuqxn on 2026-12-05: status SUCCEEDED, 50 item(s), 1.9 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 50 URLs returned from 3 sitemap file(s) ( image-sitemap-1.xml , news-sitemap.xml , video-sitemap-1.xml ); 50 carry a lastmod date, the newest 2026-12-04.
+ [
+ {
+ "url": "https://wordpress.org/design/",
+ "lastmod": "2026-12-03T19:43:26.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://wordpress.org/news-sitemap.xml",
+ "images": 0
+ },
+ {
+ "url": "https://wordpress.org/download/releases/6-3/",
+ "lastmod": "2023-07-11T04:29:39.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://wordpress.org/video-sitemap-1.xml",
+ "images": 0
+ },
+ {
+ "url": "https://wordpress.org/6-3-hero-animation-v2-mp4-compressed/",
+ "lastmod": "2023-08-10T02:07:05.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://wordpress.org/video-sitemap-1.xml",
+ "images": 0
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How deep does it follow indexes?
+ Indexes inside indexes are followed; loops are detected.
+
+ Can I get only one child sitemap?
+ Yes: pass that file in Sitemap URLs instead of the site.
+
+ Is there a URL limit?
+ Max URLs per site caps the output (default 100) so a test run stays cheap; raise it for a full export.
+
+ Related
+ Convert a Sitemap.xml to CSV (All URLs with lastmod) 
+ List All Blog Posts of a Website (from Its Sitemap) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/
+
+Updated 5 December 2026 
+
+ Find the Recently Updated Pages of Any Website
+ To follow what a competitor publishes or changes, crawling the whole site every week is slow and heavy. Their sitemap already says which pages changed and when.
+
+ Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
+
+ How to do it, step by step
+ Enter the website in Sites .
+ Set Since to a date (ISO, e.g. 2026-11-01 ).
+ Run; only URLs with a lastmod on or after that date are returned.
+ Turn on Monitor and schedule the run to get only added and removed URLs each time.
+
+ The exact input used for the example below:
+ {
+ "sites": [
+ "ghost.org"
+ ],
+ "since": "2026-11-01",
+ "maxUrlsPerSite": 50
+} 
+
+ Real result
+ Run w2b09fepCIRUErwh3 on 2026-12-05: status SUCCEEDED, 50 item(s), 1.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Pages of ghost.org with a lastmod on or after 1 November 2026:
+ 50 URLs returned from 4 sitemap file(s) ( sitemap-posts.xml , sitemap-authors.xml , sitemap-pages.xml , sitemap-pages.xml ); 50 carry a lastmod date, the newest 2026-12-05.
+ [
+ {
+ "url": "https://ghost.org/about/",
+ "lastmod": "2026-11-17T16:49:13.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://ghost.org/sitemap-pages.xml"
+ },
+ {
+ "url": "https://ghost.org/6/",
+ "lastmod": "2026-11-16T08:59:56.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://ghost.org/sitemap-pages.xml"
+ },
+ {
+ "url": "https://ghost.org/business/",
+ "lastmod": "2026-11-16T08:59:56.000Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [],
+ "sitemap": "https://ghost.org/sitemap-pages.xml"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How reliable is lastmod?
+ It is what the site declares. Most CMS update it on every edit; some set it to the build date for every page. Spot-check a few URLs.
+
+ What does monitor mode add?
+ It remembers the previous list and returns change: added or removed for each URL.
+
+ Can I watch several competitors?
+ Yes, list several sites; each is reported separately.
+
+ Related
+ Track Changes on a Competitor's Pricing Page 
+ Convert a Sitemap.xml to CSV (All URLs with lastmod) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/
+
+Updated 5 December 2026 
+
+ List All Blog Posts of a Website (from Its Sitemap)
+ Content audits, competitor analysis and building a reading list all start with the same question: what has this blog published? Pagination pages are slow to scrape and incomplete.
+
+ Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
+
+ How to do it, step by step
+ Enter the blog's site.
+ Set Include to a pattern that matches posts (e.g. /blog/ , /ai , /2026/ ).
+ Run and export; each row is a post with its lastmod.
+ Pass the URLs to the document converter to get each article's text.
+
+ The exact input used for the example below:
+ {
+ "sites": [
+ "blog.cloudflare.com"
+ ],
+ "include": "/ai",
+ "maxUrlsPerSite": 30
+} 
+
+ Real result
+ Run IJNoyrk8Krg191i8g on 2026-12-05: status SUCCEEDED, 31 item(s), 1.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Cloudflare blog URLs matching /ai :
+ 30 URLs returned from 2 sitemap file(s) ( sitemap-posts-2.xml , sitemap-posts-4.xml ); 30 carry a lastmod date, the newest 2026-07-15.
+ [
+ {
+ "url": "https://blog.cloudflare.com/aim-database-for-internet-quality",
+ "lastmod": "2026-07-15T12:37:12.385Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [
+ {
+ "hreflang": "en-us",
+ "href": "https://blog.cloudflare.com/aim-database-for-internet-quality"
+ },
+ {
+ "hreflang": "de-de",
+ "href": "https://blog.cloudflare.com/de-de/aim-database-for-internet-quality"
+ },
+ {
+ "hreflang": "es-es",
+ "href": "https://blog.cloudflare.com/es-es/aim-database-for-internet-quality"
+ },
+ "… 6 more"
+ ],
+ "sitemap": "https://blog.cloudflare.com/sitemap-posts-2.xml"
+ },
+ {
+ "url": "https://blog.cloudflare.com/de-de/aim-database-for-internet-quality",
+ "lastmod": "2026-07-15T13:58:17.231Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [
+ {
+ "hreflang": "en-us",
+ "href": "https://blog.cloudflare.com/aim-database-for-internet-quality"
+ },
+ {
+ "hreflang": "de-de",
+ "href": "https://blog.cloudflare.com/de-de/aim-database-for-internet-quality"
+ },
+ {
+ "hreflang": "es-es",
+ "href": "https://blog.cloudflare.com/es-es/aim-database-for-internet-quality"
+ },
+ "… 6 more"
+ ],
+ "sitemap": "https://blog.cloudflare.com/sitemap-posts-2.xml"
+ },
+ {
+ "url": "https://blog.cloudflare.com/ai-will-transform-programming",
+ "lastmod": "2026-07-15T13:58:56.437Z",
+ "changefreq": null,
+ "priority": null,
+ "alternates": [
+ {
+ "hreflang": "en-us",
+ "href": "https://blog.cloudflare.com/ai-will-transform-programming"
+ },
+ {
+ "hreflang": "x-default",
+ "href": "https://blog.cloudflare.com/ai-will-transform-programming"
+ }
+ ],
+ "sitemap": "https://blog.cloudflare.com/sitemap-posts-2.xml"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Are translations listed?
+ Yes when the sitemap lists them; they appear as separate URLs and, if declared, in alternates.
+
+ Can I get the article text?
+ Send the URLs to Document to Markdown with main-content mode on.
+
+ What if the blog is on a subdomain?
+ Enter the subdomain itself (blog.example.com).
+
+ Related
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/check-redirect-chains-after-a-site-migration/
+
+Updated 5 December 2026 
+
+ Check Redirect Chains After a Site Migration
+ After a migration, old URLs must land on the right page in one 301. Chains (http → https → new path) waste crawl budget and slow users; loops and 404 endings lose traffic.
+
+ Try it now on Apify Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links · $0.0005 per one url that received an http answer · failed items are free 
+
+ How to do it, step by step
+ Export the old URLs (from the previous sitemap, analytics or backlinks).
+ Paste them into URLs .
+ Run; each row has the full redirects chain with each hop's status, the finalUrl and its status.
+ Fix rows where redirectCount > 1 or the final status is not 200.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "http://python.org",
+ "http://www.wikipedia.org",
+ "http://apify.com",
+ "http://twitter.com",
+ "http://docs.python.org/3/library/urllib2.html"
+ ]
+} 
+
+ Real result
+ Run LoxwijDZxiCa8TGLA on 2026-12-05: status SUCCEEDED, 5 item(s), 2.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ http://python.org/ → 200 ok , 1 redirect(s) to https://www.python.org/ 
+ http://www.wikipedia.org/ → 200 ok , 1 redirect(s) to https://www.wikipedia.org/ 
+ http://apify.com/ → 200 ok , 1 redirect(s) to https://apify.com/ 
+ http://twitter.com/ → 520 server_error 
+ http://docs.python.org/3/library/urllib2.html → 200 ok , 2 redirect(s) to https://docs.python.org/3/library/urllib.request.html 
+ Note the two-hop chain (http → https → new page) on the Python docs URL, and a 520 from a server that answers automated checks with an error rather than a redirect.
+ [
+ {
+ "url": "http://python.org/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://www.python.org/",
+ "redirects": [
+ {
+ "url": "http://python.org/",
+ "status": 301
+ }
+ ],
+ "redirectCount": 1,
+ "responseTimeMs": 170
+ },
+ {
+ "url": "http://www.wikipedia.org/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://www.wikipedia.org/",
+ "redirects": [
+ {
+ "url": "http://www.wikipedia.org/",
+ "status": 301
+ }
+ ],
+ "redirectCount": 1,
+ "responseTimeMs": 52
+ },
+ {
+ "url": "http://apify.com/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://apify.com/",
+ "redirects": [
+ {
+ "url": "http://apify.com/",
+ "status": 301
+ }
+ ],
+ "redirectCount": 1,
+ "responseTimeMs": 127
+ },
+ {
+ "url": "http://twitter.com/",
+ "status": 520,
+ "verdict": "server_error",
+ "finalUrl": "http://twitter.com/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 77
+ },
+ {
+ "url": "http://docs.python.org/3/library/urllib2.html",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://docs.python.org/3/library/urllib.request.html",
+ "redirects": [
+ {
+ "url": "http://docs.python.org/3/library/urllib2.html",
+ "status": 301
+ },
+ {
+ "url": "https://docs.python.org/3/library/urllib2.html",
+ "status": 301
+ }
+ ],
+ "redirectCount": 2,
+ "responseTimeMs": 194
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ 301 or 302?
+ Each hop shows its status; permanent moves should be 301 or 308 so search engines transfer signals.
+
+ Does it follow JavaScript or meta refresh redirects?
+ It follows HTTP redirects only, which is what search engines rely on first.
+
+ How many URLs at once?
+ Thousands per run, checked in parallel.
+
+ Related
+ Bulk Check a List of URLs for 404 Errors 
+ 403 or 404? Tell a Blocked Link from a Dead Link 
+ How to Check HTTP Status Codes and Redirects in Bulk 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/
+
+Updated 5 December 2026 
+
+ Bulk Check a List of URLs for 404 Errors
+ Product feeds, link lists, citations and old campaigns accumulate dead URLs. Opening them one by one is slow; browser extensions stop at a few hundred.
+
+ Try it now on Apify Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links · $0.0005 per one url that received an http answer · failed items are free 
+
+ How to do it, step by step
+ Paste the URLs, one per line (CSV column copy works).
+ Run; results keep the input order.
+ Filter verdict = broken for 4xx pages; server_error for 5xx.
+ Export as CSV and fix or remove the dead links.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://www.python.org/about/",
+ "https://www.python.org/this-page-is-gone",
+ "https://docs.python.org/3/library/os.html",
+ "https://docs.python.org/3/library/nonexistent-module.html",
+ "https://pypi.org/project/requests/",
+ "https://pypi.org/project/this-package-does-not-exist-xyz/"
+ ]
+} 
+
+ Real result
+ Run 2TBheaTqR6vEyKnwI on 2026-12-05: status SUCCEEDED, 6 item(s), 1.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://www.python.org/about/ → 200 ok 
+ https://www.python.org/this-page-is-gone → 404 broken 
+ https://docs.python.org/3/library/os.html → 200 ok 
+ https://docs.python.org/3/library/nonexistent-module.html → 404 broken 
+ https://pypi.org/project/requests/ → 200 ok 
+ https://pypi.org/project/this-package-does-not-exist-xyz/ → 200 ok 
+ 6 URLs checked in 1.7 s of run time.
+ [
+ {
+ "url": "https://www.python.org/about/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://www.python.org/about/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 137
+ },
+ {
+ "url": "https://www.python.org/this-page-is-gone",
+ "status": 404,
+ "verdict": "broken",
+ "finalUrl": "https://www.python.org/this-page-is-gone",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 264
+ },
+ {
+ "url": "https://docs.python.org/3/library/os.html",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://docs.python.org/3/library/os.html",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 127
+ },
+ {
+ "url": "https://docs.python.org/3/library/nonexistent-module.html",
+ "status": 404,
+ "verdict": "broken",
+ "finalUrl": "https://docs.python.org/3/library/nonexistent-module.html",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 108
+ },
+ {
+ "url": "https://pypi.org/project/requests/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://pypi.org/project/requests/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 87
+ },
+ {
+ "url": "https://pypi.org/project/this-package-does-not-exist-xyz/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://pypi.org/project/this-package-does-not-exist-xyz/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 117
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What is the difference between 404 and 410?
+ 404 means not found; 410 means gone on purpose. Both are verdict broken.
+
+ Does it use HEAD or GET?
+ GET, like a browser: some servers answer HEAD requests wrongly, so GET gives the status people actually get.
+
+ Price?
+ $0.50 per 1,000 URLs that answered; DNS failures and timeouts are free.
+
+ Related
+ 403 or 404? Tell a Blocked Link from a Dead Link 
+ Check Redirect Chains After a Site Migration 
+ How to Check Broken Links in Bulk in n8n (Status Codes and Redirects) 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/blocked-link-or-dead-link/
+
+Updated 5 December 2026 
+
+ 403 or 404? Tell a Blocked Link from a Dead Link
+ Many sites answer automated checks with 403, 429 or a 999 code. A naive checker reports them as broken, and you delete links that work fine for people.
+
+ Try it now on Apify Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links · $0.0005 per one url that received an http answer · failed items are free 
+
+ How to do it, step by step
+ Run your URL list through the checker.
+ Treat broken (404, 410…) as dead: fix or remove.
+ Treat refused (401, 403, 429) as unknown: check those by hand in a browser; they are usually alive.
+ Retry server_error (5xx) later before acting.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://www.linkedin.com/company/apify",
+ "https://www.zillow.com/",
+ "https://www.reddit.com/r/n8n/",
+ "https://httpbin.org/status/404",
+ "https://httpbin.org/status/503"
+ ]
+} 
+
+ Real result
+ Run 19V6F0CnHAzfFB175 on 2026-12-05: status SUCCEEDED, 5 item(s), 2.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://www.linkedin.com/company/apify → 200 ok 
+ https://www.zillow.com/ → 200 ok 
+ https://www.reddit.com/r/n8n/ → 403 refused 
+ https://httpbin.org/status/404 → 404 broken 
+ https://httpbin.org/status/503 → 503 server_error 
+ [
+ {
+ "url": "https://www.linkedin.com/company/apify",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://www.linkedin.com/company/apify",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 769
+ },
+ {
+ "url": "https://www.zillow.com/",
+ "status": 200,
+ "verdict": "ok",
+ "finalUrl": "https://www.zillow.com/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 232
+ },
+ {
+ "url": "https://www.reddit.com/r/n8n/",
+ "status": 403,
+ "verdict": "refused",
+ "finalUrl": "https://www.reddit.com/r/n8n/",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 54
+ },
+ {
+ "url": "https://httpbin.org/status/404",
+ "status": 404,
+ "verdict": "broken",
+ "finalUrl": "https://httpbin.org/status/404",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 46
+ },
+ {
+ "url": "https://httpbin.org/status/503",
+ "status": 503,
+ "verdict": "server_error",
+ "finalUrl": "https://httpbin.org/status/503",
+ "redirects": [],
+ "redirectCount": 0,
+ "responseTimeMs": 42
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Why do some big sites return 403 to checkers?
+ Anti-bot systems block requests that do not look like a browser session. The page exists; it just refuses the checker.
+
+ Will the checker try to get past the block?
+ No. It reports the refusal honestly instead of bypassing protections.
+
+ Are refused URLs charged?
+ Yes, because the server answered; DNS failures and timeouts are free.
+
+ Related
+ Bulk Check a List of URLs for 404 Errors 
+ Check Redirect Chains After a Site Migration 
+ How to Find Broken Links on a Website (and Which Errors Matter) 
+ Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/
+
+Updated 5 December 2026 
+
+ Find the Tech Stack of a List of Websites (Bulk, CSV)
+ Browser extensions show the stack of one site at a time. For lead lists, market maps or due diligence you need the stack of hundreds of domains in a table, with proof.
+
+ Try it now on Apify Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free 
+
+ How to do it, step by step
+ Paste the domains in Domains .
+ Keep Check technologies on; turn off SSL and registration checks if you only want the stack.
+ Run; technologies lists name, category and evidence (the script, header or DNS record that proves it).
+ Export to CSV and filter by category.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "allbirds.com",
+ "gymshark.com",
+ "n8n.io"
+ ],
+ "checkSsl": false,
+ "checkRegistration": false,
+ "checkDkim": false
+} 
+
+ Real result
+ Run Xk4DAbWmqzkgFkVIK on 2026-12-05: status SUCCEEDED, 3 item(s), 2.4 s of run time. Output shortened for reading (long text cut with “…”).
+
+ gymshark.com : Shopify, Cloudflare, Google Search Console, Microsoft 365, Meta Business, Atlassian, Adobe, Apple Business, Zoom, Figma, OneTrust, OpenAI, Anthropic, Jamf, Mixpanel, HackerOne
+ n8n.io : Nuxt, Vue.js, Tailwind CSS, Google Tag Manager, Cloudflare, Google Search Console, Microsoft 365, Notion, HubSpot, Anthropic, Cursor, HackerOne
+ allbirds.com : Shopify, Google Tag Manager, Cloudflare, Microsoft Clarity, Google Search Console, Microsoft 365, DocuSign, Apple Business, Miro, Cursor
+ [
+ {
+ "domain": "gymshark.com",
+ "status": "ok",
+ "technologies": [
+ {
+ "name": "Shopify",
+ "category": "E-commerce",
+ "version": null,
+ "evidence": "script: https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js"
+ },
+ {
+ "name": "Cloudflare",
+ "category": "CDN",
+ "version": null,
+ "evidence": "header server: cloudflare"
+ },
+ {
+ "name": "Google Search Console",
+ "category": "SEO",
+ "version": null,
+ "evidence": "dns txt: google-site-verification"
+ },
+ {
+ "name": "Microsoft 365",
+ "category": "Productivity suite",
+ "version": null,
+ "evidence": "dns txt: MS"
+ },
+ "… 12 more"
+ ],
+ "homepage": {
+ "finalUrl": "https://us.checkout.gymshark.com/",
+ "httpStatus": 200,
+ "blocked": false
+ }
+ },
+ {
+ "domain": "n8n.io",
+ "status": "ok",
+ "technologies": [
+ {
+ "name": "Nuxt",
+ "category": "JavaScript framework",
+ "version": null,
+ "evidence": "html: /_nuxt/"
+ },
+ {
+ "name": "Vue.js",
+ "category": "JavaScript framework",
+ "version": null,
+ "evidence": "html: data-v-13b492f1"
+ },
+ {
+ "name": "Tailwind CSS",
+ "category": "UI framework",
+ "version": null,
+ "evidence": "html: tailwindcss"
+ },
+ {
+ "name": "Google Tag Manager",
+ "category": "Tag manager",
+ "version": null,
+ "evidence": "html: googletagmanager.com/gtm.js?id="
+ },
+ "… 8 more"
+ ],
+ "homepage": {
+ "finalUrl": "https://n8n.io/",
+ "httpStatus": 200,
+ "blocked": false
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How is this different from Wappalyzer or BuiltWith?
+ It works in bulk through an API, shows the evidence for each detection, and adds tools proven by DNS records that page-based detectors miss.
+
+ Does it load the page in a browser?
+ It reads the HTML and headers of the home page plus DNS; heavy client-side apps may reveal less.
+
+ Price?
+ Per domain report; see the tool page.
+
+ Related
+ Detect Which Websites Use WordPress or Shopify (Bulk Check) 
+ Find the SaaS Tools a Company Uses (from Its DNS Records) 
+ How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/
+
+Updated 5 December 2026 
+
+ Detect Which Websites Use WordPress or Shopify (Bulk Check)
+ Agencies and plugin or theme sellers target sites by platform. You need to know, for each domain in a list, whether it runs WordPress, Shopify or something else.
+
+ Try it now on Apify Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free 
+
+ How to do it, step by step
+ Paste the domains.
+ Run with technologies on.
+ Filter technologies on category CMS or E-commerce .
+ Sites with neither run a custom or headless stack.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "techcrunch.com",
+ "kyliecosmetics.com",
+ "bbc.co.uk",
+ "wired.com"
+ ],
+ "checkSsl": false,
+ "checkRegistration": false,
+ "checkDkim": false
+} 
+
+ Real result
+ Run JetSqhT76Y5RaZbf4 on 2026-12-05: status SUCCEEDED, 4 item(s), 9.2 s of run time. Output shortened for reading (long text cut with “…”).
+
+ techcrunch.com : WordPress
+ wired.com : nothing detected
+ bbc.co.uk : nothing detected
+ kyliecosmetics.com : Shopify
+ Two of the four sites run neither WordPress nor Shopify on their home page; they use their own publishing stack.
+ [
+ {
+ "domain": "techcrunch.com",
+ "technologies": [
+ {
+ "name": "WordPress",
+ "category": "CMS",
+ "version": "6.9.12",
+ "evidence": "meta generator: WordPress 6.9.12"
+ },
+ {
+ "name": "Google Tag Manager",
+ "category": "Tag manager",
+ "version": null,
+ "evidence": "html: googletagmanager.com/gtm.js?id="
+ },
+ {
+ "name": "reCAPTCHA",
+ "category": "Security",
+ "version": null,
+ "evidence": "script: https://www.google.com/recaptcha/api.js?render=6LcKaMEUAAAAACNhMymsVMHg25lFfksvZZO9EMTZ&amp;ver=0.1.0"
+ },
+ "… 11 more"
+ ]
+ },
+ {
+ "domain": "wired.com",
+ "technologies": [
+ {
+ "name": "Google Tag Manager",
+ "category": "Tag manager",
+ "version": null,
+ "evidence": "html: googletagmanager.com/ns.html?id=GTM-"
+ },
+ {
+ "name": "Cloudflare",
+ "category": "CDN",
+ "version": null,
+ "evidence": "header server: cloudflare"
+ },
+ {
+ "name": "Amazon CloudFront",
+ "category": "CDN",
+ "version": null,
+ "evidence": "header x-amz-cf-id: quvWREfiis5bLAUEXSI-9opjshgDQAQXN3q8QwXEeoeuvqP0incRvw=="
+ },
+ "… 11 more"
+ ]
+ },
+ {
+ "domain": "bbc.co.uk",
+ "technologies": [
+ {
+ "name": "Fastly",
+ "category": "CDN",
+ "version": null,
+ "evidence": "header x-served-by: cache-iad-kcgs7200081-IAD"
+ },
+ {
+ "name": "Varnish",
+ "category": "Cache",
+ "version": null,
+ "evidence": "header via: 1.1 BBC-GTM, 1.1 Belfrage, 1.1 varnish"
+ },
+ {
+ "name": "Google Search Console",
+ "category": "SEO",
+ "version": null,
+ "evidence": "dns txt: google-site-verification"
+ },
+ "… 6 more"
+ ]
+ },
+ {
+ "domain": "kyliecosmetics.com",
+ "technologies": [
+ {
+ "name": "Shopify",
+ "category": "E-commerce",
+ "version": null,
+ "evidence": "script: https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js"
+ },
+ {
+ "name": "Vue.js",
+ "category": "JavaScript framework",
+ "version": null,
+ "evidence": "html: vue.js"
+ },
+ {
+ "name": "Google Tag Manager",
+ "category": "Tag manager",
+ "version": null,
+ "evidence": "html: googletagmanager.com/ns.html?id=GTM-"
+ },
+ "… 6 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Can it detect headless WordPress?
+ Only if the front end exposes WordPress traces (wp-content paths, REST links). A fully headless front end usually hides it.
+
+ Shopify Plus?
+ It detects Shopify; the plan is not public.
+
+ Other platforms?
+ Webflow, Wix, Squarespace, Drupal, Magento, PrestaShop and others are detected the same way.
+
+ Related
+ Find the Tech Stack of a List of Websites (Bulk, CSV) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/
+
+Updated 5 December 2026 
+
+ Check DMARC and SPF for a List of Domains (Bulk)
+ Gmail and Yahoo require DMARC from bulk senders, and MSPs must audit every client domain. Online checkers do one domain at a time.
+
+ Try it now on Apify Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free 
+
+ How to do it, step by step
+ Paste the domains (clients, brands, suppliers).
+ Turn off technologies, SSL and registration for a mail-only audit (faster).
+ Read email.dmarc.policy , email.spf.all , email.provider and email.issues .
+ Fix domains with no DMARC or p=none first.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "paypal.com",
+ "lemonde.fr",
+ "example.com"
+ ],
+ "checkTechnologies": false,
+ "checkSsl": false,
+ "checkRegistration": false
+} 
+
+ Real result
+ Run Ik7cm9Aco0q48IcKo on 2026-12-05: status SUCCEEDED, 3 item(s), 2.1 s of run time. Output shortened for reading (long text cut with “…”).
+
+ example.com : provider No mail (null MX), DMARC policy reject , SPF ends in fail , score 100/100
+ paypal.com : provider Self-hosted or other, DMARC policy reject , SPF ends in softfail , score 95/100
+ lemonde.fr : provider Google Workspace, DMARC policy quarantine , SPF ends in fail , score 90/100
+ A domain that sends no mail at all (null MX) scores 100 when it also rejects spoofing: that is the right setup for parked domains.
+ [
+ {
+ "domain": "example.com",
+ "email": {
+ "provider": "No mail (null MX)",
+ "score": 100,
+ "spf": {
+ "record": "v=spf1 -all",
+ "all": "fail",
+ "includes": [],
+ "redirect": null,
+ "dnsLookups": 0,
+ "redirectAll": null
+ },
+ "dmarc": {
+ "record": "v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s",
+ "policy": "reject",
+ "subdomainPolicy": "reject",
+ "pct": 100,
+ "aggregateReports": false,
+ "forensicReports": false
+ },
+ "dkim": {
+ "found": true,
+ "selectors": [
+ "default",
+ "google",
+ "… 18 more"
+ ],
+ "checkedSelectors": 20
+ },
+ "mtaSts": {
+ "found": false,
+ "id": null
+ },
+ "tlsRpt": {
+ "found": false,
+ "reports": false
+ },
+ "bimi": {
+ "found": false,
+ "logoUrl": null,
+ "certificate": false
+ },
+ "issues": [
+ {
+ "code": "DMARC_NO_REPORTS",
+ "severity": "low",
+ "fix": "Add \"rua=mailto:…\" to receive DMARC aggregate reports."
+ }
+ ]
+ }
+ },
+ {
+ "domain": "paypal.com",
+ "email": {
+ "provider": "Self-hosted or other",
+ "score": 95,
+ "spf": {
+ "record": "v=spf1 include:pp._spf.paypal.com include:3ph1._spf.paypal.com include:3ph2._spf.paypal.com include:3ph3._spf.paypal.com include:3ph4._spf.paypal.com include:se…",
+ "all": "softfail",
+ "includes": [
+ "pp._spf.paypal.com",
+ "3ph1._spf.paypal.com",
+ "… 5 more"
+ ],
+ "redirect": null,
+ "dnsLookups": 7,
+ "redirectAll": null
+ },
+ "dmarc": {
+ "record": "v=DMARC1; p=reject; rua=mailto:…@rua.agari.com,mailto:…@vali.email; ruf=mailto:…@ruf.agari.com,mailto:…@ruf.vali.email",
+ "policy": "reject",
+ "subdomainPolicy": null,
+ "pct": 100,
+ "aggregateReports": true,
+ "forensicReports": true
+ },
+ "dkim": {
+ "found": true,
+ "selectors": [
+ "s1",
+ "s2"
+ ],
+ "checkedSelectors": 20
+ },
+ "mtaSts": {
+ "found": false,
+ "id": null
+ },
+ "tlsRpt": {
+ "found": false,
+ "reports": false
+ },
+ "bimi": {
+ "found": true,
+ "logoUrl": "https://www.paypalobjects.com/marketing/web/logos/paypal_ppe.svg",
+ "certificate": true
+ },
+ "issues": []
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What is a good DMARC policy?
+ p=reject (or quarantine) once reports show your legitimate mail passes; p=none only monitors.
+
+ Does it check DKIM?
+ Yes, common selectors are tested when DKIM checking is on.
+
+ MTA-STS and BIMI?
+ Both are reported in the email object.
+
+ Related
+ Find the E-mail Address of a Domain Name 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ How to Check SPF, DKIM and DMARC Records of a Domain 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-saas-tools-a-company-uses/
+
+Updated 5 December 2026 
+
+ Find the SaaS Tools a Company Uses (from Its DNS Records)
+ Sales teams want to know which tools a prospect already pays for. Page-based detectors only see the marketing website; the internal stack is invisible to them.
+
+ Try it now on Apify Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free 
+
+ How to do it, step by step
+ Enter the company domains.
+ Run with technologies on.
+ Keep the detections whose evidence starts with dns txt : each one is a verification record the company added for that vendor.
+ Use them to segment prospects (e.g. companies on Atlassian, or verified with OpenAI).
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "stripe.com",
+ "airbnb.com"
+ ],
+ "checkSsl": false,
+ "checkRegistration": false,
+ "checkDkim": false
+} 
+
+ Real result
+ Run 1MU3adOuCFSGpD7Kf on 2026-12-05: status SUCCEEDED, 2 item(s), 2.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ stripe.com : Google Search Console, Microsoft 365, Meta Business, Atlassian, DocuSign, Apple Business, Stripe, Notion, Canva, OpenAI, Anthropic, Cursor, Vercel, Docker, Postman, HackerOne
+ airbnb.com : Google Search Console, Microsoft 365, Meta Business, Atlassian, DocuSign, Adobe, Apple Business, Stripe, Miro, Canva, OpenAI, Anthropic
+ [
+ {
+ "domain": "stripe.com",
+ "technologies": [
+ {
+ "name": "Next.js",
+ "category": "JavaScript framework",
+ "version": null,
+ "evidence": "html: /_next/static/"
+ },
+ {
+ "name": "nginx",
+ "category": "Web server",
+ "version": null,
+ "evidence": "header server: nginx"
+ },
+ {
+ "name": "Google Search Console",
+ "category": "SEO",
+ "version": null,
+ "evidence": "dns txt: google-site-verification"
+ },
+ {
+ "name": "Microsoft 365",
+ "category": "Productivity suite",
+ "version": null,
+ "evidence": "dns txt: MS"
+ },
+ {
+ "name": "Meta Business",
+ "category": "Advertising",
+ "version": null,
+ "evidence": "dns txt: facebook-domain-verification"
+ },
+ {
+ "name": "Atlassian",
+ "category": "Collaboration",
+ "version": null,
+ "evidence": "dns txt: atlassian-domain-verification"
+ },
+ "… 12 more"
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Is a TXT record proof of current use?
+ It proves the domain was verified with that vendor; records are sometimes left after a tool is dropped.
+
+ Is this data public?
+ Yes, DNS TXT records are public by design.
+
+ Which vendors are recognised?
+ Several dozen common SaaS verification formats; unknown TXT records are ignored.
+
+ Related
+ Find the Tech Stack of a List of Websites (Bulk, CSV) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/
+
+Updated 5 December 2026 
+
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)
+ Lead scoring needs signals beyond the company name: how old the domain is, which mail provider it uses, whether the certificate is valid, what tools run on the site.
+
+ Try it now on Apify Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free 
+
+ How to do it, step by step
+ Export the domains from your CRM.
+ Run with all checks on.
+ Map registration.createdAt (domain age), email.provider , ssl.daysRemaining and the technology names to CRM fields.
+ Schedule monthly to keep them fresh.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "hubspot.com",
+ "pipedrive.com"
+ ]
+} 
+
+ Real result
+ Run gJCcdpmKYAX2wVE7T on 2026-12-05: status SUCCEEDED, 2 item(s), 3.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ pipedrive.com : domain created 2010-07-07 at GoDaddy.com, LLC, expires 2028-08-01; mail Google Workspace, DMARC reject; SSL by Google Trust Services, 41 days left; 12 technologies
+ hubspot.com : domain created 2005-02-06 at MarkMonitor Inc., expires 2027-02-06; mail Google Workspace, DMARC reject; SSL by Google Trust Services, 64 days left; 24 technologies
+ [
+ {
+ "domain": "pipedrive.com",
+ "technologies": [
+ {
+ "name": "Next.js",
+ "category": "JavaScript framework",
+ "version": null,
+ "evidence": "html: /_next/static/"
+ },
+ {
+ "name": "OneTrust",
+ "category": "Consent management",
+ "version": null,
+ "evidence": "script: https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"
+ },
+ {
+ "name": "Cloudflare",
+ "category": "CDN",
+ "version": null,
+ "evidence": "header server: cloudflare"
+ },
+ "… 9 more"
+ ],
+ "email": {
+ "provider": "Google Workspace",
+ "score": 95,
+ "spf": {
+ "record": "v=spf1 include:_u.pipedrive.com._spf.smart.ondmarc.com include:amazonses.com ~all",
+ "all": "softfail",
+ "includes": [
+ "_u.pipedrive.com._spf.smart.ondmarc.com",
+ "amazonses.com"
+ ],
+ "redirect": null,
+ "dnsLookups": 2,
+ "redirectAll": null
+ },
+ "dmarc": {
+ "record": "v=DMARC1; p=reject; pct=100; fo=1; ri=3600; rua=mailto:…@inbox.ondmarc.com; ruf=mailto:…@inbox.ondmarc.com",
+ "policy": "reject",
+ "subdomainPolicy": null,
+ "pct": 100,
+ "aggregateReports": true,
+ "forensicReports": true
+ },
+ "dkim": {
+ "found": true,
+ "selectors": [
+ "google",
+ "k1",
+ "s1",
+ "… 2 more"
+ ],
+ "checkedSelectors": 20
+ },
+ "mtaSts": {
+ "found": true,
+ "id": "1706105529781"
+ },
+ "tlsRpt": {
+ "found": true,
+ "reports": true
+ },
+ "bimi": {
+ "found": true,
+ "logoUrl": "https://vmc.digicert.com/66db75a1-5475-4c0d-87cc-a6ff31390649.svg",
+ "certificate": true
+ },
+ "issues": []
+ },
+ "ssl": {
+ "valid": true,
+ "error": null,
+ "issuer": "Google Trust Services",
+ "subject": "pipedrive.com",
+ "validFrom": "2026-10-17T13:50:28.000Z",
+ "validTo": "2027-01-15T14:50:14.000Z",
+ "daysRemaining": 41,
+ "sanCount": 19,
+ "wildcard": true,
+ "protocol": "TLSv1.3"
+ },
+ "registration": {
+ "registrar": "GoDaddy.com, LLC",
+ "registrarIanaId": "146",
+ "createdAt": "2010-07-07T15:09:42.000Z",
+ "updatedAt": "2023-08-02T10:56:32.000Z",
+ "expiresAt": "2028-08-01T11:59:59.000Z",
+ "daysToExpiry": 605,
+ "status": [
+ "client delete prohibited",
+ "client renew prohibited",
+ "client transfer prohibited",
+ "… 1 more"
+ ],
+ "dnssec": true
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Where do registration dates come from?
+ From RDAP, the official successor of WHOIS.
+
+ Can I push results to HubSpot or Salesforce?
+ Use the Apify integrations, Make, n8n or Zapier to map fields after each run.
+
+ Personal data?
+ None: everything is about the domain, not about people.
+
+ Related
+ Find the Tech Stack of a List of Websites (Bulk, CSV) 
+ Find the Social Media Profiles of a Company from Its Website 
+ How to Look Up a Domain with RDAP (the JSON WHOIS) 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/
+
+Updated 5 December 2026 
+
+ Find Pages with Missing or Duplicate Meta Descriptions
+ Missing or duplicated meta descriptions let Google pick random snippets, which lowers clicks. On a big site you cannot open every page to check.
+
+ Try it now on Apify Website SEO & AI Readiness Audit · $0.003 per one page fully audited · failed items are free 
+
+ How to do it, step by step
+ Enter the start URL and how many pages to audit.
+ Turn off link checking for a faster metadata-only audit.
+ Read topFixes : issues sorted by priority with the number of pages and example URLs.
+ Per page, seo.description and seo.title show the current values.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ {
+ "url": "https://www.python.org"
+ }
+ ],
+ "maxPagesPerSite": 10,
+ "checkLinks": false
+} 
+
+ Real result
+ Run HyDs7M3cgfBHgyVBH on 2026-12-05: status SUCCEEDED, 1 item(s), 2.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 10 pages audited in 0.6 s. Scores: overall 90, SEO 93, technical 90, links 100, AI readiness 80. Fixes in priority order:
+ SITEMAP_MISSING (medium): Publish an XML sitemap and declare it in robots.txt (Sitemap: https://…/sitemap.xml).
+ CANONICAL_MISSING (low, 10 page(s)): Add <link rel="canonical" href="…"> pointing to the preferred URL.
+ H1_MULTIPLE (low, 7 page(s)): Keep a single <h1> (found 5).
+ LLMS_TXT_MISSING_OR_INVALID (low): Publish /llms.txt (https://llmstxt.org) listing your key pages.
+ DUPLICATE_DESCRIPTIONS (low): 1 meta description(s) are shared by several pages; write one per page.
+ [
+ {
+ "inputUrl": "https://www.python.org",
+ "pagesAudited": 10,
+ "scores": {
+ "overall": 90,
+ "seo": 93,
+ "technical": 90,
+ "links": 100,
+ "aiReadiness": 80
+ },
+ "topFixes": [
+ {
+ "code": "SITEMAP_MISSING",
+ "severity": "medium",
+ "fix": "Publish an XML sitemap and declare it in robots.txt (Sitemap: https://…/sitemap.xml).",
+ "scope": "site",
+ "pages": null,
+ "exampleUrls": [],
+ "effort": "medium",
+ "priority": 1
+ },
+ {
+ "code": "CANONICAL_MISSING",
+ "severity": "low",
+ "fix": "Add <link rel=\"canonical\" href=\"…\"> pointing to the preferred URL.",
+ "scope": "page",
+ "pages": 10,
+ "exampleUrls": [
+ "https://www.python.org/",
+ "https://www.python.org/jobs/",
+ "https://www.python.org/community/irc/",
+ "https://www.python.org/community/",
+ "https://www.python.org/about/"
+ ],
+ "effort": "quick",
+ "priority": 2
+ },
+ {
+ "code": "H1_MULTIPLE",
+ "severity": "low",
+ "fix": "Keep a single <h1> (found 5).",
+ "scope": "page",
+ "pages": 7,
+ "exampleUrls": [
+ "https://www.python.org/",
+ "https://www.python.org/community/irc/",
+ "https://www.python.org/about/apps/",
+ "https://www.python.org/about/quotes/",
+ "https://www.python.org/psf-landing/"
+ ],
+ "effort": "quick",
+ "priority": 3
+ },
+ {
+ "code": "LLMS_TXT_MISSING_OR_INVALID",
+ "severity": "low",
+ "fix": "Publish /llms.txt (https://llmstxt.org) listing your key pages.",
+ "scope": "site",
+ "pages": null,
+ "exampleUrls": [],
+ "effort": "quick",
+ "priority": 4
+ },
+ {
+ "code": "DUPLICATE_DESCRIPTIONS",
+ "severity": "low",
+ "fix": "1 meta description(s) are shared by several pages; write one per page.",
+ "scope": "site",
+ "pages": null,
+ "exampleUrls": [],
+ "effort": "medium",
+ "priority": 5
+ }
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How long should a meta description be?
+ Roughly 120 to 160 characters; Google truncates longer ones on most screens.
+
+ Does Google always use my description?
+ No, but a unique, relevant one is used far more often than none.
+
+ How are pages chosen?
+ The start page first, then the internal pages it links to, up to your page limit.
+
+ Related
+ Find Missing Titles, H1s and Canonicals Across a Website 
+ SEO Audit API for Client Reports (JSON Scores and Fixes) 
+ Website SEO & AI Readiness Audit: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-duplicate-page-titles/
+
+Updated 5 December 2026 
+
+ Find Missing Titles, H1s and Canonicals Across a Website
+ Templates break silently: one page type loses its title or canonical after a redesign, and nobody notices until rankings drop.
+
+ Try it now on Apify Website SEO & AI Readiness Audit · $0.003 per one page fully audited · failed items are free 
+
+ How to do it, step by step
+ Enter the home page or a section URL.
+ Audit 10 to 50 pages; start from a page that links to each template you want covered.
+ Look at topFixes : codes such as TITLE_MISSING , H1_MISSING , CANONICAL_MISSING with page counts and examples.
+ Fix the template, then rerun to confirm.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ {
+ "url": "https://n8n.io"
+ }
+ ],
+ "maxPagesPerSite": 10,
+ "checkLinks": false
+} 
+
+ Real result
+ Run pk64pzX2tChCAYj9z on 2026-12-05: status SUCCEEDED, 1 item(s), 2.4 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 10 pages audited in 0.7 s. Scores: overall 97, SEO 94, technical 100, links 100, AI readiness 97. Fixes in priority order:
+ TITLE_MISSING (high, 1 page(s)): Add a <title> of 30 to 60 characters.
+ H1_MISSING (medium, 1 page(s)): Add one <h1> that states the page topic.
+ META_DESCRIPTION_MISSING (medium, 1 page(s)): Add <meta name="description"> of 70 to 160 characters.
+ CANONICAL_MISSING (low, 1 page(s)): Add <link rel="canonical" href="…"> pointing to the preferred URL.
+ HTML_LANG_MISSING (low, 1 page(s)): Set <html lang="…">.
+ OPEN_GRAPH_INCOMPLETE (low, 1 page(s)): Add og:title and og:image for link previews.
+ [
+ {
+ "inputUrl": "https://n8n.io",
+ "pagesAudited": 10,
+ "scores": {
+ "overall": 97,
+ "seo": 94,
+ "technical": 100,
+ "links": 100,
+ "aiReadiness": 97
+ },
+ "topFixes": [
+ {
+ "code": "TITLE_MISSING",
+ "severity": "high",
+ "fix": "Add a <title> of 30 to 60 characters.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 1
+ },
+ {
+ "code": "H1_MISSING",
+ "severity": "medium",
+ "fix": "Add one <h1> that states the page topic.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 2
+ },
+ {
+ "code": "META_DESCRIPTION_MISSING",
+ "severity": "medium",
+ "fix": "Add <meta name=\"description\"> of 70 to 160 characters.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 3
+ },
+ {
+ "code": "CANONICAL_MISSING",
+ "severity": "low",
+ "fix": "Add <link rel=\"canonical\" href=\"…\"> pointing to the preferred URL.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 4
+ },
+ {
+ "code": "HTML_LANG_MISSING",
+ "severity": "low",
+ "fix": "Set <html lang=\"…\">.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 5
+ },
+ {
+ "code": "OPEN_GRAPH_INCOMPLETE",
+ "severity": "low",
+ "fix": "Add og:title and og:image for link previews.",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://n8n.io/llms.txt"
+ ],
+ "effort": "quick",
+ "priority": 6
+ }
+ ],
+ "siteIssues": []
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What are siteIssues?
+ Problems that affect the whole site, such as a missing sitemap or duplicate descriptions across pages.
+
+ Does it render JavaScript?
+ It reads the HTML the server returns, as most crawlers first do.
+
+ Is AI readiness included?
+ Yes: llms.txt, AI crawler rules in robots.txt and structured data are scored too.
+
+ Related
+ Find Pages with Missing or Duplicate Meta Descriptions 
+ SEO Audit API for Client Reports (JSON Scores and Fixes) 
+ Website SEO & AI Readiness Audit: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/
+
+Updated 5 December 2026 
+
+ SEO Audit API for Client Reports (JSON Scores and Fixes)
+ Agencies produce the same audit every month for every client. Desktop crawlers need a person to click; you want an API that returns scores and a fix list you can drop into a report template.
+
+ Try it now on Apify Website SEO & AI Readiness Audit · $0.003 per one page fully audited · failed items are free 
+
+ How to do it, step by step
+ Call the Actor with the client's URL and a page limit (5 to 50).
+ Store scores (overall, seo, technical, links, aiReadiness) per month to show trends.
+ Paste topFixes into the report: each has a plain-English fix, severity, effort and priority.
+ Schedule it monthly per client in Apify, or trigger it from n8n.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ {
+ "url": "https://ghost.org"
+ }
+ ],
+ "maxPagesPerSite": 5,
+ "checkLinks": true
+} 
+
+ Real result
+ Run BTjXyuYnjjUbCUtVa on 2026-12-05: status SUCCEEDED, 1 item(s), 2.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 5 pages audited in 1.1 s. Scores: overall 94, SEO 98, technical 100, links 100, AI readiness 79. Fixes in priority order:
+ H1_MULTIPLE (low, 2 page(s)): Keep a single <h1> (found 2).
+ LLMS_TXT_MISSING_OR_INVALID (low): Publish /llms.txt (https://llmstxt.org) listing your key pages.
+ IMG_ALT_MISSING (low, 1 page(s)): Add alt text to 1 image(s).
+ [
+ {
+ "inputUrl": "https://ghost.org",
+ "status": "ok",
+ "pagesAudited": 5,
+ "scores": {
+ "overall": 94,
+ "seo": 98,
+ "technical": 100,
+ "links": 100,
+ "aiReadiness": 79
+ },
+ "topFixes": [
+ {
+ "code": "H1_MULTIPLE",
+ "severity": "low",
+ "fix": "Keep a single <h1> (found 2).",
+ "scope": "page",
+ "pages": 2,
+ "exampleUrls": [
+ "https://ghost.org/publishers/",
+ "https://ghost.org/creators/"
+ ],
+ "effort": "quick",
+ "priority": 1
+ },
+ {
+ "code": "LLMS_TXT_MISSING_OR_INVALID",
+ "severity": "low",
+ "fix": "Publish /llms.txt (https://llmstxt.org) listing your key pages.",
+ "scope": "site",
+ "pages": null,
+ "exampleUrls": [],
+ "effort": "quick",
+ "priority": 2
+ },
+ {
+ "code": "IMG_ALT_MISSING",
+ "severity": "low",
+ "fix": "Add alt text to 1 image(s).",
+ "scope": "page",
+ "pages": 1,
+ "exampleUrls": [
+ "https://ghost.org/"
+ ],
+ "effort": "medium",
+ "priority": 3
+ }
+ ]
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Can I white-label the output?
+ Yes; it is raw JSON, so you design the report.
+
+ Core Web Vitals?
+ Turn on the performance check with your PageSpeed API key.
+
+ How long does an audit take?
+ A few seconds for 5 to 10 pages (1.1 s for the 5 pages below).
+
+ Related
+ Find Pages with Missing or Duplicate Meta Descriptions 
+ Find Missing Titles, H1s and Canonicals Across a Website 
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ Website SEO & AI Readiness Audit: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/website-thumbnail-api/
+
+Updated 5 December 2026 
+
+ Website Thumbnail API: WebP Previews of Any URL
+ Directories, link-in-bio pages and internal dashboards need a preview image per URL. PNG screenshots are heavy; you want small WebP files with a stable URL.
+
+ Try it now on Apify Website Screenshot & Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free 
+
+ How to do it, step by step
+ List the URLs.
+ Set Format to webp and Quality around 70.
+ Run; each item has an imageUrl you can download or hotlink from your storage.
+ Resize on your side if you need several thumbnail sizes.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://n8n.io",
+ "https://www.python.org"
+ ],
+ "format": "webp",
+ "quality": 70
+} 
+
+ Real result
+ Run mDcNEpKdhMCR3x1jO on 2026-12-05: status SUCCEEDED, 2 item(s), 6.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://www.python.org/, desktop 1366×768, webp, captured 2026-12-05 01:58 UTC in 1.4 s https://n8n.io/, desktop 1366×768, webp, captured 2026-12-05 01:58 UTC in 3.1 s https://www.python.org/: 27 KB, https://n8n.io/: 46 KB.
+ [
+ {
+ "url": "https://www.python.org/",
+ "status": "ok",
+ "device": "desktop",
+ "viewport": {
+ "width": 1366,
+ "height": 768
+ },
+ "format": "webp",
+ "bytes": 28020,
+ "title": "Welcome to Python.org",
+ "durationMs": 1427
+ },
+ {
+ "url": "https://n8n.io/",
+ "status": "ok",
+ "device": "desktop",
+ "viewport": {
+ "width": 1366,
+ "height": 768
+ },
+ "format": "webp",
+ "bytes": 48064,
+ "title": "AI Workflow Automation Platform - n8n",
+ "durationMs": 3087
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How long are image URLs valid?
+ Images live in your Apify storage; copy them to your own bucket for permanent hosting.
+
+ Cookie banners?
+ Common consent platforms are hidden by CSS; nothing is clicked.
+
+ Price?
+ $0.002 per viewport screenshot; failed and blocked pages are free.
+
+ Related
+ Take a Mobile Screenshot of a Website (iPhone Size) 
+ Take Dark Mode Screenshots of Websites 
+ How to Screenshot Websites in Bulk (2026 Guide) 
+ Website Screenshot & Visual Change Monitor: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/
+
+Updated 5 December 2026 
+
+ Take a Mobile Screenshot of a Website (iPhone Size)
+ Most traffic is mobile, yet QA and competitor reviews are often done on desktop. You need true phone renderings, with the mobile layout and touch behaviour.
+
+ Try it now on Apify Website Screenshot & Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free 
+
+ How to do it, step by step
+ List the URLs.
+ Set Device to mobile (or custom with your own width and pixel density).
+ Turn on Full page for the whole scroll.
+ Run and compare against the desktop captures.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://www.lemonde.fr"
+ ],
+ "device": "mobile"
+} 
+
+ Real result
+ Run Hz8cRKmkkmJayNUlc on 2026-12-05: status SUCCEEDED, 1 item(s), 5.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://www.lemonde.fr/, mobile 390×844, png, captured 2026-12-05 01:58 UTC in 1.8 s [
+ {
+ "url": "https://www.lemonde.fr/",
+ "status": "ok",
+ "device": "mobile",
+ "viewport": {
+ "width": 390,
+ "height": 844
+ },
+ "format": "png",
+ "title": "Le Monde in English – World news, culture and opinion"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Which phone does mobile emulate?
+ A 390-pixel-wide viewport at 3× density with touch enabled, like recent iPhones.
+
+ Is it a real device?
+ It is Chromium emulating a phone, which renders the site's mobile layout.
+
+ Tablets?
+ Use device tablet.
+
+ Related
+ Website Thumbnail API: WebP Previews of Any URL 
+ Take Dark Mode Screenshots of Websites 
+ How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Website Screenshot & Visual Change Monitor: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/
+
+Updated 5 December 2026 
+
+ Track Changes on a Competitor's Pricing Page
+ Price changes, new plans and removed features show up first on pricing pages. Checking them by hand is easy to forget; generic change monitors fire on every rotating banner.
+
+ Try it now on Apify Website Screenshot & Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free 
+
+ How to do it, step by step
+ Enter the pricing page URLs and set Mode to monitor .
+ Set a threshold (e.g. 0.5 % of pixels) to ignore tiny visual noise.
+ Schedule the run daily in Apify; the first run is the baseline.
+ Alert on monitor.changed , and read monitor.text.added / removed to see what changed.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://n8n.io/pricing/"
+ ],
+ "mode": "monitor",
+ "monitorStoreName": "usecase-pricing-demo"
+} 
+
+ Real result
+ Run 9A7f2eZt5B2Qb9gC6 on 2026-12-05: status SUCCEEDED, 1 item(s), 19.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://n8n.io/pricing/, desktop 1366×768, png, captured 2026-12-05 02:10 UTC in 1.0 s Second run against the baseline: 0.3292 % of pixels differ, below the 0.5 % threshold, so changed is false; the text comparison still lists 1 removed line(s), so you can decide what matters.
+ [
+ {
+ "url": "https://n8n.io/pricing/",
+ "status": "ok",
+ "monitor": {
+ "baselineCapturedAt": "2026-12-05T01:58:30.456Z",
+ "changed": false,
+ "changedPercent": 0.3292,
+ "sizeChanged": false,
+ "thresholdPercent": 0.5,
+ "diffImageUrl": "https://api.apify.com/v2/key-value-stores/ZCoD8LnHtWMujpnMv/records/00000-n8n-io-pricing--diff.png?signature=1ezEo0Vsysp3Z6p0WjAsK",
+ "text": {
+ "changed": true,
+ "addedCount": 0,
+ "removedCount": 1,
+ "added": [],
+ "removed": [
+ "n8n Plans and Pricing - n8n.io"
+ ]
+ }
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Will rotating banners trigger alerts?
+ Raise the threshold, hide the element with Hide selectors, or capture only the pricing table with a CSS selector.
+
+ Can I get a webhook?
+ Yes, set Webhook URL; it is called when a change passes the threshold.
+
+ Cost of daily monitoring?
+ About $0.004 per page per day: $0.002 for the capture plus $0.002 for the comparison.
+
+ Related
+ Find the Recently Updated Pages of Any Website 
+ Website Thumbnail API: WebP Previews of Any URL 
+ How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Website Screenshot & Visual Change Monitor: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/dark-mode-screenshot-of-a-website/
+
+Updated 5 December 2026 
+
+ Take Dark Mode Screenshots of Websites
+ Design teams and documentation writers need to check and show how a site looks in dark mode, without switching their own system theme for every capture.
+
+ Try it now on Apify Website Screenshot & Visual Change Monitor · $0.002 per viewport or element capture delivered · failed items are free 
+
+ How to do it, step by step
+ List the URLs.
+ Set Color scheme to dark ; the page receives prefers-color-scheme: dark.
+ Use Wait until networkidle for sites that switch theme with JavaScript.
+ Sites without a dark theme stay light: that is how users see them too.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://docs.python.org/3/",
+ "https://svelte.dev"
+ ],
+ "colorScheme": "dark",
+ "waitUntil": "networkidle"
+} 
+
+ Real result
+ Run r14CnmGmUSpEWuvBU on 2026-12-05: status SUCCEEDED, 2 item(s), 34.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ https://docs.python.org/3/, desktop 1366×768, png, captured 2026-12-05 02:11 UTC in 1.2 s https://svelte.dev/, desktop 1366×768, png, captured 2026-12-05 02:12 UTC in 31.7 s [
+ {
+ "url": "https://docs.python.org/3/",
+ "status": "ok",
+ "device": "desktop",
+ "format": "png",
+ "title": "Python 3.15.2 documentation"
+ },
+ {
+ "url": "https://svelte.dev/",
+ "status": "ok",
+ "device": "desktop",
+ "format": "png",
+ "title": "Svelte • Web development for the rest of us"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Why does a site still look light?
+ It has no dark theme, or forces light mode; the capture shows what users get.
+
+ Can I force dark mode on any site?
+ Inject your own CSS with Custom CSS, but that is no longer the site's real look.
+
+ Light and dark side by side?
+ Run twice with each color scheme and pair the images.
+
+ Related
+ Website Thumbnail API: WebP Previews of Any URL 
+ Take a Mobile Screenshot of a Website (iPhone Size) 
+ Website Screenshot & Visual Change Monitor: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/bulk-siren-lookup-from-a-csv/
+
+Updated 5 December 2026 
+
+ Bulk SIREN Lookup from a CSV (French Company Data)
+ Supplier files, CRM exports and invoices contain SIREN numbers but not the details you need: legal name, whether the company is still active, VAT number, activity and address.
+
+ Try it now on Apify French Company Data by SIREN, SIRET or Name · $0.005 per one company profile returned · failed items are free 
+
+ How to do it, step by step
+ Copy the SIREN (9 digits) or SIRET (14 digits) column.
+ Paste it into Queries ; names work too.
+ Run; one row per query, with status active or closed and closed_on .
+ Export to Excel and join on query .
+
+ The exact input used for the example below:
+ {
+ "queries": [
+ "552032534",
+ "542051180",
+ "775670417"
+ ]
+} 
+
+ Real result
+ Run W9LTulaHeqok44nx4 on 2026-12-05: status SUCCEEDED, 3 item(s), 2.7 s of run time. Output shortened for reading (long text cut with “…”).
+
+ DANONE : SIREN 552032534, VAT FR27552032534, active, created 1955-01-01, NAF 70.10Z, head office PARIS, 3 open establishment(s)
+ TOTALENERGIES SE (TOTALENERGIE SE) : SIREN 542051180, VAT FR59542051180, active, created 1954-01-01, NAF 70.10Z, head office COURBEVOIE, 4 open establishment(s)
+ LVMH MOET HENNESSY LOUIS VUITTON : SIREN 775670417, VAT FR81775670417, active, created 1971-01-01, NAF 70.10Z, head office PARIS, 1 open establishment(s)
+ [
+ {
+ "query": "552032534",
+ "siren": "552032534",
+ "vat_number": "FR27552032534",
+ "name": "DANONE",
+ "status": "active",
+ "created_on": "1955-01-01",
+ "closed_on": null,
+ "naf_code": "70.10Z",
+ "headcount_range": "1000-1999",
+ "head_office": {
+ "siret": "55203253400703",
+ "is_head_office": true,
+ "status": "active",
+ "address": "59-61 RUE LA FAYETTE 75009 PARIS",
+ "postal_code": "75009",
+ "city": "PARIS",
+ "city_code": "75109",
+ "department": "75",
+ "region": "11",
+ "naf_code": "70.10Z",
+ "created_on": "2025-08-19",
+ "closed_on": null,
+ "latitude": 48.8763540066087,
+ "longitude": 2.34353640229216
+ }
+ },
+ {
+ "query": "542051180",
+ "siren": "542051180",
+ "vat_number": "FR59542051180",
+ "name": "TOTALENERGIES SE (TOTALENERGIE SE)",
+ "status": "active",
+ "created_on": "1954-01-01",
+ "closed_on": null,
+ "naf_code": "70.10Z",
+ "headcount_range": "2000-4999",
+ "head_office": {
+ "siret": "54205118000066",
+ "is_head_office": true,
+ "status": "active",
+ "address": "LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
+ "postal_code": "92400",
+ "city": "COURBEVOIE",
+ "city_code": "92026",
+ "department": "92",
+ "region": "11",
+ "naf_code": "70.10Z",
+ "created_on": "2000-03-22",
+ "closed_on": null,
+ "latitude": 48.892593777,
+ "longitude": 2.2430590926
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Where does the data come from?
+ The official French company register (INSEE Sirene) through the government's open API, under the Licence Ouverte.
+
+ Are sole traders included?
+ Yes, unless they opted for partial disclosure; the output says so with partial_disclosure.
+
+ Invalid numbers?
+ They are rejected with a clear error (checksum included) and not charged.
+
+ Related
+ Get and Validate the French VAT Number from a SIREN 
+ Find the SIREN Number of a French Company by Name 
+ How to Check a French Company by SIREN or SIRET 
+ French Company Data by SIREN, SIRET or Name: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/
+
+Updated 5 December 2026 
+
+ Check if a French Company Is Closed or in Insolvency (BODACC)
+ A company can still be “active” in the register while it is in receivership or liquidation. Before paying a supplier or signing a client, you need both the status and the court notices.
+
+ Try it now on Apify French Company Data by SIREN, SIRET or Name · $0.005 per one company profile returned · failed items are free 
+
+ How to do it, step by step
+ Enter the SIREN or the company name.
+ Turn on BODACC to add official legal notices.
+ Read status and closed_on (register), then bodacc.insolvency_proceedings and latest_insolvency_proceeding .
+ Treat any recent collective proceeding as a red flag, whatever the status.
+
+ The exact input used for the example below:
+ {
+ "queries": [
+ "Camaieu International"
+ ],
+ "bodacc": true
+} 
+
+ Real result
+ Run aPr58avSTnCnkxtPf on 2026-12-05: status SUCCEEDED, 1 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).
+
+ CAMAIEU INTERNATIONAL (SIREN 345086177) is still active in the register, with 664 of 812 establishments open, but BODACC lists 6 insolvency notices, the latest on 2023-11-23 (Greffe du Tribunal de Commerce de Lille Métropole). The register status alone would have missed this.
+ [
+ {
+ "query": "Camaieu International",
+ "siren": "345086177",
+ "vat_number": "FR47345086177",
+ "name": "CAMAIEU INTERNATIONAL",
+ "status": "active",
+ "created_on": "1988-01-01",
+ "closed_on": null,
+ "naf_code": "47.71Z",
+ "headcount_range": null,
+ "head_office": {
+ "siret": "34508617702461",
+ "is_head_office": true,
+ "status": "active",
+ "address": "211 AVENUE JULES BRAME 59100 ROUBAIX",
+ "postal_code": "59100",
+ "city": "ROUBAIX",
+ "city_code": "59512",
+ "department": "59",
+ "region": "32",
+ "naf_code": "70.10Z",
+ "created_on": "1996-04-23",
+ "closed_on": null,
+ "latitude": 50.688315705,
+ "longitude": 3.2051956768
+ },
+ "bodacc": {
+ "status": "ok",
+ "total_notices": 38,
+ "insolvency_proceedings": 6,
+ "latest_insolvency_proceeding": {
+ "id": "A202302262166",
+ "date": "2023-11-23",
+ "family": "collective",
+ "family_label": "Procédures collectives",
+ "type": "Avis initial",
+ "court": "Greffe du Tribunal de Commerce de Lille Métropole"
+ },
+ "latest_notices": [
+ {
+ "id": "A202302262166",
+ "date": "2023-11-23",
+ "family": "collective",
+ "family_label": "Procédures collectives",
+ "type": "Avis initial",
+ "court": "Greffe du Tribunal de Commerce de Lille Métropole"
+ },
+ {
+ "id": "A202201452109",
+ "date": "2022-07-28",
+ "family": "collective",
+ "family_label": "Procédures collectives",
+ "type": "Avis initial",
+ "court": "Greffe du Tribunal de Commerce de Lille Métropole"
+ },
+ "… 3 more"
+ ],
+ "source": "BODACC (DILA), licence ouverte"
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ What is BODACC?
+ The official bulletin of civil and commercial notices: creations, sales, receiverships and liquidations, published by DILA.
+
+ Why is a liquidated company still active?
+ The legal unit stays registered until the liquidation is closed, which can take years.
+
+ Is it charged extra?
+ BODACC is a separate small event; see the tool page for prices.
+
+ Related
+ Bulk SIREN Lookup from a CSV (French Company Data) 
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ How to Verify a European Company: Registry Number, VAT and LEI 
+ French Company Data by SIREN, SIRET or Name: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-siren-by-company-name/
+
+Updated 5 December 2026 
+
+ Find the SIREN Number of a French Company by Name
+ You know the brand, not the legal entity. Brands often differ from legal names, and several companies can share a name.
+
+ Try it now on Apify French Company Data by SIREN, SIRET or Name · $0.005 per one company profile returned · failed items are free 
+
+ How to do it, step by step
+ Enter company names in Queries .
+ Narrow homonyms with Département and NAF (activity code), and Active only .
+ Set Max results per name above 1 to see the alternatives.
+ Confirm with the address and activity before using the SIREN.
+
+ The exact input used for the example below:
+ {
+ "queries": [
+ "Doctolib",
+ "Back Market"
+ ]
+} 
+
+ Real result
+ Run ATqYRmpd6WtpuPS2p on 2026-12-05: status SUCCEEDED, 2 item(s), 1.9 s of run time. Output shortened for reading (long text cut with “…”).
+
+ DOCTOLIB : SIREN 794598813, VAT FR14794598813, active, created 2013-07-15, NAF 62.01Z, head office LEVALLOIS-PERRET, 3 open establishment(s)
+ BACK MARKET INC. : SIREN 132473026, VAT FR02132473026, active, created 2026-02-01, NAF 47.91B, head office ?, 1 open establishment(s)
+ Check the match: the brand “Back Market” returned BACK MARKET INC., the US company's French registration, not the French operating company. Raise Max results per name to compare candidates.
+ [
+ {
+ "query": "Doctolib",
+ "siren": "794598813",
+ "vat_number": "FR14794598813",
+ "name": "DOCTOLIB",
+ "status": "active",
+ "created_on": "2013-07-15",
+ "closed_on": null,
+ "naf_code": "62.01Z",
+ "headcount_range": "1000-1999",
+ "head_office": {
+ "siret": "79459881300077",
+ "is_head_office": true,
+ "status": "active",
+ "address": "54 QUAI CHARLES PASQUA 92300 LEVALLOIS-PERRET",
+ "postal_code": "92300",
+ "city": "LEVALLOIS-PERRET",
+ "city_code": "92044",
+ "department": "92",
+ "region": "11",
+ "naf_code": "62.01Z",
+ "created_on": "2020-01-10",
+ "closed_on": null,
+ "latitude": 48.900771302,
+ "longitude": 2.2849148026
+ }
+ },
+ {
+ "query": "Back Market",
+ "siren": "132473026",
+ "vat_number": "FR02132473026",
+ "name": "BACK MARKET INC.",
+ "status": "active",
+ "created_on": "2026-02-01",
+ "closed_on": null,
+ "naf_code": "47.91B",
+ "headcount_range": null,
+ "head_office": {
+ "siret": "13247302600012",
+ "is_head_office": true,
+ "status": "active",
+ "address": "41 UNION SQUARE WEST - FLOOR 2 10003 NY NEW YORK ETATS-UNIS",
+ "postal_code": "10003 NY",
+ "city": null,
+ "city_code": null,
+ "department": null,
+ "region": null,
+ "naf_code": "47.91B",
+ "created_on": "2026-02-01",
+ "closed_on": null,
+ "latitude": null,
+ "longitude": null
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Why is the brand not the legal name?
+ Brands are trademarks; the legal entity can have another name (for example a holding or an SAS with a different name).
+
+ Which match comes first?
+ The register's best name match first; raise Max results per name to see the next candidates.
+
+ Can I search by director name?
+ No; search by company name, SIREN or SIRET.
+
+ Related
+ Bulk SIREN Lookup from a CSV (French Company Data) 
+ Get and Validate the French VAT Number from a SIREN 
+ French Company Data by SIREN, SIRET or Name: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/french-vat-number-from-siren/
+
+Updated 5 December 2026 
+
+ Get and Validate the French VAT Number from a SIREN
+ Invoices to EU businesses need the client's valid VAT number. The French number is derived from the SIREN with a checksum key, and it must also be active in VIES.
+
+ Try it now on Apify French Company Data by SIREN, SIRET or Name · $0.005 per one company profile returned · failed items are free 
+
+ How to do it, step by step
+ Enter SIREN numbers or names.
+ Turn on Check VAT to query VIES for each number.
+ Read vat_number and vat_check : VIES status, name and address as registered, and the check time.
+ Keep the check date on the invoice file as proof of diligence.
+
+ The exact input used for the example below:
+ {
+ "queries": [
+ "552032534",
+ "443061841"
+ ],
+ "checkVat": true
+} 
+
+ Real result
+ Run byB37dlxKKv0TzVlf on 2026-12-05: status SUCCEEDED, 2 item(s), 39.3 s of run time. Output shortened for reading (long text cut with “…”).
+
+ DANONE : SIREN 552032534, VAT FR27552032534, active, created 1955-01-01, NAF 70.10Z, head office PARIS, 3 open establishment(s)
+ GOOGLE FRANCE : SIREN 443061841, VAT FR64443061841, active, created 2002-05-16, NAF 62.02A, head office PARIS, 7 open establishment(s)
+ The VIES checks took most of the 39.3 s run: the EU service is slower than the register.
+ [
+ {
+ "query": "552032534",
+ "siren": "552032534",
+ "vat_number": "FR27552032534",
+ "name": "DANONE",
+ "status": "active",
+ "vat_check": {
+ "vat": "FR27552032534",
+ "status": "valid",
+ "definitive": true,
+ "valid": true,
+ "name": "DANONE",
+ "address": ".\n59 RUE LA FAYETTE\n75009 PARIS",
+ "checked_at": "2026-12-05T01:59:01.941Z",
+ "source": "VIES"
+ }
+ },
+ {
+ "query": "443061841",
+ "siren": "443061841",
+ "vat_number": "FR64443061841",
+ "name": "GOOGLE FRANCE",
+ "status": "active",
+ "vat_check": {
+ "vat": "FR64443061841",
+ "status": "valid",
+ "definitive": true,
+ "valid": true,
+ "name": "EURL GOOGLE FRANCE",
+ "address": "8 RUE DE LONDRES\n75009 PARIS",
+ "checked_at": "2026-12-05T01:59:12.633Z",
+ "source": "VIES"
+ }
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How is the French VAT key computed?
+ Key = (12 + 3 × (SIREN mod 97)) mod 97, written on two digits after FR.
+
+ Why can a computed number be invalid in VIES?
+ Companies not registered for intra-EU VAT have a computable number that VIES reports as invalid.
+
+ Other EU countries?
+ Use the company registry lookup or the EU VAT guide for other member states.
+
+ Related
+ Bulk SIREN Lookup from a CSV (French Company Data) 
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ French Company Data by SIREN, SIRET or Name: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/
+
+Updated 5 December 2026 
+
+ Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)
+ Onboarding suppliers from several countries means visiting one register per country, each in its own language and format.
+
+ Try it now on Apify Company Registry Lookup (FR, NO, FI, EE + LEI) · $0.003 per one company record returned with status ok · failed items are free 
+
+ How to do it, step by step
+ Write each supplier as COUNTRY:number or COUNTRY:name (FR, NO, FI, EE).
+ Keep With LEI and With risk signals on.
+ Run; every record has the same fields whatever the country.
+ Review riskSignals (bankruptcy, liquidation, deregistration) and the LEI status.
+
+ The exact input used for the example below:
+ {
+ "queries": [
+ "FR:855200887",
+ "NO:923609016",
+ "FI:Nokia Oyj"
+ ]
+} 
+
+ Real result
+ Run RaUIKM5hfle5sPu2s on 2026-12-05: status SUCCEEDED, 3 item(s), 3.0 s of run time. Output shortened for reading (long text cut with “…”).
+
+ EQUINOR ASA (NO): NO-ORGNR 923609016, VAT NO923609016MVA, active, LEI OW6OFBNCKXC4US5C7523 (ISSUED), risk signals: 0
+ COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM) (FR): FR-SIREN 855200887, VAT FR09855200887, active, LEI 549300SOSI58J6VIW052 (ISSUED), risk signals: 0
+ Nokia Oyj (FI): FI-YTUNNUS 0112038-9, VAT FI01120389, active, LEI 549300A0JPRWG1KI7U06 (ISSUED), risk signals: 0
+ [
+ {
+ "country": "NO",
+ "legalName": "EQUINOR ASA",
+ "identifiers": {
+ "national": "923609016",
+ "nationalScheme": "NO-ORGNR",
+ "vat": "NO923609016MVA",
+ "lei": "OW6OFBNCKXC4US5C7523"
+ },
+ "companyStatus": "active",
+ "incorporationDate": "1972-09-18",
+ "lei": {
+ "status": "ISSUED",
+ "nextRenewalDate": "2027-11-09"
+ },
+ "riskSignals": []
+ },
+ {
+ "country": "FR",
+ "legalName": "COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)",
+ "identifiers": {
+ "national": "855200887",
+ "nationalScheme": "FR-SIREN",
+ "vat": "FR09855200887",
+ "lei": "549300SOSI58J6VIW052"
+ },
+ "companyStatus": "active",
+ "incorporationDate": "1955-01-01",
+ "lei": {
+ "status": "ISSUED",
+ "nextRenewalDate": "2027-11-28"
+ },
+ "riskSignals": []
+ },
+ {
+ "country": "FI",
+ "legalName": "Nokia Oyj",
+ "identifiers": {
+ "national": "0112038-9",
+ "nationalScheme": "FI-YTUNNUS",
+ "vat": "FI01120389",
+ "lei": "549300A0JPRWG1KI7U06"
+ },
+ "companyStatus": "active",
+ "incorporationDate": "1896-12-19",
+ "lei": {
+ "status": "ISSUED",
+ "nextRenewalDate": "2027-10-09"
+ },
+ "riskSignals": []
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Which countries are covered?
+ France, Norway, Finland and Estonia from their official open registers, plus the global LEI index (GLEIF).
+
+ What is an LEI?
+ A 20-character Legal Entity Identifier required for many financial transactions; ISSUED means it is up to date.
+
+ Is the data official?
+ Yes; each record states its source register.
+
+ Related
+ Check if a French Company Is Closed or in Insolvency (BODACC) 
+ Get and Validate the French VAT Number from a SIREN 
+ How to Look Up a Company's LEI Code (Free GLEIF API) 
+ Company Registry Lookup (FR, NO, FI, EE + LEI): features, benchmark and prices

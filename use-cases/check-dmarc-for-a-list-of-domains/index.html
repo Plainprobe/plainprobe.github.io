@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check DMARC and SPF for a List of Domains (Bulk)</title>
+<meta name="description" content="Audit the DMARC policy, SPF and mail provider of many domains in one run: p=none, quarantine or reject, SPF softfail, score and issues. Real 3-domain example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Check DMARC and SPF for a List of Domains (Bulk)"><meta property="og:description" content="Audit the DMARC policy, SPF and mail provider of many domains in one run: p=none, quarantine or reject, SPF softfail, score and issues. Real 3-domain example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Check DMARC and SPF for a List of Domains (Bulk)", "description": "Audit the DMARC policy, SPF and mail provider of many domains in one run: p=none, quarantine or reject, SPF softfail, score and issues. Real 3-domain example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Paste the domains (clients, brands, suppliers)."}, {"@type": "HowToStep", "position": 2, "text": "Turn off technologies, SSL and registration for a mail-only audit (faster)."}, {"@type": "HowToStep", "position": 3, "text": "Read email.dmarc.policy, email.spf.all, email.provider and email.issues."}, {"@type": "HowToStep", "position": 4, "text": "Fix domains with no DMARC or p=none first."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good DMARC policy?", "acceptedAnswer": {"@type": "Answer", "text": "p=reject (or quarantine) once reports show your legitimate mail passes; p=none only monitors."}}, {"@type": "Question", "name": "Does it check DKIM?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, common selectors are tested when DKIM checking is on."}}, {"@type": "Question", "name": "MTA-STS and BIMI?", "acceptedAnswer": {"@type": "Answer", "text": "Both are reported in the email object."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Check DMARC and SPF for a List of Domains (Bulk)", "url": "https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Check DMARC and SPF for a List of Domains", "item": "https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Check DMARC and SPF for a List of Domains</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Check DMARC and SPF for a List of Domains (Bulk)</h1><div class="answer">Gmail and Yahoo require DMARC from bulk senders, and MSPs must audit every client domain. Online checkers do one domain at a time.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-dmarc-for-a-list-of-domains">Try it now on Apify</a> <span class="small muted">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Paste the domains (clients, brands, suppliers).</li><li>Turn off technologies, SSL and registration for a mail-only audit (faster).</li><li>Read <code>email.dmarc.policy</code>, <code>email.spf.all</code>, <code>email.provider</code> and <code>email.issues</code>.</li><li>Fix domains with no DMARC or <code>p=none</code> first.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;domains&quot;: [
+    &quot;paypal.com&quot;,
+    &quot;lemonde.fr&quot;,
+    &quot;example.com&quot;
+  ],
+  &quot;checkTechnologies&quot;: false,
+  &quot;checkSsl&quot;: false,
+  &quot;checkRegistration&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>Ik7cm9Aco0q48IcKo</code> on 2026-12-05: status SUCCEEDED, 3 item(s), 2.1 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>example.com</strong>: provider No mail (null MX), DMARC policy <code>reject</code>, SPF ends in <code>fail</code>, score 100/100</li><li><strong>paypal.com</strong>: provider Self-hosted or other, DMARC policy <code>reject</code>, SPF ends in <code>softfail</code>, score 95/100</li><li><strong>lemonde.fr</strong>: provider Google Workspace, DMARC policy <code>quarantine</code>, SPF ends in <code>fail</code>, score 90/100</li></ul><p>A domain that sends no mail at all (null MX) scores 100 when it also rejects spoofing: that is the right setup for parked domains.</p><pre><code>[
+  {
+    &quot;domain&quot;: &quot;example.com&quot;,
+    &quot;email&quot;: {
+      &quot;provider&quot;: &quot;No mail (null MX)&quot;,
+      &quot;score&quot;: 100,
+      &quot;spf&quot;: {
+        &quot;record&quot;: &quot;v=spf1 -all&quot;,
+        &quot;all&quot;: &quot;fail&quot;,
+        &quot;includes&quot;: [],
+        &quot;redirect&quot;: null,
+        &quot;dnsLookups&quot;: 0,
+        &quot;redirectAll&quot;: null
+      },
+      &quot;dmarc&quot;: {
+        &quot;record&quot;: &quot;v=DMARC1;p=reject;sp=reject;adkim=s;aspf=s&quot;,
+        &quot;policy&quot;: &quot;reject&quot;,
+        &quot;subdomainPolicy&quot;: &quot;reject&quot;,
+        &quot;pct&quot;: 100,
+        &quot;aggregateReports&quot;: false,
+        &quot;forensicReports&quot;: false
+      },
+      &quot;dkim&quot;: {
+        &quot;found&quot;: true,
+        &quot;selectors&quot;: [
+          &quot;default&quot;,
+          &quot;google&quot;,
+          &quot;… 18 more&quot;
+        ],
+        &quot;checkedSelectors&quot;: 20
+      },
+      &quot;mtaSts&quot;: {
+        &quot;found&quot;: false,
+        &quot;id&quot;: null
+      },
+      &quot;tlsRpt&quot;: {
+        &quot;found&quot;: false,
+        &quot;reports&quot;: false
+      },
+      &quot;bimi&quot;: {
+        &quot;found&quot;: false,
+        &quot;logoUrl&quot;: null,
+        &quot;certificate&quot;: false
+      },
+      &quot;issues&quot;: [
+        {
+          &quot;code&quot;: &quot;DMARC_NO_REPORTS&quot;,
+          &quot;severity&quot;: &quot;low&quot;,
+          &quot;fix&quot;: &quot;Add \&quot;rua=mailto:…\&quot; to receive DMARC aggregate reports.&quot;
+        }
+      ]
+    }
+  },
+  {
+    &quot;domain&quot;: &quot;paypal.com&quot;,
+    &quot;email&quot;: {
+      &quot;provider&quot;: &quot;Self-hosted or other&quot;,
+      &quot;score&quot;: 95,
+      &quot;spf&quot;: {
+        &quot;record&quot;: &quot;v=spf1 include:pp._spf.paypal.com include:3ph1._spf.paypal.com include:3ph2._spf.paypal.com include:3ph3._spf.paypal.com include:3ph4._spf.paypal.com include:se…&quot;,
+        &quot;all&quot;: &quot;softfail&quot;,
+        &quot;includes&quot;: [
+          &quot;pp._spf.paypal.com&quot;,
+          &quot;3ph1._spf.paypal.com&quot;,
+          &quot;… 5 more&quot;
+        ],
+        &quot;redirect&quot;: null,
+        &quot;dnsLookups&quot;: 7,
+        &quot;redirectAll&quot;: null
+      },
+      &quot;dmarc&quot;: {
+        &quot;record&quot;: &quot;v=DMARC1; p=reject; rua=mailto:…@rua.agari.com,mailto:…@vali.email; ruf=mailto:…@ruf.agari.com,mailto:…@ruf.vali.email&quot;,
+        &quot;policy&quot;: &quot;reject&quot;,
+        &quot;subdomainPolicy&quot;: null,
+        &quot;pct&quot;: 100,
+        &quot;aggregateReports&quot;: true,
+        &quot;forensicReports&quot;: true
+      },
+      &quot;dkim&quot;: {
+        &quot;found&quot;: true,
+        &quot;selectors&quot;: [
+          &quot;s1&quot;,
+          &quot;s2&quot;
+        ],
+        &quot;checkedSelectors&quot;: 20
+      },
+      &quot;mtaSts&quot;: {
+        &quot;found&quot;: false,
+        &quot;id&quot;: null
+      },
+      &quot;tlsRpt&quot;: {
+        &quot;found&quot;: false,
+        &quot;reports&quot;: false
+      },
+      &quot;bimi&quot;: {
+        &quot;found&quot;: true,
+        &quot;logoUrl&quot;: &quot;https://www.paypalobjects.com/marketing/web/logos/paypal_ppe.svg&quot;,
+        &quot;certificate&quot;: true
+      },
+      &quot;issues&quot;: []
+    }
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-dmarc-for-a-list-of-domains">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>What is a good DMARC policy?</summary><p>p=reject (or quarantine) once reports show your legitimate mail passes; p=none only monitors.</p></details><details><summary>Does it check DKIM?</summary><p>Yes, common selectors are tested when DKIM checking is on.</p></details><details><summary>MTA-STS and BIMI?</summary><p>Both are reported in the email object.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/find-email-address-from-domain-name/">Find the E-mail Address of a Domain Name</a></li><li><a href="/use-cases/enrich-company-domains-for-a-crm/">Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)</a></li><li><a href="/guides/check-spf-dmarc-records/">How to Check SPF, DKIM and DMARC Records of a Domain</a></li><li><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find Pages with Missing or Duplicate Meta Descriptions</title>
+<meta name="description" content="Audit the pages of a website for missing, duplicate or too long meta descriptions and titles, with the list of pages to fix. Real example on python.org.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Find Pages with Missing or Duplicate Meta Descriptions"><meta property="og:description" content="Audit the pages of a website for missing, duplicate or too long meta descriptions and titles, with the list of pages to fix. Real example on python.org.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Find Pages with Missing or Duplicate Meta Descriptions", "description": "Audit the pages of a website for missing, duplicate or too long meta descriptions and titles, with the list of pages to fix. Real example on python.org.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the start URL and how many pages to audit."}, {"@type": "HowToStep", "position": 2, "text": "Turn off link checking for a faster metadata-only audit."}, {"@type": "HowToStep", "position": 3, "text": "Read topFixes: issues sorted by priority with the number of pages and example URLs."}, {"@type": "HowToStep", "position": 4, "text": "Per page, seo.description and seo.title show the current values."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long should a meta description be?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 120 to 160 characters; Google truncates longer ones on most screens."}}, {"@type": "Question", "name": "Does Google always use my description?", "acceptedAnswer": {"@type": "Answer", "text": "No, but a unique, relevant one is used far more often than none."}}, {"@type": "Question", "name": "How are pages chosen?", "acceptedAnswer": {"@type": "Answer", "text": "The start page first, then the internal pages it links to, up to your page limit."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Find Pages with Missing or Duplicate Meta Descriptions", "url": "https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Find Pages with Missing or Duplicate Meta Descriptions", "item": "https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Find Pages with Missing or Duplicate Meta Descriptions</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Find Pages with Missing or Duplicate Meta Descriptions</h1><div class="answer">Missing or duplicated meta descriptions let Google pick random snippets, which lowers clicks. On a big site you cannot open every page to check.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-missing-meta-descriptions">Try it now on Apify</a> <span class="small muted">Website SEO &amp; AI Readiness Audit · $0.003 per one page fully audited · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Enter the start URL and how many pages to audit.</li><li>Turn off link checking for a faster metadata-only audit.</li><li>Read <code>topFixes</code>: issues sorted by priority with the number of pages and example URLs.</li><li>Per page, <code>seo.description</code> and <code>seo.title</code> show the current values.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;urls&quot;: [
+    {
+      &quot;url&quot;: &quot;https://www.python.org&quot;
+    }
+  ],
+  &quot;maxPagesPerSite&quot;: 10,
+  &quot;checkLinks&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>HyDs7M3cgfBHgyVBH</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 2.8 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>10 pages audited in 0.6 s. Scores: overall 90, SEO 93, technical 90, links 100, AI readiness 80. Fixes in priority order:</p><ul><li><code>SITEMAP_MISSING</code> (medium): Publish an XML sitemap and declare it in robots.txt (Sitemap: https://…/sitemap.xml).</li><li><code>CANONICAL_MISSING</code> (low, 10 page(s)): Add &lt;link rel=&quot;canonical&quot; href=&quot;…&quot;&gt; pointing to the preferred URL.</li><li><code>H1_MULTIPLE</code> (low, 7 page(s)): Keep a single &lt;h1&gt; (found 5).</li><li><code>LLMS_TXT_MISSING_OR_INVALID</code> (low): Publish /llms.txt (https://llmstxt.org) listing your key pages.</li><li><code>DUPLICATE_DESCRIPTIONS</code> (low): 1 meta description(s) are shared by several pages; write one per page.</li></ul><pre><code>[
+  {
+    &quot;inputUrl&quot;: &quot;https://www.python.org&quot;,
+    &quot;pagesAudited&quot;: 10,
+    &quot;scores&quot;: {
+      &quot;overall&quot;: 90,
+      &quot;seo&quot;: 93,
+      &quot;technical&quot;: 90,
+      &quot;links&quot;: 100,
+      &quot;aiReadiness&quot;: 80
+    },
+    &quot;topFixes&quot;: [
+      {
+        &quot;code&quot;: &quot;SITEMAP_MISSING&quot;,
+        &quot;severity&quot;: &quot;medium&quot;,
+        &quot;fix&quot;: &quot;Publish an XML sitemap and declare it in robots.txt (Sitemap: https://…/sitemap.xml).&quot;,
+        &quot;scope&quot;: &quot;site&quot;,
+        &quot;pages&quot;: null,
+        &quot;exampleUrls&quot;: [],
+        &quot;effort&quot;: &quot;medium&quot;,
+        &quot;priority&quot;: 1
+      },
+      {
+        &quot;code&quot;: &quot;CANONICAL_MISSING&quot;,
+        &quot;severity&quot;: &quot;low&quot;,
+        &quot;fix&quot;: &quot;Add &lt;link rel=\&quot;canonical\&quot; href=\&quot;…\&quot;&gt; pointing to the preferred URL.&quot;,
+        &quot;scope&quot;: &quot;page&quot;,
+        &quot;pages&quot;: 10,
+        &quot;exampleUrls&quot;: [
+          &quot;https://www.python.org/&quot;,
+          &quot;https://www.python.org/jobs/&quot;,
+          &quot;https://www.python.org/community/irc/&quot;,
+          &quot;https://www.python.org/community/&quot;,
+          &quot;https://www.python.org/about/&quot;
+        ],
+        &quot;effort&quot;: &quot;quick&quot;,
+        &quot;priority&quot;: 2
+      },
+      {
+        &quot;code&quot;: &quot;H1_MULTIPLE&quot;,
+        &quot;severity&quot;: &quot;low&quot;,
+        &quot;fix&quot;: &quot;Keep a single &lt;h1&gt; (found 5).&quot;,
+        &quot;scope&quot;: &quot;page&quot;,
+        &quot;pages&quot;: 7,
+        &quot;exampleUrls&quot;: [
+          &quot;https://www.python.org/&quot;,
+          &quot;https://www.python.org/community/irc/&quot;,
+          &quot;https://www.python.org/about/apps/&quot;,
+          &quot;https://www.python.org/about/quotes/&quot;,
+          &quot;https://www.python.org/psf-landing/&quot;
+        ],
+        &quot;effort&quot;: &quot;quick&quot;,
+        &quot;priority&quot;: 3
+      },
+      {
+        &quot;code&quot;: &quot;LLMS_TXT_MISSING_OR_INVALID&quot;,
+        &quot;severity&quot;: &quot;low&quot;,
+        &quot;fix&quot;: &quot;Publish /llms.txt (https://llmstxt.org) listing your key pages.&quot;,
+        &quot;scope&quot;: &quot;site&quot;,
+        &quot;pages&quot;: null,
+        &quot;exampleUrls&quot;: [],
+        &quot;effort&quot;: &quot;quick&quot;,
+        &quot;priority&quot;: 4
+      },
+      {
+        &quot;code&quot;: &quot;DUPLICATE_DESCRIPTIONS&quot;,
+        &quot;severity&quot;: &quot;low&quot;,
+        &quot;fix&quot;: &quot;1 meta description(s) are shared by several pages; write one per page.&quot;,
+        &quot;scope&quot;: &quot;site&quot;,
+        &quot;pages&quot;: null,
+        &quot;exampleUrls&quot;: [],
+        &quot;effort&quot;: &quot;medium&quot;,
+        &quot;priority&quot;: 5
+      }
+    ]
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-missing-meta-descriptions">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>How long should a meta description be?</summary><p>Roughly 120 to 160 characters; Google truncates longer ones on most screens.</p></details><details><summary>Does Google always use my description?</summary><p>No, but a unique, relevant one is used far more often than none.</p></details><details><summary>How are pages chosen?</summary><p>The start page first, then the internal pages it links to, up to your page limit.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/find-duplicate-page-titles/">Find Missing Titles, H1s and Canonicals Across a Website</a></li><li><a href="/use-cases/seo-audit-api-for-client-reports/">SEO Audit API for Client Reports (JSON Scores and Fixes)</a></li><li><a href="/tools/website-seo-ai-audit/">Website SEO &amp; AI Readiness Audit: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

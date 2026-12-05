@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube Transcript to Text: Clean Plain Text from Any Video</title>
+<meta name="description" content="Turn a YouTube video into clean plain text without timestamps or caption fragments. Real example on a 19-minute video, input JSON and cost.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-to-text/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="YouTube Transcript to Text: Clean Plain Text from Any Video"><meta property="og:description" content="Turn a YouTube video into clean plain text without timestamps or caption fragments. Real example on a 19-minute video, input JSON and cost.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-to-text/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "YouTube Transcript to Text: Clean Plain Text from Any Video", "description": "Turn a YouTube video into clean plain text without timestamps or caption fragments. Real example on a 19-minute video, input JSON and cost.", "step": [{"@type": "HowToStep", "position": 1, "text": "Open the Actor and paste the video URL in Videos (watch, youtu.be or Shorts links all work)."}, {"@type": "HowToStep", "position": 2, "text": "Leave Clean text on: it joins caption fragments into sentences and removes tags such as [Music]."}, {"@type": "HowToStep", "position": 3, "text": "Turn off chunks and segments if you only need the text: the item gets smaller and easier to export."}, {"@type": "HowToStep", "position": 4, "text": "Run, then copy the text field or export the dataset as CSV, Excel or JSON."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work when the video has only automatic captions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Manual captions are preferred when they exist; otherwise the automatic ones are used and the item says captionType auto."}}, {"@type": "Question", "name": "Can I get the text without signing in to YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Only public captions are read and no account is used. Age-restricted and members-only videos are reported as such, free."}}, {"@type": "Question", "name": "What if a video has no captions at all?", "acceptedAnswer": {"@type": "Answer", "text": "The item comes back with status no_captions and is not charged. The Actor does not download or transcribe audio."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "YouTube Transcript to Text: Clean Plain Text from Any Video", "url": "https://plainprobe.github.io/use-cases/youtube-transcript-to-text/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "YouTube Transcript to Text: Clean Plain Text from Any Video", "item": "https://plainprobe.github.io/use-cases/youtube-transcript-to-text/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / YouTube Transcript to Text: Clean Plain Text from Any Video</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>YouTube Transcript to Text: Clean Plain Text from Any Video</h1><div class="answer">Copying the transcript panel of YouTube gives you one line per caption fragment, timestamps in the middle of sentences and [Music] tags. For reading, quoting or pasting into an AI model you want the spoken words as normal paragraphs.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-text">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Open the Actor and paste the video URL in <strong>Videos</strong> (watch, youtu.be or Shorts links all work).</li><li>Leave <strong>Clean text</strong> on: it joins caption fragments into sentences and removes tags such as [Music].</li><li>Turn off chunks and segments if you only need the text: the item gets smaller and easier to export.</li><li>Run, then copy the <code>text</code> field or export the dataset as CSV, Excel or JSON.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;videos&quot;: [
+    &quot;https://www.youtube.com/watch?v=aircAruvnKk&quot;
+  ],
+  &quot;includeChunks&quot;: false,
+  &quot;includeSegments&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>POrrmBAVGXZbeZQxb</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 5.4 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>One item for the video:</p><ul><li><strong>But what is a neural network? | Deep learning chapter 1</strong> (18 min): 3,357 words, manual captions in <code>en</code>, 12 chapters</li></ul><p>The <code>text</code> field is the whole talk as running text; <code>chapters</code> keeps the creator's chapter titles with start times if you need structure later.</p><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;aircAruvnKk&quot;,
+    &quot;title&quot;: &quot;But what is a neural network? | Deep learning chapter 1&quot;,
+    &quot;channelName&quot;: &quot;3Blue1Brown&quot;,
+    &quot;durationSeconds&quot;: 1120,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;captionType&quot;: &quot;manual&quot;,
+    &quot;wordCount&quot;: 3357,
+    &quot;text&quot;: &quot;This is a 3. It&#x27;s sloppily written and rendered at an extremely low resolution of 28x28 pixels, but your brain has no trouble recognizing it as a 3. And I want you to take a moment to appreciate how crazy it is that brai…&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-text">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Does it work when the video has only automatic captions?</summary><p>Yes. Manual captions are preferred when they exist; otherwise the automatic ones are used and the item says captionType auto.</p></details><details><summary>Can I get the text without signing in to YouTube?</summary><p>Yes. Only public captions are read and no account is used. Age-restricted and members-only videos are reported as such, free.</p></details><details><summary>What if a video has no captions at all?</summary><p>The item comes back with status no_captions and is not charged. The Actor does not download or transcribe audio.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-to-srt-subtitles/">Download a YouTube Transcript as SRT or VTT Subtitles</a></li><li><a href="/use-cases/youtube-transcript-to-markdown-notes/">YouTube Transcript to Markdown Notes (Obsidian, Notion)</a></li><li><a href="/use-cases/youtube-transcript-in-python/">Get a YouTube Transcript in Python (with Timestamps)</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>List All Blog Posts of a Website (from Its Sitemap)</title>
+<meta name="description" content="Get the full list of a site&#x27;s blog posts or articles with their dates, filtered by URL pattern, from its sitemap. Real example on the Cloudflare blog.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="List All Blog Posts of a Website (from Its Sitemap)"><meta property="og:description" content="Get the full list of a site&#x27;s blog posts or articles with their dates, filtered by URL pattern, from its sitemap. Real example on the Cloudflare blog.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "List All Blog Posts of a Website (from Its Sitemap)", "description": "Get the full list of a site's blog posts or articles with their dates, filtered by URL pattern, from its sitemap. Real example on the Cloudflare blog.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the blog's site."}, {"@type": "HowToStep", "position": 2, "text": "Set Include to a pattern that matches posts (e.g. /blog/, /ai, /2026/)."}, {"@type": "HowToStep", "position": 3, "text": "Run and export; each row is a post with its lastmod."}, {"@type": "HowToStep", "position": 4, "text": "Pass the URLs to the document converter to get each article's text."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are translations listed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes when the sitemap lists them; they appear as separate URLs and, if declared, in alternates."}}, {"@type": "Question", "name": "Can I get the article text?", "acceptedAnswer": {"@type": "Answer", "text": "Send the URLs to Document to Markdown with main-content mode on."}}, {"@type": "Question", "name": "What if the blog is on a subdomain?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the subdomain itself (blog.example.com)."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "List All Blog Posts of a Website (from Its Sitemap)", "url": "https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "List All Blog Posts of a Website", "item": "https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / List All Blog Posts of a Website</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>List All Blog Posts of a Website (from Its Sitemap)</h1><div class="answer">Content audits, competitor analysis and building a reading list all start with the same question: what has this blog published? Pagination pages are slow to scrape and incomplete.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=list-all-blog-posts-of-a-website">Try it now on Apify</a> <span class="small muted">Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Enter the blog's site.</li><li>Set <strong>Include</strong> to a pattern that matches posts (e.g. <code>/blog/</code>, <code>/ai</code>, <code>/2026/</code>).</li><li>Run and export; each row is a post with its lastmod.</li><li>Pass the URLs to the document converter to get each article's text.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;sites&quot;: [
+    &quot;blog.cloudflare.com&quot;
+  ],
+  &quot;include&quot;: &quot;/ai&quot;,
+  &quot;maxUrlsPerSite&quot;: 30
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>IJNoyrk8Krg191i8g</code> on 2026-12-05: status SUCCEEDED, 31 item(s), 1.7 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p>Cloudflare blog URLs matching <code>/ai</code>:</p><p>30 URLs returned from 2 sitemap file(s) (<code>sitemap-posts-2.xml</code>, <code>sitemap-posts-4.xml</code>); 30 carry a <code>lastmod</code> date, the newest 2026-07-15.</p><pre><code>[
+  {
+    &quot;url&quot;: &quot;https://blog.cloudflare.com/aim-database-for-internet-quality&quot;,
+    &quot;lastmod&quot;: &quot;2026-07-15T12:37:12.385Z&quot;,
+    &quot;changefreq&quot;: null,
+    &quot;priority&quot;: null,
+    &quot;alternates&quot;: [
+      {
+        &quot;hreflang&quot;: &quot;en-us&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/aim-database-for-internet-quality&quot;
+      },
+      {
+        &quot;hreflang&quot;: &quot;de-de&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/de-de/aim-database-for-internet-quality&quot;
+      },
+      {
+        &quot;hreflang&quot;: &quot;es-es&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/es-es/aim-database-for-internet-quality&quot;
+      },
+      &quot;… 6 more&quot;
+    ],
+    &quot;sitemap&quot;: &quot;https://blog.cloudflare.com/sitemap-posts-2.xml&quot;
+  },
+  {
+    &quot;url&quot;: &quot;https://blog.cloudflare.com/de-de/aim-database-for-internet-quality&quot;,
+    &quot;lastmod&quot;: &quot;2026-07-15T13:58:17.231Z&quot;,
+    &quot;changefreq&quot;: null,
+    &quot;priority&quot;: null,
+    &quot;alternates&quot;: [
+      {
+        &quot;hreflang&quot;: &quot;en-us&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/aim-database-for-internet-quality&quot;
+      },
+      {
+        &quot;hreflang&quot;: &quot;de-de&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/de-de/aim-database-for-internet-quality&quot;
+      },
+      {
+        &quot;hreflang&quot;: &quot;es-es&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/es-es/aim-database-for-internet-quality&quot;
+      },
+      &quot;… 6 more&quot;
+    ],
+    &quot;sitemap&quot;: &quot;https://blog.cloudflare.com/sitemap-posts-2.xml&quot;
+  },
+  {
+    &quot;url&quot;: &quot;https://blog.cloudflare.com/ai-will-transform-programming&quot;,
+    &quot;lastmod&quot;: &quot;2026-07-15T13:58:56.437Z&quot;,
+    &quot;changefreq&quot;: null,
+    &quot;priority&quot;: null,
+    &quot;alternates&quot;: [
+      {
+        &quot;hreflang&quot;: &quot;en-us&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/ai-will-transform-programming&quot;
+      },
+      {
+        &quot;hreflang&quot;: &quot;x-default&quot;,
+        &quot;href&quot;: &quot;https://blog.cloudflare.com/ai-will-transform-programming&quot;
+      }
+    ],
+    &quot;sitemap&quot;: &quot;https://blog.cloudflare.com/sitemap-posts-2.xml&quot;
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=list-all-blog-posts-of-a-website">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Are translations listed?</summary><p>Yes when the sitemap lists them; they appear as separate URLs and, if declared, in alternates.</p></details><details><summary>Can I get the article text?</summary><p>Send the URLs to Document to Markdown with main-content mode on.</p></details><details><summary>What if the blog is on a subdomain?</summary><p>Enter the subdomain itself (blog.example.com).</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/extract-urls-from-a-sitemap-index/">Extract All URLs from a Sitemap Index (Nested and Image Sitemaps)</a></li><li><a href="/use-cases/web-page-to-markdown-for-rag/">Convert a Web Page to Markdown for RAG (Main Content Only)</a></li><li><a href="/tools/sitemap-url-extractor/">Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

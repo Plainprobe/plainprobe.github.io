@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get and Validate the French VAT Number from a SIREN</title>
+<meta name="description" content="Compute the French intra-EU VAT number (FR + key + SIREN) of a company and check it against the EU VIES service, in bulk. Real example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/french-vat-number-from-siren/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Get and Validate the French VAT Number from a SIREN"><meta property="og:description" content="Compute the French intra-EU VAT number (FR + key + SIREN) of a company and check it against the EU VIES service, in bulk. Real example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/french-vat-number-from-siren/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Get and Validate the French VAT Number from a SIREN", "description": "Compute the French intra-EU VAT number (FR + key + SIREN) of a company and check it against the EU VIES service, in bulk. Real example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter SIREN numbers or names."}, {"@type": "HowToStep", "position": 2, "text": "Turn on Check VAT to query VIES for each number."}, {"@type": "HowToStep", "position": 3, "text": "Read vat_number and vat_check: VIES status, name and address as registered, and the check time."}, {"@type": "HowToStep", "position": 4, "text": "Keep the check date on the invoice file as proof of diligence."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the French VAT key computed?", "acceptedAnswer": {"@type": "Answer", "text": "Key = (12 + 3 × (SIREN mod 97)) mod 97, written on two digits after FR."}}, {"@type": "Question", "name": "Why can a computed number be invalid in VIES?", "acceptedAnswer": {"@type": "Answer", "text": "Companies not registered for intra-EU VAT have a computable number that VIES reports as invalid."}}, {"@type": "Question", "name": "Other EU countries?", "acceptedAnswer": {"@type": "Answer", "text": "Use the company registry lookup or the EU VAT guide for other member states."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Get and Validate the French VAT Number from a SIREN", "url": "https://plainprobe.github.io/use-cases/french-vat-number-from-siren/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Get and Validate the French VAT Number from a SIREN", "item": "https://plainprobe.github.io/use-cases/french-vat-number-from-siren/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Get and Validate the French VAT Number from a SIREN</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Get and Validate the French VAT Number from a SIREN</h1><div class="answer">Invoices to EU businesses need the client&#x27;s valid VAT number. The French number is derived from the SIREN with a checksum key, and it must also be active in VIES.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=french-vat-number-from-siren">Try it now on Apify</a> <span class="small muted">French Company Data by SIREN, SIRET or Name · $0.005 per one company profile returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Enter SIREN numbers or names.</li><li>Turn on <strong>Check VAT</strong> to query VIES for each number.</li><li>Read <code>vat_number</code> and <code>vat_check</code>: VIES status, name and address as registered, and the check time.</li><li>Keep the check date on the invoice file as proof of diligence.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;queries&quot;: [
+    &quot;552032534&quot;,
+    &quot;443061841&quot;
+  ],
+  &quot;checkVat&quot;: true
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>byB37dlxKKv0TzVlf</code> on 2026-12-05: status SUCCEEDED, 2 item(s), 39.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>DANONE</strong>: SIREN 552032534, VAT FR27552032534, active, created 1955-01-01, NAF 70.10Z, head office PARIS, 3 open establishment(s)</li><li><strong>GOOGLE FRANCE</strong>: SIREN 443061841, VAT FR64443061841, active, created 2002-05-16, NAF 62.02A, head office PARIS, 7 open establishment(s)</li></ul><p>The VIES checks took most of the 39.3 s run: the EU service is slower than the register.</p><pre><code>[
+  {
+    &quot;query&quot;: &quot;552032534&quot;,
+    &quot;siren&quot;: &quot;552032534&quot;,
+    &quot;vat_number&quot;: &quot;FR27552032534&quot;,
+    &quot;name&quot;: &quot;DANONE&quot;,
+    &quot;status&quot;: &quot;active&quot;,
+    &quot;vat_check&quot;: {
+      &quot;vat&quot;: &quot;FR27552032534&quot;,
+      &quot;status&quot;: &quot;valid&quot;,
+      &quot;definitive&quot;: true,
+      &quot;valid&quot;: true,
+      &quot;name&quot;: &quot;DANONE&quot;,
+      &quot;address&quot;: &quot;.\n59 RUE LA FAYETTE\n75009 PARIS&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-05T01:59:01.941Z&quot;,
+      &quot;source&quot;: &quot;VIES&quot;
+    }
+  },
+  {
+    &quot;query&quot;: &quot;443061841&quot;,
+    &quot;siren&quot;: &quot;443061841&quot;,
+    &quot;vat_number&quot;: &quot;FR64443061841&quot;,
+    &quot;name&quot;: &quot;GOOGLE FRANCE&quot;,
+    &quot;status&quot;: &quot;active&quot;,
+    &quot;vat_check&quot;: {
+      &quot;vat&quot;: &quot;FR64443061841&quot;,
+      &quot;status&quot;: &quot;valid&quot;,
+      &quot;definitive&quot;: true,
+      &quot;valid&quot;: true,
+      &quot;name&quot;: &quot;EURL GOOGLE FRANCE&quot;,
+      &quot;address&quot;: &quot;8 RUE DE LONDRES\n75009 PARIS&quot;,
+      &quot;checked_at&quot;: &quot;2026-12-05T01:59:12.633Z&quot;,
+      &quot;source&quot;: &quot;VIES&quot;
+    }
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/french-company-profile?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=french-vat-number-from-siren">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>How is the French VAT key computed?</summary><p>Key = (12 + 3 × (SIREN mod 97)) mod 97, written on two digits after FR.</p></details><details><summary>Why can a computed number be invalid in VIES?</summary><p>Companies not registered for intra-EU VAT have a computable number that VIES reports as invalid.</p></details><details><summary>Other EU countries?</summary><p>Use the company registry lookup or the EU VAT guide for other member states.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/bulk-siren-lookup-from-a-csv/">Bulk SIREN Lookup from a CSV (French Company Data)</a></li><li><a href="/use-cases/supplier-due-diligence-across-europe/">Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)</a></li><li><a href="/guides/validate-eu-vat-number/">How to Validate an EU VAT Number (VIES API, with Error Codes)</a></li><li><a href="/tools/french-company-data/">French Company Data by SIREN, SIRET or Name: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)</title>
+<meta name="description" content="One call per domain returns the tech stack, mail provider and DMARC, SSL certificate and domain registration dates: firmographic signals for your CRM.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)"><meta property="og:description" content="One call per domain returns the tech stack, mail provider and DMARC, SSL certificate and domain registration dates: firmographic signals for your CRM.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)", "description": "One call per domain returns the tech stack, mail provider and DMARC, SSL certificate and domain registration dates: firmographic signals for your CRM.", "step": [{"@type": "HowToStep", "position": 1, "text": "Export the domains from your CRM."}, {"@type": "HowToStep", "position": 2, "text": "Run with all checks on."}, {"@type": "HowToStep", "position": 3, "text": "Map registration.createdAt (domain age), email.provider, ssl.daysRemaining and the technology names to CRM fields."}, {"@type": "HowToStep", "position": 4, "text": "Schedule monthly to keep them fresh."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do registration dates come from?", "acceptedAnswer": {"@type": "Answer", "text": "From RDAP, the official successor of WHOIS."}}, {"@type": "Question", "name": "Can I push results to HubSpot or Salesforce?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Apify integrations, Make, n8n or Zapier to map fields after each run."}}, {"@type": "Question", "name": "Personal data?", "acceptedAnswer": {"@type": "Answer", "text": "None: everything is about the domain, not about people."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)", "url": "https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Enrich Company Domains for a CRM", "item": "https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Enrich Company Domains for a CRM</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age)</h1><div class="answer">Lead scoring needs signals beyond the company name: how old the domain is, which mail provider it uses, whether the certificate is valid, what tools run on the site.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-for-a-crm">Try it now on Apify</a> <span class="small muted">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS · $0.003 per one full report for one distinct domain · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Export the domains from your CRM.</li><li>Run with all checks on.</li><li>Map <code>registration.createdAt</code> (domain age), <code>email.provider</code>, <code>ssl.daysRemaining</code> and the technology names to CRM fields.</li><li>Schedule monthly to keep them fresh.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;domains&quot;: [
+    &quot;hubspot.com&quot;,
+    &quot;pipedrive.com&quot;
+  ]
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>gJCcdpmKYAX2wVE7T</code> on 2026-12-05: status SUCCEEDED, 2 item(s), 3.0 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>pipedrive.com</strong>: domain created 2010-07-07 at GoDaddy.com, LLC, expires 2028-08-01; mail Google Workspace, DMARC reject; SSL by Google Trust Services, 41 days left; 12 technologies</li><li><strong>hubspot.com</strong>: domain created 2005-02-06 at MarkMonitor Inc., expires 2027-02-06; mail Google Workspace, DMARC reject; SSL by Google Trust Services, 64 days left; 24 technologies</li></ul><pre><code>[
+  {
+    &quot;domain&quot;: &quot;pipedrive.com&quot;,
+    &quot;technologies&quot;: [
+      {
+        &quot;name&quot;: &quot;Next.js&quot;,
+        &quot;category&quot;: &quot;JavaScript framework&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;html: /_next/static/&quot;
+      },
+      {
+        &quot;name&quot;: &quot;OneTrust&quot;,
+        &quot;category&quot;: &quot;Consent management&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;script: https://cdn.cookielaw.org/scripttemplates/otSDKStub.js&quot;
+      },
+      {
+        &quot;name&quot;: &quot;Cloudflare&quot;,
+        &quot;category&quot;: &quot;CDN&quot;,
+        &quot;version&quot;: null,
+        &quot;evidence&quot;: &quot;header server: cloudflare&quot;
+      },
+      &quot;… 9 more&quot;
+    ],
+    &quot;email&quot;: {
+      &quot;provider&quot;: &quot;Google Workspace&quot;,
+      &quot;score&quot;: 95,
+      &quot;spf&quot;: {
+        &quot;record&quot;: &quot;v=spf1 include:_u.pipedrive.com._spf.smart.ondmarc.com include:amazonses.com ~all&quot;,
+        &quot;all&quot;: &quot;softfail&quot;,
+        &quot;includes&quot;: [
+          &quot;_u.pipedrive.com._spf.smart.ondmarc.com&quot;,
+          &quot;amazonses.com&quot;
+        ],
+        &quot;redirect&quot;: null,
+        &quot;dnsLookups&quot;: 2,
+        &quot;redirectAll&quot;: null
+      },
+      &quot;dmarc&quot;: {
+        &quot;record&quot;: &quot;v=DMARC1; p=reject; pct=100; fo=1; ri=3600; rua=mailto:…@inbox.ondmarc.com; ruf=mailto:…@inbox.ondmarc.com&quot;,
+        &quot;policy&quot;: &quot;reject&quot;,
+        &quot;subdomainPolicy&quot;: null,
+        &quot;pct&quot;: 100,
+        &quot;aggregateReports&quot;: true,
+        &quot;forensicReports&quot;: true
+      },
+      &quot;dkim&quot;: {
+        &quot;found&quot;: true,
+        &quot;selectors&quot;: [
+          &quot;google&quot;,
+          &quot;k1&quot;,
+          &quot;s1&quot;,
+          &quot;… 2 more&quot;
+        ],
+        &quot;checkedSelectors&quot;: 20
+      },
+      &quot;mtaSts&quot;: {
+        &quot;found&quot;: true,
+        &quot;id&quot;: &quot;1706105529781&quot;
+      },
+      &quot;tlsRpt&quot;: {
+        &quot;found&quot;: true,
+        &quot;reports&quot;: true
+      },
+      &quot;bimi&quot;: {
+        &quot;found&quot;: true,
+        &quot;logoUrl&quot;: &quot;https://vmc.digicert.com/66db75a1-5475-4c0d-87cc-a6ff31390649.svg&quot;,
+        &quot;certificate&quot;: true
+      },
+      &quot;issues&quot;: []
+    },
+    &quot;ssl&quot;: {
+      &quot;valid&quot;: true,
+      &quot;error&quot;: null,
+      &quot;issuer&quot;: &quot;Google Trust Services&quot;,
+      &quot;subject&quot;: &quot;pipedrive.com&quot;,
+      &quot;validFrom&quot;: &quot;2026-10-17T13:50:28.000Z&quot;,
+      &quot;validTo&quot;: &quot;2027-01-15T14:50:14.000Z&quot;,
+      &quot;daysRemaining&quot;: 41,
+      &quot;sanCount&quot;: 19,
+      &quot;wildcard&quot;: true,
+      &quot;protocol&quot;: &quot;TLSv1.3&quot;
+    },
+    &quot;registration&quot;: {
+      &quot;registrar&quot;: &quot;GoDaddy.com, LLC&quot;,
+      &quot;registrarIanaId&quot;: &quot;146&quot;,
+      &quot;createdAt&quot;: &quot;2010-07-07T15:09:42.000Z&quot;,
+      &quot;updatedAt&quot;: &quot;2023-08-02T10:56:32.000Z&quot;,
+      &quot;expiresAt&quot;: &quot;2028-08-01T11:59:59.000Z&quot;,
+      &quot;daysToExpiry&quot;: 605,
+      &quot;status&quot;: [
+        &quot;client delete prohibited&quot;,
+        &quot;client renew prohibited&quot;,
+        &quot;client transfer prohibited&quot;,
+        &quot;… 1 more&quot;
+      ],
+      &quot;dnssec&quot;: true
+    }
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/domain-tech-stack-intelligence?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-for-a-crm">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Where do registration dates come from?</summary><p>From RDAP, the official successor of WHOIS.</p></details><details><summary>Can I push results to HubSpot or Salesforce?</summary><p>Use the Apify integrations, Make, n8n or Zapier to map fields after each run.</p></details><details><summary>Personal data?</summary><p>None: everything is about the domain, not about people.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/tech-stack-of-a-list-of-websites/">Find the Tech Stack of a List of Websites (Bulk, CSV)</a></li><li><a href="/use-cases/find-social-media-profiles-of-a-website/">Find the Social Media Profiles of a Company from Its Website</a></li><li><a href="/guides/domain-whois-rdap-lookup/">How to Look Up a Domain with RDAP (the JSON WHOIS)</a></li><li><a href="/tools/domain-intelligence/">Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

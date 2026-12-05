@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a YouTube Transcript in Python (with Timestamps)</title>
+<meta name="description" content="Fetch YouTube transcripts from Python with the apify-client package: text, timestamped segments and chapters as JSON. Working code and a real 1-hour example.">
+<link rel="canonical" href="https://plainprobe.github.io/use-cases/youtube-transcript-in-python/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Get a YouTube Transcript in Python (with Timestamps)"><meta property="og:description" content="Fetch YouTube transcripts from Python with the apify-client package: text, timestamped segments and chapters as JSON. Working code and a real 1-hour example.">
+<meta property="og:url" content="https://plainprobe.github.io/use-cases/youtube-transcript-in-python/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Get a YouTube Transcript in Python (with Timestamps)", "description": "Fetch YouTube transcripts from Python with the apify-client package: text, timestamped segments and chapters as JSON. Working code and a real 1-hour example.", "step": [{"@type": "HowToStep", "position": 1, "text": "pip install apify-client and create a free Apify token (Settings > API & Integrations)."}, {"@type": "HowToStep", "position": 2, "text": "Call the Actor with the code below; segments gives start times in seconds for each caption."}, {"@type": "HowToStep", "position": 3, "text": "Iterate over the dataset items; each one is a video with status, text, segments and chapters."}, {"@type": "HowToStep", "position": 4, "text": "Store the videoId with your data so you can link back to https://youtu.be/ID?t=SECONDS."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free option?", "acceptedAnswer": {"@type": "Answer", "text": "The open-source youtube-transcript-api package is free and fine on a home connection. The Actor is the paid option for servers and batches; the first 100 transcripts per Apify account are free until 31 January 2027."}}, {"@type": "Question", "name": "Can I call it asynchronously?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: client.actor(...).start() returns at once; read the dataset when the run finishes, or use a webhook."}}, {"@type": "Question", "name": "What do segments look like?", "acceptedAnswer": {"@type": "Answer", "text": "Each segment has start and end in seconds and the caption text, so you can cite an exact moment."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Get a YouTube Transcript in Python (with Timestamps)", "url": "https://plainprobe.github.io/use-cases/youtube-transcript-in-python/", "dateModified": "2026-12-05", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Get a YouTube Transcript in Python", "item": "https://plainprobe.github.io/use-cases/youtube-transcript-in-python/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Get a YouTube Transcript in Python</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="hero"><h1>Get a YouTube Transcript in Python (with Timestamps)</h1><div class="answer">You want transcripts inside a Python script or notebook, with timestamps for citations, and code that keeps working when it runs on a server.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-python">Try it now on Apify</a> <span class="small muted">YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li><code>pip install apify-client</code> and create a free Apify token (Settings > API & Integrations).</li><li>Call the Actor with the code below; <code>segments</code> gives start times in seconds for each caption.</li><li>Iterate over the dataset items; each one is a video with <code>status</code>, <code>text</code>, <code>segments</code> and <code>chapters</code>.</li><li>Store the <code>videoId</code> with your data so you can link back to <code>https://youtu.be/ID?t=SECONDS</code>.</li></ol><pre><code>from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("plainprobe/youtube-transcript-ai").call(
+    run_input={"videos": ["https://www.youtube.com/watch?v=zjkBMFhNj_g"], "includeChunks": False})
+for video in client.dataset(run["default_dataset_id"]).iterate_items():
+    print(video["status"], video["title"], video["wordCount"])
+    for seg in video["segments"][:3]:
+        print(seg["start"], seg["text"])</code></pre>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;videos&quot;: [
+    &quot;https://www.youtube.com/watch?v=zjkBMFhNj_g&quot;
+  ],
+  &quot;includeChunks&quot;: false
+}</code></pre></section>
+<section><h2>Real result</h2><p class="small muted">Run <code>Z3Mslzd6t1AcxcAnd</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>[1hr Talk] Intro to Large Language Models</strong> (59 min): 12,151 words, auto captions in <code>en</code>, 21 chapters</li></ul><p>1,704 timestamped segments came back with the text, in 2.6 s of run time.</p><pre><code>[
+  {
+    &quot;videoId&quot;: &quot;zjkBMFhNj_g&quot;,
+    &quot;title&quot;: &quot;[1hr Talk] Intro to Large Language Models&quot;,
+    &quot;durationSeconds&quot;: 3588,
+    &quot;wordCount&quot;: 12151,
+    &quot;chapters&quot;: [
+      {
+        &quot;start&quot;: 0,
+        &quot;title&quot;: &quot;Intro: Large Language Model (LLM) talk&quot;,
+        &quot;end&quot;: 20
+      },
+      {
+        &quot;start&quot;: 20,
+        &quot;title&quot;: &quot;LLM Inference&quot;,
+        &quot;end&quot;: 257
+      },
+      {
+        &quot;start&quot;: 257,
+        &quot;title&quot;: &quot;LLM Training&quot;,
+        &quot;end&quot;: 538
+      },
+      &quot;… 18 more&quot;
+    ],
+    &quot;segments&quot;: [
+      {
+        &quot;start&quot;: 0.16,
+        &quot;dur&quot;: 4.08,
+        &quot;text&quot;: &quot;hi everyone so recently I gave a&quot;
+      },
+      {
+        &quot;start&quot;: 2.28,
+        &quot;dur&quot;: 4.119,
+        &quot;text&quot;: &quot;30-minute talk on large language models&quot;
+      },
+      {
+        &quot;start&quot;: 4.24,
+        &quot;dur&quot;: 4.24,
+        &quot;text&quot;: &quot;just kind of like an intro talk um&quot;
+      },
+      &quot;… 1701 more&quot;
+    ]
+  }
+]</code></pre>
+<p><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-python">Try it now with your own input</a></p></section>
+<section><h2>FAQ</h2><details><summary>Is there a free option?</summary><p>The open-source youtube-transcript-api package is free and fine on a home connection. The Actor is the paid option for servers and batches; the first 100 transcripts per Apify account are free until 31 January 2027.</p></details><details><summary>Can I call it asynchronously?</summary><p>Yes: client.actor(...).start() returns at once; read the dataset when the run finishes, or use a webhook.</p></details><details><summary>What do segments look like?</summary><p>Each segment has start and end in seconds and the caption text, so you can cite an exact moment.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/youtube-transcript-api-blocked-on-cloud-server/">YouTube Transcript API Blocked on a Server (RequestBlocked Fix)</a></li><li><a href="/use-cases/youtube-transcript-chunks-for-langchain-rag/">YouTube Transcript Chunks for LangChain or LlamaIndex RAG</a></li><li><a href="/tools/youtube-transcript-for-ai/">YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices</a></li></ul></section>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 5 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>
