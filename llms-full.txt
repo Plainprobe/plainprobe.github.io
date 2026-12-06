@@ -88,7 +88,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -177,6 +177,7 @@ Updated 5 December 2026
 
  Where do I start?
  Pick the guide that matches your task: each gives the free options first, then a tool, with real numbers.
+ How to Check if a Company Is Hiring (From Its Own Job Board) 
  How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
  How to Screenshot Websites in Bulk (2026 Guide) 
@@ -536,10 +537,13 @@ print(results)
 
 ## https://plainprobe.github.io/guides/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Guides
  Practical answers with the free options included and real numbers where we have them.
+
+ How to Check if a Company Is Hiring (From Its Own Job Board) 
+ Find a company's job board, read open jobs and posting dates from the official ATS API, and tell active hiring from stale postings. Real data from 6 companies.
 
  How to Find the Contact E-mail and Phone of a Website 
  Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
@@ -1854,7 +1858,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
@@ -1984,6 +1988,7 @@ Updated 5 December 2026
  How do I get alerts?
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
 
+ Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
  Guide: How to Find the Contact E-mail and Phone of a Website 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
@@ -2897,11 +2902,65 @@ Updated 6 December 2026
  Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number, VAT and public contacts for the same domains.
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS : Want the tech stack as well? Domain Intelligence returns the technologies, DNS and hosting of each domain.
 
+ Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
+
  Try it on Apify 
 
  Use cases with real examples
  Check If a Company Is Hiring (from Its Domain) 
  Find Which Companies Are Hiring for a Role (Keyword Search)
+
+## https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
+
+Updated 6 December 2026 
+
+ How to Check if a Company Is Hiring (From Its Own Job Board)
+ To check if a company is hiring, find its job board from the careers page (Greenhouse, Lever, Ashby, Workable and similar), read the open jobs from the board's public API, then look at how many were posted in the last 7 and 30 days and when the newest one appeared: recent postings, not the total, show active hiring.
+
+ 1. Find the job board
+ Start from the home page footer or the Careers / Jobs page. Most companies embed or link a board hosted by an applicant tracking system (ATS): boards.greenhouse.io/<company> , jobs.lever.co/<company> , jobs.ashbyhq.com/<company> , apply.workable.com/<company> . The part after the slash is the board name you need.
+
+ 2. Read the jobs from the official API
+ These ATS publish a public, read-only job-board API intended for career sites, with no login. For example https://boards-api.greenhouse.io/v1/boards/<company>/jobs returns every open job as JSON with its title, location and last update. Lever, Ashby and Workable have equivalents. This is more reliable than parsing the careers page, and it avoids job aggregators and LinkedIn entirely.
+
+ 3. Look at dates, not only the total
+ Count the jobs posted in the last 7 and 30 days and note the newest posting date. A board with many old jobs and nothing new is not a growth signal; a board with dozens of jobs posted this month is. Add the share of remote jobs and the departments if you score accounts or follow competitors.
+
+ 4. What 6 real companies show (measured 6 December 2026)
+ We ran six company domains through the tool on 6 December 2026. All six boards were found: four on Greenhouse, two on Ashby.
+ Domain ATS Open jobs Posted in 7 days Posted in 30 days Newest job 
+ stripe.com Greenhouse 750 32 182 2026-12-04 
+ datadoghq.com Greenhouse 392 26 83 2026-12-04 
+ notion.so Ashby 177 13 59 2026-12-04 
+ alan.com Ashby 143 31 79 2026-12-04 
+ figma.com Greenhouse 132 5 30 2026-12-03 
+ gitlab.com Greenhouse 22 0 0 2025-10-23 
+ The last row is the lesson: GitLab's board still lists 22 open jobs, but none was posted in the last 30 days and the newest dates from October 2025. Alan, with fewer jobs than Stripe, posted the most in the last week. The total alone would have ranked them wrongly. These are six well-known companies, not a random sample; on a benchmark of 30 European and US companies (4 December 2026), a board was found and read for 26.
+
+ 5. Many companies at once
+ Plainprobe Company Hiring Signals takes a list of domains, finds each board itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and returns one row per company: open jobs, jobs posted in 7 and 30 days, remote share, functions and the newest posting date, plus counts for title keywords such as data engineer . A company with no board found is a free row with a clear status. Ready-made inputs: check if a company is hiring and find companies hiring for a role .
+
+ Limits to keep in mind
+ Companies that use Workday, post only on LinkedIn or on their own site are not covered by this method.
+ Posting dates are those the ATS exposes (publication or last update, depending on the system).
+ Job postings say what a company wants to hire, not what it will actually hire.
+
+ FAQ
+ How do I know if a company is hiring?
+ Open its careers page and follow the link to its job board (often Greenhouse, Lever, Ashby or Workable). Count the open jobs and, more importantly, look at the posting dates: jobs posted in the last 30 days show active hiring.
+
+ Is a long list of open jobs a sign of growth?
+ Not on its own. Some boards keep evergreen or stale postings for months. Compare the total with the jobs posted in the last 7 and 30 days and with the date of the newest job.
+
+ Can I get this data without scraping LinkedIn?
+ Yes. Most tech and mid-size companies publish their jobs through an applicant tracking system whose public job-board API is meant to be read by other sites, with no account.
+
+ Which companies cannot be checked this way?
+ Companies that post jobs only on their own site, on Workday or on LinkedIn, and small companies with no job board at all.
+
+ Related tool
+ Company Hiring Signals: open jobs by domain 
+ Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
