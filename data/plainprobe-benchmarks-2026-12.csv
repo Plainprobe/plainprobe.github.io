@@ -1,154 +1,154 @@
-tool,benchmark,metric,actor,value
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,plainprobe/company-enrichment-by-domain,14 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,foxlabs/company-enrichment,0 (not provided)
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,haketa/impressum-legal-notice-extractor,"0 (copied, not checked)"
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,plainprobe/company-enrichment-by-domain,0
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,foxlabs/company-enrichment,5 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,haketa/impressum-legal-notice-extractor,2 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,plainprobe/company-enrichment-by-domain,21 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,foxlabs/company-enrichment,30 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,haketa/impressum-legal-notice-extractor,10 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,plainprobe/company-enrichment-by-domain,22 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,foxlabs/company-enrichment,Not provided
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,haketa/impressum-legal-notice-extractor,11 / 30
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",plainprobe/company-enrichment-by-domain,"$5.00 per enriched company, misses free"
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",foxlabs/company-enrichment,$1.00 per record
-Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",haketa/impressum-legal-notice-extractor,$2.50 per row
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,plainprobe/website-screenshot-monitor,89 / 89
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,apify/screenshot-url,88 / 89
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,cheapapi/website-screenshot-api,87 / 89
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),plainprobe/website-screenshot-monitor,"Detected, typed error, not charged"
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),apify/screenshot-url,"3 returned as normal screenshots of the block page, 8 missing"
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),cheapapi/website-screenshot-api,All 11 returned as normal screenshots
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,plainprobe/website-screenshot-monitor,0
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,apify/screenshot-url,9 URLs with no result and no error
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,cheapapi/website-screenshot-api,0
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,plainprobe/website-screenshot-monitor,7.6 min
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,apify/screenshot-url,34.9 min
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,cheapapi/website-screenshot-api,29.2 min
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",plainprobe/website-screenshot-monitor,$2.00 (compute included)
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",apify/screenshot-url,Free Actor; about $2.96 of compute
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",cheapapi/website-screenshot-api,$0.89
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,plainprobe/website-screenshot-monitor,Yes (pixels and text)
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,apify/screenshot-url,No
-Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,cheapapi/website-screenshot-api,No
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,plainprobe/website-seo-ai-readiness-audit,40 / 40
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,logiover/website-seo-audit-crawler,39 / 40
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,fayoussef/seo-geo-aeo-audit,38 / 40
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,plainprobe/website-seo-ai-readiness-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,logiover/website-seo-audit-crawler,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,fayoussef/seo-geo-aeo-audit,No (one site per run)
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,plainprobe/website-seo-ai-readiness-audit,57.6 s
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,logiover/website-seo-audit-crawler,41.0 s
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,fayoussef/seo-geo-aeo-audit,174.2 s (40 runs)
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,plainprobe/website-seo-ai-readiness-audit,$0.003
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,logiover/website-seo-audit-crawler,about $0.0095
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,fayoussef/seo-geo-aeo-audit,$0.0045
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,plainprobe/website-seo-ai-readiness-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,logiover/website-seo-audit-crawler,No
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,fayoussef/seo-geo-aeo-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,plainprobe/website-seo-ai-readiness-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,logiover/website-seo-audit-crawler,No
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,fayoussef/seo-geo-aeo-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,plainprobe/website-seo-ai-readiness-audit,Yes
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,logiover/website-seo-audit-crawler,No
-Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,fayoussef/seo-geo-aeo-audit,Top issues list
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Correct legal entity returned,plainprobe/company-registry-lookup,20 / 20
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Correct legal entity returned,trev0n/northdata-scraper,9 / 20 (first result per name)
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Run time for 20 companies,plainprobe/company-registry-lookup,9 s
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Run time for 20 companies,trev0n/northdata-scraper,258 s (rate-limited by its source)
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",LEI attached,plainprobe/company-registry-lookup,16 / 20
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",LEI attached,trev0n/northdata-scraper,Not provided
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Data source,plainprobe/company-registry-lookup,Official registers + GLEIF
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Data source,trev0n/northdata-scraper,Third-party aggregator site
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Price,plainprobe/company-registry-lookup,$0.003 per company
-"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Price,trev0n/northdata-scraper,$0.002 per row + $0.005 per run
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Documents converted,plainprobe/document-to-markdown,20 / 20
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Documents converted,memo23/pdf-text-extractor,20 / 20
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Tables returned as Markdown / JSON,plainprobe/document-to-markdown,118
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Tables returned as Markdown / JSON,memo23/pdf-text-extractor,0
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Text recovered on a two-column paper (LLaMA-2),plainprobe/document-to-markdown,47.4k words
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Text recovered on a two-column paper (LLaMA-2),memo23/pdf-text-extractor,42.6k words
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Run time for 20 PDFs,plainprobe/document-to-markdown,56 s
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Run time for 20 PDFs,memo23/pdf-text-extractor,14 s
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Price for these 20 PDFs,plainprobe/document-to-markdown,$0.08 + start
-"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Price for these 20 PDFs,memo23/pdf-text-extractor,$0.105
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,plainprobe/domain-tech-stack-intelligence,20 / 20
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,scrapemint/website-tech-stack-detector,14 / 20
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,gazidev/bulk-dns-lookup,20 / 20
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,plainprobe/domain-tech-stack-intelligence,"46, each with evidence"
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,scrapemint/website-tech-stack-detector,30
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,gazidev/bulk-dns-lookup,Not provided (DNS only)
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",plainprobe/domain-tech-stack-intelligence,All four
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",scrapemint/website-tech-stack-detector,None
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",gazidev/bulk-dns-lookup,E-mail only
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,plainprobe/domain-tech-stack-intelligence,5.6 s
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,scrapemint/website-tech-stack-detector,19.5 s
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,gazidev/bulk-dns-lookup,5.5 s
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,plainprobe/domain-tech-stack-intelligence,$0.06
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,scrapemint/website-tech-stack-detector,$0.19
-"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,gazidev/bulk-dns-lookup,$0.02
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sitemap URLs found,plainprobe/sitemap-url-extractor,"1,191 / 1,191"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sitemap URLs found,apify/sitemap-extractor,"1,191 / 1,191"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Non-sitemap URLs mixed in,plainprobe/sitemap-url-extractor,0
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Non-sitemap URLs mixed in,apify/sitemap-extractor,"5,865"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sites with no sitemap,plainprobe/sitemap-url-extractor,"Explicit error row, free"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sites with no sitemap,apify/sitemap-extractor,"Empty, no error"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Fields per URL,plainprobe/sitemap-url-extractor,"lastmod, changefreq, priority, images, hreflang"
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Fields per URL,apify/sitemap-extractor,URL only
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Time,plainprobe/sitemap-url-extractor,2.9 s
-"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Time,apify/sitemap-extractor,24 s (stopped at cap)
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,plainprobe/youtube-transcript-ai,41 / 50 (all that exist)
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,johnvc/YoutubeTranscripts,19 / 50 with defaults (English only); 41 with 10 languages set
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,starvibe/youtube-video-transcript,40 / 50
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,plainprobe/youtube-transcript-ai,41 / 41
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,johnvc/YoutubeTranscripts,19 / 19
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,starvibe/youtube-video-transcript,"29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead)"
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,plainprobe/youtube-transcript-ai,0.6 s
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,johnvc/YoutubeTranscripts,1.4 s (2.3 s with 10 languages)
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,starvibe/youtube-video-transcript,2.9 s plus one run start per video
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",plainprobe/youtube-transcript-ai,$2.00
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",johnvc/YoutubeTranscripts,$2.75
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",starvibe/youtube-video-transcript,$5.00
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,plainprobe/youtube-transcript-ai,91 %
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,johnvc/YoutubeTranscripts,71 %
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,starvibe/youtube-video-transcript,85 %
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",plainprobe/youtube-transcript-ai,Yes
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",johnvc/YoutubeTranscripts,No
-"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",starvibe/youtube-video-transcript,No
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,plainprobe/website-contact-finder,37 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,vdrmota/contact-info-scraper,35 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,automation-lab/website-contact-finder,35 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,plainprobe/website-contact-finder,41 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,vdrmota/contact-info-scraper,40 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,automation-lab/website-contact-finder,32 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,plainprobe/website-contact-finder,36 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,vdrmota/contact-info-scraper,34 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,automation-lab/website-contact-finder,34 / 50
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,plainprobe/website-contact-finder,100 %
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,vdrmota/contact-info-scraper,36 %
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,automation-lab/website-contact-finder,77 %
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,plainprobe/website-contact-finder,22 s
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,vdrmota/contact-info-scraper,581 s
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,automation-lab/website-contact-finder,429 s
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,plainprobe/website-contact-finder,$0.14
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,vdrmota/contact-info-scraper,$0.90
-"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,automation-lab/website-contact-finder,$0.21
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,plainprobe/url-to-markdown,25 / 30
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/web-fetch,30 / 30
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/rag-web-browser,25 / 30
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,plainprobe/url-to-markdown,16 s
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/web-fetch,136 s
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/rag-web-browser,135 s
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",plainprobe/url-to-markdown,$1.00 (failures free)
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/web-fetch,$1.50
-URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/rag-web-browser,$2.28
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,plainprobe/company-hiring-signals,26 / 30
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,factpipe/ats-jobs-feed,25 / 30
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,fantastic-jobs/career-site-job-listing-api,17 / 30
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,plainprobe/company-hiring-signals,16 s
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,factpipe/ats-jobs-feed,144 s
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,fantastic-jobs/career-site-job-listing-api,6 s
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,plainprobe/company-hiring-signals,"$0.08 (3,197 jobs summarised)"
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,factpipe/ats-jobs-feed,$0.38 for 76 jobs
-Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,fantastic-jobs/career-site-job-listing-api,"~$38 to list all 3,197 jobs"
+tool,benchmark,metric,actor,value
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,plainprobe/company-enrichment-by-domain,14 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,foxlabs/company-enrichment,0 (not provided)
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Company number or VAT confirmed by an official source,haketa/impressum-legal-notice-extractor,"0 (copied, not checked)"
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,plainprobe/company-enrichment-by-domain,0
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,foxlabs/company-enrichment,5 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows describing a different company,haketa/impressum-legal-notice-extractor,2 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,plainprobe/company-enrichment-by-domain,21 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,foxlabs/company-enrichment,30 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Rows with a legal name,haketa/impressum-legal-notice-extractor,10 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,plainprobe/company-enrichment-by-domain,22 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,foxlabs/company-enrichment,Not provided
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026",Websites with a public e-mail,haketa/impressum-legal-notice-extractor,11 / 30
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",plainprobe/company-enrichment-by-domain,"$5.00 per enriched company, misses free"
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",foxlabs/company-enrichment,$1.00 per record
+Company Enrichment by Domain,"Benchmark: 30 European company websites, 5 December 2026","Price per 1,000",haketa/impressum-legal-notice-extractor,$2.50 per row
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,plainprobe/website-screenshot-monitor,89 / 89
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,apify/screenshot-url,88 / 89
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Reachable sites captured,cheapapi/website-screenshot-api,87 / 89
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),plainprobe/website-screenshot-monitor,"Detected, typed error, not charged"
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),apify/screenshot-url,"3 returned as normal screenshots of the block page, 8 missing"
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Sites that block automated browsers (11),cheapapi/website-screenshot-api,All 11 returned as normal screenshots
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,plainprobe/website-screenshot-monitor,0
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,apify/screenshot-url,9 URLs with no result and no error
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Unexplained errors,cheapapi/website-screenshot-api,0
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,plainprobe/website-screenshot-monitor,7.6 min
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,apify/screenshot-url,34.9 min
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Time for 100 URLs,cheapapi/website-screenshot-api,29.2 min
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",plainprobe/website-screenshot-monitor,$2.00 (compute included)
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",apify/screenshot-url,Free Actor; about $2.96 of compute
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026","Price per 1,000 viewport screenshots",cheapapi/website-screenshot-api,$0.89
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,plainprobe/website-screenshot-monitor,Yes (pixels and text)
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,apify/screenshot-url,No
+Website Screenshot & Visual Change Monitor,"Benchmark: 100 public websites, 1 December 2026",Change monitoring,cheapapi/website-screenshot-api,No
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,plainprobe/website-seo-ai-readiness-audit,40 / 40
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,logiover/website-seo-audit-crawler,39 / 40
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Sites with a result,fayoussef/seo-geo-aeo-audit,38 / 40
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,plainprobe/website-seo-ai-readiness-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,logiover/website-seo-audit-crawler,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Many sites in one run,fayoussef/seo-geo-aeo-audit,No (one site per run)
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,plainprobe/website-seo-ai-readiness-audit,57.6 s
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,logiover/website-seo-audit-crawler,41.0 s
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Total time,fayoussef/seo-geo-aeo-audit,174.2 s (40 runs)
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,plainprobe/website-seo-ai-readiness-audit,$0.003
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,logiover/website-seo-audit-crawler,about $0.0095
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Price per page,fayoussef/seo-geo-aeo-audit,$0.0045
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,plainprobe/website-seo-ai-readiness-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,logiover/website-seo-audit-crawler,No
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",AI-crawler robots.txt and llms.txt checks,fayoussef/seo-geo-aeo-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,plainprobe/website-seo-ai-readiness-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,logiover/website-seo-audit-crawler,No
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Broken-link check,fayoussef/seo-geo-aeo-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,plainprobe/website-seo-ai-readiness-audit,Yes
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,logiover/website-seo-audit-crawler,No
+Website SEO & AI Readiness Audit,"Benchmark: 40 public websites, 1 December 2026",Fixes ranked by severity x effort,fayoussef/seo-geo-aeo-audit,Top issues list
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Correct legal entity returned,plainprobe/company-registry-lookup,20 / 20
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Correct legal entity returned,trev0n/northdata-scraper,9 / 20 (first result per name)
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Run time for 20 companies,plainprobe/company-registry-lookup,9 s
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Run time for 20 companies,trev0n/northdata-scraper,258 s (rate-limited by its source)
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",LEI attached,plainprobe/company-registry-lookup,16 / 20
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",LEI attached,trev0n/northdata-scraper,Not provided
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Data source,plainprobe/company-registry-lookup,Official registers + GLEIF
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Data source,trev0n/northdata-scraper,Third-party aggregator site
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Price,plainprobe/company-registry-lookup,$0.003 per company
+"Company Registry Lookup (FR, NO, FI, EE + LEI)","Benchmark: 20 companies in 4 countries, 1 December 2026",Price,trev0n/northdata-scraper,$0.002 per row + $0.005 per run
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Documents converted,plainprobe/document-to-markdown,20 / 20
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Documents converted,memo23/pdf-text-extractor,20 / 20
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Tables returned as Markdown / JSON,plainprobe/document-to-markdown,118
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Tables returned as Markdown / JSON,memo23/pdf-text-extractor,0
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Text recovered on a two-column paper (LLaMA-2),plainprobe/document-to-markdown,47.4k words
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Text recovered on a two-column paper (LLaMA-2),memo23/pdf-text-extractor,42.6k words
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Run time for 20 PDFs,plainprobe/document-to-markdown,56 s
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Run time for 20 PDFs,memo23/pdf-text-extractor,14 s
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Price for these 20 PDFs,plainprobe/document-to-markdown,$0.08 + start
+"Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)","Benchmark: 20 public PDFs (502 pages), 1 December 2026",Price for these 20 PDFs,memo23/pdf-text-extractor,$0.105
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,plainprobe/domain-tech-stack-intelligence,20 / 20
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,scrapemint/website-tech-stack-detector,14 / 20
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Domains answered,gazidev/bulk-dns-lookup,20 / 20
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,plainprobe/domain-tech-stack-intelligence,"46, each with evidence"
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,scrapemint/website-tech-stack-detector,30
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Technologies found,gazidev/bulk-dns-lookup,Not provided (DNS only)
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",plainprobe/domain-tech-stack-intelligence,All four
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",scrapemint/website-tech-stack-detector,None
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026","E-mail grade, SSL, RDAP, security headers",gazidev/bulk-dns-lookup,E-mail only
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,plainprobe/domain-tech-stack-intelligence,5.6 s
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,scrapemint/website-tech-stack-detector,19.5 s
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Time for 20 domains,gazidev/bulk-dns-lookup,5.5 s
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,plainprobe/domain-tech-stack-intelligence,$0.06
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,scrapemint/website-tech-stack-detector,$0.19
+"Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS","Benchmark: 20 public domains, 1 December 2026",Price for 20 domains,gazidev/bulk-dns-lookup,$0.02
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sitemap URLs found,plainprobe/sitemap-url-extractor,"1,191 / 1,191"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sitemap URLs found,apify/sitemap-extractor,"1,191 / 1,191"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Non-sitemap URLs mixed in,plainprobe/sitemap-url-extractor,0
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Non-sitemap URLs mixed in,apify/sitemap-extractor,"5,865"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sites with no sitemap,plainprobe/sitemap-url-extractor,"Explicit error row, free"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Sites with no sitemap,apify/sitemap-extractor,"Empty, no error"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Fields per URL,plainprobe/sitemap-url-extractor,"lastmod, changefreq, priority, images, hreflang"
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Fields per URL,apify/sitemap-extractor,URL only
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Time,plainprobe/sitemap-url-extractor,2.9 s
+"Sitemap URL Extractor: All URLs, lastmod, hreflang","Benchmark: 5 public sites, 1 December 2026",Time,apify/sitemap-extractor,24 s (stopped at cap)
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,plainprobe/youtube-transcript-ai,41 / 50 (all that exist)
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,johnvc/YoutubeTranscripts,19 / 50 with defaults (English only); 41 with 10 languages set
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Transcripts returned,starvibe/youtube-video-transcript,40 / 50
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,plainprobe/youtube-transcript-ai,41 / 41
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,johnvc/YoutubeTranscripts,19 / 19
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",In the language actually spoken,starvibe/youtube-video-transcript,"29 / 40 (11 in Arabic, Albanian, Chinese, Afrikaans or English instead)"
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,plainprobe/youtube-transcript-ai,0.6 s
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,johnvc/YoutubeTranscripts,1.4 s (2.3 s with 10 languages)
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Compute time per video,starvibe/youtube-video-transcript,2.9 s plus one run start per video
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",plainprobe/youtube-transcript-ai,$2.00
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",johnvc/YoutubeTranscripts,$2.75
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","Price per 1,000 transcripts",starvibe/youtube-video-transcript,$5.00
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,plainprobe/youtube-transcript-ai,91 %
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,johnvc/YoutubeTranscripts,71 %
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026",Metadata fields filled,starvibe/youtube-video-transcript,85 %
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",plainprobe/youtube-transcript-ai,Yes
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",johnvc/YoutubeTranscripts,No
+"YouTube Transcript for AI: RAG Chunks, Chapters, SRT","50 YouTube videos in 7 languages, 4 December 2026","RAG chunks, chapters, deep links",starvibe/youtube-video-transcript,No
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,plainprobe/website-contact-finder,37 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,vdrmota/contact-info-scraper,35 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid e-mail,automation-lab/website-contact-finder,35 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,plainprobe/website-contact-finder,41 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,vdrmota/contact-info-scraper,40 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with a valid phone,automation-lab/website-contact-finder,32 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,plainprobe/website-contact-finder,36 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,vdrmota/contact-info-scraper,34 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Websites with social profiles,automation-lab/website-contact-finder,34 / 50
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,plainprobe/website-contact-finder,100 %
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,vdrmota/contact-info-scraper,36 %
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Phone lines that are valid numbers,automation-lab/website-contact-finder,77 %
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,plainprobe/website-contact-finder,22 s
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,vdrmota/contact-info-scraper,581 s
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Time for 50 websites,automation-lab/website-contact-finder,429 s
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,plainprobe/website-contact-finder,$0.14
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,vdrmota/contact-info-scraper,$0.90
+"Website Contact & Email Finder: Emails, Phones, Socials","50 small-business websites in 6 countries, 4 December 2026",Cost for 50 websites,automation-lab/website-contact-finder,$0.21
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,plainprobe/url-to-markdown,25 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/web-fetch,30 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Pages with content,apify/rag-web-browser,25 / 30
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,plainprobe/url-to-markdown,16 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/web-fetch,136 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026",Time for 30 URLs,apify/rag-web-browser,135 s
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",plainprobe/url-to-markdown,$1.00 (failures free)
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/web-fetch,$1.50
+URL to Markdown: clean page text for LLMs and RAG,"Benchmark: 30 public URLs, 4 December 2026","Price per 1,000 pages",apify/rag-web-browser,$2.28
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,plainprobe/company-hiring-signals,26 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,factpipe/ats-jobs-feed,25 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Companies with jobs found,fantastic-jobs/career-site-job-listing-api,17 / 30
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,plainprobe/company-hiring-signals,16 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,factpipe/ats-jobs-feed,144 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Time,fantastic-jobs/career-site-job-listing-api,6 s
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,plainprobe/company-hiring-signals,"$0.08 (3,197 jobs summarised)"
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,factpipe/ats-jobs-feed,$0.38 for 76 jobs
+Company Hiring Signals: open jobs by domain,"Benchmark: 30 European and US companies, 4 December 2026",Cost for these 30 companies,fantastic-jobs/career-site-job-listing-api,"~$38 to list all 3,197 jobs"

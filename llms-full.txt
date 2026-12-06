@@ -2671,7 +2671,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/url-to-markdown/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  URL to Markdown: clean page text for LLMs and RAG
 
@@ -2777,11 +2777,15 @@ Updated 5 December 2026
  Sitemap URL Extractor: All URLs, lastmod, hreflang : Need every URL of a site first? Sitemap URL Extractor lists them from robots.txt and sitemaps, ready to pass to URL to Markdown.
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) : Files instead of web pages? Document to Markdown converts PDF, Word, PowerPoint and Excel files to Markdown.
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Convert a Web Page to Markdown for ChatGPT or Claude 
+ Turn Documentation Pages into Markdown for an LLM or RAG
 
 ## https://plainprobe.github.io/tools/company-hiring-signals/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Company Hiring Signals: open jobs by domain
 
@@ -2893,7 +2897,11 @@ Updated 5 December 2026
  Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number, VAT and public contacts for the same domains.
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS : Want the tech stack as well? Domain Intelligence returns the technologies, DNS and hosting of each domain.
 
- Try it on Apify
+ Try it on Apify 
+
+ Use cases with real examples
+ Check If a Company Is Hiring (from Its Domain) 
+ Find Which Companies Are Hiring for a Role (Keyword Search)
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
@@ -5091,10 +5099,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/
 
-Updated 5 December 2026 
+Updated 6 December 2026 
 
  Use cases
- 47 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+ 51 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
@@ -5247,6 +5255,20 @@ Updated 5 December 2026
 
  Enrich Company Domains with Legal Name, VAT and Contacts 
  Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.
+
+ URL to Markdown: clean page text for LLMs and RAG 
+ Convert a Web Page to Markdown for ChatGPT or Claude 
+ Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
+
+ Turn Documentation Pages into Markdown for an LLM or RAG 
+ Convert several documentation pages to clean Markdown in one run, with title, word count and token estimate per page. Real example on Python, Astro and FastAPI docs.
+
+ Company Hiring Signals: open jobs by domain 
+ Check If a Company Is Hiring (from Its Domain) 
+ Give company domains, get their public job board, open job count, jobs posted in the last 7 and 30 days, remote share and functions hiring. Real example on 3 companies.
+
+ Find Which Companies Are Hiring for a Role (Keyword Search) 
+ For a list of company domains, count the open jobs whose titles match your keywords (for example data engineer) and list the matching titles. Real example on 3 companies.
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
 
@@ -9830,6 +9852,295 @@ Updated 5 December 2026
  Company Enrichment by Domain: features, benchmark and prices 
 
  Comparing options? Clearbit alternative .
+
+## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/
+
+Updated 6 December 2026 
+
+ Convert a Web Page to Markdown for ChatGPT or Claude
+ Copying a web page into an LLM brings menus, cookie banners and footers with it. You want only the main text, as Markdown, and an idea of how many tokens it will cost.
+
+ Try it now on Apify URL to Markdown: clean page text for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
+
+ How to do it, step by step
+ Paste the page URL into URLs .
+ Keep Content mode on main to drop navigation, header and footer.
+ Turn off Include links if you only need the text for a prompt.
+ Copy markdown into your prompt; check tokenEstimate against the context window of your model.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://docs.n8n.io/workflows/"
+ ],
+ "contentMode": "main",
+ "includeLinks": false
+} 
+
+ Real result
+ Run EUeeszzL6HSVG1OsU on 2026-12-06: status SUCCEEDED, 1 item(s), 5.2 s of run time. Output shortened for reading (long text cut with “…”).
+
+ Understand workflows | Build | n8n Docs : 221 words, about 399 tokens, final URL https://docs.n8n.io/build/understand-workflows , browser rendering: no
+ The requested address redirected to another page; finalUrl shows where the text really came from.
+ [
+ {
+ "url": "https://docs.n8n.io/workflows/",
+ "finalUrl": "https://docs.n8n.io/build/understand-workflows",
+ "status": "ok",
+ "title": "Understand workflows | Build | n8n Docs",
+ "language": "en",
+ "wordCount": 221,
+ "tokenEstimate": 399,
+ "extraction": "main",
+ "markdown": "# Understand workflows | Build | n8n Docs\n\nFor the complete documentation index, see llms.txt. Markdown versions of documentation pages are available by appending `.md` to page URLs.\n\nSkip to content\n\nn8n Docs\n\n⌘Ctrlk\n\nForumChangelog\n\n- Get started\n- Deploy\n- Build\n- Nodes\n- Connect\n- Ad…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it work on pages that need JavaScript?
+ Yes. With JS rendering on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
+
+ How is the token count estimated?
+ It is an estimate from the text length, good for sizing a prompt; the exact count depends on the model's tokenizer.
+
+ Can it read pages behind a login?
+ No. Only public pages are fetched, without an account.
+
+ Related
+ Turn Documentation Pages into Markdown for an LLM or RAG 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ URL to Markdown: clean page text for LLMs and RAG: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/
+
+Updated 6 December 2026 
+
+ Turn Documentation Pages into Markdown for an LLM or RAG
+ An assistant or a RAG index needs the text of documentation pages, page by page, with headings kept and site chrome removed, from several frameworks at once.
+
+ Try it now on Apify URL to Markdown: clean page text for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
+
+ How to do it, step by step
+ List the documentation URLs in URLs , one per line.
+ Keep Content mode on main so headings and code blocks stay and menus go.
+ Run; each page is one dataset row with markdown , wordCount and tokenEstimate .
+ Load the rows into your vector store or prompt, keeping url and fetchedAt as the source and date.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://docs.python.org/3/tutorial/venv.html",
+ "https://docs.astro.build/en/getting-started/",
+ "https://fastapi.tiangolo.com/tutorial/first-steps/"
+ ],
+ "contentMode": "main"
+} 
+
+ Real result
+ Run luF0POralJTPn2srE on 2026-12-06: status SUCCEEDED, 3 item(s), 3.6 s of run time. Output shortened for reading (long text cut with “…”).
+
+ 12. Virtual Environments and Packages (https://docs.python.org/3/tutorial/venv.html): 1021 words, about 1974 tokens, fetched in 408 ms
+ Getting started (https://docs.astro.build/en/getting-started/): 178 words, about 534 tokens, fetched in 230 ms
+ First Steps - FastAPI (https://fastapi.tiangolo.com/tutorial/first-steps/): 1771 words, about 3867 tokens, fetched in 312 ms
+ [
+ {
+ "url": "https://docs.python.org/3/tutorial/venv.html",
+ "status": "ok",
+ "title": "12. Virtual Environments and Packages",
+ "siteName": "Python documentation",
+ "wordCount": 1021,
+ "tokenEstimate": 1974,
+ "tookMs": 408,
+ "markdown": "# 12. Virtual Environments and Packages\n\n## 12.1. Introduction[¶](https://docs.python.org/3/tutorial/venv.html#introduction)\n\nPython applications will often use packages and modules that don’t come as…"
+ },
+ {
+ "url": "https://docs.astro.build/en/getting-started/",
+ "status": "ok",
+ "title": "Getting started",
+ "siteName": "Docs",
+ "wordCount": 178,
+ "tokenEstimate": 534,
+ "tookMs": 230,
+ "markdown": "# Getting started\n\n## Astro Docs\n\nGuides, resources, and API references to help you build with Astro.\n\n[Install Astro](https://docs.astro.build/en/install-and-setup/) [Learn about Astro’s features](ht…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ How many pages per run?
+ A list of URLs of any length; pages are fetched in parallel (Max concurrency, 10 by default).
+
+ Does it follow links to crawl the whole site?
+ No, it converts the URLs you give. To list every page of a documentation site first, use Sitemap URL Extractor.
+
+ Is a very long page cut?
+ Only above Max characters per page (200,000 by default); the row then says <code>truncated: true</code>.
+
+ Related
+ Convert a Web Page to Markdown for ChatGPT or Claude 
+ Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ URL to Markdown: clean page text for LLMs and RAG: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/check-if-a-company-is-hiring/
+
+Updated 6 December 2026 
+
+ Check If a Company Is Hiring (from Its Domain)
+ Sales, recruiting and investment teams want to know whether a company is growing right now. Open jobs and how recent they are say more than a headcount estimate.
+
+ Try it now on Apify Company Hiring Signals: open jobs by domain · $0.003 per one company whose board was found and read · failed items are free 
+
+ How to do it, step by step
+ Enter company domains in Domains .
+ Run; the job board (Greenhouse, Ashby and other public boards) is found from the careers page or the homepage.
+ Read postedLast7Days and postedLast30Days : a high number means active hiring now, a board full of old jobs does not.
+ Use functions and seniority to see which teams are growing.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "gitlab.com",
+ "figma.com",
+ "alan.com"
+ ]
+} 
+
+ Real result
+ Run TRgffhW7oWtJxhYgS on 2026-12-06: status SUCCEEDED, 3 item(s), 3.2 s of run time. Output shortened for reading (long text cut with “…”).
+
+ gitlab.com : 22 open jobs on greenhouse, 0 posted in 7 days, 0 in 30 days, newest 2025-10-23
+ figma.com : 132 open jobs on greenhouse, 5 posted in 7 days, 30 in 30 days, newest 2026-12-03
+ alan.com : 143 open jobs on ashby, 31 posted in 7 days, 79 in 30 days, newest 2026-12-04
+ Open jobs alone mislead: one company here had 22 open jobs but none posted in the last 30 days.
+ [
+ {
+ "domain": "gitlab.com",
+ "status": "ok",
+ "ats": "greenhouse",
+ "boardUrl": "https://job-boards.greenhouse.io/gitlabcrm",
+ "jobCount": 22,
+ "postedLast7Days": 0,
+ "postedLast30Days": 0,
+ "remoteShare": 1,
+ "newestPostedAt": "2025-10-23T19:44:48.000Z"
+ },
+ {
+ "domain": "figma.com",
+ "status": "ok",
+ "ats": "greenhouse",
+ "boardUrl": "https://job-boards.greenhouse.io/figma",
+ "jobCount": 132,
+ "postedLast7Days": 5,
+ "postedLast30Days": 30,
+ "remoteShare": 0,
+ "newestPostedAt": "2026-12-03T21:44:46.000Z"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Where do the jobs come from?
+ From the company's own public job board (applicant tracking system), never from LinkedIn or job aggregators.
+
+ What if no job board is found?
+ The row says so with a clear status and no jobs; check the careers page by hand.
+
+ Can I get the job list itself?
+ Yes, turn on <strong>Include jobs</strong> to add each job's title, department, location and date.
+
+ Related
+ Find Which Companies Are Hiring for a Role (Keyword Search) 
+ Enrich Company Domains for a CRM (Stack, Mail, SSL, Domain Age) 
+ Company Hiring Signals: open jobs by domain: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/find-companies-hiring-for-a-role/
+
+Updated 6 December 2026 
+
+ Find Which Companies Are Hiring for a Role (Keyword Search)
+ You sell to data teams, or recruit for a role, and want to know which target companies have that role open right now, without opening each careers page.
+
+ Try it now on Apify Company Hiring Signals: open jobs by domain · $0.003 per one company whose board was found and read · failed items are free 
+
+ How to do it, step by step
+ Paste the target company domains in Domains .
+ Add the role in Keywords , for example data engineer .
+ Turn on Include jobs and set Max jobs per company low if you also want a sample of the job list.
+ Sort on keywordJobCount and read keywordTitles before treating a company as a lead.
+
+ The exact input used for the example below:
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "datadoghq.com"
+ ],
+ "keywords": [
+ "data engineer"
+ ],
+ "includeJobs": true,
+ "maxJobsPerCompany": 5
+} 
+
+ Real result
+ Run y9LD7EkXfM5uO08qB on 2026-12-06: status SUCCEEDED, 3 item(s), 3.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ stripe.com : 1 matching job(s) out of 750: Staff Software Engineer, Risk Data Engineering
+ notion.so : 1 matching job(s) out of 177: Data Engineer, Product
+ datadoghq.com : 0 matching job(s) out of 392
+ Read the titles: at Stripe the match was a staff software engineer role in risk data engineering, close but not the same job.
+ [
+ {
+ "domain": "stripe.com",
+ "jobCount": 750,
+ "keywordJobCount": 1,
+ "keywordTitles": [
+ "Staff Software Engineer, Risk Data Engineering"
+ ],
+ "postedLast30Days": 182,
+ "boardUrl": "https://job-boards.greenhouse.io/stripe"
+ },
+ {
+ "domain": "notion.so",
+ "jobCount": 177,
+ "keywordJobCount": 1,
+ "keywordTitles": [
+ "Data Engineer, Product"
+ ],
+ "postedLast30Days": 59,
+ "boardUrl": "https://jobs.ashbyhq.com/notion"
+ },
+ {
+ "domain": "datadoghq.com",
+ "jobCount": 392,
+ "keywordJobCount": 0,
+ "keywordTitles": [],
+ "postedLast30Days": 83,
+ "boardUrl": "https://job-boards.greenhouse.io/datadog"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Can I give several keywords?
+ Yes, Keywords is a list; each matching title is counted once.
+
+ Does it search all companies on the web?
+ No. You bring the list of company domains; it reads the public job board of each one.
+
+ How fresh is the data?
+ Jobs are read live at run time; each row carries <code>fetchedAt</code> and the job dates.
+
+ Related
+ Check If a Company Is Hiring (from Its Domain) 
+ Find the SaaS Tools a Company Uses (from Its DNS Records) 
+ Company Hiring Signals: open jobs by domain: features, benchmark and prices
 
 ## https://plainprobe.github.io/integrations/n8n/
 

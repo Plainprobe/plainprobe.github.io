@@ -107,6 +107,10 @@ https://plainprobe.github.io/use-cases/french-vat-number-from-siren/
 https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/
 https://plainprobe.github.io/use-cases/verify-supplier-legal-entity-from-website/
 https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/
+https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/
+https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/
+https://plainprobe.github.io/use-cases/check-if-a-company-is-hiring/
+https://plainprobe.github.io/use-cases/find-companies-hiring-for-a-role/
 https://plainprobe.github.io/integrations/n8n/
 https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
 https://plainprobe.github.io/integrations/n8n/website-screenshot/
