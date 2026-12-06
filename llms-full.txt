@@ -9900,7 +9900,7 @@ Updated 6 December 2026
 
  FAQ
  Does it work on pages that need JavaScript?
- Yes. With JS rendering on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
+ Yes. With <strong>JavaScript rendering</strong> on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
 
  How is the token count estimated?
  It is an estimate from the text length, good for sizing a prompt; the exact count depends on the model's tokenizer.
@@ -9971,13 +9971,13 @@ Updated 6 December 2026
 
  FAQ
  How many pages per run?
- A list of URLs of any length; pages are fetched in parallel (Max concurrency, 10 by default).
+ A list of URLs of any length; pages are fetched in parallel (<strong>Parallel pages</strong>, 10 by default).
 
  Does it follow links to crawl the whole site?
  No, it converts the URLs you give. To list every page of a documentation site first, use Sitemap URL Extractor.
 
  Is a very long page cut?
- Only above Max characters per page (200,000 by default); the row then says <code>truncated: true</code>.
+ Only above <strong>Max characters per page</strong> (200,000 by default); the row then says <code>truncated: true</code>.
 
  Related
  Convert a Web Page to Markdown for ChatGPT or Claude 
@@ -10051,7 +10051,7 @@ Updated 6 December 2026
  The row says so with a clear status and no jobs; check the careers page by hand.
 
  Can I get the job list itself?
- Yes, turn on <strong>Include jobs</strong> to add each job's title, department, location and date.
+ Yes, turn on <strong>Include every job</strong> to add each job's title, department, location and date.
 
  Related
  Find Which Companies Are Hiring for a Role (Keyword Search) 
@@ -10129,7 +10129,7 @@ Updated 6 December 2026
 
  FAQ
  Can I give several keywords?
- Yes, Keywords is a list; each matching title is counted once.
+ Yes, <strong>Title keywords</strong> is a list; each matching title is counted once.
 
  Does it search all companies on the web?
  No. You bring the list of company domains; it reads the public job board of each one.
