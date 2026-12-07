@@ -96,6 +96,7 @@
 ## Guides
 - [Atom feed of guides](https://plainprobe.github.io/guides/feed.xml)
 - [How to Check if a Company Is Hiring (From Its Own Job Board)](https://plainprobe.github.io/guides/check-if-a-company-is-hiring/): Find a company's job board, read open jobs and posting dates from the official ATS API, and tell active hiring from stale postings. Real data from 6 companies.
+- [How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)](https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/): Fetch a page, keep the main content, convert it to Markdown and count tokens before sending it to a model. Real run on 5 pages: 18.7 s, $0.005, inputs and outputs shown.
 - [How to Find the Contact E-mail and Phone of a Website](https://plainprobe.github.io/guides/find-contact-email-of-a-website/): Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
 - [How to Get a YouTube Transcript for AI and RAG](https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/): Get YouTube transcripts in the spoken language, split into RAG chunks with chapters and timestamps, for playlists and channels in bulk. Tested on 50 videos.
 - [How to Screenshot Websites in Bulk (2026 Guide)](https://plainprobe.github.io/guides/bulk-website-screenshots/): Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.

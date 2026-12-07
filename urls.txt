@@ -21,6 +21,7 @@ https://plainprobe.github.io/tools/ai-brand-visibility/
 https://plainprobe.github.io/tools/url-to-markdown/
 https://plainprobe.github.io/tools/company-hiring-signals/
 https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
+https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
