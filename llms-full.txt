@@ -1150,13 +1150,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Website Screenshot & Visual Change Monitor
 
  Plainprobe Website Screenshot is a pay-per-result tool on the Apify platform that captures public web pages in bulk as PNG, JPEG, WebP or PDF (viewport, full page or a single element, desktop to mobile), hides cookie banners automatically, and can alert you when a page changes visually. It costs $0.002 per screenshot; failed or blocked pages are never charged. In our 1 December 2026 test on 100 websites it captured 89 of 89 reachable sites in 7.6 minutes.
 
  Try it on Apify Use it from an AI agent 
+ Switching from apify/screenshot-url or cheapapi/website-screenshot-api? Keep your input and your automation: urls, url, delay, viewportWidth, scrollToBottom, selectorsToHide and waitUntil networkidle2 are understood, and each result also carries screenshotUrl and screenshotKey (or key and url_). Only the Actor ID changes in n8n, Make or your code.
 
  What does Website Screenshot & Visual Change Monitor return?
  Website Screenshot & Visual Change Monitor returns one JSON item per screenshot, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1213,6 +1214,7 @@ Updated 5 December 2026
 
  Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
  Compared with the most used alternatives (public Store prices, 4 December 2026): apify/screenshot-url is a free Actor that cost about $2.96 of compute per 1,000 in our benchmark; cheapapi/website-screenshot-api charges $0.89.
+ Launch offer: your first 25 screenshots are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -1292,13 +1294,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Website SEO & AI Readiness Audit
 
  Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
 
  Try it on Apify Use it from an AI agent 
+ Switching from josh99smith/pagespeed-insights-audit or smart-digital/complete-seo-audit-tool? Keep your input and your automation: startUrls, maxPages, strategy and apiKey are understood, with url, success and overallScore in each result. Only the Actor ID changes in n8n, Make or your code.
 
  What does Website SEO & AI Readiness Audit return?
  Website SEO & AI Readiness Audit returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1354,6 +1357,7 @@ Updated 5 December 2026
 
  Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
  Compared with the most used alternatives (public Store prices, 4 December 2026): josh99smith/pagespeed-insights-audit $4.00 per 1,000 PageSpeed audits and smart-digital/complete-seo-audit-tool $40.00 per 1,000 pages.
+ Launch offer: your first 25 audited pages are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -1439,13 +1443,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  French Company Data by SIREN, SIRET or Name
 
  Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.
 
  Try it on Apify Use it from an AI agent 
+ Switching from dltik/pappers-sirene-scraper or euroscrape/france-companies? Keep your input and your automation: query, sirens, activite_principale, etat_administratif, departments and nafCodes are understood, with nom_complet, siege_code_postal, numero_tva_intracommunautaire (or legalName, nafCode, headquarters) in each profile. Only the Actor ID changes in n8n, Make or your code.
 
  What does French Company Data by SIREN, SIRET or Name return?
  French Company Data by SIREN, SIRET or Name returns one JSON item per company profile, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1488,6 +1493,7 @@ Updated 5 December 2026
  Not-found and invalid inputs are free; an unavailable VIES answer is free. 100 profiles with VAT check cost about $0.90.
  Compared with the most used alternatives (public Store prices, 4 December 2026): dltik/pappers-sirene-scraper $8.00 and euroscrape/france-companies $4.00 per 1,000 companies plus $0.003 per run.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): dltik/pappers-sirene-scraper 0.0 % of 555 runs, euroscrape/france-companies 10.7 % of 75 runs.
+ Launch offer: your first 50 company profiles are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -1572,13 +1578,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.
 
  Try it on Apify Use it from an AI agent 
+ Switching from the North Data scrapers (solidcode, trev0n)? Keep your input and your automation: searchQueries or queries with country or countries are understood for France, Norway, Finland and Estonia, with name, registerNumber, status, city, legalForm, lei and vatId in each record. Only the Actor ID changes in n8n, Make or your code.
 
  What does Company Registry Lookup (FR, NO, FI, EE + LEI) return?
  Company Registry Lookup (FR, NO, FI, EE + LEI) returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1633,6 +1640,7 @@ Updated 5 December 2026
 
  Not-found, invalid and failed lookups are free; a company reached twice in one run is charged once. 1,000 companies cost $3.
  Compared with the most used alternatives (public Store prices, 4 December 2026): solidcode/northdata-scraper $4.75 and trev0n/northdata-scraper $2.00 per 1,000 records plus $0.005 per run.
+ Launch offer: your first 50 company records are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -1721,13 +1729,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
  Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.
 
  Try it on Apify Use it from an AI agent 
+ Switching from memo23/pdf-text-extractor or automation-lab/pdf-text-extractor? Keep your input and your automation: urls, urlsText, pageRange from page 1 and firstNPages are understood, and each result also carries text, charCount, fileName (or pdfUrl, fullText, textExtractionStatus). Only the Actor ID changes in n8n, Make or your code.
 
  What does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) return?
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) returns one JSON item per document, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1784,6 +1793,7 @@ Updated 5 December 2026
 
  Failed documents are free. A 30-page text PDF costs $0.004, a 200-page manual $0.019, a 10-page scan $0.024.
  Compared with the most used alternatives (public Store prices, 4 December 2026): memo23/pdf-text-extractor $5.00 and automation-lab/pdf-text-extractor $3.00 per 1,000 PDFs, each plus $0.005 per run.
+ Launch offer: your first 25 documents are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -1858,13 +1868,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 6 December 2026 
+Updated 7 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
 
  Try it on Apify Use it from an AI agent 
+ Switching from builtwith/builtwith-official-technology-scraper or scrapemint/website-tech-stack-detector? Keep your input and your automation: startDomains and websites are understood, and each report also carries techs (or cms, ecommerce, byCategory, techCount). Only the Actor ID changes in n8n, Make or your code.
 
  What does Domain Intelligence API return?
  Domain Intelligence API returns one JSON item per domain, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1919,6 +1930,7 @@ Updated 6 December 2026
 
  Invalid and non-existent domains are free. 1,000 domains cost about $3. Measured on 100 public domains: 100/100 reports in about 20 s.
  Compared with the most used alternatives (public Store prices, 4 December 2026): builtwith/builtwith-official-technology-scraper $2.00 per 1,000 domains (technologies only) and scrapemint/website-tech-stack-detector $10.00 per 1,000 technology rows.
+ Launch offer: your first 50 domain reports are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -2013,13 +2025,14 @@ Updated 6 December 2026
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Sitemap URL Extractor: All URLs, lastmod, hreflang
 
  Plainprobe Sitemap URL Extractor is a pay-per-URL tool on the Apify platform that finds a website's XML sitemaps (from robots.txt, then the standard paths), follows sitemap indexes and gzip files, and returns one JSON row per URL with its last modification date in ISO 8601, change frequency, priority, images and hreflang alternates. It can keep only URLs changed since a date or matching a pattern, and in monitor mode returns only new and updated URLs and lists removed ones. It costs $0.0001 per URL returned; sites without a sitemap give a free, explicit error row. It reads sitemaps only and never crawls pages.
 
  Try it on Apify Use it from an AI agent 
+ Switching from apify/sitemap-extractor or boxbox10/sitemap-extractor? Keep your input and your automation: startUrls, urls and maxUrls are understood, and the dataset then holds URL rows only with url, lastmod and sourceSite. Only the Actor ID changes in n8n, Make or your code.
 
  What does Sitemap URL Extractor return?
  Sitemap URL Extractor returns one JSON item per URL, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2073,6 +2086,7 @@ Updated 5 December 2026
 
  Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
  Compared with the most used alternatives (public Store prices, 4 December 2026): apify/sitemap-extractor $0.50 per 1,000 URLs; boxbox10/sitemap-extractor is free but you pay its compute.
+ Launch offer: your first 5,000 URLs are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -2143,13 +2157,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  Plainprobe Bulk URL Status Checker is a pay-per-URL tool on the Apify platform that requests each URL you give it and returns, in the same order, the HTTP status code, a verdict (ok, broken, refused, server_error or error), every redirect hop with its status, the final URL, the content type and the response time. It treats 401, 403 and 429 as refused checks rather than broken links, refuses private and internal addresses, and reads only the status line and headers. It costs $0.0005 per URL that answered; invalid URLs, DNS failures, blocked addresses and timeouts are free.
 
  Try it on Apify Use it from an AI agent 
+ Switching from logiover/bulk-url-status-checker or khadinakbar/broken-link-checker (list mode)? Keep your input and your automation: startUrls, startUrl and urls are understood, and each record also carries statusCode, statusMessage, isBroken, isRedirect, redirectChain and responseTime. Only the Actor ID changes in n8n, Make or your code.
 
  What does Bulk URL Status Checker return?
  Bulk URL Status Checker returns one JSON item per URL, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2188,6 +2203,7 @@ Updated 5 December 2026
  1,000 URLs cost $0.50. Invalid URLs, blocked addresses, DNS failures and timeouts are free. Apify subscribers get 10 to 30 % off.
  Compared with the most used alternatives (public Store prices, 4 December 2026): khadinakbar/broken-link-checker $1.00 and logiover/bulk-url-status-checker $2.50 per 1,000 URLs.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): khadinakbar/broken-link-checker 5.5 % of 127 runs, logiover/bulk-url-status-checker 0.5 % of 389 runs.
+ Launch offer: your first 1,000 URLs are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -2263,13 +2279,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
  Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify platform that takes YouTube video, playlist, channel or search URLs and returns one record per video: a status (ok, no_captions, private, unavailable, age_restricted and others), the title, channel, publish date, duration, views and description, the transcript as plain text, timestamped segments, and RAG chunks that never cross a chapter and carry a link to the exact second. It reads the original audio track to return the transcript in the language actually spoken, preferring captions uploaded by the creator. It costs $0.002 per transcript returned; videos without a transcript are free. It reads only public captions and metadata, without an account, and never downloads video or audio.
 
  Try it on Apify Use it from an AI agent 
+ Switching from johnvc/YoutubeTranscripts or starvibe/youtube-video-transcript? Keep your input and your automation: youtube_url, channel, channel_url, languages, language, max_videos and output_formats are understood, and each record also carries their field names (video_id, timestamped, non_timestamped, transcript_text). Only the Actor ID changes in n8n, Make or your code.
 
  What does YouTube Transcript for AI return?
  YouTube Transcript for AI returns one JSON item per transcript, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2322,6 +2339,7 @@ Updated 5 December 2026
 
  1,000 transcripts cost $2. Videos without captions, private, removed or blocked videos are free. Apify subscribers get 10 to 30 % off.
  Compared with the most used alternatives (public Store prices, 4 December 2026): johnvc/YoutubeTranscripts $2.75 and starvibe/youtube-video-transcript $5.00 per 1,000 transcripts.
+ Launch offer: your first 100 transcripts are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -2410,13 +2428,14 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Updated 5 December 2026 
+Updated 7 December 2026 
 
  Website Contact & Email Finder: Emails, Phones, Socials
 
  Plainprobe Website Contact & Email Finder is a pay-per-website tool on the Apify platform that visits the home page and the pages where an organisation publishes its contacts (contact, legal notice, about, team) and returns one record per website: the public e-mails with their mail-server check and a generic or personal flag, phone numbers in E.164 with their type, social profiles on 13 networks, the contact page and form, and the company name and address when published. It respects robots.txt, does not bypass bot protection, refuses private addresses and never probes mailboxes. It costs $0.003 per website where at least one contact was found; other websites are free.
 
  Try it on Apify Use it from an AI agent 
+ Switching from vdrmota/contact-info-scraper or automation-lab/website-contact-finder? Keep your input and your automation: startUrls, maxRequestsPerStartUrl, urls and maxPagesPerSite are understood, and each record also carries their field names (emails and phones as plain lists, linkedIns, facebooks, socialLinks, scanStatus). Only the Actor ID changes in n8n, Make or your code.
 
  What does Website Contact & Email Finder return?
  Website Contact & Email Finder returns one JSON item per website, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2469,6 +2488,7 @@ Updated 5 December 2026
 
  1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
  Compared with the most used alternatives (public Store prices, 4 December 2026): vdrmota/contact-info-scraper bills per page crawled plus a start fee ($17.90 per 1,000 websites in our benchmark) and automation-lab/website-contact-finder came to $4.16 per 1,000 websites.
+ Launch offer: your first 50 websites with contacts are free on every Apify account until 31 January 2027.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
