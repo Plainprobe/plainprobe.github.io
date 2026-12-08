@@ -1,0 +1,74 @@
+{
+  "name": "Product Price & Stock Tracker: Any Online Store (Plainprobe on Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Product Price & Stock Tracker: Any Online Store\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/product-price-stock-tracker/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
+        "height": 300,
+        "width": 420
+      },
+      "id": "note-1",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"productUrls\": [\n    \"https://www.adafruit.com/product/4295\"\n  ],\n  \"monitorName\": \"my-products\",\n  \"onlyChanges\": false\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "http-1",
+      "name": "Run Competitor prices and stock from product URLs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Run Competitor prices and stock from product URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://plainprobe.github.io/tools/product-price-stock-tracker/"
+  }
+}

@@ -47,6 +47,16 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items
   - Example input: `{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}`
   - Price (pay per event, USD, per Apify event name): url_checked $0.0005; Actor start $0.00005. Failures are not charged.
+- [Product Price & Stock Tracker: Any Online Store](https://plainprobe.github.io/tools/product-price-stock-tracker/): Product URLs from any online store in, price, currency, stock, SKU, GTIN and price-drop or back-in-stock alerts out. $1.50 per 1,000 products, failures free.
+  - Apify Actor: https://apify.com/plainprobe/product-price-stock-tracker (id `plainprobe/product-price-stock-tracker`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items
+  - Example input: `{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}`
+  - Price (pay per event, USD, per Apify event name): product_checked $0.0015. Failures are not charged.
+- [Company Logo API & Brand Kit: Logo, Favicon, Brand Colors](https://plainprobe.github.io/tools/company-logo-brand-kit-api/): Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
+  - Apify Actor: https://apify.com/plainprobe/company-logo-brand-kit-api (id `plainprobe/company-logo-brand-kit-api`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items
+  - Example input: `{"domains": ["stripe.com", "notion.so", "airbnb.com"]}`
+  - Price (pay per event, USD, per Apify event name): brand_kit $0.001; logo_stored $0.0005. Failures are not charged.
 - [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/): YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
   - Apify Actor: https://apify.com/plainprobe/youtube-transcript-ai (id `plainprobe/youtube-transcript-ai`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items
@@ -71,7 +81,7 @@
 
 ## Use from an AI agent
 
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
@@ -88,7 +98,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 7 December 2026 
+Updated 8 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -97,7 +107,7 @@ Updated 7 December 2026
  See the tools Connect an AI agent 
 
  Which tools does Plainprobe offer?
- 13 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+ 15 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
  Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
@@ -109,6 +119,8 @@ Updated 7 December 2026
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Tech stack with evidence: 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible $0.003 per domain Qualifying leads or suppliers by tech stack 
  Sitemap URL Extractor: All URLs, lastmod, hreflang Finds the sitemaps: robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files $0.0001 per URL Building a crawl list or page inventory without crawling 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Clear verdict: ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart $0.0005 per URL Finding dead links in an export, a sitemap or a link database 
+ Product Price & Stock Tracker: Any Online Store Any store: Reads the structured product data shops publish for Google Shopping: JSON-LD, microdata, Open Graph, Shopify JSON $0.0015 per product Watching competitor prices on a list of product pages 
+ Company Logo API & Brand Kit: Logo, Favicon, Brand Colors From the source: Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes $0.001 per brand kit Showing company logos in a CRM, a directory or a SaaS admin 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
  URL to Markdown: clean page text for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
@@ -141,6 +153,12 @@ Updated 7 December 2026
  Details, benchmarks and pricing → 
  On the Apify Store Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
  Check up to 10,000 URLs per run: HTTP status, broken or ok verdict, full redirect chain, final URL and response time as JSON. $0.50 per 1,000 URLs.
+ Details, benchmarks and pricing → 
+ On the Apify Store Product Price & Stock Tracker: Any Online Store 
+ Product URLs from any online store in, price, currency, stock, SKU, GTIN and price-drop or back-in-stock alerts out. $1.50 per 1,000 products, failures free.
+ Details, benchmarks and pricing → 
+ On the Apify Store Company Logo API & Brand Kit: Logo, Favicon, Brand Colors 
+ Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
  Details, benchmarks and pricing → 
  On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
@@ -396,7 +414,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 6 December 2026 
+Updated 8 December 2026 
 
  Plainprobe for AI agents
 
@@ -413,6 +431,8 @@ Updated 6 December 2026
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS plainprobe/domain-tech-stack-intelligence from $0.003 per domain 
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links plainprobe/bulk-url-status-checker from $0.0005 per URL 
+ Product Price & Stock Tracker: Any Online Store plainprobe/product-price-stock-tracker from $0.0015 per product 
+ Company Logo API & Brand Kit: Logo, Favicon, Brand Colors plainprobe/company-logo-brand-kit-api from $0.001 per brand kit 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini plainprobe/ai-brand-visibility-tracker from $0.003 per answer 
@@ -426,7 +446,7 @@ Updated 6 December 2026
 
  Claude (claude.ai and Claude Desktop)
  Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
- https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
+ https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
 
  Claude Desktop (JSON config, local server)
  Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
@@ -438,7 +458,7 @@ Updated 6 December 2026
  "-y",
  "@apify/actors-mcp-server",
  "--tools",
- "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  ],
  "env": {
  "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -452,7 +472,7 @@ Updated 6 December 2026
  {
  "mcpServers": {
  "plainprobe": {
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -466,7 +486,7 @@ Updated 6 December 2026
  "servers": {
  "plainprobe": {
  "type": "http",
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  }
  }
 } 
@@ -668,7 +688,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/integrations/
 
-Updated 5 December 2026 
+Updated 8 December 2026 
 
  n8n and Make templates
 
@@ -693,6 +713,8 @@ Updated 5 December 2026
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS n8n workflow (JSON) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang n8n workflow (JSON) 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links n8n workflow (JSON) 
+ Product Price & Stock Tracker: Any Online Store n8n workflow (JSON) 
+ Company Logo API & Brand Kit: Logo, Favicon, Brand Colors n8n workflow (JSON) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
  URL to Markdown: clean page text for LLMs and RAG n8n workflow (JSON) 
@@ -2281,6 +2303,184 @@ Updated 7 December 2026
 
  Compared with paid tools
  Fair comparisons with dated prices, including when the paid tool is the better choice: Sitebulb alternative .
+
+## https://plainprobe.github.io/tools/product-price-stock-tracker/
+
+Updated 8 December 2026 
+
+ Product Price & Stock Tracker: Any Online Store
+
+ Plainprobe Product Price & Stock Tracker is a pay-per-product tool on the Apify platform: give it product page URLs from any online store and it returns the price, currency, stock status, brand, SKU, GTIN and rating the shop publishes for search engines (schema.org JSON-LD, microdata, Open Graph, Shopify product JSON), and, on repeat runs with the same monitor name, what changed: price drop, price increase, back in stock or out of stock.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does Product Price & Stock Tracker return?
+ Product Price & Stock Tracker returns one JSON item per product, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ Any store Reads the structured product data shops publish for Google Shopping: JSON-LD, microdata, Open Graph, Shopify JSON 
+ Change alerts Same monitor name between runs: change, previous_price, price_delta_pct, stock_changed, lowest and highest price seen 
+ Alert list only onlyChanges returns just the products whose price or stock moved 
+ Stable JSON Typed fields, null when the shop does not publish a value, source and fetched_at on every row 
+ Fast and light Plain HTTP, no browser: 4 products in 3 s in our launch run 
+
+ When should you use it, and when not?
+ Use it for watching competitor prices on a list of product pages and similar jobs; do not use it for crawling a whole shop catalogue (give product URLs).
+ Watching competitor prices on a list of product pages
+ Back-in-stock and price-drop alerts for a shop or a deal site
+ Letting an AI agent check a product's current price before recommending it
+
+ When not to use it
+ Crawling a whole shop catalogue (give product URLs)
+ Marketplaces that block automated requests (Amazon, eBay): reported as blocked, free
+ Prices shown only after login or in a cart
+
+ How much does it cost?
+ $0.0015 per product (one product page fetched and its price read), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ product_checked One product page fetched and its price read $0.0015 
+
+ 1,000 products cost $1.50. Blocked, removed or price-less pages are free.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "productUrls": [
+ "https://www.adafruit.com/product/4295"
+ ],
+ "monitorName": "my-products",
+ "onlyChanges": false
+} 
+ Output (one item per result, shortened)
+ {
+ "url": "https://www.adafruit.com/product/4295",
+ "ok": true,
+ "source": "json-ld",
+ "title": "Raspberry Pi 4 Model B - 1 GB RAM",
+ "sku": "4295",
+ "price": 38.5,
+ "currency": "USD",
+ "availability": "out_of_stock",
+ "change": "new",
+ "previous_price": null,
+ "price_delta_pct": null,
+ "stock_changed": false,
+ "fetched_at": "2026-12-08T07:36:31.289Z"
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/product-price-stock-tracker . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ How do I get alerts on price changes?
+ Run it on a schedule with the same monitor name. Each row then says price_drop, price_increase, back_in_stock, out_of_stock or unchanged; turn on onlyChanges to keep only the moves.
+
+ Does it work on Shopify and WooCommerce?
+ Yes. Most shops publish schema.org product data; Shopify stores are also read through their public product JSON.
+
+ Am I charged for pages that fail?
+ No. Only pages where a price was read are charged.
+
+ Try it on Apify
+
+## https://plainprobe.github.io/tools/company-logo-brand-kit-api/
+
+Updated 8 December 2026 
+
+ Company Logo API & Brand Kit: Logo, Favicon, Brand Colors
+
+ Plainprobe Company Logo API & Brand Kit is a pay-per-result tool on the Apify platform: give it domains and it returns each company's logo, app icon, favicon, primary brand color, name, description and social profiles, read from the company's own website, with every image checked (format, width, height). Domains where no logo is found are not charged.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does Company Logo API & Brand Kit return?
+ Company Logo API & Brand Kit returns one JSON item per brand kit, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ From the source Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes 
+ Checked images Each URL downloaded and measured: format, width, height, bytes; partner and customer logos ignored 
+ Brand kit Name, description, primary color, favicon, app icon and social profiles in one record 
+ Failures free Unreachable, blocked, invalid, duplicate and logo-less domains are not charged 
+ Fast 3 domains in 4 s in our launch run 
+
+ When should you use it, and when not?
+ Use it for showing company logos in a CRM, a directory or a SaaS admin and similar jobs; do not use it for logos of companies without a website.
+ Showing company logos in a CRM, a directory or a SaaS admin
+ Replacing the retired free Clearbit Logo endpoint
+ Giving an AI agent a company's name, colors and socials from a domain
+
+ When not to use it
+ Logos of companies without a website
+ Trademark or licensing checks: logos belong to their owners
+ Personal data about employees
+
+ How much does it cost?
+ $0.001 per brand kit (one domain with a logo or icon found), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ brand_kit One domain with a logo or icon found $0.001 
+ logo_stored Optional copy of the logo file in the run's storage $0.0005 
+
+ 1,000 brand kits cost $1. Domains with no logo are free.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "airbnb.com"
+ ]
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "stripe.com",
+ "status": "ok",
+ "name": "Stripe",
+ "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
+ "faviconUrl": "https://stripe.com/favicon.ico",
+ "primaryColor": "#533AFD",
+ "logo": {
+ "source": "json-ld",
+ "format": "svg",
+ "width": 512,
+ "height": 512
+ }
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"domains": ["stripe.com", "notion.so", "airbnb.com"]}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-logo-brand-kit-api . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ Is it a Clearbit Logo API alternative?
+ Yes. The free logo.clearbit.com endpoint was shut down in December 2025; this tool reads the logo from the company's own website instead of a third-party database.
+
+ Can I store the logo files?
+ Yes. Turn on the logo copy option and each file is saved in the run's key-value store for $0.0005.
+
+ Am I charged when no logo is found?
+ No. Only domains with a logo or icon found are charged.
+
+ Try it on Apify
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
@@ -10304,7 +10504,7 @@ Updated 6 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/
 
-Updated 5 December 2026 
+Updated 8 December 2026 
 
  Run Plainprobe tools in n8n
  Each Plainprobe tool is an Apify Actor. In n8n you can call it with the built-in HTTP Request node in a single request that returns the results, or with the Apify community node. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -10333,6 +10533,8 @@ Updated 5 December 2026
  Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
+ Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
@@ -11072,6 +11274,145 @@ Updated 5 December 2026
 
  Same tool in other platforms: Make · Zapier · all n8n workflows
 
+## https://plainprobe.github.io/integrations/n8n/product-price-stock-tracker/
+
+Updated 8 December 2026 
+
+ Competitor prices and stock from product URLs in n8n
+
+ Run Product Price & Stock Tracker: Any Online Store from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in productUrls. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/product-price-stock-tracker and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "productUrls": [
+ "https://www.adafruit.com/product/4295"
+ ],
+ "monitorName": "my-products",
+ "onlyChanges": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+
+ {
+ "url": "https://www.adafruit.com/product/4295",
+ "ok": true,
+ "source": "json-ld",
+ "title": "Raspberry Pi 4 Model B - 1 GB RAM",
+ "sku": "4295",
+ "price": 38.5,
+ "currency": "USD",
+ "availability": "out_of_stock",
+ "change": "new",
+ "previous_price": null,
+ "price_delta_pct": null,
+ "stock_changed": false,
+ "fetched_at": "2026-12-08T07:36:31.289Z"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.0015 per product (one product page fetched and its price read), billed by Apify per successful result, with no subscription. 1,000 products cost $1.50. Blocked, removed or price-less pages are free.
+ Full details, benchmark and pricing table: Product Price & Stock Tracker: Any Online Store .
+
+ Questions about competitor prices and stock from product urls in n8n
+ How much does competitor prices and stock from product urls cost when run from n8n?
+ $0.0015 per product (one product page fetched and its price read), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the productUrls list of the input; one Actor run returns one result per product, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
+
+## https://plainprobe.github.io/integrations/n8n/company-logo-brand-kit-api/
+
+Updated 8 December 2026 
+
+ Logo, favicon and brand colors from a domain in n8n
+
+ Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-logo-brand-kit-api and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "airbnb.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "stripe.com",
+ "status": "ok",
+ "name": "Stripe",
+ "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
+ "faviconUrl": "https://stripe.com/favicon.ico",
+ "primaryColor": "#533AFD",
+ "logo": {
+ "source": "json-ld",
+ "format": "svg",
+ "width": 512,
+ "height": 512
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
+ Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
+
+ Questions about logo, favicon and brand colors from a domain in n8n
+ How much does logo, favicon and brand colors from a domain cost when run from n8n?
+ $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
+
 ## https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 
 Updated 5 December 2026 
@@ -11396,7 +11737,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/
 
-Updated 5 December 2026 
+Updated 8 December 2026 
 
  Run Plainprobe tools in Make
  Each Plainprobe tool is an Apify Actor. In Make, use the Apify app (Run an Actor, then Get Dataset Items) or a single HTTP module. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -11424,6 +11765,8 @@ Updated 5 December 2026
  Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
+ Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
@@ -12145,6 +12488,141 @@ Updated 5 December 2026
 
  Same tool in other platforms: n8n · Zapier · all Make workflows
 
+## https://plainprobe.github.io/integrations/make/product-price-stock-tracker/
+
+Updated 8 December 2026 
+
+ Competitor prices and stock from product URLs in Make
+
+ Run Product Price & Stock Tracker: Any Online Store from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/product-price-stock-tracker, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "productUrls": [
+ "https://www.adafruit.com/product/4295"
+ ],
+ "monitorName": "my-products",
+ "onlyChanges": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+
+ {
+ "url": "https://www.adafruit.com/product/4295",
+ "ok": true,
+ "source": "json-ld",
+ "title": "Raspberry Pi 4 Model B - 1 GB RAM",
+ "sku": "4295",
+ "price": 38.5,
+ "currency": "USD",
+ "availability": "out_of_stock",
+ "change": "new",
+ "previous_price": null,
+ "price_delta_pct": null,
+ "stock_changed": false,
+ "fetched_at": "2026-12-08T07:36:31.289Z"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.0015 per product (one product page fetched and its price read), billed by Apify per successful result, with no subscription. 1,000 products cost $1.50. Blocked, removed or price-less pages are free.
+ Full details, benchmark and pricing table: Product Price & Stock Tracker: Any Online Store .
+
+ Questions about competitor prices and stock from product urls in Make
+ How much does competitor prices and stock from product urls cost when run from Make?
+ $0.0015 per product (one product page fetched and its price read), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the productUrls list of the input; one Actor run returns one result per product, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
+
+## https://plainprobe.github.io/integrations/make/company-logo-brand-kit-api/
+
+Updated 8 December 2026 
+
+ Logo, favicon and brand colors from a domain in Make
+
+ Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-logo-brand-kit-api, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "airbnb.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "stripe.com",
+ "status": "ok",
+ "name": "Stripe",
+ "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
+ "faviconUrl": "https://stripe.com/favicon.ico",
+ "primaryColor": "#533AFD",
+ "logo": {
+ "source": "json-ld",
+ "format": "svg",
+ "width": 512,
+ "height": 512
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
+ Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
+
+ Questions about logo, favicon and brand colors from a domain in Make
+ How much does logo, favicon and brand colors from a domain cost when run from Make?
+ $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
+
 ## https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 
 Updated 5 December 2026 
@@ -12461,7 +12939,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/
 
-Updated 5 December 2026 
+Updated 8 December 2026 
 
  Run Plainprobe tools in Zapier
  Each Plainprobe tool is an Apify Actor. In Zapier, use the Apify app (action Run Actor, then the search Fetch dataset items) or Webhooks by Zapier. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -12489,6 +12967,8 @@ Updated 5 December 2026
  Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
+ Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
@@ -13216,6 +13696,143 @@ Updated 5 December 2026
 
  Can I use Zapier without the Apify app?
  Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
+
+## https://plainprobe.github.io/integrations/zapier/product-price-stock-tracker/
+
+Updated 8 December 2026 
+
+ Competitor prices and stock from product URLs in Zapier
+
+ Run Product Price & Stock Tracker: Any Online Store from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/product-price-stock-tracker and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "productUrls": [
+ "https://www.adafruit.com/product/4295"
+ ],
+ "monitorName": "my-products",
+ "onlyChanges": false
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ url column A: checked URL 
+
+ {
+ "url": "https://www.adafruit.com/product/4295",
+ "ok": true,
+ "source": "json-ld",
+ "title": "Raspberry Pi 4 Model B - 1 GB RAM",
+ "sku": "4295",
+ "price": 38.5,
+ "currency": "USD",
+ "availability": "out_of_stock",
+ "change": "new",
+ "previous_price": null,
+ "price_delta_pct": null,
+ "stock_changed": false,
+ "fetched_at": "2026-12-08T07:36:31.289Z"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.0015 per product (one product page fetched and its price read), billed by Apify per successful result, with no subscription. 1,000 products cost $1.50. Blocked, removed or price-less pages are free.
+ Full details, benchmark and pricing table: Product Price & Stock Tracker: Any Online Store .
+
+ Questions about competitor prices and stock from product urls in Zapier
+ How much does competitor prices and stock from product urls cost when run from Zapier?
+ $0.0015 per product (one product page fetched and its price read), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the productUrls list of the input; one Actor run returns one result per product, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
+
+## https://plainprobe.github.io/integrations/zapier/company-logo-brand-kit-api/
+
+Updated 8 December 2026 
+
+ Logo, favicon and brand colors from a domain in Zapier
+
+ Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-logo-brand-kit-api and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "stripe.com",
+ "notion.so",
+ "airbnb.com"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "stripe.com",
+ "status": "ok",
+ "name": "Stripe",
+ "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
+ "faviconUrl": "https://stripe.com/favicon.ico",
+ "primaryColor": "#533AFD",
+ "logo": {
+ "source": "json-ld",
+ "format": "svg",
+ "width": 512,
+ "height": 512
+ }
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
+ Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
+
+ Questions about logo, favicon and brand colors from a domain in Zapier
+ How much does logo, favicon and brand colors from a domain cost when run from Zapier?
+ $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
 
  Same tool in other platforms: n8n · Make · all Zapier workflows
 

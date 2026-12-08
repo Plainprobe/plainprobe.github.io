@@ -48,6 +48,16 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items
   - Example input: `{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}`
   - Price (pay per event, USD, per Apify event name): url_checked $0.0005; Actor start $0.00005. Failures are not charged.
+- [Product Price & Stock Tracker: Any Online Store](https://plainprobe.github.io/tools/product-price-stock-tracker/): Product URLs from any online store in, price, currency, stock, SKU, GTIN and price-drop or back-in-stock alerts out. $1.50 per 1,000 products, failures free.
+  - Apify Actor: https://apify.com/plainprobe/product-price-stock-tracker (id `plainprobe/product-price-stock-tracker`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items
+  - Example input: `{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}`
+  - Price (pay per event, USD, per Apify event name): product_checked $0.0015. Failures are not charged.
+- [Company Logo API & Brand Kit: Logo, Favicon, Brand Colors](https://plainprobe.github.io/tools/company-logo-brand-kit-api/): Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
+  - Apify Actor: https://apify.com/plainprobe/company-logo-brand-kit-api (id `plainprobe/company-logo-brand-kit-api`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items
+  - Example input: `{"domains": ["stripe.com", "notion.so", "airbnb.com"]}`
+  - Price (pay per event, USD, per Apify event name): brand_kit $0.001; logo_stored $0.0005. Failures are not charged.
 - [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/): YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
   - Apify Actor: https://apify.com/plainprobe/youtube-transcript-ai (id `plainprobe/youtube-transcript-ai`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items
@@ -71,7 +81,7 @@
   - Price (pay per event, USD, per Apify event name): company $0.003; job $0.0002. Failures are not charged.
 
 ## Use from an AI agent
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/

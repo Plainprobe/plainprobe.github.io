@@ -8,7 +8,7 @@
   "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
   },
   "authentication": {
     "required": true,
@@ -77,6 +77,18 @@
       "title": "Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links",
       "documentationUrl": "https://plainprobe.github.io/tools/bulk-url-status-checker/",
       "actor": "plainprobe/bulk-url-status-checker"
+    },
+    {
+      "name": "plainprobe--product-price-stock-tracker",
+      "title": "Product Price & Stock Tracker: Any Online Store",
+      "documentationUrl": "https://plainprobe.github.io/tools/product-price-stock-tracker/",
+      "actor": "plainprobe/product-price-stock-tracker"
+    },
+    {
+      "name": "plainprobe--company-logo-brand-kit-api",
+      "title": "Company Logo API & Brand Kit: Logo, Favicon, Brand Colors",
+      "documentationUrl": "https://plainprobe.github.io/tools/company-logo-brand-kit-api/",
+      "actor": "plainprobe/company-logo-brand-kit-api"
     },
     {
       "name": "plainprobe--youtube-transcript-ai",
