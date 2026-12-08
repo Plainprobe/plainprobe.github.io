@@ -52,6 +52,11 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items
   - Example input: `{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}`
   - Price (pay per event, USD, per Apify event name): product_checked $0.0015. Failures are not charged.
+- [Decision Makers by Domain: Founders, CEOs, Executives](https://plainprobe.github.io/tools/decision-makers-by-domain/): Company domains in, named founders, CEOs, C-level, VPs and directors out, read on each company's own public pages. No LinkedIn, no login. $3 per 1,000 found.
+  - Apify Actor: https://apify.com/plainprobe/decision-makers-by-domain (id `plainprobe/decision-makers-by-domain`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items
+  - Example input: `{"domains": ["apify.com", "plausible.io"]}`
+  - Price (pay per event, USD, per Apify event name): decision_maker $0.003. Failures are not charged.
 - [Company Logo API & Brand Kit: Logo, Favicon, Brand Colors](https://plainprobe.github.io/tools/company-logo-brand-kit-api/): Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
   - Apify Actor: https://apify.com/plainprobe/company-logo-brand-kit-api (id `plainprobe/company-logo-brand-kit-api`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items
@@ -81,7 +86,7 @@
 
 ## Use from an AI agent
 
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
@@ -107,7 +112,7 @@ Updated 8 December 2026
  See the tools Connect an AI agent 
 
  Which tools does Plainprobe offer?
- 15 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+ 16 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
  Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
@@ -120,6 +125,7 @@ Updated 8 December 2026
  Sitemap URL Extractor: All URLs, lastmod, hreflang Finds the sitemaps: robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files $0.0001 per URL Building a crawl list or page inventory without crawling 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Clear verdict: ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart $0.0005 per URL Finding dead links in an export, a sitemap or a link database 
  Product Price & Stock Tracker: Any Online Store Any store: Reads the structured product data shops publish for Google Shopping: JSON-LD, microdata, Open Graph, Shopify JSON $0.0015 per product Watching competitor prices on a list of product pages 
+ Decision Makers by Domain: Founders, CEOs, Executives From the source: Names read on the company's own pages: schema.org data, team cards, legal notices (Impressum, mentions légales) $0.003 per decision maker Adding the people who run each company to a list of domains 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors From the source: Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes $0.001 per brand kit Showing company logos in a CRM, a directory or a SaaS admin 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
@@ -156,6 +162,9 @@ Updated 8 December 2026
  Details, benchmarks and pricing → 
  On the Apify Store Product Price & Stock Tracker: Any Online Store 
  Product URLs from any online store in, price, currency, stock, SKU, GTIN and price-drop or back-in-stock alerts out. $1.50 per 1,000 products, failures free.
+ Details, benchmarks and pricing → 
+ On the Apify Store Decision Makers by Domain: Founders, CEOs, Executives 
+ Company domains in, named founders, CEOs, C-level, VPs and directors out, read on each company's own public pages. No LinkedIn, no login. $3 per 1,000 found.
  Details, benchmarks and pricing → 
  On the Apify Store Company Logo API & Brand Kit: Logo, Favicon, Brand Colors 
  Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
@@ -432,6 +441,7 @@ Updated 8 December 2026
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links plainprobe/bulk-url-status-checker from $0.0005 per URL 
  Product Price & Stock Tracker: Any Online Store plainprobe/product-price-stock-tracker from $0.0015 per product 
+ Decision Makers by Domain: Founders, CEOs, Executives plainprobe/decision-makers-by-domain from $0.003 per decision maker 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors plainprobe/company-logo-brand-kit-api from $0.001 per brand kit 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
@@ -446,7 +456,7 @@ Updated 8 December 2026
 
  Claude (claude.ai and Claude Desktop)
  Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
- https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
+ https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
 
  Claude Desktop (JSON config, local server)
  Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
@@ -458,7 +468,7 @@ Updated 8 December 2026
  "-y",
  "@apify/actors-mcp-server",
  "--tools",
- "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  ],
  "env": {
  "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -472,7 +482,7 @@ Updated 8 December 2026
  {
  "mcpServers": {
  "plainprobe": {
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -486,7 +496,7 @@ Updated 8 December 2026
  "servers": {
  "plainprobe": {
  "type": "http",
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
  }
  }
 } 
@@ -714,6 +724,7 @@ Updated 8 December 2026
  Sitemap URL Extractor: All URLs, lastmod, hreflang n8n workflow (JSON) 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links n8n workflow (JSON) 
  Product Price & Stock Tracker: Any Online Store n8n workflow (JSON) 
+ Decision Makers by Domain: Founders, CEOs, Executives n8n workflow (JSON) 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors n8n workflow (JSON) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
@@ -2390,6 +2401,96 @@ Updated 8 December 2026
 
  Am I charged for pages that fail?
  No. Only pages where a price was read are charged.
+
+ Try it on Apify
+
+## https://plainprobe.github.io/tools/decision-makers-by-domain/
+
+Updated 8 December 2026 
+
+ Decision Makers by Domain: Founders, CEOs, Executives
+
+ Plainprobe Decision Makers by Domain is a pay-per-result tool on the Apify platform: give it company domains and it returns the founders, CEOs, C-level executives, VPs and directors each company names on its own website (team, about and legal-notice pages), with title, seniority and the page each name was read on. It never uses LinkedIn or a people database, and domains where nobody is found are free.
+
+ Try it on Apify Use it from an AI agent 
+
+ What does Decision Makers by Domain return?
+ Decision Makers by Domain returns one JSON item per decision maker, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
+ From the source Names read on the company's own pages: schema.org data, team cards, legal notices (Impressum, mentions légales) 
+ Clean list Testimonials, former roles and partner or project cards filtered out 
+ Traceable Each person comes with title, seniority level and the page it was found on 
+ Empty is free Domains with nobody found, unreachable or blocked sites are not charged 
+ Fast 2 domains, 7 people in about 3 s in our launch run 
+
+ When should you use it, and when not?
+ Use it for adding the people who run each company to a list of domains and similar jobs; do not use it for personal phone numbers or guessed e-mail addresses.
+ Adding the people who run each company to a list of domains
+ Checking whether an account is founder-led before outreach
+ Giving an AI agent named executives from a domain
+
+ When not to use it
+ Personal phone numbers or guessed e-mail addresses
+ Employees below director level
+ Companies that publish no team, about or legal-notice page
+
+ How much does it cost?
+ $0.003 per decision maker (one named founder, executive or director found), paid per result on the Apify platform with no subscription; failed items are not charged.
+ Event When Price 
+ decision_maker One named founder, executive or director found $0.003 
+
+ 1,000 decision makers cost $3. Domains with nobody found are free.
+
+ What do the input and output look like?
+ The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
+ Input
+ {
+ "domains": [
+ "apify.com",
+ "plausible.io"
+ ]
+} 
+ Output (one item per result, shortened)
+ {
+ "domain": "plausible.io",
+ "status": "ok",
+ "companyName": "Plausible Analytics",
+ "decisionMakersCount": 2,
+ "decisionMakers": [
+ {
+ "name": "Marko Saric",
+ "title": "Founder",
+ "seniority": "founder",
+ "foundOn": [
+ "https://plausible.io/"
+ ]
+ }
+ ],
+ "genericEmail": "hello@plausible.io"
+} 
+
+ How do I call it from code, an AI agent or n8n?
+
+ Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
+
+ API (returns the results directly):
+
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"domains": ["apify.com", "plausible.io"]}' 
+
+ AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/decision-makers-by-domain . See For AI agents .
+
+ No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+
+ What do people often ask?
+ Is this a LinkedIn scraper?
+ No. It only reads the company's own public pages and never touches LinkedIn, Apollo or any people database.
+
+ Does it guess e-mail addresses?
+ No. An e-mail is returned only when the company published it next to the person.
+
+ Am I charged for empty domains?
+ No. Only named people found are charged.
 
  Try it on Apify
 
@@ -10534,6 +10635,7 @@ Updated 8 December 2026
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
@@ -11344,6 +11446,77 @@ Updated 8 December 2026
 
  Same tool in other platforms: Make · Zapier · all n8n workflows
 
+## https://plainprobe.github.io/integrations/n8n/decision-makers-by-domain/
+
+Updated 8 December 2026 
+
+ Founders and executives named on a company's own site in n8n
+
+ Run Decision Makers by Domain: Founders, CEOs, Executives from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
+
+ Download the n8n workflow (JSON) 
+ Apify Store page 
+
+ Steps
+ Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items.
+ Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
+ Set the input. Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item.
+ Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+ Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
+ Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/decision-makers-by-domain and the same input.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "apify.com",
+ "plausible.io"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "plausible.io",
+ "status": "ok",
+ "companyName": "Plausible Analytics",
+ "decisionMakersCount": 2,
+ "decisionMakers": [
+ {
+ "name": "Marko Saric",
+ "title": "Founder",
+ "seniority": "founder",
+ "foundOn": [
+ "https://plausible.io/"
+ ]
+ }
+ ],
+ "genericEmail": "hello@plausible.io"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per decision maker (one named founder, executive or director found), billed by Apify per successful result, with no subscription. 1,000 decision makers cost $3. Domains with nobody found are free.
+ Full details, benchmark and pricing table: Decision Makers by Domain: Founders, CEOs, Executives .
+
+ Questions about founders and executives named on a company's own site in n8n
+ How much does founders and executives named on a company's own site cost when run from n8n?
+ $0.003 per decision maker (one named founder, executive or director found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one n8n run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per decision maker, and n8n handles them as separate items.
+
+ Do I need the Apify community node?
+ No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ Same tool in other platforms: Make · Zapier · all n8n workflows
+
 ## https://plainprobe.github.io/integrations/n8n/company-logo-brand-kit-api/
 
 Updated 8 December 2026 
@@ -11766,6 +11939,7 @@ Updated 8 December 2026
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
@@ -12556,6 +12730,75 @@ Updated 8 December 2026
 
  Same tool in other platforms: n8n · Zapier · all Make workflows
 
+## https://plainprobe.github.io/integrations/make/decision-makers-by-domain/
+
+Updated 8 December 2026 
+
+ Founders and executives named on a company's own site in Make
+
+ Run Decision Makers by Domain: Founders, CEOs, Executives from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/decision-makers-by-domain, paste the input JSON below and set Run synchronously to Yes.
+ Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
+ Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
+ Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
+ Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "apify.com",
+ "plausible.io"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "plausible.io",
+ "status": "ok",
+ "companyName": "Plausible Analytics",
+ "decisionMakersCount": 2,
+ "decisionMakers": [
+ {
+ "name": "Marko Saric",
+ "title": "Founder",
+ "seniority": "founder",
+ "foundOn": [
+ "https://plausible.io/"
+ ]
+ }
+ ],
+ "genericEmail": "hello@plausible.io"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per decision maker (one named founder, executive or director found), billed by Apify per successful result, with no subscription. 1,000 decision makers cost $3. Domains with nobody found are free.
+ Full details, benchmark and pricing table: Decision Makers by Domain: Founders, CEOs, Executives .
+
+ Questions about founders and executives named on a company's own site in Make
+ How much does founders and executives named on a company's own site cost when run from Make?
+ $0.003 per decision maker (one named founder, executive or director found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Make run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per decision maker, and Make handles them as separate items.
+
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ Same tool in other platforms: n8n · Zapier · all Make workflows
+
 ## https://plainprobe.github.io/integrations/make/company-logo-brand-kit-api/
 
 Updated 8 December 2026 
@@ -12968,6 +13211,7 @@ Updated 8 December 2026
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
  HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
  Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
+ Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
@@ -13765,6 +14009,76 @@ Updated 8 December 2026
 
  Can I use Zapier without the Apify app?
  Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
+
+ Same tool in other platforms: n8n · Make · all Zapier workflows
+
+## https://plainprobe.github.io/integrations/zapier/decision-makers-by-domain/
+
+Updated 8 December 2026 
+
+ Founders and executives named on a company's own site in Zapier
+
+ Run Decision Makers by Domain: Founders, CEOs, Executives from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
+
+ Apify Store page 
+
+ Steps
+ Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
+ Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/decision-makers-by-domain and paste the input JSON below.
+ Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
+ Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+ Turn the Zap on. Test each step, then publish the Zap.
+ Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
+
+ Input to paste
+ The input is a JSON object; replace the example values with your own.
+ {
+ "domains": [
+ "apify.com",
+ "plausible.io"
+ ]
+} 
+
+ Which output fields to map to Google Sheets
+ Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+
+ Result field Where it goes 
+ status column B: HTTP status 
+
+ {
+ "domain": "plausible.io",
+ "status": "ok",
+ "companyName": "Plausible Analytics",
+ "decisionMakersCount": 2,
+ "decisionMakers": [
+ {
+ "name": "Marko Saric",
+ "title": "Founder",
+ "seniority": "founder",
+ "foundOn": [
+ "https://plausible.io/"
+ ]
+ }
+ ],
+ "genericEmail": "hello@plausible.io"
+} 
+
+ A scheduled workflow you can copy
+ Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+
+ What it costs
+ $0.003 per decision maker (one named founder, executive or director found), billed by Apify per successful result, with no subscription. 1,000 decision makers cost $3. Domains with nobody found are free.
+ Full details, benchmark and pricing table: Decision Makers by Domain: Founders, CEOs, Executives .
+
+ Questions about founders and executives named on a company's own site in Zapier
+ How much does founders and executives named on a company's own site cost when run from Zapier?
+ $0.003 per decision maker (one named founder, executive or director found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
+
+ Can I send several items in one Zapier run?
+ Yes. Put all of them in the domains list of the input; one Actor run returns one result per decision maker, and Zapier handles them as separate items.
+
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
 
  Same tool in other platforms: n8n · Make · all Zapier workflows
 

@@ -53,6 +53,11 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~product-price-stock-tracker/run-sync-get-dataset-items
   - Example input: `{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}`
   - Price (pay per event, USD, per Apify event name): product_checked $0.0015. Failures are not charged.
+- [Decision Makers by Domain: Founders, CEOs, Executives](https://plainprobe.github.io/tools/decision-makers-by-domain/): Company domains in, named founders, CEOs, C-level, VPs and directors out, read on each company's own public pages. No LinkedIn, no login. $3 per 1,000 found.
+  - Apify Actor: https://apify.com/plainprobe/decision-makers-by-domain (id `plainprobe/decision-makers-by-domain`)
+  - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~decision-makers-by-domain/run-sync-get-dataset-items
+  - Example input: `{"domains": ["apify.com", "plausible.io"]}`
+  - Price (pay per event, USD, per Apify event name): decision_maker $0.003. Failures are not charged.
 - [Company Logo API & Brand Kit: Logo, Favicon, Brand Colors](https://plainprobe.github.io/tools/company-logo-brand-kit-api/): Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
   - Apify Actor: https://apify.com/plainprobe/company-logo-brand-kit-api (id `plainprobe/company-logo-brand-kit-api`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items
@@ -81,7 +86,7 @@
   - Price (pay per event, USD, per Apify event name): company $0.003; job $0.0002. Failures are not charged.
 
 ## Use from an AI agent
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/

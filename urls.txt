@@ -16,6 +16,7 @@ https://plainprobe.github.io/tools/domain-intelligence/
 https://plainprobe.github.io/tools/sitemap-url-extractor/
 https://plainprobe.github.io/tools/bulk-url-status-checker/
 https://plainprobe.github.io/tools/product-price-stock-tracker/
+https://plainprobe.github.io/tools/decision-makers-by-domain/
 https://plainprobe.github.io/tools/company-logo-brand-kit-api/
 https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 https://plainprobe.github.io/tools/website-contact-finder/
@@ -126,6 +127,7 @@ https://plainprobe.github.io/integrations/n8n/domain-intelligence/
 https://plainprobe.github.io/integrations/n8n/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/n8n/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/n8n/product-price-stock-tracker/
+https://plainprobe.github.io/integrations/n8n/decision-makers-by-domain/
 https://plainprobe.github.io/integrations/n8n/company-logo-brand-kit-api/
 https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/n8n/website-contact-finder/
@@ -142,6 +144,7 @@ https://plainprobe.github.io/integrations/make/domain-intelligence/
 https://plainprobe.github.io/integrations/make/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/make/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/make/product-price-stock-tracker/
+https://plainprobe.github.io/integrations/make/decision-makers-by-domain/
 https://plainprobe.github.io/integrations/make/company-logo-brand-kit-api/
 https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/make/website-contact-finder/
@@ -158,6 +161,7 @@ https://plainprobe.github.io/integrations/zapier/domain-intelligence/
 https://plainprobe.github.io/integrations/zapier/sitemap-url-extractor/
 https://plainprobe.github.io/integrations/zapier/bulk-url-status-checker/
 https://plainprobe.github.io/integrations/zapier/product-price-stock-tracker/
+https://plainprobe.github.io/integrations/zapier/decision-makers-by-domain/
 https://plainprobe.github.io/integrations/zapier/company-logo-brand-kit-api/
 https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/zapier/website-contact-finder/

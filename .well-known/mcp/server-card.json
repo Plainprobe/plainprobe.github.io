@@ -8,7 +8,7 @@
   "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
   },
   "authentication": {
     "required": true,
@@ -83,6 +83,12 @@
       "title": "Product Price & Stock Tracker: Any Online Store",
       "documentationUrl": "https://plainprobe.github.io/tools/product-price-stock-tracker/",
       "actor": "plainprobe/product-price-stock-tracker"
+    },
+    {
+      "name": "plainprobe--decision-makers-by-domain",
+      "title": "Decision Makers by Domain: Founders, CEOs, Executives",
+      "documentationUrl": "https://plainprobe.github.io/tools/decision-makers-by-domain/",
+      "actor": "plainprobe/decision-makers-by-domain"
     },
     {
       "name": "plainprobe--company-logo-brand-kit-api",
