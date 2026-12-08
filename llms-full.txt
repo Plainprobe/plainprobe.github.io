@@ -2991,7 +2991,7 @@ Updated 6 December 2026
 
 ## https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
-Updated 7 December 2026 
+Updated 8 December 2026 
 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)
  To give a web page to an LLM, download it, keep only the main content (not menus, footers or cookie banners), convert that HTML to Markdown, and check the token count before you send it. Accept text/markdown first, because some docs sites serve the Markdown source directly. On 5 real pages on 7 December 2026, this took 18.7 seconds in one call and the results ranged from about 640 to 9,900 tokens per page.
@@ -3035,6 +3035,9 @@ Updated 7 December 2026
  5. Doing it yourself or with a tool
  For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. For PDF or Word files, use Document to Markdown .
 
+ 6. Split it for retrieval (RAG)
+ For a vector store, cut the Markdown at headings first, then at blank lines, never inside a code block, and keep the heading path with each piece so the retrieved chunk still says where it comes from. Since version 0.1.9 the Actor does this when you add "chunkTokens": 300 (100 to 8,000) to the input, at the same price. Real run on 8 December 2026: python.org/about/ (about 1,110 tokens) came back as 8 chunks of at most 300 tokens, the first ones tagged [] (text before the first heading), ["Getting Started"] and ["Friendly & Easy to Learn"] . Each chunk is {index, headings, text, tokenEstimate} , ready to embed.
+
  Limits to keep in mind
  Pages behind a login, a paywall or a captcha are not read; robots.txt is respected.
  Token counts are estimates; the exact number depends on the model's tokenizer.
@@ -3049,6 +3052,9 @@ Updated 7 December 2026
 
  What about pages that are built with JavaScript?
  Fetch the HTML first; if the main content is nearly empty and the page looks like an app, render it in a headless browser and convert the rendered HTML. Rendering is slower, so only do it when needed.
+
+ How big should RAG chunks of a web page be?
+ Start around 300 to 800 tokens, cut at headings and paragraphs rather than at a fixed character count, and store the heading path with each chunk. Smaller chunks give sharper matches; larger ones keep more context for the answer.
 
  Some sites already serve Markdown. Should I use it?
  Yes. Docs sites increasingly answer requests for text/markdown with the source file. Keep it as is and read the title from its front matter instead of converting HTML.
