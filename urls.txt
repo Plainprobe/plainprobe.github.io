@@ -23,6 +23,7 @@ https://plainprobe.github.io/tools/website-contact-finder/
 https://plainprobe.github.io/tools/ai-brand-visibility/
 https://plainprobe.github.io/tools/url-to-markdown/
 https://plainprobe.github.io/tools/company-hiring-signals/
+https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 https://plainprobe.github.io/guides/find-contact-email-of-a-website/
