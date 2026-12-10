@@ -14766,6 +14766,36 @@ docs = [
 ] 
  Test result: 37 chunk Documents (11 for the docs page, 26 for the PDF), each tagged with its heading path.
 
+ 4. YouTube transcripts into the same index
+ plainprobe/youtube-transcript-ai returns each video's captions as plain text with title, channel and language, so talks and tutorials can sit next to web pages in one index:
+ # pip install apify-client llama-index-core
+import os
+from apify_client import ApifyClient
+from llama_index.core import Document
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("plainprobe/youtube-transcript-ai").call(
+ run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"], "preferredLanguages": ["en"]},
+ max_total_charge_usd=0.05, # hard cost cap for this run
+)
+items = client.dataset(run.default_dataset_id).list_items().items
+docs = [
+ Document(text=item["text"],
+ metadata={"url": item["url"], "title": item["title"], "channel": item["channelName"],
+ "language": item["language"], "published": item["publishDate"]})
+ for item in items if item["status"] == "ok" # videos without captions are returned free
+] 
+ Test result (10 December 2026, run UFT0fY1lpbBBZUwVS): 1 Document, "Me at the zoo", English captions, 14 s end to end, Actor start included. Each item also carries timestamped segments , chapters and ready-made chunks (with a link to the exact second) if you want one Document per section:
+ # One Document per chunk instead, each with a link to the exact second
+chunk_docs = [
+ Document(text=chunk["text"],
+ metadata={"url": chunk["url"], "title": item["title"], "chapter": chunk["chapter"],
+ "start_s": chunk["start"], "end_s": chunk["end"]})
+ for item in items if item["status"] == "ok"
+ for chunk in item["chunks"] or []
+] 
+ Test result on the same run: 2 chunk Documents (chapters "Intro" and "The cool thing"), the first linking to &t=1s . Price: first 100 transcripts free (launch offer, until 31 January 2027), then $2 per 1,000 videos; videos without captions, private or removed are never charged.
+
  Useful options
  contentMode : main content only (default) or the full page.
  targetSelector and removeSelectors : keep or drop parts of a page by CSS selector.
@@ -14778,7 +14808,7 @@ docs = [
 
  Questions
  Do I need an Apify account?
- Yes, a free one. The reader runs plainprobe/url-to-markdown on Apify and bills your account per page converted. Pass your token to ApifyActor (here from the APIFY_TOKEN environment variable).
+ Yes, a free one. The reader runs plainprobe/url-to-markdown (or youtube-transcript-ai) on Apify and bills your account per page converted. Pass your token to ApifyActor (here from the APIFY_TOKEN environment variable).
 
  What does it cost?
  The first 100 pages are free (launch offer, until 31 January 2027), then $1 per 1,000 pages converted. Failed, blocked or empty pages are never charged.
