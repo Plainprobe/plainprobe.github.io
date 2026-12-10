@@ -86,7 +86,7 @@
 
 ## Use from an AI agent
 
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
@@ -426,7 +426,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 8 December 2026 
+Updated 10 December 2026 
 
  Plainprobe for AI agents
 
@@ -459,7 +459,7 @@ Updated 8 December 2026
 
  Claude (claude.ai and Claude Desktop)
  Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
- https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals 
+ https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown 
 
  Claude Desktop (JSON config, local server)
  Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
@@ -471,7 +471,7 @@ Updated 8 December 2026
  "-y",
  "@apify/actors-mcp-server",
  "--tools",
- "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown"
  ],
  "env": {
  "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -485,7 +485,7 @@ Updated 8 December 2026
  {
  "mcpServers": {
  "plainprobe": {
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals",
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -499,7 +499,7 @@ Updated 8 December 2026
  "servers": {
  "plainprobe": {
  "type": "http",
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+ "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown"
  }
  }
 } 
@@ -1596,7 +1596,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"queries": ["552032534", "55203253400703", "Michelin"], "maxResultsPerName": 3, "activeOnly": true, "checkVat": true, "bodacc": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/french-company-profile . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -1744,7 +1744,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"queries": ["NO:923609016", "FR:Michelin", "FI01120389"], "withLei": true, "withRiskSignals": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-registry-lookup . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -1887,7 +1887,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "https://arxiv.org/pdf/1706.03762"}], "chunking": true}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/document-to-markdown . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to URL to Markdown: clean page text for LLMs and RAG . Load that one instead: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2039,7 +2039,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"domains": ["ovh.com", "https://www.bbc.co.uk/news"], "monitor": false}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/domain-tech-stack-intelligence . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2305,7 +2305,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "http://python.org"}, {"url": "https://www.python.org/this-page-does-not-exist"}]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/bulk-url-status-checker . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Website SEO & AI Readiness Audit . Load that one instead: https://mcp.apify.com?tools=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2411,7 +2411,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"productUrls": ["https://www.adafruit.com/product/4295"], "monitorName": "my-products", "onlyChanges": false}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/product-price-stock-tracker . See For AI agents .
+ AI agents (MCP) : this Actor is retired and is not offered as an MCP tool. See For AI agents for the current tools.
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2502,7 +2502,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"domains": ["apify.com", "plausible.io"]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/decision-makers-by-domain . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Website Contact & Email Finder: Emails, Phones, Socials . Load that one instead: https://mcp.apify.com?tools=plainprobe/website-contact-finder . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2594,7 +2594,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"domains": ["stripe.com", "notion.so", "airbnb.com"]}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-logo-brand-kit-api . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -3015,7 +3015,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"brand": "Plausible", "brandDomain": "plausible.io", "competitors": ["Fathom", "Matomo", "Google Analytics"], "questions": ["What is the best privacy-friendly alternative to Google Analytics?"], "engines": ["gemini"], "geminiApiKey": "<your key>"}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/ai-brand-visibility-tracker . See For AI agents .
+ AI agents (MCP) : this Actor is retired and is not offered as an MCP tool. See For AI agents for the current tools.
 
  No-code : Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -3242,7 +3242,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"domains": ["stripe.com", "notion.so", "doctolib.fr"], "keywords": ["data", "sales"], "includeJobs": false}' 
 
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-hiring-signals . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .

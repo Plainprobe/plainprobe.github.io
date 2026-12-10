@@ -4,11 +4,11 @@
     "title": "Plainprobe data tools (via official Apify MCP)",
     "version": "1.0.1"
   },
-  "description": "Company enrichment by domain, YouTube transcripts, site e-mails, PDF to Markdown, tech stack, SEO. Plainprobe Actors served through the official Apify MCP server (https://mcp.apify.com), filtered with the tools URL parameter.",
+  "description": "Web pages and PDFs to Markdown, YouTube transcripts, contact e-mails and company enrichment by domain, sitemap URLs, screenshots, SEO audit. Plainprobe Actors served through the official Apify MCP server (https://mcp.apify.com), filtered with the tools URL parameter.",
   "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/french-company-profile,plainprobe/company-registry-lookup,plainprobe/document-to-markdown,plainprobe/domain-tech-stack-intelligence,plainprobe/sitemap-url-extractor,plainprobe/bulk-url-status-checker,plainprobe/product-price-stock-tracker,plainprobe/decision-makers-by-domain,plainprobe/company-logo-brand-kit-api,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown,plainprobe/company-hiring-signals"
+    "endpoint": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown"
   },
   "authentication": {
     "required": true,
@@ -43,58 +43,10 @@
       "actor": "plainprobe/website-seo-ai-readiness-audit"
     },
     {
-      "name": "plainprobe--french-company-profile",
-      "title": "French Company Data by SIREN, SIRET or Name",
-      "documentationUrl": "https://plainprobe.github.io/tools/french-company-data/",
-      "actor": "plainprobe/french-company-profile"
-    },
-    {
-      "name": "plainprobe--company-registry-lookup",
-      "title": "Company Registry Lookup (FR, NO, FI, EE + LEI)",
-      "documentationUrl": "https://plainprobe.github.io/tools/company-registry-lookup/",
-      "actor": "plainprobe/company-registry-lookup"
-    },
-    {
-      "name": "plainprobe--document-to-markdown",
-      "title": "Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)",
-      "documentationUrl": "https://plainprobe.github.io/tools/document-to-markdown/",
-      "actor": "plainprobe/document-to-markdown"
-    },
-    {
-      "name": "plainprobe--domain-tech-stack-intelligence",
-      "title": "Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS",
-      "documentationUrl": "https://plainprobe.github.io/tools/domain-intelligence/",
-      "actor": "plainprobe/domain-tech-stack-intelligence"
-    },
-    {
       "name": "plainprobe--sitemap-url-extractor",
       "title": "Sitemap URL Extractor: All URLs, lastmod, hreflang",
       "documentationUrl": "https://plainprobe.github.io/tools/sitemap-url-extractor/",
       "actor": "plainprobe/sitemap-url-extractor"
-    },
-    {
-      "name": "plainprobe--bulk-url-status-checker",
-      "title": "Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links",
-      "documentationUrl": "https://plainprobe.github.io/tools/bulk-url-status-checker/",
-      "actor": "plainprobe/bulk-url-status-checker"
-    },
-    {
-      "name": "plainprobe--product-price-stock-tracker",
-      "title": "Product Price & Stock Tracker: Any Online Store",
-      "documentationUrl": "https://plainprobe.github.io/tools/product-price-stock-tracker/",
-      "actor": "plainprobe/product-price-stock-tracker"
-    },
-    {
-      "name": "plainprobe--decision-makers-by-domain",
-      "title": "Decision Makers by Domain: Founders, CEOs, Executives",
-      "documentationUrl": "https://plainprobe.github.io/tools/decision-makers-by-domain/",
-      "actor": "plainprobe/decision-makers-by-domain"
-    },
-    {
-      "name": "plainprobe--company-logo-brand-kit-api",
-      "title": "Company Logo API & Brand Kit: Logo, Favicon, Brand Colors",
-      "documentationUrl": "https://plainprobe.github.io/tools/company-logo-brand-kit-api/",
-      "actor": "plainprobe/company-logo-brand-kit-api"
     },
     {
       "name": "plainprobe--youtube-transcript-ai",
@@ -113,12 +65,6 @@
       "title": "URL to Markdown: clean page text for LLMs and RAG",
       "documentationUrl": "https://plainprobe.github.io/tools/url-to-markdown/",
       "actor": "plainprobe/url-to-markdown"
-    },
-    {
-      "name": "plainprobe--company-hiring-signals",
-      "title": "Company Hiring Signals: open jobs by domain",
-      "documentationUrl": "https://plainprobe.github.io/tools/company-hiring-signals/",
-      "actor": "plainprobe/company-hiring-signals"
     }
   ],
   "registry": {
