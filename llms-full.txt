@@ -14747,7 +14747,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
  langchain-apify wraps the result in an untrusted-content marker by default (mark_output_untrusted=True), so the model treats page text as data. Keep it on.
 
  Does it work with CrewAI or LlamaIndex?
- Yes. CrewAI ships its own ApifyActorsTool in crewai-tools (pass actor_name="plainprobe/url-to-markdown"), and LlamaIndex has an Apify reader in llama-index-readers-apify. The Actor names and inputs on this page are the same everywhere.
+ Yes. CrewAI ships its own ApifyActorsTool in crewai-tools (pass actor_name="plainprobe/url-to-markdown"; it reads the token from APIFY_API_TOKEN, not APIFY_TOKEN), and LlamaIndex has an Apify reader in llama-index-readers-apify. The Actor names and inputs on this page are the same everywhere.
 
  Am I charged for failed pages or videos without captions?
  No. Items that fail (blocked page, timeout, no captions, private video) are returned with a status and are free.
