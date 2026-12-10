@@ -707,7 +707,7 @@ Updated 10 December 2026
  Without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON, Parse response on, then an Iterator on the returned array.
 
  Code and AI agents
- LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages and PDFs as Markdown Documents . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
+ LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages, PDFs and YouTube transcripts as Documents . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
 
 ## https://plainprobe.github.io/about/
 
@@ -2679,7 +2679,7 @@ Updated 10 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
- Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples . LlamaIndex RAG: tested loader code .
 
  What do people often ask?
  What if a video has no captions?
@@ -3076,7 +3076,7 @@ Updated 10 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
- Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples . LlamaIndex RAG: tested loader code .
 
  What do people often ask?
  Why fewer words than the raw page?
