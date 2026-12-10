@@ -170,6 +170,7 @@ https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 https://plainprobe.github.io/integrations/zapier/website-contact-finder/
 https://plainprobe.github.io/integrations/zapier/url-to-markdown/
 https://plainprobe.github.io/integrations/zapier/company-hiring-signals/
+https://plainprobe.github.io/integrations/langchain/
 https://plainprobe.github.io/alternatives/screenshotone-alternative/
 https://plainprobe.github.io/alternatives/hunter-io-alternative/
 https://plainprobe.github.io/alternatives/builtwith-alternative/
