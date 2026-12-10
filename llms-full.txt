@@ -1060,7 +1060,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/company-enrichment-by-domain/
 
-Updated 5 December 2026 
+Updated 10 December 2026 
 
  Company Enrichment by Domain
 
@@ -1169,6 +1169,7 @@ Updated 5 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is the legal name guaranteed to be right?
@@ -1199,7 +1200,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Website Screenshot & Visual Change Monitor
 
@@ -1308,6 +1309,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-screenshot-monitor . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Does it click Accept on cookie banners?
@@ -1343,7 +1345,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Website SEO & AI Readiness Audit
 
@@ -1457,6 +1459,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-seo-ai-readiness-audit . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Does it render JavaScript?
@@ -1492,7 +1495,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  French Company Data by SIREN, SIRET or Name
 
@@ -1596,6 +1599,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/french-company-profile . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Where does the data come from?
@@ -1627,7 +1631,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
@@ -1743,6 +1747,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-registry-lookup . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Which registers are used?
@@ -1778,7 +1783,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
@@ -1885,6 +1890,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/document-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Does it use an AI model?
@@ -1918,7 +1924,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
@@ -2036,6 +2042,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/domain-tech-stack-intelligence . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is this WHOIS?
@@ -2175,6 +2182,7 @@ Updated 10 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/sitemap-url-extractor . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Does it crawl the site?
@@ -2209,7 +2217,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
@@ -2300,6 +2308,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/bulk-url-status-checker . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is a 403 a broken link?
@@ -2331,7 +2340,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/product-price-stock-tracker/
 
-Updated 8 December 2026 
+Updated 10 December 2026 
 
  Product Price & Stock Tracker: Any Online Store
 
@@ -2405,6 +2414,7 @@ Updated 8 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/product-price-stock-tracker . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  How do I get alerts on price changes?
@@ -2420,7 +2430,7 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/tools/decision-makers-by-domain/
 
-Updated 9 December 2026 
+Updated 10 December 2026 
 
  Decision Makers by Domain: Founders, CEOs, Executives
 
@@ -2495,6 +2505,7 @@ Updated 9 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/decision-makers-by-domain . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is this a LinkedIn scraper?
@@ -2512,7 +2523,7 @@ Updated 9 December 2026
 
 ## https://plainprobe.github.io/tools/company-logo-brand-kit-api/
 
-Updated 8 December 2026 
+Updated 10 December 2026 
 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors
 
@@ -2586,6 +2597,7 @@ Updated 8 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-logo-brand-kit-api . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is it a Clearbit Logo API alternative?
@@ -2601,7 +2613,7 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -2713,6 +2725,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  What if a video has no captions?
@@ -2750,7 +2763,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Updated 9 December 2026 
+Updated 10 December 2026 
 
  Website Contact & Email Finder: Emails, Phones, Socials
 
@@ -2866,6 +2879,7 @@ Updated 9 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/website-contact-finder . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Is it legal to collect published business contacts?
@@ -2902,7 +2916,7 @@ Updated 9 December 2026
 
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
-Updated 5 December 2026 
+Updated 10 December 2026 
 
  Launching soon 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
@@ -3004,6 +3018,7 @@ Updated 5 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/ai-brand-visibility-tracker . See For AI agents .
 
  No-code : Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Why do I need my own API keys?
@@ -3019,7 +3034,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/tools/url-to-markdown/
 
-Updated 7 December 2026 
+Updated 10 December 2026 
 
  URL to Markdown: clean page text for LLMs and RAG
 
@@ -3107,6 +3122,7 @@ Updated 7 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Why fewer words than the raw page?
@@ -3135,7 +3151,7 @@ Updated 7 December 2026
 
 ## https://plainprobe.github.io/tools/company-hiring-signals/
 
-Updated 6 December 2026 
+Updated 10 December 2026 
 
  Company Hiring Signals: open jobs by domain
 
@@ -3229,6 +3245,7 @@ Updated 6 December 2026
  AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/company-hiring-signals . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
+ Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
  Where does the data come from?
