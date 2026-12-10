@@ -670,7 +670,7 @@ Updated 10 December 2026
 
  Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
 
- Step-by-step pages for each tool: n8n · Make · Zapier · LangChain and Python . Comparing with a paid tool? See alternatives .
+ Step-by-step pages for each tool: n8n · Make · Zapier · LangChain and Python · LlamaIndex (RAG) . Comparing with a paid tool? See alternatives .
 
  n8n: import a ready workflow
  Download the workflow of the tool you need.
@@ -707,7 +707,7 @@ Updated 10 December 2026
  Without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON, Parse response on, then an Iterator on the returned array.
 
  Code and AI agents
- LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
+ LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages and PDFs as Markdown Documents . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
 
 ## https://plainprobe.github.io/about/
 
@@ -10805,7 +10805,7 @@ Updated 10 December 2026
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- Make · Zapier · LangChain and Python · All integrations · AI agents (MCP)
+ Make · Zapier · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
 
@@ -12109,7 +12109,7 @@ Updated 10 December 2026
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- n8n · Zapier · LangChain and Python · All integrations · AI agents (MCP)
+ n8n · Zapier · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
 
@@ -13381,7 +13381,7 @@ Updated 10 December 2026
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- n8n · Make · LangChain and Python · All integrations · AI agents (MCP)
+ n8n · Make · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
 
@@ -14701,12 +14701,98 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
  langchain-apify wraps the result in an untrusted-content marker by default (mark_output_untrusted=True), so the model treats page text as data. Keep it on.
 
  Does it work with CrewAI or LlamaIndex?
- Yes. CrewAI ships its own ApifyActorsTool in crewai-tools (pass actor_name="plainprobe/url-to-markdown"; it reads the token from APIFY_API_TOKEN, not APIFY_TOKEN), and LlamaIndex has an Apify reader in llama-index-readers-apify. The Actor names and inputs on this page are the same everywhere.
+ Yes. CrewAI ships its own ApifyActorsTool in crewai-tools (pass actor_name="plainprobe/url-to-markdown"; it reads the token from APIFY_API_TOKEN, not APIFY_TOKEN), and LlamaIndex has an Apify reader in llama-index-readers-apify (tested example on the LlamaIndex integration page). The Actor names and inputs on this page are the same everywhere.
 
  Am I charged for failed pages or videos without captions?
  No. Items that fail (blocked page, timeout, no captions, private video) are returned with a status and are free.
 
  Other platforms: n8n · Make · Zapier · AI agents (MCP) · All integrations
+
+## https://plainprobe.github.io/integrations/llamaindex/
+
+Updated 10 December 2026 
+
+ Web pages and PDFs into LlamaIndex as clean Markdown
+
+ The official LlamaIndex Apify reader can run plainprobe/url-to-markdown to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run on 10 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0, run zAKdsxOnAqTwB4Uf5): 2 of 2 URLs converted in 28 s end to end, Actor start included.
+
+ 1. One Document per page with ApifyActor
+ # pip install llama-index-core llama-index-readers-apify
+import os
+from llama_index.core import Document
+from llama_index.readers.apify import ApifyActor
+
+reader = ApifyActor(os.environ["APIFY_TOKEN"])
+docs = reader.load_data(
+ actor_id="plainprobe/url-to-markdown",
+ run_input={"urls": [
+ "https://docs.apify.com/platform/actors",
+ "https://arxiv.org/pdf/1706.03762", # PDFs work too
+ ]},
+ dataset_mapping_function=lambda item: Document(
+ text=item.get("markdown") or "",
+ metadata={"url": item["url"], "title": item.get("title"),
+ "status": item["status"], "fetched_at": item.get("fetchedAt")},
+ ),
+)
+docs = [d for d in docs if d.metadata["status"] == "ok"] # failed pages are empty and free 
+ Test result: 2 Documents, 3,685 characters for the Apify docs page and 39,657 for the 15-page "Attention Is All You Need" PDF.
+
+ 2. Split by headings inside LlamaIndex
+ from llama_index.core.node_parser import MarkdownNodeParser
+
+nodes = MarkdownNodeParser().get_nodes_from_documents(docs)
+# then VectorStoreIndex(nodes) with the embedding model of your choice 
+ Headings survive the conversion, so the parser cuts at real section boundaries: 12 nodes on the test pages.
+
+ 3. Or use the Actor's own chunks, with a cost cap
+ The reader maps one dataset item to one Document. For one Document per chunk, set chunkTokens and read the dataset with apify-client:
+ # pip install apify-client llama-index-core
+import os
+from apify_client import ApifyClient
+from llama_index.core import Document
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("plainprobe/url-to-markdown").call(
+ run_input={"urls": ["https://docs.apify.com/platform/actors"], "chunkTokens": 500},
+ max_total_charge_usd=1, # hard cost cap for this run
+)
+items = client.dataset(run.default_dataset_id).list_items().items
+docs = [
+ Document(text=chunk["text"],
+ metadata={"url": item["url"], "headings": " > ".join(chunk["headings"] or [])})
+ for item in items if item["status"] == "ok"
+ for chunk in item["chunks"] or []
+] 
+ Test result: 37 chunk Documents (11 for the docs page, 26 for the PDF), each tagged with its heading path.
+
+ Useful options
+ contentMode : main content only (default) or the full page.
+ targetSelector and removeSelectors : keep or drop parts of a page by CSS selector.
+ renderJs : render JavaScript-heavy pages in a browser.
+ knownHashes : previous contentHash values; unchanged pages are free, so re-indexing a site costs only what changed.
+ All fields: Actor page and README .
+
+ When not to use it
+ For one page read once, LlamaIndex's own web readers are enough. Pages behind a login are not supported.
+
+ Questions
+ Do I need an Apify account?
+ Yes, a free one. The reader runs plainprobe/url-to-markdown on Apify and bills your account per page converted. Pass your token to ApifyActor (here from the APIFY_TOKEN environment variable).
+
+ What does it cost?
+ The first 100 pages are free (launch offer, until 31 January 2027), then $1 per 1,000 pages converted. Failed, blocked or empty pages are never charged.
+
+ Can it read PDFs?
+ Yes. Give the PDF URL like any page: its text is converted to Markdown in the same run. Scanned PDFs without a text layer return little text.
+
+ Built-in chunks or a LlamaIndex parser?
+ Either. chunkTokens splits at headings, then paragraphs, and returns each chunk with its heading path, ready to become one Document. Or keep one Document per page and let MarkdownNodeParser split it inside LlamaIndex.
+
+ How do I refresh an index without paying for unchanged pages?
+ Keep each page's contentHash and pass the list in knownHashes on the next run. Unchanged pages come back with status unchanged and no body, and are free.
+
+ Other platforms: LangChain and Python · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/alternatives/screenshotone-alternative/
 
