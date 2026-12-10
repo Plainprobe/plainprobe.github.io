@@ -54,6 +54,8 @@
 - One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
+- LangChain and Python (tested ApifyActorsTool and apify-client code): https://plainprobe.github.io/integrations/langchain/
+- LlamaIndex RAG (web pages, PDFs and YouTube transcripts as Documents, tested code): https://plainprobe.github.io/integrations/llamaindex/
 
 ## Pay per call with x402 (no account)
 - Base URL: https://plainprobe-x402.plainprobe.workers.dev ; protocol x402 v2, USDC on Base (eip155:8453); OpenAPI 3.1: https://plainprobe.github.io/openapi.json
