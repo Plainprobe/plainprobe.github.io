@@ -3519,6 +3519,7 @@ Updated 11 December 2026
 
  4. Thousands of domains in one run
  Plainprobe Company Enrichment by Domain takes a list of domains in websites ; switch on includeLogo and each row gets a brand section with logoUrl , iconUrl , faviconUrl , primaryColor , a palette and the source used, or null when no logo was found. The logo adds no extra charge; the same row also carries the company name, public contacts and technologies. Unreachable websites are not charged.
+ Measured on 11 December 2026 on 10 well-known domains (stripe.com, notion.so, python.org, mozilla.org, ovhcloud.com, doctolib.fr, spotify.com, shopify.com, wikipedia.org, zalando.de): a logo and a brand colour were found for 9; zalando.de refused automated requests and came back with a BLOCKED error instead of a guessed logo. The logo step took about 3 seconds per domain.
  {"websites": ["stripe.com", "notion.so"],
  "includeLogo": true} 
 
