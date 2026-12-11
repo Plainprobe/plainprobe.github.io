@@ -7502,7 +7502,7 @@ Updated 11 December 2026
  For each chunk, store text as content and headings , page_start , page_end and the document URL as metadata.
  Show the page in your answers: “source: paper.pdf, p. 4”.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) Actor. Its features now live in URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "urls": [
  "https://arxiv.org/pdf/2005.11401"
@@ -7585,7 +7585,7 @@ Updated 11 December 2026
  Give one page at a time to your extractor or LLM prompt: fewer tokens, fewer mistakes.
  Keep the page number with each extracted value for review.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) Actor. Its features now live in URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "urls": [
  "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
@@ -7988,7 +7988,7 @@ Updated 11 December 2026
  Run; each row has the full redirects chain with each hop's status, the finalUrl and its status.
  Fix rows where redirectCount > 1 or the final status is not 200.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Actor. Its features now live in Website SEO & AI Readiness Audit, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "urls": [
  "http://python.org",
@@ -8116,7 +8116,7 @@ Updated 11 December 2026
  Filter verdict = broken for 4xx pages; server_error for 5xx.
  Export as CSV and fix or remove the dead links.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Actor. Its features now live in Website SEO & AI Readiness Audit, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "urls": [
  "https://www.python.org/about/",
@@ -8231,7 +8231,7 @@ Updated 11 December 2026
  Treat refused (401, 403, 429) as unknown: check those by hand in a browser; they are usually alive.
  Retry server_error (5xx) later before acting.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Actor. Its features now live in Website SEO & AI Readiness Audit, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "urls": [
  "https://www.linkedin.com/company/apify",
@@ -8334,7 +8334,7 @@ Updated 11 December 2026
  Run; technologies lists name, category and evidence (the script, header or DNS record that proves it).
  Export to CSV and filter by category.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "allbirds.com",
@@ -8463,7 +8463,7 @@ Updated 11 December 2026
  Filter technologies on category CMS or E-commerce .
  Sites with neither run a custom or headless stack.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "techcrunch.com",
@@ -8618,7 +8618,7 @@ Updated 11 December 2026
  Read email.dmarc.policy , email.spf.all , email.provider and email.issues .
  Fix domains with no DMARC or p=none first.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "paypal.com",
@@ -8777,7 +8777,7 @@ Updated 11 December 2026
  Keep the detections whose evidence starts with dns txt : each one is a verification record the company added for that vendor.
  Use them to segment prospects (e.g. companies on Atlassian, or verified with OpenAI).
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "stripe.com",
@@ -8873,7 +8873,7 @@ Updated 11 December 2026
  Map registration.createdAt (domain age), email.provider , ssl.daysRemaining and the technology names to CRM fields.
  Schedule monthly to keep them fresh.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "hubspot.com",
@@ -9679,7 +9679,7 @@ Updated 11 December 2026
  Run; one row per query, with status active or closed and closed_on .
  Export to Excel and join on query .
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former French Company Data by SIREN, SIRET or Name Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "queries": [
  "552032534",
@@ -9785,7 +9785,7 @@ Updated 11 December 2026
  Read status and closed_on (register), then bodacc.insolvency_proceedings and latest_insolvency_proceeding .
  Treat any recent collective proceeding as a red flag, whatever the status.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former French Company Data by SIREN, SIRET or Name Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "queries": [
  "Camaieu International"
@@ -9894,7 +9894,7 @@ Updated 11 December 2026
  Set Max results per name above 1 to see the alternatives.
  Confirm with the address and activity before using the SIREN.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former French Company Data by SIREN, SIRET or Name Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "queries": [
  "Doctolib",
@@ -9998,7 +9998,7 @@ Updated 11 December 2026
  Read vat_number and vat_check : VIES status, name and address as registered, and the check time.
  Keep the check date on the invoice file as proof of diligence.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former French Company Data by SIREN, SIRET or Name Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "queries": [
  "552032534",
@@ -10084,7 +10084,7 @@ Updated 11 December 2026
  Run; every record has the same fields whatever the country.
  Review riskSignals (bankruptcy, liquidation, deregistration) and the LEI status.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Company Registry Lookup (FR, NO, FI, EE + LEI) Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "queries": [
  "FR:855200887",
@@ -10600,7 +10600,7 @@ Updated 11 December 2026
  Read postedLast7Days and postedLast30Days : a high number means active hiring now, a board full of old jobs does not.
  Use functions and seniority to see which teams are growing.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Company Hiring Signals: open jobs by domain Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "gitlab.com",
@@ -10674,7 +10674,7 @@ Updated 11 December 2026
  Turn on Include jobs and set Max jobs per company low if you also want a sample of the job list.
  Sort on keywordJobCount and read keywordTitles before treating a company as a lead.
 
- The exact input used for the example below:
+ The exact input used for the example below, run with the former Company Hiring Signals: open jobs by domain Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.
  {
  "domains": [
  "stripe.com",
