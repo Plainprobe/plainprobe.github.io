@@ -1183,6 +1183,9 @@ Updated 11 December 2026
  Do lazy-loaded images show up on full-page captures?
  Yes. For full-page captures the page is scrolled through first (scrollToLoad, on by default), then returned to the top and captured in one shot rather than stitched from tiles, so a sticky or fixed header appears only once (covered by an automated test).
 
+ Do emojis render, or show up as empty squares?
+ They render in color: the capture browser ships a color emoji font. Checked on a live run against getemoji.com on 11 December 2026.
+
  Can it capture pages behind a login or bypass bot protection?
  No. Block and challenge pages are detected and returned as status error_page with a reason, and they are not charged.
 
