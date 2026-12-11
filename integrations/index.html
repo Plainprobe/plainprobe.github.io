@@ -12,14 +12,14 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "n8n & Make Templates for Plainprobe Tools", "url": "https://plainprobe.github.io/integrations/", "dateModified": "2026-12-10", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "n8n & Make Templates for Plainprobe Tools", "url": "https://plainprobe.github.io/integrations/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}]}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / Integrations</div>
 <main class="wrap">
-<p class="small muted updated">Updated <time datetime="2026-12-10">10 December 2026</time></p>
+<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
 <div class="hero"><h1>n8n and Make templates</h1>
 <div class="answer">Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.</div></div>
 <p>Step-by-step pages for each tool: <a href="/integrations/n8n/">n8n</a> · <a href="/integrations/make/">Make</a> · <a href="/integrations/zapier/">Zapier</a> · <a href="/integrations/langchain/">LangChain and Python</a> · <a href="/integrations/llamaindex/">LlamaIndex (RAG)</a>. Comparing with a paid tool? See <a href="/alternatives/">alternatives</a>.</p>
@@ -28,10 +28,10 @@
 <p class="small muted">The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID <code>plainprobe/ACTOR</code>.</p></section>
 <section><h2>Make: two modules</h2><ol><li>Add the <strong>Apify</strong> app, module <strong>Run an Actor</strong>, connect your Apify account, choose the Actor (for example <code>plainprobe/youtube-transcript-ai</code>), paste the input JSON shown on the tool page and turn on <strong>Run synchronously</strong>.</li><li>Add <strong>Apify &gt; Get Dataset Items</strong> with the dataset ID from the first module (<code>defaultDatasetId</code>).</li><li>Map the fields into Google Sheets, Airtable, HubSpot or an OpenAI module. Schedule the scenario as you like.</li></ol>
 <p>Without the Apify app: one <strong>HTTP &gt; Make a request</strong> module, method POST, URL <code>https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items</code>, header <code>Authorization: Bearer YOUR_APIFY_TOKEN</code>, body type JSON, <strong>Parse response</strong> on, then an <strong>Iterator</strong> on the returned array.</p></section>
-<section><h2>Code and AI agents</h2><p>LangChain agents and Python scripts: <a href="/integrations/langchain/">tested ApifyActorsTool and apify-client examples</a>. LlamaIndex RAG pipelines: <a href="/integrations/llamaindex/">web pages, PDFs and YouTube transcripts as Documents</a>. Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see <a href="/for-ai-agents/">For AI agents</a>.</p></section>
+<section><h2>Code and AI agents</h2><p>LangChain agents and Python scripts: <a href="/integrations/langchain/">tested ApifyActorsTool and apify-client examples</a>. LlamaIndex RAG pipelines: <a href="/integrations/llamaindex/">web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents</a>. Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see <a href="/for-ai-agents/">For AI agents</a>.</p></section>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
-Benchmark figures are our own measurements; each table gives its date and method. Page updated 10 December 2026. ·
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
 <a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
 </body></html>
