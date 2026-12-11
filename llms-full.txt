@@ -143,6 +143,7 @@ Updated 11 December 2026
  How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  How to Extract the Article Text From a URL (Without Menus and Ads) 
+ How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -469,6 +470,9 @@ Updated 11 December 2026
 
  How to Extract the Article Text From a URL (Without Menus and Ads) 
  Get the clean article text, title, author and date from any web page URL, in plain text or Markdown, one URL or a thousand, and what to do with paywalls and JavaScript pages.
+
+ How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
+ Domain in, logo out: where websites publish their logo, icon, favicon and brand colour, how to pick the best one, and how to do it for thousands of domains now that the free Clearbit Logo API is gone.
 
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
@@ -1006,6 +1010,7 @@ Updated 11 December 2026
 
  Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
  Guide: How to Find the Contact E-mail and Phone of a Website 
+ Guide: How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
  Guide: How to Check a French Company by SIREN or SIRET 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
@@ -3491,6 +3496,53 @@ Updated 11 December 2026
 
  Related tool
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+
+## https://plainprobe.github.io/guides/get-company-logo-from-domain/
+
+Updated 11 December 2026 
+
+ How to Get a Company Logo From a Domain (Clearbit Logo API Alternative)
+ To get a company's logo from its domain, load the home page and read the logo the site publishes itself: the JSON-LD Organization logo, the apple-touch-icon and icon tags, the web app manifest icons, Open Graph images and the favicon. Download each candidate, keep the largest square or SVG one, ignore partner and customer logos, and read the brand colour from theme-color or the manifest. For many domains, use a bulk tool that returns the image URLs with their size and format, and a clear empty value when no logo exists.
+
+ 1. Where a website publishes its logo
+ JSON-LD : an Organization block with a logo property, the most explicit signal.
+ Icons : <link rel=apple-touch-icon> (usually 180×180 PNG) and <link rel=icon> , sometimes SVG.
+ Web app manifest : icons in several sizes, plus theme_color .
+ Open Graph : og:image is often a banner, not a logo; use it last.
+ Favicon : /favicon.ico , small but almost always present.
+
+ 2. Pick the right image
+ Download every candidate and measure it: format, width, height and bytes. Prefer SVG, then the largest square PNG; reject broken links, 1×1 pixels and images that are really banners. Ignore images in customer, partner and press sections: a logo wall on a home page holds other companies' logos.
+
+ 3. Brand colour
+ Read meta name=theme-color and the manifest's theme_color . If neither exists, take the dominant non-white colour of the chosen logo. Keep the source next to the value, so a guess is never presented as the brand's official colour.
+
+ 4. Thousands of domains in one run
+ Plainprobe Company Enrichment by Domain takes a list of domains in websites ; switch on includeLogo and each row gets a brand section with logoUrl , iconUrl , faviconUrl , primaryColor , a palette and the source used, or null when no logo was found. The logo adds no extra charge; the same row also carries the company name, public contacts and technologies. Unreachable websites are not charged.
+ {"websites": ["stripe.com", "notion.so"],
+ "includeLogo": true} 
+
+ Use logos lawfully
+ Logos are trademarks of their owners; display them to identify the company, not to imply a partnership.
+ Only public pages are read, and robots.txt is respected.
+
+ FAQ
+ Is there still a free Clearbit Logo API?
+ No. The free logo.clearbit.com endpoint was shut down in December 2025. You can read the logo from the company's own website, use a paid logo database, or use a bulk tool that does the website reading for you.
+
+ Where does a website publish its logo?
+ In several places: a JSON-LD Organization block (logo), Open Graph and Twitter image tags, apple-touch-icon and icon link tags, the web app manifest, the favicon, and the header image of the home page.
+
+ How do I get a company's brand colour?
+ Read theme-color and the web manifest's theme_color first; if the site publishes none, sample the dominant colour of the logo image. Report which source you used.
+
+ Can I use the logos I collect?
+ Logos are trademarks of their owners. Showing a customer's or partner's logo next to their name in a CRM or directory is common; using it to suggest an endorsement or on merchandise is not.
+
+ Related tool
+ Company Enrichment by Domain 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
