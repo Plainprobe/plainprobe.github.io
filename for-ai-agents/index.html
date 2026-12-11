@@ -76,7 +76,7 @@ os.environ[&quot;APIFY_TOKEN&quot;] = &quot;YOUR_APIFY_TOKEN&quot;
 tool = ApifyActorsTool(&quot;plainprobe/website-contact-finder&quot;)
 result = tool.invoke(input={&quot;run_input&quot;: {&quot;websites&quot;: [&quot;apify.com&quot;, &quot;python.org&quot;, &quot;www.service-public.fr&quot;]}})
 print(result)</code></pre>
-<h3>CrewAI (ApifyActorsTool)</h3><p>The CrewAI tool uses the Apify integration of <code>langchain-apify</code> and reads the token from <code>APIFY_API_TOKEN</code>. In an agent, pass <code>tools=[tool]</code> and omit <code>run_input</code>.</p><pre class="copy"><code># pip install &#x27;crewai[tools]&#x27; langchain-apify
+<h3>CrewAI (ApifyActorsTool)</h3><p>The CrewAI tool uses the Apify integration of <code>langchain-apify</code> and reads the token from <code>APIFY_API_TOKEN</code>. In an agent, pass <code>tools=[tool]</code> and omit <code>run_input</code>. Lighter option with a cost cap per call, tested: <a href="/integrations/crewai/">CrewAI tools for web pages, PDFs and YouTube transcripts</a>.</p><pre class="copy"><code># pip install &#x27;crewai[tools]&#x27; langchain-apify
 # export APIFY_API_TOKEN=&#x27;YOUR_APIFY_TOKEN&#x27;
 from crewai_tools import ApifyActorsTool
 
