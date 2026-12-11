@@ -14618,7 +14618,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
  Am I charged for failed pages or videos without captions?
  No. Items that fail (blocked page, timeout, no captions, private video) are returned with a status and are free.
 
- Other platforms: n8n · Make · Zapier · AI agents (MCP) · All integrations
+ Other platforms: OpenAI Agents SDK · Vercel AI SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/integrations/llamaindex/
 
@@ -14765,7 +14765,7 @@ index = VectorStoreIndex.from_documents(docs) # needs an embedding model, OpenAI
  How do I refresh an index without paying for unchanged pages?
  Keep each page's contentHash and pass the list in knownHashes on the next run. Unchanged pages come back with status unchanged and no body, and are free.
 
- Other platforms: LangChain and Python · CrewAI · n8n · Make · Zapier · AI agents (MCP) · All integrations
+ Other platforms: LangChain and Python · CrewAI · Vercel AI SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/integrations/crewai/
 
@@ -14844,7 +14844,7 @@ print(Crew(agents=[researcher], tasks=[task]).kickoff()) # uses your LLM key (Op
  Can I use the Apify MCP server instead?
  Yes. CrewAI agents can load MCP tools; point them at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with your Apify token. See the For AI agents page.
 
- Other platforms: LangChain and Python · LlamaIndex · OpenAI Agents SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
+ Other platforms: LangChain and Python · LlamaIndex · OpenAI Agents SDK · Vercel AI SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/integrations/openai-agents/
 
@@ -14952,7 +14952,7 @@ asyncio.run(main())
  Can I use the Apify MCP server instead?
  Yes, see the MCP section above: MCPServerStreamableHttp pointed at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. The function tools add a cost cap per call and return shorter text.
 
- Other platforms: LangChain and Python · LlamaIndex · CrewAI · n8n · Make · Zapier · AI agents (MCP) · All integrations
+ Other platforms: LangChain and Python · LlamaIndex · CrewAI · Vercel AI SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/integrations/vercel-ai-sdk/
 
@@ -15016,6 +15016,26 @@ const { text } = await generateText({
 console.log(text); 
  Tested through generateText with isStepCount(5) : the model's tool call ran the real Actor (run umB5oBNU14hMOGWtd, 7.8 s), its output came back as the tool result, and the second step produced the answer. The final text depends on your provider.
 
+ 3. Stream it from a Next.js route handler
+ // app/api/chat/route.ts (Next.js App Router): keep APIFY_TOKEN server-side
+import { streamText, convertToModelMessages, isStepCount, type UIMessage } from 'ai';
+import { openai } from '@ai-sdk/openai';
+import { readUrl, youtubeTranscript } from '@/lib/tools'; // the file from step 1
+
+export const maxDuration = 60; // an Actor run takes 5-20 s
+
+export async function POST(req: Request) {
+ const { messages }: { messages: UIMessage[] } = await req.json();
+ const result = streamText({
+ model: openai('gpt-4.1-mini'),
+ tools: { readUrl, youtubeTranscript },
+ stopWhen: isStepCount(5),
+ messages: await convertToModelMessages(messages),
+ });
+ return result.toUIMessageStreamResponse();
+} 
+ Tested with streamText on 11 December 2026: the tool call ran the real Actor (run JQQgN9QX8tBkY6FID, 2.1 s), the UI message stream carried the tool output and the final text with HTTP 200. Use it with useChat from @ai-sdk/react on the client.
+
  Or load them through MCP
  MCP clients (Claude, Cursor, the AI SDK MCP client) can load both Actors from the Apify MCP server at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token: see For AI agents . The tools above add a cost cap per call and shorter output.
 
@@ -15033,7 +15053,7 @@ console.log(text);
  url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and maxTotalChargeUsd caps every call.
 
  Does it work with streamText and Next.js route handlers?
- Yes. The tools are plain AI SDK tools, so pass the same tools object to streamText in a route handler. Keep APIFY_TOKEN on the server: never import tools.mjs in client components.
+ Yes, see step 3: the same tools object goes to streamText in a route handler. Keep APIFY_TOKEN on the server: never import the tools file in client components.
 
  Why log: null?
  By default apify-client streams the Actor log to your console. log: null keeps your server logs clean; remove it while debugging.
