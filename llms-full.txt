@@ -686,19 +686,10 @@ Updated 11 December 2026
  Company Enrichment by Domain n8n workflow (JSON) 
  Website Screenshot & Visual Change Monitor n8n workflow (JSON) 
  Website SEO & AI Readiness Audit n8n workflow (JSON) 
- French Company Data by SIREN, SIRET or Name n8n workflow (JSON) 
- Company Registry Lookup (FR, NO, FI, EE + LEI) n8n workflow (JSON) 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) n8n workflow (JSON) 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS n8n workflow (JSON) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang n8n workflow (JSON) 
- Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links n8n workflow (JSON) 
- Product Price & Stock Tracker: Any Online Store n8n workflow (JSON) 
- Decision Makers by Domain: Founders, CEOs, Executives n8n workflow (JSON) 
- Company Logo API & Brand Kit: Logo, Favicon, Brand Colors n8n workflow (JSON) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG n8n workflow (JSON) 
- Company Hiring Signals: open jobs by domain n8n workflow (JSON) 
 
  The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID plainprobe/ACTOR .
 
@@ -10794,22 +10785,13 @@ Updated 11 December 2026
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
- European company registry lookup plainprobe/company-registry-lookup $0.003 per company 
- PDF and Office files to Markdown for LLMs plainprobe/document-to-markdown $0.004 per document 
- Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
- Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
- Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
- Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- Make · Zapier · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
+ Make · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
 
@@ -11061,8 +11043,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/french-company-data/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  French company data (SIREN) in n8n
 
  Run French Company Data by SIREN, SIRET or Name from n8n for enriching a lead or supplier list with official French registry data. The tool runs on Apify as plainprobe/french-company-profile , returns one JSON item per company profile and costs $0.005 per company profile; failed items are not charged.
@@ -11147,8 +11130,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/company-registry-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  European company registry lookup in n8n
 
  Run Company Registry Lookup (FR, NO, FI, EE + LEI) from n8n for supplier onboarding and periodic know-your-business checks across European registries. The tool runs on Apify as plainprobe/company-registry-lookup , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
@@ -11233,8 +11217,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/document-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free ( plainprobe/url-to-markdown ). Use that page for new workflows: only the Actor ID changes.
  PDF and Office files to Markdown for LLMs in n8n
 
  Run Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) from n8n for feeding PDF and Office documents to an LLM, a RAG index or a knowledge base. The tool runs on Apify as plainprobe/document-to-markdown , returns one JSON item per document and costs $0.004 per document; failed items are not charged.
@@ -11308,8 +11293,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/domain-intelligence/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Tech stack, e-mail security and expiry for any domain in n8n
 
  Run Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS from n8n for monitoring certificate and domain expiry, e-mail authentication and the tech stack of many domains. The tool runs on Apify as plainprobe/domain-tech-stack-intelligence , returns one JSON item per domain and costs $0.003 per domain; failed items are not charged.
@@ -11467,8 +11453,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/bulk-url-status-checker/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of SEO and AI readiness audit ( plainprobe/website-seo-ai-readiness-audit ). Use that page for new workflows: only the Actor ID changes.
  HTTP status and redirects for thousands of URLs in n8n
 
  Run Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/bulk-url-status-checker , returns one JSON item per URL and costs $0.0005 per URL; failed items are not charged.
@@ -11544,8 +11531,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/product-price-stock-tracker/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is retired. See the current tools .
  Competitor prices and stock from product URLs in n8n
 
  Run Product Price & Stock Tracker: Any Online Store from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
@@ -11614,8 +11602,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/decision-makers-by-domain/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Public e-mails, phones and social profiles of any website ( plainprobe/website-contact-finder ). Use that page for new workflows: only the Actor ID changes.
  Founders and executives named on a company's own site in n8n
 
  Run Decision Makers by Domain: Founders, CEOs, Executives from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
@@ -11685,8 +11674,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/company-logo-brand-kit-api/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Logo, favicon and brand colors from a domain in n8n
 
  Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
@@ -11999,8 +11989,9 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/company-hiring-signals/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Who is hiring, how much and for what in n8n
 
  Run Company Hiring Signals: open jobs by domain from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
@@ -12098,22 +12089,13 @@ Updated 11 December 2026
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
- European company registry lookup plainprobe/company-registry-lookup $0.003 per company 
- PDF and Office files to Markdown for LLMs plainprobe/document-to-markdown $0.004 per document 
- Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
- Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
- Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
- Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- n8n · Zapier · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
+ n8n · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
 
@@ -12359,8 +12341,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/french-company-data/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  French company data (SIREN) in Make
 
  Run French Company Data by SIREN, SIRET or Name from Make for enriching a lead or supplier list with official French registry data. The tool runs on Apify as plainprobe/french-company-profile , returns one JSON item per company profile and costs $0.005 per company profile; failed items are not charged.
@@ -12443,8 +12426,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/company-registry-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  European company registry lookup in Make
 
  Run Company Registry Lookup (FR, NO, FI, EE + LEI) from Make for supplier onboarding and periodic know-your-business checks across European registries. The tool runs on Apify as plainprobe/company-registry-lookup , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
@@ -12527,8 +12511,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/document-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free ( plainprobe/url-to-markdown ). Use that page for new workflows: only the Actor ID changes.
  PDF and Office files to Markdown for LLMs in Make
 
  Run Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) from Make for feeding PDF and Office documents to an LLM, a RAG index or a knowledge base. The tool runs on Apify as plainprobe/document-to-markdown , returns one JSON item per document and costs $0.004 per document; failed items are not charged.
@@ -12600,8 +12585,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/domain-intelligence/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Tech stack, e-mail security and expiry for any domain in Make
 
  Run Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS from Make for monitoring certificate and domain expiry, e-mail authentication and the tech stack of many domains. The tool runs on Apify as plainprobe/domain-tech-stack-intelligence , returns one JSON item per domain and costs $0.003 per domain; failed items are not charged.
@@ -12755,8 +12741,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/bulk-url-status-checker/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of SEO and AI readiness audit ( plainprobe/website-seo-ai-readiness-audit ). Use that page for new workflows: only the Actor ID changes.
  HTTP status and redirects for thousands of URLs in Make
 
  Run Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/bulk-url-status-checker , returns one JSON item per URL and costs $0.0005 per URL; failed items are not charged.
@@ -12830,8 +12817,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/product-price-stock-tracker/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is retired. See the current tools .
  Competitor prices and stock from product URLs in Make
 
  Run Product Price & Stock Tracker: Any Online Store from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
@@ -12898,8 +12886,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/make/decision-makers-by-domain/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Public e-mails, phones and social profiles of any website ( plainprobe/website-contact-finder ). Use that page for new workflows: only the Actor ID changes.
  Founders and executives named on a company's own site in Make
 
  Run Decision Makers by Domain: Founders, CEOs, Executives from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
@@ -12967,8 +12956,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/make/company-logo-brand-kit-api/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Logo, favicon and brand colors from a domain in Make
 
  Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
@@ -13273,8 +13263,9 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/integrations/make/company-hiring-signals/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Who is hiring, how much and for what in Make
 
  Run Company Hiring Signals: open jobs by domain from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
@@ -13370,22 +13361,13 @@ Updated 11 December 2026
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- French company data (SIREN) plainprobe/french-company-profile $0.005 per company profile 
- European company registry lookup plainprobe/company-registry-lookup $0.003 per company 
- PDF and Office files to Markdown for LLMs plainprobe/document-to-markdown $0.004 per document 
- Tech stack, e-mail security and expiry for any domain plainprobe/domain-tech-stack-intelligence $0.003 per domain 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- HTTP status and redirects for thousands of URLs plainprobe/bulk-url-status-checker $0.0005 per URL 
- Competitor prices and stock from product URLs plainprobe/product-price-stock-tracker $0.0015 per product 
- Founders and executives named on a company's own site plainprobe/decision-makers-by-domain $0.003 per decision maker 
- Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
- n8n · Make · LangChain and Python · LlamaIndex · All integrations · AI agents (MCP)
+ n8n · Make · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
 
 ## https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
 
@@ -13634,8 +13616,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/french-company-data/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  French company data (SIREN) in Zapier
 
  Run French Company Data by SIREN, SIRET or Name from Zapier for enriching a lead or supplier list with official French registry data. The tool runs on Apify as plainprobe/french-company-profile , returns one JSON item per company profile and costs $0.005 per company profile; failed items are not charged.
@@ -13719,8 +13702,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/company-registry-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  European company registry lookup in Zapier
 
  Run Company Registry Lookup (FR, NO, FI, EE + LEI) from Zapier for supplier onboarding and periodic know-your-business checks across European registries. The tool runs on Apify as plainprobe/company-registry-lookup , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
@@ -13804,8 +13788,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/document-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free ( plainprobe/url-to-markdown ). Use that page for new workflows: only the Actor ID changes.
  PDF and Office files to Markdown for LLMs in Zapier
 
  Run Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) from Zapier for feeding PDF and Office documents to an LLM, a RAG index or a knowledge base. The tool runs on Apify as plainprobe/document-to-markdown , returns one JSON item per document and costs $0.004 per document; failed items are not charged.
@@ -13878,8 +13863,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/domain-intelligence/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Tech stack, e-mail security and expiry for any domain in Zapier
 
  Run Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS from Zapier for monitoring certificate and domain expiry, e-mail authentication and the tech stack of many domains. The tool runs on Apify as plainprobe/domain-tech-stack-intelligence , returns one JSON item per domain and costs $0.003 per domain; failed items are not charged.
@@ -14035,8 +14021,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/bulk-url-status-checker/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of SEO and AI readiness audit ( plainprobe/website-seo-ai-readiness-audit ). Use that page for new workflows: only the Actor ID changes.
  HTTP status and redirects for thousands of URLs in Zapier
 
  Run Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/bulk-url-status-checker , returns one JSON item per URL and costs $0.0005 per URL; failed items are not charged.
@@ -14111,8 +14098,9 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/product-price-stock-tracker/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is retired. See the current tools .
  Competitor prices and stock from product URLs in Zapier
 
  Run Product Price & Stock Tracker: Any Online Store from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/product-price-stock-tracker , returns one JSON item per product and costs $0.0015 per product; failed items are not charged.
@@ -14180,8 +14168,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/decision-makers-by-domain/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of Public e-mails, phones and social profiles of any website ( plainprobe/website-contact-finder ). Use that page for new workflows: only the Actor ID changes.
  Founders and executives named on a company's own site in Zapier
 
  Run Decision Makers by Domain: Founders, CEOs, Executives from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/decision-makers-by-domain , returns one JSON item per decision maker and costs $0.003 per decision maker; failed items are not charged.
@@ -14250,8 +14239,9 @@ Updated 8 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/company-logo-brand-kit-api/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Logo, favicon and brand colors from a domain in Zapier
 
  Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
@@ -14560,8 +14550,9 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/company-hiring-signals/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
+ This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
  Who is hiring, how much and for what in Zapier
 
  Run Company Hiring Signals: open jobs by domain from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-hiring-signals , returns one JSON item per company and costs $0.003 per company; failed items are not charged.
