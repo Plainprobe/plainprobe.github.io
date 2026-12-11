@@ -992,14 +992,23 @@ Updated 11 December 2026
  Does it return personal data?
  Only business contacts the company publishes, such as a contact e-mail or phone number; no directors or employees. Users are responsible for GDPR-compliant use: legitimate interest, right to object, unsubscribe link in prospecting.
 
+ Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
+ Guide: How to Find the Contact E-mail and Phone of a Website 
+ Guide: How to Check a French Company by SIREN or SIRET 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
+ Guide: How to Verify a European Company: Registry Number, VAT and LEI 
  Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Find a Company's VAT Number From Its Website 
+ Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
+ Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
  Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
  Guide: How to Look Up a Finnish Company (PRH Business ID API) 
  Guide: How to Look Up an Estonian Company (e-Business Register Data) 
+ Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
+ Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
+ Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
 
  Try it on Apify 
 
@@ -1434,11 +1443,6 @@ Updated 11 December 2026
  How fresh is the data?
  It follows the official registers, which are usually updated daily. Every result carries the source update time.
 
- Guide: How to Check a French Company by SIREN or SIRET 
- Guide: How to Verify a European Company: Registry Number, VAT and LEI 
- Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
- Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
-
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
@@ -1575,11 +1579,6 @@ Updated 11 December 2026
 
  Related tools
  Company Enrichment by Domain : Start from a website instead of a name or number: Company Enrichment by Domain reads the legal notice, finds the published company or VAT number and checks it in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF.
-
- Guide: How to Verify a European Company: Registry Number, VAT and LEI 
- Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
- Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
- Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
 
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
@@ -1835,11 +1834,6 @@ Updated 11 December 2026
 
  How do I get alerts?
  Turn on monitor mode, schedule the run daily on Apify and add an HTTPS webhook: it receives the domains that changed.
-
- Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
- Guide: How to Find the Contact E-mail and Phone of a Website 
- Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
- Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
@@ -3036,8 +3030,6 @@ Updated 11 December 2026
  Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number, VAT and public contacts for the same domains.
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS : Want the tech stack as well? Domain Intelligence returns the technologies, DNS and hosting of each domain.
 
- Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
-
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
@@ -3114,8 +3106,6 @@ Updated 11 December 2026
  How to Check if a Company Is Hiring (From Its Own Job Board)
  To check if a company is hiring, find its job board from the careers page (Greenhouse, Lever, Ashby, Workable and similar), read the open jobs from the board's public API, then look at how many were posted in the last 7 and 30 days and when the newest one appeared: recent postings, not the total, show active hiring.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Hiring Signals: open jobs by domain is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. Find the job board
  Start from the home page footer or the Careers / Jobs page. Most companies embed or link a board hosted by an applicant tracking system (ATS): boards.greenhouse.io/<company> , jobs.lever.co/<company> , jobs.ashbyhq.com/<company> , apply.workable.com/<company> . The part after the slash is the board name you need.
 
@@ -3137,7 +3127,7 @@ Updated 11 December 2026
  The last row is the lesson: GitLab's board still lists 22 open jobs, but none was posted in the last 30 days and the newest dates from October 2025. Alan, with fewer jobs than Stripe, posted the most in the last week. The total alone would have ranked them wrongly. These are six well-known companies, not a random sample; on a benchmark of 30 European and US companies (4 December 2026), a board was found and read for 26.
 
  5. Many companies at once
- Plainprobe Company Hiring Signals takes a list of domains, finds each board itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and returns one row per company: open jobs, jobs posted in 7 and 30 days, remote share, functions and the newest posting date, plus counts for title keywords such as data engineer . A company with no board found is a free row with a clear status. Ready-made inputs: check if a company is hiring and find companies hiring for a role .
+ Plainprobe Company Enrichment takes a list of domains; with includeJobs switched on, it finds each public board itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Workday) and adds a jobs section to each row: whether the company is hiring, the ATS and board URL, open jobs, jobs posted in the last 30 days, remote share, top departments and the latest titles. A company with no board found gets hiring: false and a clear note, never an invented count. Ready-made inputs: check if a company is hiring and find companies hiring for a role .
 
  Limits to keep in mind
  Companies that use Workday, post only on LinkedIn or on their own site are not covered by this method.
@@ -3158,10 +3148,9 @@ Updated 11 December 2026
  Companies that post jobs only on their own site, on Workday or on LinkedIn, and small companies with no job board at all.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Enrichment by Domain (live)
- Company Hiring Signals: open jobs by domain 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
+ Company Enrichment by Domain 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
@@ -3243,8 +3232,6 @@ Updated 11 December 2026
  How to Find the Contact E-mail and Phone of a Website
  To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. Where contacts are published
  The contact page and the footer of the home page.
  The legal notice : mandatory in France (mentions légales), Germany and Austria (Impressum), Spain (aviso legal) and Italy (note legali). It usually gives the company name, address, phone and e-mail.
@@ -3284,9 +3271,8 @@ Updated 11 December 2026
  Pages are full of digit sequences that look like numbers: company IDs, dates, order numbers. Parse each candidate with a phone library for the site's country and keep only valid numbers, in E.164.
 
  Related tool
- Company Enrichment by Domain (live)
  Website Contact & Email Finder: Emails, Phones, Socials 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
  Comparing with paid tools? Hunter.io alternative , Clearbit alternative .
 
@@ -3413,8 +3399,6 @@ Updated 11 December 2026
  How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
 
- Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
  SIRET : 14 digits = SIREN + 5-digit establishment number (NIC). A company has one head-office SIRET and one per establishment.
@@ -3435,7 +3419,7 @@ Updated 11 December 2026
  Recent BODACC notices: insolvency proceedings are a red flag for payment terms.
 
  Checking many companies at once
- Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of SIREN, SIRET or names and returns one clean record per company. Plainprobe French Company Data does it from the official open data above, with optional VIES and BODACC checks in the same run, for $0.005 per profile; invalid numbers are caught locally and not charged.
+ Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of numbers and returns one clean record per company. In Plainprobe Company Enrichment , put each number in Company IDs as FR:552100554 (SIREN or SIRET): each one returns the official legal name, status, legal form, registered address, activity code, incorporation date, VAT number and LEI when known, read from the official open data above, at $5.00 per 1,000 companies found. Malformed or unknown numbers come back as an error row and are not charged.
  Other tools on the Apify Store collect French company data by scraping third-party websites; check the licence of the source before reusing or reselling the data. Official open data is published under the Etalab Open Licence 2.0, which allows reuse and resale.
 
  Personal data
@@ -3455,8 +3439,9 @@ Updated 11 December 2026
  Look for announcements of sauvegarde, redressement or liquidation judiciaire in BODACC, the official bulletin of legal announcements, available as open data.
 
  Related tool
- Company Enrichment by Domain (live)
- French Company Data by SIREN, SIRET or Name
+ Company Enrichment by Domain 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
@@ -3619,8 +3604,6 @@ Updated 11 December 2026
  How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
 
- Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
  Norway : organisation number, 9 digits with a modulus 11 check digit. VAT-registered companies show it as NO + number + MVA .
@@ -3645,17 +3628,7 @@ Updated 11 December 2026
  Risk signals published by the register, such as bankruptcy or liquidation entries.
 
  Checking many companies at once
- For supplier onboarding or CRM cleaning, the same checks run over a list. We compared two tools on the Apify Store on the same 20 companies in 4 countries on 1 December 2026:
- Plainprobe trev0n/northdata-scraper 
- Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
- Run time for 20 companies 9 s 258 s (rate-limited by its source) 
- LEI attached 16 / 20 Not provided 
- Data source Official registers + GLEIF Third-party aggregator site 
- Price $0.003 per company $0.002 per row + $0.005 per run 
-
- Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
- Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
- Plainprobe Company Registry Lookup returns one record with the same keys for France, Norway, Finland and Estonia, adds the LEI, and never returns owners or directors.
+ For supplier onboarding or CRM cleaning, the same checks run over a list. Plainprobe Company Enrichment takes company numbers in Company IDs ( FR:552100554 , NO:923609016 , FI:2336509-6 , EE:10137319 or LEI:<20 characters> ) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
 
  FAQ
  What is an LEI?
@@ -3671,12 +3644,9 @@ Updated 11 December 2026
  Normalise each identifier to its country format, query each official register, and map the answers to one common record. A bulk tool built on the official registers does this and returns the same JSON keys for every country.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Enrichment by Domain (live)
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
- French Company Data by SIREN, SIRET or Name 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/find-company-behind-a-website/
 
@@ -3684,8 +3654,6 @@ Updated 11 December 2026
 
  How to Find the Company Behind a Website (Legal Name, VAT)
  To find the company behind a website, open its legal notice (mentions légales in France, Impressum in Germany and Austria, aviso legal in Spain, note legali in Italy; in other countries the footer, the terms and the privacy policy), copy the legal name and the company or VAT number it publishes, then confirm that number in an official source: the national business register, EU VIES for a VAT number and GLEIF for an LEI. Compare the official name with the brand, because they often differ: sumeria.eu is run by LYDIA SOLUTIONS. On 30 European company websites tested on 5 December 2026, this method confirmed the legal entity of 14 in an official source; 4 refused automated visits.
-
- Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  Step by step
  Open the legal notice : Look for a link named mentions légales, Impressum, imprint, legal notice, aviso legal or note legali, usually in the footer. If there is none, read the footer, the terms of sale and the privacy policy.
@@ -3768,7 +3736,7 @@ Updated 11 December 2026
  "contacts": {"primaryEmail": "legal-requests@supercell.com"},
  "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
 } 
- The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number or name, Company Registry Lookup queries the registers directly.
+ The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number, put it in Company IDs (for example FR:552100554 or LEI:743700MSCHABJ4XW2532 ) and the same Actor queries the register directly.
  Worked examples on the same 30 websites: verify the legal entity of a supplier list and enrich a list of company domains with legal name, VAT and contacts .
 
  Personal data
@@ -3792,7 +3760,6 @@ Updated 11 December 2026
 
  Related tool
  Company Enrichment by Domain 
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
 
  Comparing with paid tools? Clearbit alternative .
 
@@ -4408,8 +4375,6 @@ Updated 11 December 2026
  How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
  'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' | jq -r '.Answer[].data'
@@ -4452,10 +4417,9 @@ curl -s -H 'accept: application/dns-json' \
  Yes: loop over the domains with a DNS-over-HTTPS query per record, or use a bulk tool that returns one JSON record per domain with the parsed policy and a score.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
@@ -4463,8 +4427,6 @@ Updated 11 December 2026
 
  How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
-
- Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -4480,7 +4442,7 @@ Updated 11 December 2026
  RETIRED / MERGED : the entity no longer uses the code.
 
  4. From LEI to the national register
- The GLEIF record holds the registration authority and the local company number. Plainprobe Company Registry Lookup takes an LEI, a national number, a VAT number or a name and returns the official register record for France, Norway, Finland and Estonia with the LEI attached, at $0.003 per company.
+ The GLEIF record holds the registration authority and the local company number. Plainprobe Company Enrichment takes LEI:<20 characters> or a national number ( FR: , NO: , FI: , EE: ) in Company IDs and returns the GLEIF or official register record (legal name, status, address, LEI), at $5.00 per 1,000 companies found; unknown LEIs are not charged.
 
  Limits to keep in mind
  Only entities active in financial markets usually have an LEI; many small companies have none.
@@ -4500,10 +4462,9 @@ Updated 11 December 2026
  Only partly: the LEI registration status (ISSUED, LAPSED, RETIRED) is about the code, not the company. Check the national register for the company's legal status.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
@@ -4710,8 +4671,6 @@ Updated 11 December 2026
  How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
 
- Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
  -H 'Content-Type: application/json' \
@@ -4729,7 +4688,7 @@ Updated 11 December 2026
  Some numbers belong to a VAT group: EE102090374 returns Bolt Operations OÜ (Representative of VAT Group) , not the company you looked up. Germany and a few other countries return no name at all. Match on the registry number, not on the name returned by VIES.
 
  4. Many numbers
- Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. Plainprobe French Company Data computes the French VAT number from the SIREN and can confirm it live in VIES; Company Registry Lookup returns the VAT number from the official registers of France, Norway, Finland and Estonia. When VIES does not answer, the result says so and that check is not charged. See also How to verify a European company .
+ Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. Plainprobe Company Enrichment does this for a list of company websites: it finds the VAT number published on the legal pages, validates it and checks it live in VIES; when VIES does not answer, the row says so ( VIES_UNAVAILABLE ) and stays usable. With company numbers in Company IDs ( FR: , NO: , FI: , EE: ), it returns the VAT number from the official register record. See also How to verify a European company .
 
  Limits to keep in mind
  A valid VAT number proves registration for VAT, not that the company is solvent or still trading.
@@ -4750,10 +4709,9 @@ Updated 11 December 2026
  FR + a 2-digit key + the 9-digit SIREN, where the key is (12 + 3 × (SIREN mod 97)) mod 97. SIREN 552032534 gives FR27552032534. A correct key only proves the format; VIES says whether the number is active.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Enrichment by Domain (live)
- French Company Data by SIREN, SIRET or Name 
- Company Registry Lookup (FR, NO, FI, EE + LEI)
+ Company Enrichment by Domain 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
@@ -5018,8 +4976,6 @@ Updated 11 December 2026
  How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. Query the MX records
  dig +short MX github.com
 # 0 github-com.mail.protection.outlook.com.
@@ -5079,10 +5035,9 @@ curl -s -H 'accept: application/dns-json' \
  Those are security gateways that filter mail before passing it on. The MX record shows the first hop only; the mailbox provider behind the gateway is not visible in DNS.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/test-robots-txt/
 
@@ -5254,8 +5209,6 @@ Updated 11 December 2026
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
  A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
 
- Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  The Luhn checksum in 4 steps
  Read the digits from right to left.
  Double every second digit (the 2nd, 4th, 6th from the right).
@@ -5288,7 +5241,7 @@ def valid_siret(s: str) -> bool:
  The checksum says nothing about existence or status. The free government API Recherche d'entreprises (recherche-entreprises.api.gouv.fr, no key, about 7 requests per second) returns name, status, activity code and head office for a SIREN or SIRET. Our guide How to check a French company by SIREN or SIRET covers the official sources, the VAT number and insolvency notices.
 
  Checking a whole list
- Plainprobe French Company Data validates every SIREN and SIRET before the lookup (invalid numbers come back with the free error code INVALID_INPUT ), then returns one clean profile per company from the official open data, for $0.005 per profile, with optional VIES VAT and BODACC checks.
+ Plainprobe Company Enrichment takes the list in Company IDs ( FR:552100554 or FR:55210055400013 ), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
 
  FAQ
  How do I check that a SIREN number is valid?
@@ -5304,8 +5257,9 @@ def valid_siret(s: str) -> bool:
  No. The checksum only catches typos. To know whether the company exists and is active, look it up in the official register (free API Recherche d'entreprises).
 
  Related tool
- Company Enrichment by Domain (live)
- French Company Data by SIREN, SIRET or Name
+ Company Enrichment by Domain 
+
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
 
@@ -15954,8 +15908,6 @@ Updated 11 December 2026
  Comment trouver l'entreprise derrière un site web (raison sociale, TVA)
  Pour trouver l'entreprise derrière un site web, ouvrez ses mentions légales (en France ; Impressum en Allemagne et en Autriche, aviso legal en Espagne, note legali en Italie ; dans les autres pays, le pied de page, les conditions générales et la politique de confidentialité), relevez la raison sociale et le numéro d'entreprise ou de TVA qui y figurent, puis confirmez ce numéro auprès d'une source officielle : le registre national des entreprises, le service européen VIES pour un numéro de TVA et GLEIF pour un LEI. Comparez le nom officiel à la marque, car ils diffèrent souvent : sumeria.eu est exploité par LYDIA SOLUTIONS. Sur 30 sites d'entreprises européennes testés le 5 décembre 2026, cette méthode a confirmé l'entité juridique de 14 d'entre eux auprès d'une source officielle ; 4 ont refusé les visites automatisées.
 
- Mise à jour, décembre 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) n'est plus maintenu ; ses fonctions sont passées dans Company Enrichment by Domain (en anglais). La méthode et les chiffres mesurés ci-dessous sont conservés tels quels.
-
  Étape par étape
  Ouvrir les mentions légales : Cherchez un lien intitulé mentions légales, Impressum, imprint, legal notice, aviso legal ou note legali, généralement en pied de page. S'il n'y en a pas, lisez le pied de page, les conditions générales de vente et la politique de confidentialité.
  Relever les identifiants : Notez la raison sociale exacte, la forme juridique et tous les numéros : numéro d'entreprise (SIREN, HRB, Companies House, org.nr, Y-tunnus, KvK), numéro de TVA et LEI.
@@ -16037,7 +15989,7 @@ Updated 11 December 2026
  "contacts": {"primaryEmail": "legal-requests@supercell.com"},
  "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
 } 
- Le numéro d'entreprise finlandais (Business ID) a été trouvé sur le sous-domaine de la boutique en ligne, confirmé dans le registre finlandais (statut, date de création, adresse, numéro de TVA) et relié à GLEIF, qui a signalé le LEI non renouvelé ; l'ensemble du site a été traité en 1,6 seconde. Sur le test de 30 sites, 14 identités juridiques ont été confirmées par une source officielle et aucune ligne n'a été rattachée au domaine d'une autre entreprise ; les 4 sites bloqués ou injoignables ont été signalés comme tels et non facturés. Le prix est de 0,005 $ par entreprise enrichie, et les sites où rien n'est trouvé sont gratuits. Si vous avez déjà le numéro ou le nom de l'entreprise, Company Registry Lookup (en anglais) interroge directement les registres.
+ Le numéro d'entreprise finlandais (Business ID) a été trouvé sur le sous-domaine de la boutique en ligne, confirmé dans le registre finlandais (statut, date de création, adresse, numéro de TVA) et relié à GLEIF, qui a signalé le LEI non renouvelé ; l'ensemble du site a été traité en 1,6 seconde. Sur le test de 30 sites, 14 identités juridiques ont été confirmées par une source officielle et aucune ligne n'a été rattachée au domaine d'une autre entreprise ; les 4 sites bloqués ou injoignables ont été signalés comme tels et non facturés. Le prix est de 0,005 $ par entreprise enrichie, et les sites où rien n'est trouvé sont gratuits. Si vous avez déjà le numéro de l'entreprise, mettez-le dans le champ Company IDs (par exemple FR:552100554 , SIREN ou SIRET) : le même Actor interroge directement le registre.
  Exemples détaillés sur les mêmes 30 sites (en anglais) : vérifier l'entité juridique d'une liste de fournisseurs et enrichir une liste de domaines avec la raison sociale, la TVA et les contacts .
 
  Données personnelles
