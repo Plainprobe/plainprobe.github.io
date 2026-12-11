@@ -1393,13 +1393,13 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  French Company Data by SIREN, SIRET or Name
 
  Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from dltik/pappers-sirene-scraper or euroscrape/france-companies? Keep your input and your automation: query, sirens, activite_principale, etat_administratif, departments and nafCodes are understood, with nom_complet, siege_code_postal, numero_tva_intracommunautaire (or legalName, nafCode, headquarters) in each profile. Only the Actor ID changes in n8n, Make or your code.
 
  What does French Company Data by SIREN, SIRET or Name return?
@@ -1410,15 +1410,6 @@ Updated 10 December 2026
  VAT Official or computed VAT number, optional live EU VIES validation 
  Legal notices Optional BODACC summary with an insolvency proceedings count 
  Provenance Source, source update time and retrieval time on every result; missing values are null, never omitted 
-
- Which option should you choose?
- The most used alternatives on the Apify Store are dltik/pappers-sirene-scraper (32 users in the last 30 days) and euroscrape/france-companies (10). Pick dltik/pappers-sirene-scraper for lead lists built from many filters; euroscrape/france-companies for companies near an address, with a contacts add-on; Plainprobe for SIREN, SIRET or name lookups with VAT and insolvency flags.
- Option Price, Apify free plan Users, last 30 days Best for 
- plainprobe/french-company-profile (ours) $5 per 1,000 (company profile) 0 SIREN, SIRET or name lookups with VAT and insolvency flags 
- dltik/pappers-sirene-scraper $8 per 1,000 (company fetched) 32 Lead lists built from many filters 
- euroscrape/france-companies $4 per 1,000 (company) 10 Companies near an address, with a contacts add-on 
-
- Strengths, weaknesses and success rates of each option: full comparison .
 
  When should you use it, and when not?
  Use it for supplier and customer checks (KYB): is the company active, since when, what legal form and similar jobs; do not use it for directors, shareholders or beneficial owners (deliberately not returned: personal data).
@@ -1517,7 +1508,7 @@ Updated 10 December 2026
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
 
- Try it on Apify 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
  Bulk SIREN Lookup from a CSV (French Company Data) 
@@ -1529,13 +1520,13 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
  Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from the North Data scrapers (solidcode, trev0n)? Keep your input and your automation: searchQueries or queries with country or countries are understood for France, Norway, Finland and Estonia, with name, registerNumber, status, city, legalForm, lei and vatId in each record. Only the Actor ID changes in n8n, Make or your code.
 
  What does Company Registry Lookup (FR, NO, FI, EE + LEI) return?
@@ -1560,15 +1551,6 @@ Updated 10 December 2026
  Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
  Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): solidcode/northdata-scraper 2.3 % of 1,371 runs, trev0n/northdata-scraper 2.5 % of 6,455 runs.
-
- Which option should you choose?
- The most used alternatives on the Apify Store are solidcode/northdata-scraper (57 users in the last 30 days) and trev0n/northdata-scraper (45). Pick solidcode/northdata-scraper for wide European coverage with officers and financials; trev0n/northdata-scraper for low price per row, Germany included; Plainprobe for exact legal entities from official registers (FR, NO, FI, EE) with LEI.
- Option Price, Apify free plan Users, last 30 days Best for 
- plainprobe/company-registry-lookup (ours) $3 per 1,000 (company record) 0 Exact legal entities from official registers (FR, NO, FI, EE) with LEI 
- solidcode/northdata-scraper $4.75 per 1,000 (result) 57 Wide European coverage with officers and financials 
- trev0n/northdata-scraper $2 per 1,000 (result) 45 Low price per row, Germany included 
-
- Strengths, weaknesses and success rates of each option: full comparison .
 
  When should you use it, and when not?
  Use it for KYB and supplier onboarding: does the company exist, is it still active and similar jobs; do not use it for owners, directors or beneficial owners (personal data, never returned).
@@ -1671,7 +1653,7 @@ Updated 10 December 2026
  Guide: How to Look Up an Estonian Company (e-Business Register Data) 
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
 
- Try it on Apify 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
  Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
@@ -1687,7 +1669,7 @@ Updated 11 December 2026
 
  Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/url-to-markdown (replacement) on Apify Use it from an AI agent 
  Switching from memo23/pdf-text-extractor or automation-lab/pdf-text-extractor? Keep your input and your automation: urls, urlsText, pageRange from page 1 and firstNPages are understood, and each result also carries text, charCount, fileName (or pdfUrl, fullText, textExtractionStatus). Only the Actor ID changes in n8n, Make or your code.
 
  What does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) return?
@@ -1712,15 +1694,6 @@ Updated 11 December 2026
  Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
  Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): memo23/pdf-text-extractor 0.1 % of 21,405 runs, automation-lab/pdf-text-extractor 0.6 % of 1,465 runs.
-
- Which option should you choose?
- The most used alternatives on the Apify Store are memo23/pdf-text-extractor (155 users in the last 30 days) and automation-lab/pdf-text-extractor (137). Pick memo23/pdf-text-extractor for fast plain-text extraction; automation-lab/pdf-text-extractor for plain text, per-page text and metadata at a low price; Plainprobe for PDFs with tables, for LLM and RAG input.
- Option Price, Apify free plan Users, last 30 days Best for 
- plainprobe/document-to-markdown (ours) $4 per 1,000 (document converted) 0 PDFs with tables, for LLM and RAG input 
- memo23/pdf-text-extractor $5 per 1,000 (pdf processed) 155 Fast plain-text extraction 
- automation-lab/pdf-text-extractor $3 per 1,000 (pdf extracted) 137 Plain text, per-page text and metadata at a low price 
-
- Strengths, weaknesses and success rates of each option: full comparison .
 
  When should you use it, and when not?
  Use it for feeding papers, reports and manuals to an LLM and similar jobs; do not use it for files behind a login (public URLs only).
@@ -1809,7 +1782,7 @@ Updated 11 December 2026
  Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
  Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
 
- Try it on Apify 
+ Try plainprobe/url-to-markdown (replacement) on Apify 
 
  Use cases with real examples
  Convert a PDF to Markdown in Python (Headings and Tables Kept) 
@@ -1822,13 +1795,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
  Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from builtwith/builtwith-official-technology-scraper or scrapemint/website-tech-stack-detector? Keep your input and your automation: startDomains and websites are understood, and each report also carries techs (or cms, ecommerce, byCategory, techCount). Only the Actor ID changes in n8n, Make or your code.
 
  What does Domain Intelligence API return?
@@ -1853,15 +1826,6 @@ Updated 10 December 2026
  Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
  Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
  Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): builtwith/builtwith-official-technology-scraper 0.0 % of 80,112 runs, scrapemint/website-tech-stack-detector 0.7 % of 139 runs.
-
- Which option should you choose?
- The most used alternatives on the Apify Store are builtwith/builtwith-official-technology-scraper (148 users in the last 30 days) and scrapemint/website-tech-stack-detector (65). Pick builtwith/builtwith-official-technology-scraper for BuiltWith technology data; scrapemint/website-tech-stack-detector for tech stack only; Plainprobe for tech stack plus e-mail, SSL, RDAP and security headers in one report.
- Option Price, Apify free plan Users, last 30 days Best for 
- plainprobe/domain-tech-stack-intelligence (ours) $3 per 1,000 (domain report) 0 Tech stack plus e-mail, SSL, RDAP and security headers in one report 
- builtwith/builtwith-official-technology-scraper $2 per 1,000 (result) 148 BuiltWith technology data 
- scrapemint/website-tech-stack-detector $10 per 1,000 (tech stack row) 65 Tech stack only 
-
- Strengths, weaknesses and success rates of each option: full comparison .
 
  When should you use it, and when not?
  Use it for qualifying leads or suppliers by tech stack and similar jobs; do not use it for people search or contact data (none is returned).
@@ -1966,7 +1930,7 @@ Updated 10 December 2026
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
  Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
- Try it on Apify 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
  Find the Tech Stack of a List of Websites (Bulk, CSV) 
@@ -2115,13 +2079,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
  Plainprobe Bulk URL Status Checker is a pay-per-URL tool on the Apify platform that requests each URL you give it and returns, in the same order, the HTTP status code, a verdict (ok, broken, refused, server_error or error), every redirect hop with its status, the final URL, the content type and the response time. It treats 401, 403 and 429 as refused checks rather than broken links, refuses private and internal addresses, and reads only the status line and headers. It costs $0.0005 per URL that answered; invalid URLs, DNS failures, blocked addresses and timeouts are free.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/website-seo-ai-readiness-audit (replacement) on Apify Use it from an AI agent 
  Switching from logiover/bulk-url-status-checker or khadinakbar/broken-link-checker (list mode)? Keep your input and your automation: startUrls, startUrl and urls are understood, and each record also carries statusCode, statusMessage, isBroken, isRedirect, redirectChain and responseTime. Only the Actor ID changes in n8n, Make or your code.
 
  What does Bulk URL Status Checker return?
@@ -2131,15 +2095,6 @@ Updated 10 December 2026
  Same order as input One record per input URL, duplicates kept, typed error codes 
  Safe by design Private, loopback and link-local addresses refused, also after redirects 
  Fast and light Status line and headers only; 57 URLs in 5.2 s on 256 MB 
-
- Which option should you choose?
- The most used alternatives on the Apify Store are khadinakbar/broken-link-checker (40 users in the last 30 days) and logiover/bulk-url-status-checker (19). Pick khadinakbar/broken-link-checker for crawling a site for broken links; logiover/bulk-url-status-checker for status checks with CSV export; Plainprobe for status, redirects and broken links of a URL list.
- Option Price, Apify free plan Users, last 30 days Best for 
- plainprobe/bulk-url-status-checker (ours) $0.5 per 1,000 (url checked) 0 Status, redirects and broken links of a URL list 
- khadinakbar/broken-link-checker $1 per 1,000 (link checked) 40 Crawling a site for broken links 
- logiover/bulk-url-status-checker $2.5 per 1,000 (result) 19 Status checks with CSV export 
-
- Strengths, weaknesses and success rates of each option: full comparison .
 
  When should you use it, and when not?
  Use it for finding dead links in an export, a sitemap or a link database and similar jobs; do not use it for SEO or content audits of pages (use Website SEO & AI Audit).
@@ -2226,7 +2181,7 @@ Updated 10 December 2026
  Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check Broken Links in Bulk in n8n (Status and Redirects) 
 
- Try it on Apify 
+ Try plainprobe/website-seo-ai-readiness-audit (replacement) on Apify 
 
  Use cases with real examples
  Check Redirect Chains After a Site Migration 
@@ -2238,13 +2193,13 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/product-price-stock-tracker/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Product Price & Stock Tracker: Any Online Store
 
  Plainprobe Product Price & Stock Tracker is a pay-per-product tool on the Apify platform: give it product page URLs from any online store and it returns the price, currency, stock status, brand, SKU, GTIN and rating the shop publishes for search engines (schema.org JSON-LD, microdata, Open Graph, Shopify product JSON), and, on repeat runs with the same monitor name, what changed: price drop, price increase, back in stock or out of stock.
 
- Try it on Apify Use it from an AI agent 
+ See the current tools Use it from an AI agent 
 
  What does Product Price & Stock Tracker return?
  Product Price & Stock Tracker returns one JSON item per product, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2324,17 +2279,17 @@ Updated 10 December 2026
  Am I charged for pages that fail?
  No. Only pages where a price was read are charged.
 
- Try it on Apify
+ See the current tools
 
 ## https://plainprobe.github.io/tools/decision-makers-by-domain/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Decision Makers by Domain: Founders, CEOs, Executives
 
  Plainprobe Decision Makers by Domain is a pay-per-result tool on the Apify platform: give it company domains and it returns the founders, CEOs, C-level executives, VPs and directors each company names on its own website (team, about and legal-notice pages), with title, seniority and the page each name was read on. It never uses LinkedIn or a people database, and domains where nobody is found are free.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/website-contact-finder (replacement) on Apify Use it from an AI agent 
 
  What does Decision Makers by Domain return?
  Decision Makers by Domain returns one JSON item per decision maker, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2415,19 +2370,17 @@ Updated 10 December 2026
  Am I charged for empty domains?
  No. Only named people found are charged.
 
- Guide: How to Find Decision Makers From a List of Company Domains (Real Run) 
-
- Try it on Apify
+ Try plainprobe/website-contact-finder (replacement) on Apify
 
 ## https://plainprobe.github.io/tools/company-logo-brand-kit-api/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors
 
  Plainprobe Company Logo API & Brand Kit is a pay-per-result tool on the Apify platform: give it domains and it returns each company's logo, app icon, favicon, primary brand color, name, description and social profiles, read from the company's own website, with every image checked (format, width, height). Domains where no logo is found are not charged.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
 
  What does Company Logo API & Brand Kit return?
  Company Logo API & Brand Kit returns one JSON item per brand kit, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2507,7 +2460,7 @@ Updated 10 December 2026
  Am I charged when no logo is found?
  No. Only domains with a logo or icon found are charged.
 
- Try it on Apify
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
@@ -3050,13 +3003,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/company-hiring-signals/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Company Hiring Signals: open jobs by domain
 
  Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company's job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS's official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.
 
- Try it on Apify Use it from an AI agent 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
 
  What does Company Hiring Signals return?
  Company Hiring Signals returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -3165,7 +3118,7 @@ Updated 10 December 2026
 
  Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
 
- Try it on Apify 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
 
  Use cases with real examples
  Check If a Company Is Hiring (from Its Domain) 
@@ -3173,7 +3126,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 
-Updated 9 December 2026 
+Updated 11 December 2026 
 
  How to Find Decision Makers From a List of Company Domains (Real Run)
  To find the decision makers of a company from its domain, read its own public pages (about, team, leadership, legal notice and schema.org markup), keep the people whose title is a founder, C-level, VP or director role at that company, and discard testimonials, investors and former staff. On 8 December 2026 this returned 5 named executives for apify.com and 2 founders for plausible.io in about 3 seconds per run.
@@ -3207,9 +3160,9 @@ Updated 9 December 2026
  Every person comes with the page it was found on, so you can check it in one click. email stays null unless the company itself publishes that person's address: nothing is guessed.
 
  4. A whole list of domains in one call
- Plainprobe Decision Makers by Domain ( on Apify ) takes a list of domains, reads up to a dozen relevant public pages per site (robots.txt respected), applies the filters above and returns one row per company with its decision makers, seniority, sources, generic e-mail and company LinkedIn page. Input:
- {"domains": ["apify.com", "plausible.io"]} 
- It costs $0.003 per decision maker found ($3 per 1,000); companies where nobody is found are free. It also works from Claude, Cursor or n8n through the Apify MCP server. For the company's general contact details rather than its leaders, see how to find the contact e-mail of a website .
+ Plainprobe Email & Contact Finder by Domain ( on Apify ) takes a list of domains and, with includeDecisionMakers ticked, also reads the team, about, imprint and legal-notice pages of each site (robots.txt respected) and returns the founders, C-level executives, VPs, directors and legal representatives the company publishes, with title, seniority, source page and e-mail when the site shows it, next to the public contact channels. Input:
+ {"websites": ["apify.com", "plausible.io"], "includeDecisionMakers": true} 
+ It costs $0.003 per website where contacts are found ($3 per 1,000), decision makers included at no extra cost; empty or unreachable sites are free. It also works from Claude, Cursor or n8n through the Apify MCP server. The former Decision Makers by Domain Actor is deprecated and its features live here. For the general contact details alone, see how to find the contact e-mail of a website .
 
  Limits and GDPR
  Only people the company names on its own website are found: many small companies publish no team page, and large ones often name only their board.
@@ -3230,8 +3183,9 @@ Updated 9 December 2026
  Names and titles a company publishes about its own leadership are public, but they are still personal data under the GDPR. Document a legitimate interest, keep only what you need, honour objections, and never use the data for unsolicited mass e-mailing.
 
  Related tool
- Decision Makers by Domain: Founders, CEOs, Executives 
- Website Contact & Email Finder: Emails, Phones, Socials
+ Website Contact & Email Finder: Emails, Phones, Socials 
+
+ Comparing with paid tools? Hunter.io alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 
