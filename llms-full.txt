@@ -868,7 +868,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/company-enrichment-by-domain/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Company Enrichment by Domain
 
@@ -992,8 +992,11 @@ Updated 10 December 2026
  Does it return personal data?
  Only business contacts the company publishes, such as a contact e-mail or phone number; no directors or employees. Users are responsible for GDPR-compliant use: legitimate interest, right to object, unsubscribe link in prospecting.
 
+ Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Find a Company's VAT Number From Its Website 
+ Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
+ Guide: How to Look Up a DKIM Record (and Find the Selector) 
 
  Try it on Apify 
 
@@ -1299,6 +1302,7 @@ Updated 11 December 2026
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
  Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
  Guide: How to Create and Check an llms.txt File (with Real Examples) 
  Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
@@ -1833,12 +1837,7 @@ Updated 11 December 2026
 
  Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
  Guide: How to Find the Contact E-mail and Phone of a Website 
- Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
- Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
- Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
- Guide: How to Check Website Security Headers (HSTS, CSP) 
- Guide: How to Look Up a DKIM Record (and Find the Selector) 
  Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
 
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
@@ -3572,8 +3571,6 @@ Updated 11 December 2026
  How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
  HTTP headers : server , x-powered-by , CDN headers such as cf-ray .
@@ -3591,17 +3588,7 @@ dig +short MX example.com # mail provider
  The certificate's end date is visible with openssl s_client -connect example.com:443 . Domain registration dates come from RDAP, the JSON successor of WHOIS (the IANA bootstrap file tells you which registry server to ask). Expired certificates and lapsed domains are among the most avoidable outages.
 
  4. Do it in bulk
- For lead qualification, supplier checks or monitoring your own portfolio, the same checks run over a list of domains. We compared three tools on the Apify Store on the same 20 public domains on 1 December 2026:
- Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
- Domains answered 20 / 20 14 / 20 20 / 20 
- Technologies found 46, each with evidence 30 Not provided (DNS only) 
- E-mail grade, SSL, RDAP, security headers All four None E-mail only 
- Time for 20 domains 5.6 s 19.5 s 5.5 s 
- Price for 20 domains $0.06 $0.19 $0.02 
-
- Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
- Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
- A DNS-only tool is the cheapest if you only need records; Plainprobe Domain Intelligence returns technologies with evidence, e-mail grade, SSL, RDAP and security headers in one call.
+ For lead qualification or supplier checks over a list of domains, Plainprobe Company Enrichment by Domain returns, per domain, the detected technologies, the e-mail provider, SPF and DMARC, the domain age and public contacts, next to the company behind the site checked in official registries, at $0.005 per enriched company; unreachable and empty websites are free. A DNS-only tool is cheaper if you only need records, and a dedicated detector covers more technologies.
 
  Limits to keep in mind
  Detection sees only what the public home page and headers reveal; back-office tools and pages behind a login stay invisible.
@@ -3622,10 +3609,9 @@ dig +short MX example.com # mail provider
  Most registries now answer through RDAP, the structured JSON successor of WHOIS; registrant contact details are usually redacted.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
@@ -4783,8 +4769,6 @@ Updated 11 December 2026
  How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
 
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
  rdap.org redirects to the RDAP server of the right registry. The events list holds registration , expiration , last changed and sometimes transfer ; the registrar is the entity whose role is registrar .
@@ -4798,7 +4782,7 @@ Updated 11 December 2026
  Dates : they are ISO 8601 in UTC; compute days to expiry from today's UTC date.
 
  4. Many domains, with more than registration data
- Plainprobe Domain & Tech Stack Intelligence returns RDAP registrar and dates with days to expiry, plus DNS, SPF and DMARC, SSL and the detected technologies, as one JSON record per domain at $0.003 per domain; invalid and non-existent domains are free. See also How to check SPF and DMARC .
+ For a few hundred domains, run the RDAP request above in a loop over your list (one request per second is polite). If what you need is the company behind each domain rather than the registrar, Plainprobe Company Enrichment by Domain returns the domain age with the legal name and company number checked in official registries, VAT, LEI, technologies, SPF and DMARC, at $0.005 per enriched company. It does not return the registrar or the expiry date. See also How to check SPF and DMARC .
 
  Limits to keep in mind
  RDAP shows registration data, not who runs the website.
@@ -4818,10 +4802,9 @@ Updated 11 December 2026
  Usually not: since GDPR, registrant names, e-mails and phone numbers are redacted for most domains. RDAP gives the registrar, dates, status and name servers.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
@@ -4829,8 +4812,6 @@ Updated 11 December 2026
 
  How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
-
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -4848,7 +4829,7 @@ Updated 11 December 2026
  Timeouts : wrap the command in timeout 15 so one dead host does not block a batch.
 
  4. Hundreds of domains as JSON
- Plainprobe Domain & Tech Stack Intelligence returns, per domain, ssl.issuer , validFrom , validTo , daysRemaining , wildcard and protocol , with RDAP domain expiry, DNS, SPF and DMARC in the same record, at $0.003 per domain; invalid and non-existent domains are free. Its monitor mode reports certificates expiring soon. Real output for apify.com on 2 December 2026: {"issuer": "Amazon", "subject": "*.apify.com", "validTo": "2027-01-16T23:59:59.000Z", "daysRemaining": 45, "protocol": "TLSv1.3"} . See also How to look up a domain with RDAP .
+ Loop the openssl command above over your list and keep the notAfter date; run it from a scheduler every day and alert below 21 days. Plainprobe no longer offers a hosted SSL checker: our former bulk tool was retired in December 2026, so use the script, your monitoring service or a certificate transparency monitor.
 
  Limits to keep in mind
  A valid date does not mean a valid chain: check the issuer and hostname match too.
@@ -4869,10 +4850,9 @@ Updated 11 December 2026
  Under CA/Browser Forum ballot SC-081, the maximum lifetime of public TLS certificates fell from 398 to 200 days on 15 March 2026, and drops to 100 days in March 2027 and 47 days in March 2029, so expiry checks matter more every year. Let's Encrypt certificates last 90 days.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Website SEO & AI Readiness Audit 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Sitebulb alternative .
 
 ## https://plainprobe.github.io/guides/check-website-security-headers/
 
@@ -4880,8 +4860,6 @@ Updated 11 December 2026
 
  How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
-
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -4903,7 +4881,7 @@ Updated 11 December 2026
  HEAD vs GET : some servers add headers only on GET.
 
  4. Many sites, graded, as JSON
- Plainprobe Domain & Tech Stack Intelligence returns securityHeaders.score (0-100), which of the six headers are present, and one actionable fix per issue, next to DNS, SPF/DMARC, SSL and technologies, at $0.003 per domain. Real output for apify.com on 2 December 2026: score 68, Referrer-Policy and Permissions-Policy missing, fix for the first: Add "Referrer-Policy: strict-origin-when-cross-origin". For a page-level SEO and AI-readiness review, see the website audit .
+ Loop the curl command above over your list and compare the headers with the table in this guide. Plainprobe no longer offers a hosted security-header grader: our former bulk tool was retired in December 2026. For a page-level SEO, broken-link and AI-readiness review of many sites, see the website audit .
 
  Limits to keep in mind
  Headers are one layer: they do not replace patching and input validation.
@@ -4924,11 +4902,9 @@ Updated 11 December 2026
  Yes: curl -sI sends a HEAD request and prints only the response headers. Some servers answer HEAD differently from GET, so confirm with curl -s -D - -o /dev/null for a GET.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
  Website SEO & AI Readiness Audit 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Sitebulb alternative .
 
 ## https://plainprobe.github.io/guides/dkim-record-lookup/
 
@@ -4936,8 +4912,6 @@ Updated 11 December 2026
 
  How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
-
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -4953,7 +4927,7 @@ Updated 11 December 2026
  An empty p= means the key was revoked.
 
  4. Many domains, SPF, DKIM and DMARC together
- Plainprobe Domain & Tech Stack Intelligence tries 20 common DKIM selectors per domain and returns them with the SPF and DMARC analysis, the mail provider and a 0-100 e-mail security grade with fixes, at $0.003 per domain. Real output for apify.com on 2 December 2026: {"provider": "Google Workspace", "score": 100, "dkim": {"found": true, "selectors": ["google"], "checkedSelectors": 20}} . See also How to check SPF and DMARC .
+ Loop the dig commands above over your domains and selectors. For SPF, DMARC and the mail provider in bulk, Plainprobe Company Enrichment by Domain returns them per domain with the company behind it, at $0.005 per enriched company; it does not test DKIM selectors, so keep the script for DKIM. See also How to check SPF and DMARC .
 
  Limits to keep in mind
  Guessing selectors can miss a custom one: "not found" means "not found among the selectors tried".
@@ -4973,10 +4947,9 @@ Updated 11 December 2026
  No. DKIM signs messages, SPF lists allowed senders, and DMARC tells receivers what to do when both fail. A domain needs all three, with a DMARC policy of quarantine or reject.
 
  Related tool
- Company Enrichment by Domain (live)
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/create-llms-txt-file/
 
