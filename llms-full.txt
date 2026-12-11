@@ -1059,7 +1059,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Website Screenshot & Visual Change Monitor
 
@@ -1173,6 +1173,15 @@ Updated 10 December 2026
  What do people often ask?
  Does it click Accept on cookie banners?
  No. Common consent platforms are hidden with CSS, so no consent is given on your behalf.
+
+ Am I charged when a screenshot fails?
+ No. Failed, blocked, timed-out and invalid URLs return a typed error code and are never charged; you pay only for delivered images.
+
+ Can I capture only the top of a page or a single section?
+ Yes. Set device to custom with a height from 200 to 4,320 px for a fixed-size viewport capture, or give a CSS selector (for example #pricing) to capture one element. Full-page captures stop at 20,000 px.
+
+ Do lazy-loaded images show up on full-page captures?
+ Yes. For full-page captures the page is scrolled through first (scrollToLoad, on by default), then returned to the top and captured in one shot rather than stitched from tiles, so a sticky header is not repeated down the image.
 
  Can it capture pages behind a login or bypass bot protection?
  No. Block and challenge pages are detected and returned as status error_page with a reason, and they are not charged.
