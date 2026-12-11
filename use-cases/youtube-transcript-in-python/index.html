@@ -28,7 +28,8 @@
 
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("plainprobe/youtube-transcript-ai").call(
-    run_input={"videos": ["https://www.youtube.com/watch?v=zjkBMFhNj_g"], "includeChunks": False})
+    run_input={"videos": ["https://www.youtube.com/watch?v=zjkBMFhNj_g"], "includeChunks": False},
+    logger=None)  # no streamed run log in your console
 for video in client.dataset(run.default_dataset_id).iterate_items():
     print(video["status"], video["title"], video["wordCount"])
     for seg in video["segments"][:3]:

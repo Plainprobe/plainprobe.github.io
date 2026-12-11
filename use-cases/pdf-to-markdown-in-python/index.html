@@ -27,7 +27,8 @@
 <section><h2>How to do it, step by step</h2><ol><li><code>pip install apify-client</code>.</li><li>Send the PDF URL(s) with the code below; local files can be uploaded to an Apify key-value store or any public URL first.</li><li>Read <code>markdown</code> for the whole document, <code>pages</code> for per-page text and tables.</li><li>Check <code>ocrPages</code>: pages without a text layer are read with OCR and charged separately.</li></ol><pre><code>from apify_client import ApifyClient
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("plainprobe/document-to-markdown").call(
-    run_input={"urls": ["https://arxiv.org/pdf/1810.04805"], "includePages": False})
+    run_input={"urls": ["https://arxiv.org/pdf/1810.04805"], "includePages": False},
+    logger=None)  # no streamed run log in your console
 doc = next(client.dataset(run.default_dataset_id).iterate_items())
 open("bert.md", "w").write(doc["markdown"])</code></pre>
 <p>The exact input used for the example below:</p><pre><code>{
