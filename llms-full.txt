@@ -2575,7 +2575,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Website Contact & Email Finder: Emails, Phones, Socials
 
@@ -2694,6 +2694,9 @@ Updated 10 December 2026
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
 
  What do people often ask?
+ How much will a run cost, and can it run away?
+ You pay per website where contacts are found ($3 per 1,000 after the first 50 free), never per page crawled. Each website gives one result row with all its e-mails, phones and profiles, and crawling stops at maxPagesPerSite (10 by default, 30 at most), so one site cannot produce thousands of billed rows. Sites with nothing found, blocked or unreachable are not charged.
+
  Is it legal to collect published business contacts?
  In the EU and UK it usually rests on legitimate interest for B2B contact, with duties for you: inform people, honour objections and unsubscribe requests, keep only what you need. Use generic_only to keep role addresses only.
 
