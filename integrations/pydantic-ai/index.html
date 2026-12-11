@@ -30,7 +30,7 @@ from pydantic_ai import Agent
 
 client = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;])
 agent = Agent(
-    &quot;openai:gpt-5.1&quot;,  # any model Pydantic AI supports
+    # no model here: it is chosen at run time, so the tools also load without any LLM key
     instructions=&quot;Answer from primary sources: read the page, PDF or video before you write.&quot;,
 )
 
@@ -71,8 +71,11 @@ def youtube_transcript(video_url: str) -&gt; str:
         error = (item or {}).get(&quot;error&quot;) or {}
         return f&quot;No transcript for {video_url}: {error.get(&#x27;message&#x27;, &#x27;no result&#x27;)}&quot;
     return f&quot;{item[&#x27;title&#x27;]} ({item[&#x27;channelName&#x27;]}, {item[&#x27;language&#x27;]})\n\n{item[&#x27;text&#x27;]}&quot;</code></pre><p>Pydantic AI builds each tool's JSON schema from the type hints and the <code>Args:</code> docstring; the model sees <code>{"url": {"type": "string", "description": "Absolute http(s) URL of the page or document."}}</code> (checked in the test). Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.</p></section>
-<section><h2>2. Run the agent</h2><pre><code>result = agent.run_sync(&quot;Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.&quot;)
-print(result.output)  # uses OPENAI_API_KEY here; Anthropic, Gemini, Mistral, Ollama... work the same</code></pre><p>The final answer depends on your model. Switch provider with the model string, for example <code>"anthropic:claude-sonnet-4-5"</code> or <code>"google-gla:gemini-2.5-flash"</code>.</p></section>
+<section><h2>2. Run the agent</h2><pre><code>result = agent.run_sync(
+    &quot;Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.&quot;,
+    model=&quot;openai:gpt-5.1&quot;,  # needs OPENAI_API_KEY; &quot;anthropic:...&quot;, &quot;google-gla:...&quot;, &quot;ollama:...&quot; work the same
+)
+print(result.output)</code></pre><p>The final answer depends on your model. Switch provider with the model string, for example <code>"anthropic:claude-sonnet-4-5"</code> or <code>"google-gla:gemini-2.5-flash"</code>.</p></section>
 <section><h2>3. Test the tools without a model key</h2><pre><code># Run the tools through the real agent loop without an LLM key: a scripted model
 from pydantic_ai.models.function import FunctionModel
 from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolReturnPart

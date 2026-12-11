@@ -15080,7 +15080,7 @@ from pydantic_ai import Agent
 
 client = ApifyClient(os.environ["APIFY_TOKEN"])
 agent = Agent(
- "openai:gpt-5.1", # any model Pydantic AI supports
+ # no model here: it is chosen at run time, so the tools also load without any LLM key
  instructions="Answer from primary sources: read the page, PDF or video before you write.",
 )
 
@@ -15122,8 +15122,11 @@ def youtube_transcript(video_url: str) -> str:
  Pydantic AI builds each tool's JSON schema from the type hints and the Args: docstring; the model sees {"url": {"type": "string", "description": "Absolute http(s) URL of the page or document."}} (checked in the test). Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.
 
  2. Run the agent
- result = agent.run_sync("Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.")
-print(result.output) # uses OPENAI_API_KEY here; Anthropic, Gemini, Mistral, Ollama... work the same 
+ result = agent.run_sync(
+ "Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.",
+ model="openai:gpt-5.1", # needs OPENAI_API_KEY; "anthropic:...", "google-gla:...", "ollama:..." work the same
+)
+print(result.output) 
  The final answer depends on your model. Switch provider with the model string, for example "anthropic:claude-sonnet-4-5" or "google-gla:gemini-2.5-flash" .
 
  3. Test the tools without a model key
