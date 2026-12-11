@@ -15197,7 +15197,7 @@ print(agent.run_sync("test", model=FunctionModel(scripted)).output)
  Why logger=None?
  By default apify-client streams the Actor log to your console. logger=None keeps your output clean; remove it while debugging.
 
- Other platforms: OpenAI Agents SDK · LangChain and Python · LlamaIndex · CrewAI · Vercel AI SDK · Pydantic AI · n8n · Make · Zapier · AI agents (MCP) · All integrations
+ Other platforms: OpenAI Agents SDK · LangChain and Python · LlamaIndex · CrewAI · Vercel AI SDK · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/alternatives/screenshotone-alternative/
 
@@ -15752,7 +15752,6 @@ Updated 11 December 2026
  Actor start Une fois par exécution 0,00005 $ 
 
  Les entreprises introuvables et les entrées invalides sont gratuites, de même qu'une réponse VIES indisponible. 100 fiches avec vérification de TVA coûtent environ 0,90 $.
- Prix et fiabilité des autres outils de l'Apify Store : comparatif complet (en anglais).
 
  À quoi ressemblent l'entrée et la sortie ?
  L'entrée est un petit objet JSON comme celui ci-dessous ; chaque résultat est un élément JSON dans le jeu de données de l'exécution.
@@ -15828,7 +15827,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/fr/outils/enrichissement-entreprise-par-domaine/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  English version 
 
@@ -15877,7 +15876,6 @@ Updated 5 December 2026
  company-enriched Un site pour lequel une identité légale ou un contact professionnel public a été trouvé 0,005 $ 
 
  4,50 $, 4,00 $ et 3,50 $ les 1 000 sur les offres Apify Bronze, Silver et Gold. Les 25 premières entreprises enrichies de chaque compte sont gratuites jusqu'au 31 janvier 2027. Vitesse habituelle : 2 à 5 secondes par site.
- Prix et fiabilité des autres outils de l'Apify Store : comparatif complet (en anglais).
 
  À quoi ressemblent l'entrée et la sortie ?
  L'entrée est un petit objet JSON comme celui ci-dessous ; chaque résultat est un élément JSON dans le jeu de données de l'exécution.
