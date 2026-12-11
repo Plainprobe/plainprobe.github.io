@@ -79,25 +79,16 @@ Updated 11 December 2026
  See the tools Connect an AI agent 
 
  Which tools does Plainprobe offer?
- 16 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
+ 7 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
  Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
  Website Screenshot & Visual Change Monitor Capture modes: Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector $0.002 per screenshot Visual QA of many pages after a release 
  Website SEO & AI Readiness Audit Five scores: Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published $0.003 per page Auditing a portfolio of client or company websites at once 
- French Company Data by SIREN, SIRET or Name Any identifier: SIREN (9 digits), SIRET (14 digits) or company name, checked locally before any call $0.005 per company profile Supplier and customer checks (KYB): is the company active, since when, what legal form 
- Company Registry Lookup (FR, NO, FI, EE + LEI) Any identifier: Registration number, company name, FR/NO/FI VAT number or LEI, checked locally before any call $0.003 per company KYB and supplier onboarding: does the company exist, is it still active 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) Tables as JSON: Ruled and booktabs tables become Markdown tables and records with header and rows $0.004 per document Feeding papers, reports and manuals to an LLM 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS Tech stack with evidence: 66 rules: CMS, frameworks, analytics, CDN, payments, consent tools, servers; version when visible $0.003 per domain Qualifying leads or suppliers by tech stack 
  Sitemap URL Extractor: All URLs, lastmod, hreflang Finds the sitemaps: robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files $0.0001 per URL Building a crawl list or page inventory without crawling 
- Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links Clear verdict: ok, broken (4xx), refused (401/403/429), server_error (5xx), error (network), so false positives are kept apart $0.0005 per URL Finding dead links in an export, a sitemap or a link database 
- Product Price & Stock Tracker: Any Online Store Any store: Reads the structured product data shops publish for Google Shopping: JSON-LD, microdata, Open Graph, Shopify JSON $0.0015 per product Watching competitor prices on a list of product pages 
- Decision Makers by Domain: Founders, CEOs, Executives From the source: Names read on the company's own pages: schema.org data, team cards, legal notices (Impressum, mentions légales) $0.003 per decision maker Adding the people who run each company to a list of domains 
- Company Logo API & Brand Kit: Logo, Favicon, Brand Colors From the source: Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes $0.001 per brand kit Showing company logos in a CRM, a directory or a SaaS admin 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
- Company Hiring Signals: open jobs by domain Board found for you: links on the home and careers pages first, then a checked name guess; confidence high or medium $0.003 per company Scoring sales accounts by hiring activity (a buying signal) 
 
  How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors , and with well-known paid tools: alternatives to paid tools .
  On the Apify Store Company Enrichment by Domain 
@@ -109,32 +100,8 @@ Updated 11 December 2026
  On the Apify Store Website SEO & AI Readiness Audit 
  Audit many websites at once: SEO, broken links, AI crawler access (GPTBot, ClaudeBot), llms.txt. Scores out of 100, ranked fixes. $0.003 per page.
  Details, benchmarks and pricing → 
- On the Apify Store French Company Data by SIREN, SIRET or Name 
- Check French companies by SIREN, SIRET or name: status, NAF code, head office, revenue, VAT with VIES check, BODACC flags. Official open data, $0.005.
- Details, benchmarks and pricing → 
- On the Apify Store Company Registry Lookup (FR, NO, FI, EE + LEI) 
- Look up companies in the official registers of France, Norway, Finland and Estonia by number, name, VAT or LEI: status, legal form, address, LEI, risk flags.
- Details, benchmarks and pricing → 
- On the Apify Store Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
- Convert PDF, DOCX, PPTX, HTML and scanned images to clean Markdown and JSON: tables as JSON, two-column reading order, OCR, RAG chunks. $0.004 per document.
- Details, benchmarks and pricing → 
- On the Apify Store Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
- One JSON report per domain: technologies with evidence, DNS, e-mail provider, SPF/DKIM/DMARC grade with fixes, SSL and domain expiry. $0.003 per domain.
- Details, benchmarks and pricing → 
  On the Apify Store Sitemap URL Extractor: All URLs, lastmod, hreflang 
  List every URL in a website's XML sitemaps (indexes, .gz) with lastmod, hreflang and images, filter by date, monitor new pages. $0.10 per 1,000 URLs.
- Details, benchmarks and pricing → 
- On the Apify Store Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
- Check up to 10,000 URLs per run: HTTP status, broken or ok verdict, full redirect chain, final URL and response time as JSON. $0.50 per 1,000 URLs.
- Details, benchmarks and pricing → 
- On the Apify Store Product Price & Stock Tracker: Any Online Store 
- Product URLs from any online store in, price, currency, stock, SKU, GTIN and price-drop or back-in-stock alerts out. $1.50 per 1,000 products, failures free.
- Details, benchmarks and pricing → 
- On the Apify Store Decision Makers by Domain: Founders, CEOs, Executives 
- Company domains in, named founders, CEOs, C-level, VPs and directors out, read on each company's own public pages. No LinkedIn, no login. $3 per 1,000 found.
- Details, benchmarks and pricing → 
- On the Apify Store Company Logo API & Brand Kit: Logo, Favicon, Brand Colors 
- Domain in, logo, app icon, favicon, brand colors, name, description and social profiles out. A Clearbit Logo API alternative: $1 per 1,000, logo-less domains free.
  Details, benchmarks and pricing → 
  On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
@@ -142,14 +109,8 @@ Updated 11 December 2026
  On the Apify Store Website Contact & Email Finder: Emails, Phones, Socials 
  Find the public e-mails, phones (E.164), social profiles and contact page of any website, with MX-checked e-mails and GDPR notes. $3 per 1,000 sites.
  Details, benchmarks and pricing → 
- Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
- Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions via official APIs: brand mentions, position, competitors, cited sources. $0.003 per answer.
- Details, benchmarks and pricing → 
  On the Apify Store URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
  Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
- Details, benchmarks and pricing → 
- On the Apify Store Company Hiring Signals: open jobs by domain 
- Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.
  Details, benchmarks and pricing → 
 
  Why trust the results?
@@ -1773,15 +1734,6 @@ Updated 11 December 2026
  What happens to my files?
  They are downloaded, converted in memory and not kept after the run, except the results in your own dataset.
 
- Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- Guide: How to Get a YouTube Transcript for AI and RAG 
- Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
- Guide: How to Convert a URL to PDF (One Page or Thousands) 
- Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
- Guide: How to Convert HTML and Web Pages to Markdown (for LLMs too) 
- Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
- Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
-
  Try plainprobe/url-to-markdown (replacement) on Apify 
 
  Use cases with real examples
@@ -2994,6 +2946,13 @@ Updated 11 December 2026
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) : Files instead of web pages? Document to Markdown converts PDF, Word, PowerPoint and Excel files to Markdown.
 
  Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
+ Guide: How to Get a YouTube Transcript for AI and RAG 
+ Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ Guide: How to Convert a URL to PDF (One Page or Thousands) 
+ Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
+ Guide: How to Convert HTML and Web Pages to Markdown (for LLMs too) 
+ Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
 
  Try it on Apify 
 
@@ -3283,7 +3242,7 @@ Updated 11 December 2026
  The token estimate is what decides the next step: the Python chapter alone is close to 10,000 tokens and should be split into chunks; the MDN page fits whole in any prompt.
 
  5. Doing it yourself or with a tool
- For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. For PDF or Word files, use Document to Markdown .
+ For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. The same call converts PDF, DOCX and PPTX links.
 
  6. Split it for retrieval (RAG)
  For a vector store, cut the Markdown at headings first, then at blank lines, never inside a code block, and keep the heading path with each piece so the retrieved chunk still says where it comes from. Since version 0.1.9 the Actor does this when you add "chunkTokens": 300 (100 to 8,000) to the input, at the same price. Real run on 8 December 2026: python.org/about/ (about 1,110 tokens) came back as 8 chunks of at most 300 tokens, the first ones tagged [] (text before the first heading), ["Getting Started"] and ["Friendly & Easy to Learn"] . Each chunk is {index, headings, text, tokenEstimate} , ready to embed.
@@ -3310,8 +3269,7 @@ Updated 11 December 2026
  Yes. Docs sites increasingly answer requests for text/markdown with the source file. Keep it as is and read the title from its front matter instead of converting HTML.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
@@ -3366,7 +3324,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Get a YouTube Transcript for AI and RAG
  To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
@@ -3408,7 +3366,7 @@ Updated 5 December 2026
 
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
 
  Comparing with paid tools? Supadata alternative .
 
@@ -3581,7 +3539,7 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
@@ -3641,9 +3599,7 @@ open("paper.md", "w").write(md)
  A common starting point is a few hundred words per chunk, split on paragraph or heading boundaries, keeping the heading path and page numbers with each chunk so answers can cite their source.
 
  Related tool
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
-
- Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
@@ -4400,7 +4356,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Convert a URL to PDF (One Page or Thousands)
  To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
@@ -4442,13 +4398,13 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
  Related tool
  Website Screenshot & Visual Change Monitor 
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
 
  Comparing with paid tools? ScreenshotOne alternative .
 
 ## https://plainprobe.github.io/guides/convert-docx-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
@@ -4467,7 +4423,7 @@ Updated 5 December 2026
  Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk. Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs and HTML to Markdown .
 
  4. Many files
- Plainprobe Document to Markdown converts DOCX, PPTX, PDF, HTML and scanned images from URLs to Markdown and JSON, with tables as JSON and optional RAG chunks, at $0.004 per document; failed documents are free.
+ Plainprobe URL to Markdown takes up to 1,000 public URLs per run, detects DOCX, PPTX and PDF files by their content and returns each as Markdown with its title, word count, token estimate and page count, plus optional chunks for RAG ( chunkTokens ); the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per page with content; failed, blocked and empty pages are free. Web pages go through the same call, so a mixed list of links needs no sorting.
 
  Limits to keep in mind
  Password-protected files cannot be converted.
@@ -4488,9 +4444,7 @@ Updated 5 December 2026
  A PPTX converts slide by slide: titles become headings and text boxes become paragraphs or lists. Speaker notes and images need explicit handling.
 
  Related tool
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
-
- Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
@@ -4734,7 +4688,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Convert HTML and Web Pages to Markdown (for LLMs too)
  To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
@@ -4763,7 +4717,7 @@ print(markdownify(str(main), heading_style='ATX'))
  Chunks : split along headings and store the source URL and fetch date with each chunk.
 
  4. Many URLs, or HTML mixed with PDF and DOCX
- Plainprobe Document to Markdown converts HTML pages, PDF, DOCX, PPTX and scanned images from URLs into Markdown and JSON, with tables as JSON and optional RAG chunks, at $0.004 per document; failed documents are free. See also PDF to Markdown for LLMs and DOCX to Markdown .
+ Plainprobe URL to Markdown converts a list of up to 1,000 URLs in one run, HTML pages and PDF, DOCX or PPTX links alike, keeping the main content and returning title, author, date, language and a token estimate for each; the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per page with content; failed, blocked and empty pages are free. See also PDF to Markdown for LLMs and DOCX to Markdown .
 
  Limits to keep in mind
  Pages rendered only by JavaScript need a headless browser first.
@@ -4783,9 +4737,7 @@ print(markdownify(str(main), heading_style='ATX'))
  Only if the HTML you download already contains the text. For single-page apps, render the page in a headless browser first and convert the rendered HTML.
 
  Related tool
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
-
- Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
@@ -5277,7 +5229,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/extract-tables-from-pdf/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Extract Tables from a PDF (Measured on a Real Paper)
  To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
@@ -5301,7 +5253,7 @@ with pdfplumber.open("report.pdf") as pdf:
  For borderless tables, try page.extract_tables({"vertical_strategy": "text", "horizontal_strategy": "text"}) , then filter out the blocks that are really paragraphs or figures. Camelot ( stream mode) and Tabula offer similar choices.
 
  Option 2: a converter that returns tables as rows
- Plainprobe Document to Markdown takes the URL of a PDF, DOCX, PPTX or HTML file and returns the whole document as Markdown, with every table as a Markdown pipe table and, per page, as a list of rows ready for pandas or a spreadsheet. It costs $0.004 per document (first 50 pages included); failed documents are free.
+ The hosted converter measured above (Plainprobe Document to Markdown) has been retired. Plainprobe URL to Markdown still converts PDF links to Markdown text for LLMs, but it does not rebuild PDF tables as rows: on this same paper, on 11 December 2026, it returned all 15 pages as text (6,118 words) with no pipe tables. When the tables themselves are what you need, use pdfplumber or Camelot as shown above and check the result by hand.
 
  Pitfalls to check whatever you use
  Exponents and subscripts : PDF text often stores them as small separate characters. In our test, 10 20 came out as 1020 and n 2 as n2 : check scientific notation by hand.
@@ -5323,9 +5275,7 @@ with pdfplumber.open("report.pdf") as pdf:
  A scanned page is an image: it needs OCR first. Text recognition errors then flow into the table, so check numbers on scans by hand.
 
  Related tool
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
-
- Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
@@ -5534,7 +5484,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
  To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
@@ -5543,38 +5493,34 @@ Updated 5 December 2026
  Read Binary File, Google Drive or an HTTP Request node with response format File gives you the PDF as binary data; then Extract From File , operation Extract From PDF , returns its text. It is free and runs inside n8n. Its limits: no OCR (a scanned PDF returns an empty string), tables come out as loose lines, multi-column pages can be read across the columns, and headings are lost, which hurts chunking for RAG.
 
  2. URLs, scans and tables: one HTTP Request node
- Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~document-to-markdown/run-sync-get-dataset-items , body JSON:
+ Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items , body JSON:
  {
- "urls": [{"url": "https://arxiv.org/pdf/1706.03762"}],
- "chunking": true,
- "includePages": true
+ "urls": ["https://arxiv.org/pdf/1706.03762"],
+ "chunkTokens": 800
 } 
- One item per document with status , title , pageCount , wordCount , markdown , ocrPages , chunks (each with text , headings , page_start and page_end ) and, with includePages , each page's Markdown and tables as JSON records. DOCX, PPTX, HTML and images work the same way.
- Or import the free n8n workflow template (setup note, Manual Trigger, HTTP Request node ready to run).
+ One item per URL with status , contentType , pageCount , wordCount , tokenEstimate , markdown , chunks and a typed error when it fails. Tested on 11 December 2026: the 15-page paper above came back as 6,118 words of Markdown in under 30 seconds. DOCX, PPTX and ordinary web pages work in the same call. PDF tables come back as text lines, not as rows: for tables, see extract tables from a PDF .
 
  3. Send the text to an AI model or a vector store
  IF node on status equal to ok ; route the others to a log or an alert with error.code .
  Split Out node on chunks to get one item per chunk.
- An embeddings node and your vector store (Pinecone, Qdrant, Supabase, Postgres pgvector), keeping url , headings and page_start as metadata so answers can cite their source.
- For a summary instead, pass {{ $json.markdown }} to an AI node; Markdown keeps headings and tables, which models read better than raw text.
+ An embeddings node and your vector store (Pinecone, Qdrant, Supabase, Postgres pgvector), keeping url as metadata so answers can cite their source.
+ For a summary instead, pass {{ $json.markdown }} to an AI node; Markdown keeps headings and lists, which models read better than raw text.
 
  4. Costs and limits
- $0.004 per document with the first 50 pages included, $0.0001 per extra page, $0.002 per page read with OCR; failed documents are free. A 30-page text PDF costs $0.004, a 10-page scan $0.024. In our benchmark on 20 public PDFs (502 pages, 1 December 2026), all 20 were converted and 118 tables came back as Markdown and JSON. Files behind a login, handwriting and complex formulas are out of scope. Background: PDF to Markdown for LLMs and extract tables from a PDF .
+ With URL to Markdown, the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per document with content; failed, blocked and empty results are free, so 1,000 PDFs cost $1. Files behind a login, legacy .doc/.ppt, files over 20 MB and handwriting are out of scope. Background: PDF to Markdown for LLMs and extract tables from a PDF .
 
  FAQ
  How do I extract text from a PDF in n8n?
  For a PDF you already hold as a binary file, the built-in Extract From File node (operation Extract From PDF) returns its text. For PDFs given by URL, scans, tables or long documents, an HTTP Request node can POST the URLs to a document conversion Actor on Apify and get back Markdown, page count, tables as JSON and RAG chunks.
 
  Can n8n read scanned PDFs?
- Not with the built-in node: a scanned PDF has no text layer, so Extract From PDF returns an empty string. Send it to a converter with OCR instead; Plainprobe Document to Markdown runs Tesseract on pages without text and reports a confidence score per page.
+ Not with the built-in node: a scanned PDF has no text layer, so Extract From PDF returns an empty string. Plainprobe URL to Markdown runs English OCR on the first pages of a scan; for long or non-English scans, use a dedicated OCR service.
 
  How much does it cost?
- With Plainprobe Document to Markdown, $0.004 per document (first 50 pages included), $0.0001 per extra page and $0.002 per OCR page. Failed documents are free.
+ With Plainprobe URL to Markdown, the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per document or page with content. Failed, blocked and empty results are free.
 
  Related tool
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) 
-
- Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
