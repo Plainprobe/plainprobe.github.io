@@ -1752,7 +1752,6 @@ Updated 11 December 2026
  Try plainprobe/url-to-markdown (replacement) on Apify 
 
  Use cases with real examples
- Convert a Web Page to Markdown for RAG (Main Content Only) 
  Split a PDF into Chunks for a Vector Database (with Page Numbers) 
  Extract the Text of a PDF Form Page by Page as JSON 
 
@@ -2978,6 +2977,7 @@ Updated 11 December 2026
 
  Use cases with real examples
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Turn Documentation Pages into Markdown for an LLM or RAG
 
@@ -5660,7 +5660,7 @@ Updated 11 December 2026
 Updated 11 December 2026 
 
  Use cases
- 33 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+ 34 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
@@ -5719,6 +5719,9 @@ Updated 11 December 2026
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Get the text of a PDF from its URL in Python with one API call, pages separated, with page count, word count, token estimate and date. Real 16-page arXiv paper example.
 
+ Convert a Web Page to Markdown for RAG (Main Content Only) 
+ Turn web pages into clean Markdown without menus, headers and footers, split into token-sized chunks with heading paths for a vector store. Real example on a Wikipedia article.
+
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
 
@@ -5770,7 +5773,6 @@ Updated 11 December 2026
 
  Archived examples
  Made with Actors that are now deprecated; each page names the Actor that replaces it.
- Convert a Web Page to Markdown for RAG (Main Content Only) (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Split a PDF into Chunks for a Vector Database (with Page Numbers) (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Extract the Text of a PDF Form Page by Page as JSON (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Check Redirect Chains After a Site Migration (Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links, deprecated) 
@@ -7349,60 +7351,57 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
 
 Updated 11 December 2026 
 
- This Actor is deprecated. The run below was made with plainprobe/document-to-markdown , whose features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ). Use that Actor for new work; check its input fields on its page.
  Convert a Web Page to Markdown for RAG (Main Content Only)
- Raw HTML is mostly navigation, scripts and boilerplate. Embedding it wastes tokens and pollutes retrieval; you want the article itself, as Markdown, in chunks.
+ Raw HTML is mostly navigation, scripts and boilerplate. Embedding it wastes tokens and pollutes retrieval; you want the article itself, as Markdown, in chunks that know which section they come from.
 
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
  Put the page URLs in URLs .
- Turn on HTML main content only to drop nav, header, footer and aside blocks.
- Turn on Chunking and set the chunk size in words.
- Embed each chunk with its url and headings as metadata.
+ Keep Content mode on main to drop nav, header, footer and aside blocks.
+ Set Chunk size for RAG (tokens) ( chunkTokens ), for example 500: the Markdown is split at headings, then paragraphs, never inside a code block.
+ Embed each chunk's text with its headings and the page url as metadata.
 
  The exact input used for the example below:
  {
  "urls": [
  "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
  ],
- "htmlMainContentOnly": true,
- "chunking": true,
- "includePages": false
+ "contentMode": "main",
+ "chunkTokens": 500
 } 
 
  Real result
- Run yPSEi0ykF3geIB0ut on 2026-12-05: status SUCCEEDED, 1 item(s), 4.8 s of run time. Output shortened for reading (long text cut with “…”).
+ Run PKR5DqNsDRx1WYmYS on 2026-12-11: status SUCCEEDED, 1 item(s), 1.9 s of run time. Output shortened for reading (long text cut with “…”).
 
- The article came back as 4,011 words of Markdown in 22 chunks, links kept as absolute URLs.
+ The article came back as 2,992 words of Markdown (about 8,331 tokens) in 19 chunks of at most about 500 tokens, each with its heading path; links kept as absolute URLs.
  [
  {
  "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
  "status": "ok",
- "format": "html",
  "title": "Retrieval-augmented generation - Wikipedia",
- "wordCount": 4011,
- "markdown": "[Jump to content](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#bodyContent)\n\nFrom Wikipedia, the free encyclopedia\n\nType of information retrieval using LLMs\n\nRetrieval-augmented generation (RAG) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[[1]](h…",
+ "wordCount": 2992,
+ "tokenEstimate": 8331,
+ "extraction": "main",
+ "markdown": "# Retrieval-augmented generation - Wikipedia\n\n**Retrieval-augmented generation** (**RAG**) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[\\[1\\]](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#cite_note-IBM-2023-1)[\\[2\\]](https://en.wikipedia.org/wiki…",
  "chunks": [
  {
  "index": 0,
- "text": "[Jump to content](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#bodyContent)\n\nFrom Wikipedia, the free encyclopedia\n\nType of information retrieval using LLMs\n\nRetrieval-augmented generation (RAG) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[[1]](h…",
- "word_count": 298,
- "headings": [],
- "page_start": 1,
- "page_end": 1
+ "headings": [
+ "Retrieval-augmented generation - Wikipedia"
+ ],
+ "text": "# Retrieval-augmented generation - Wikipedia\n\n**Retrieval-augmented generation** (**RAG**) is a technique that enables [large language models](https://en.wikipedia.org/wiki/Large_language_model) (LLMs) to retrieve and incorporate new information from external data sources.[\\[1\\]](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#cite_note-IBM-2023-1)[\\[2\\]](https://en.wikipedia.org/wiki…",
+ "tokenEstimate": 324
  },
  {
  "index": 1,
- "text": "[[edit](https://en.wikipedia.org/w/index.php?title=Retrieval-augmented_generation&action=edit&section=1)]\n\nLLMs can provide incorrect information. For example, when Google first demonstrated its LLM tool \"Bard\" (later re-branded to [Google Gemini](https://en.wikipedia.org/wiki/Google_Gemini)), the LLM provided incorrect information about the [James Webb Space Telescope](https://en.wikipedia.org/wi…",
- "word_count": 210,
  "headings": [
- "RAG and LLM limitations"
+ "Retrieval-augmented generation - Wikipedia"
  ],
- "page_start": 1,
- "page_end": 1
+ "text": "RAG improves LLMs by incorporating [information retrieval](https://en.wikipedia.org/wiki/Information_retrieval) before generating responses.[\\[4\\]](https://en.wikipedia.org/wiki/Retrieval-augmented_generation#cite_note-BUZBP-4) Unlike LLMs that solely rely on their static training data, RAG pulls relevant text from databases, uploaded documents, or web sources.[\\[1\\]](https://en.wikipedia.org/wiki…",
+ "tokenEstimate": 471
  },
- "… 20 more"
+ "… 17 more"
  ]
  }
 ] 
@@ -7411,22 +7410,23 @@ Updated 11 December 2026
 
  FAQ
  Does it run JavaScript?
- No; it converts the HTML the server sends. Pages that build their content in the browser return little text and should be rendered first.
+ Yes, when needed: with <strong>JavaScript rendering</strong> on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
 
  Why keep links?
- Links are context for the model and let answers cite sources; strip them later if you prefer.
+ Links are context for the model and let answers cite sources; turn off <strong>Include links</strong> if you prefer plain text.
 
  Can it crawl a whole site?
  It converts the URLs you give. To list every page of a site first, use the sitemap extractor and pass its URLs.
 
+ What does it cost?
+ $0.001 per page converted with content; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty pages are free.
+
  Related
+ Turn Documentation Pages into Markdown for an LLM or RAG 
  YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
- Split a PDF into Chunks for a Vector Database (with Page Numbers) 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  How to Convert HTML and Web Pages to Markdown (for LLMs too) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
-
- Comparing options? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
 
 ## https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/
 
