@@ -5977,7 +5977,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-in-python/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  Get a YouTube Transcript in Python (with Timestamps)
  You want transcripts inside a Python script or notebook, with timestamps for citations, and code that keeps working when it runs on a server.
@@ -5994,7 +5994,7 @@ Updated 5 December 2026
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("plainprobe/youtube-transcript-ai").call(
  run_input={"videos": ["https://www.youtube.com/watch?v=zjkBMFhNj_g"], "includeChunks": False})
-for video in client.dataset(run["default_dataset_id"]).iterate_items():
+for video in client.dataset(run.default_dataset_id).iterate_items():
  print(video["status"], video["title"], video["wordCount"])
  for seg in video["segments"][:3]:
  print(seg["start"], seg["text"]) 
@@ -7290,7 +7290,7 @@ Updated 11 December 2026
 client = ApifyClient("YOUR_APIFY_TOKEN")
 run = client.actor("plainprobe/document-to-markdown").call(
  run_input={"urls": ["https://arxiv.org/pdf/1810.04805"], "includePages": False})
-doc = next(client.dataset(run["default_dataset_id"]).iterate_items())
+doc = next(client.dataset(run.default_dataset_id).iterate_items())
 open("bert.md", "w").write(doc["markdown"]) 
 
  The exact input used for the example below:
@@ -14679,6 +14679,7 @@ client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("plainprobe/url-to-markdown").call(
  run_input={"urls": ["https://docs.apify.com/platform/actors"], "chunkTokens": 500},
  max_total_charge_usd=1, # hard cost cap for this run
+ logger=None, # no streamed run log in your console
 )
 items = client.dataset(run.default_dataset_id).list_items().items
 docs = [
@@ -14700,6 +14701,7 @@ client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("plainprobe/youtube-transcript-ai").call(
  run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"], "preferredLanguages": ["en"]},
  max_total_charge_usd=0.05, # hard cost cap for this run
+ logger=None, # no streamed run log in your console
 )
 items = client.dataset(run.default_dataset_id).list_items().items
 docs = [
@@ -14732,6 +14734,7 @@ client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("plainprobe/sitemap-url-extractor").call(
  run_input={"sites": ["docs.apify.com"], "include": "/academy/scraping-with-ai", "maxUrlsPerSite": 5},
  max_total_charge_usd=0.05,
+ logger=None, # no streamed run log in your console
 )
 urls = [item["url"] for item in client.dataset(run.default_dataset_id).iterate_items()
  if item.get("url")] # skip the per-site summary row
@@ -14740,6 +14743,7 @@ urls = [item["url"] for item in client.dataset(run.default_dataset_id).iterate_i
 run = client.actor("plainprobe/url-to-markdown").call(
  run_input={"urls": urls},
  max_total_charge_usd=0.10,
+ logger=None, # no streamed run log in your console
 )
 docs = [
  Document(text=item["markdown"],
