@@ -3957,7 +3957,7 @@ Updated 11 December 2026
  "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
 } 
  The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number, put it in Company IDs (for example FR:552100554 or LEI:743700MSCHABJ4XW2532 ) and the same Actor queries the register directly.
- Worked examples on the same 30 websites: verify the legal entity of a supplier list and enrich a list of company domains with legal name, VAT and contacts .
+ Worked examples on the same 30 websites: verify the legal entity of a supplier list and enrich a list of company domains with legal name, VAT and contacts . To add the company's logo and brand colour to each row, see how to get a company logo from a domain .
 
  Personal data
  Legal notices identify companies, but they can also name people (a publication director, a sole trader). Keep to what you need: the legal entity and business contacts the company publishes. If you store contact details, your legal basis is usually legitimate interest under the GDPR; record it, honour the right to object and offer an unsubscribe link in any prospecting e-mail. Company Enrichment by Domain returns business contacts only and no directors' names; you remain responsible for how you use the results.
