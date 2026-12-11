@@ -36,12 +36,14 @@ def read_url(url: str) -&gt; str:
     &quot;&quot;&quot;Fetch one web page, PDF, DOCX or PPTX URL and return its main content as clean Markdown.&quot;&quot;&quot;
     run = client.actor(&quot;plainprobe/url-to-markdown&quot;).call(
         run_input={&quot;urls&quot;: [url]},
+        logger=None,  # keep the run log out of your console
         max_total_charge_usd=0.05,  # hard cost cap per call
     )
     item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
     if not item or item[&quot;status&quot;] != &quot;ok&quot;:  # failed pages are not charged
-        return f&quot;Could not read {url}: {item and item.get(&#x27;error&#x27;)}&quot;
-    return f&quot;# {item.get(&quot;title&quot;) or item[&quot;url&quot;]}\nSource: {item[&#x27;url&#x27;]}\n\n{item[&#x27;markdown&#x27;][:20000]}&quot;
+        error = (item or {}).get(&quot;error&quot;) or {}
+        return f&quot;Could not read {url}: {error.get(&#x27;message&#x27;, &#x27;no result&#x27;)}&quot;
+    return f&quot;# {item.get(&#x27;title&#x27;) or item[&#x27;url&#x27;]}\nSource: {item[&#x27;url&#x27;]}\n\n{item[&#x27;markdown&#x27;][:20000]}&quot;
 
 
 @tool(&quot;Get YouTube transcript&quot;)
@@ -49,11 +51,13 @@ def youtube_transcript(video_url: str) -&gt; str:
     &quot;&quot;&quot;Return the captions of one public YouTube video as plain text, with title and channel.&quot;&quot;&quot;
     run = client.actor(&quot;plainprobe/youtube-transcript-ai&quot;).call(
         run_input={&quot;videos&quot;: [video_url], &quot;preferredLanguages&quot;: [&quot;en&quot;]},
+        logger=None,
         max_total_charge_usd=0.05,
     )
     item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
     if not item or item[&quot;status&quot;] != &quot;ok&quot;:  # videos without captions are not charged
-        return f&quot;No transcript for {video_url}: {item and item.get(&#x27;error&#x27;)}&quot;
+        error = (item or {}).get(&quot;error&quot;) or {}
+        return f&quot;No transcript for {video_url}: {error.get(&#x27;message&#x27;, &#x27;no result&#x27;)}&quot;
     return f&quot;{item[&#x27;title&#x27;]} ({item[&#x27;channelName&#x27;]}, {item[&#x27;language&#x27;]})\n\n{item[&#x27;text&#x27;]}&quot;</code></pre><p>Each tool returns a plain string, which is what CrewAI passes back to the LLM. The Markdown is cut at 20,000 characters to protect the context window; raise or lower it to suit your model.</p></section>
 <section><h2>2. Give them to an agent</h2><pre><code>from crewai import Agent, Crew, Task
 
