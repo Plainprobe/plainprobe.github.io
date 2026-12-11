@@ -141,6 +141,7 @@ Updated 11 December 2026
  How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
  How to Download All Transcripts From a YouTube Channel or Playlist 
+ How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -461,6 +462,9 @@ Updated 11 December 2026
 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
+
+ How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
+ Turn every page of a website or documentation site into clean Markdown: list pages from the sitemap, filter sections, convert main content, chunk for RAG, refresh changes.
 
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
@@ -1968,6 +1972,7 @@ Updated 11 December 2026
  Are compressed sitemaps supported?
  Yes, .xml.gz files are decompressed, up to 50 MB each.
 
+ Guide: How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Find the New Pages a Website Published (Since a Date) 
  Guide: How to Monitor News by Topic From Google News Sitemaps (Real Run) 
@@ -2906,6 +2911,7 @@ Updated 11 December 2026
  Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  Guide: How to Get a YouTube Transcript for AI and RAG 
  Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
+ Guide: How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -3202,7 +3208,7 @@ Updated 11 December 2026
  The token estimate is what decides the next step: the Python chapter alone is close to 10,000 tokens and should be split into chunks; the MDN page fits whole in any prompt.
 
  5. Doing it yourself or with a tool
- For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. The same call converts PDF, DOCX and PPTX links.
+ For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. The same call converts PDF, DOCX and PPTX links. To convert every page of a site, see how to convert a whole website to Markdown .
 
  6. Split it for retrieval (RAG)
  For a vector store, cut the Markdown at headings first, then at blank lines, never inside a code block, and keep the heading path with each piece so the retrieved chunk still says where it comes from. Since version 0.1.9 the Actor does this when you add "chunkTokens": 300 (100 to 8,000) to the input, at the same price. Real run on 8 December 2026: python.org/about/ (about 1,110 tokens) came back as 8 chunks of at most 300 tokens, the first ones tagged [] (text before the first heading), ["Getting Started"] and ["Friendly & Easy to Learn"] . Each chunk is {index, headings, text, tokenEstimate} , ready to embed.
@@ -3383,6 +3389,58 @@ Updated 11 December 2026
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
 
  Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/convert-a-whole-website-to-markdown/
+
+Updated 11 December 2026 
+
+ How to Convert a Whole Website or Docs Site to Markdown (for RAG)
+ To convert a whole website to Markdown, first list its pages from the XML sitemap (found in robots.txt or at /sitemap.xml), keep only the sections you need with a path filter, then fetch each page, keep its main content and convert it to Markdown. For RAG, split each page at headings and store the URL with every chunk; to stay current, re-convert only pages whose lastmod or content hash changed.
+
+ 1. List the pages from the sitemap
+ Most sites publish an XML sitemap, declared in robots.txt or served at /sitemap.xml , /sitemap_index.xml or /wp-sitemap.xml . It lists the pages the owner wants indexed, often with a lastmod date. Large sites split it into an index of several sitemaps, sometimes gzipped. See how to find all pages of a website for the details.
+
+ 2. Keep only the sections you need
+ A docs site often mixes guides, API reference, blog posts, release notes and translations. Filter the URL list before converting anything: a path pattern such as /docs/ , an exclusion for /blog/ or other languages, and a maximum path depth. Count the URLs per section first, so you know the size and cost of the job before you start.
+
+ 3. Convert the main content of each page
+ Fetch each page, keep the main or article content without menus, footers and cookie banners, and convert it to Markdown that keeps headings, lists, tables, links and code blocks. Render JavaScript only for pages that come back nearly empty. Step by step, with a real run, in how to turn web pages into clean Markdown for an LLM .
+
+ 4. Two Actors, one pipeline
+ Plainprobe Sitemap URL Extractor takes a domain, discovers its sitemaps and returns the URLs with their lastmod , with include , exclude , maxPathDepth and since filters; countOnly gives the size of each section for free. Then pass the URLs (up to 1,000 per run) to Plainprobe URL to Markdown with contentMode: main and, for RAG, chunkTokens (for example 500) to get chunks with their heading path.
+ // 1. Sitemap URL Extractor
+{"sites": ["docs.example.com"], "include": "/docs/", "maxUrlsPerSite": 1000}
+
+// 2. URL to Markdown
+{"urls": ["https://docs.example.com/docs/intro", "..."],
+ "contentMode": "main", "chunkTokens": 500} 
+ Prices on the Apify Store: $0.10 per 1,000 URLs listed (the first 5,000 free until 31 January 2027) and $0.001 per page converted with readable content. A 1,000-page docs site therefore costs about $1 to convert.
+
+ 5. Keep the copy up to date
+ Schedule the sitemap step with since (for example 7 days ) or its monitor mode to get only new or updated pages. When converting, pass the previous contentHash values in knownHashes : unchanged pages come back as unchanged and are not charged.
+
+ Use website content lawfully
+ Only public pages are read; nothing behind a login or paywall, and robots.txt is respected.
+ Content belongs to its publisher: an internal knowledge base is usually fine, republishing a whole site is not. Check the site's terms and licence.
+
+ FAQ
+ How do I convert an entire website to Markdown?
+ List the site's pages first (its XML sitemap is the fastest and politest source), filter the list to the sections you need, then convert each page's main content to Markdown and keep the URL next to each file.
+
+ Is a sitemap better than crawling links?
+ For most sites, yes: the sitemap already lists the pages the owner wants indexed, with their last-modified dates, so you fetch nothing twice and avoid menus, tags and search pages. Crawl links only when a site has no sitemap.
+
+ How do I keep a Markdown copy of a docs site up to date?
+ Store a hash of each page's Markdown. On the next run, list only pages whose lastmod is newer, convert them, and skip any page whose hash did not change.
+
+ How do I turn a whole website into a knowledge base for RAG?
+ Convert only the main content of each page, split the Markdown at headings into chunks of a few hundred tokens, and keep the page URL and heading path with every chunk so answers can cite their source.
+
+ Related tool
+ Sitemap URL Extractor: All URLs, lastmod, hreflang 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? Sitebulb alternative .
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
