@@ -142,6 +142,7 @@ Updated 11 December 2026
  How to Get a YouTube Transcript for AI and RAG 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
+ How to Extract the Article Text From a URL (Without Menus and Ads) 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -465,6 +466,9 @@ Updated 11 December 2026
 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  Turn every page of a website or documentation site into clean Markdown: list pages from the sitemap, filter sections, convert main content, chunk for RAG, refresh changes.
+
+ How to Extract the Article Text From a URL (Without Menus and Ads) 
+ Get the clean article text, title, author and date from any web page URL, in plain text or Markdown, one URL or a thousand, and what to do with paywalls and JavaScript pages.
 
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
@@ -2912,6 +2916,7 @@ Updated 11 December 2026
  Guide: How to Get a YouTube Transcript for AI and RAG 
  Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
+ Guide: How to Extract the Article Text From a URL (Without Menus and Ads) 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -3208,7 +3213,7 @@ Updated 11 December 2026
  The token estimate is what decides the next step: the Python chapter alone is close to 10,000 tokens and should be split into chunks; the MDN page fits whole in any prompt.
 
  5. Doing it yourself or with a tool
- For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. The same call converts PDF, DOCX and PPTX links. To convert every page of a site, see how to convert a whole website to Markdown .
+ For one page, curl plus pandoc or markdownify is enough (see how to convert HTML to Markdown ). For lists of URLs, or from an AI agent through the Apify MCP server, Plainprobe URL to Markdown does the steps above in one call: main content, served Markdown, redirects, metadata, token estimate, and a browser only when a page needs it. The same call converts PDF, DOCX and PPTX links. To keep only the article of a news or blog page, see how to extract the article text from a URL . To convert every page of a site, see how to convert a whole website to Markdown .
 
  6. Split it for retrieval (RAG)
  For a vector store, cut the Markdown at headings first, then at blank lines, never inside a code block, and keep the heading path with each piece so the retrieved chunk still says where it comes from. Since version 0.1.9 the Actor does this when you add "chunkTokens": 300 (100 to 8,000) to the input, at the same price. Real run on 8 December 2026: python.org/about/ (about 1,110 tokens) came back as 8 chunks of at most 300 tokens, the first ones tagged [] (text before the first heading), ["Getting Started"] and ["Friendly & Easy to Learn"] . Each chunk is {index, headings, text, tokenEstimate} , ready to embed.
@@ -3441,6 +3446,51 @@ Updated 11 December 2026
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
 
  Comparing with paid tools? Sitebulb alternative .
+
+## https://plainprobe.github.io/guides/extract-article-text-from-a-url/
+
+Updated 11 December 2026 
+
+ How to Extract the Article Text From a URL (Without Menus and Ads)
+ To extract the article from a URL, download the page, keep only its main content (the article element or the densest block of text), drop navigation, footers, sidebars and cookie banners, and read the title, author and publication date from the page's metadata. Return plain text for simple processing or Markdown to keep headings and links for an LLM; for many URLs, use a bulk tool that reports each failure separately.
+
+ 1. Find the main content
+ Well-built pages wrap the story in <article> or <main> . When they do not, readability-style algorithms score each block by its amount of text and links and keep the densest one. Then remove what is left of share buttons, related-article lists, newsletter boxes and consent banners.
+
+ 2. Read the metadata, do not guess it
+ The title, author, publication date and language are usually published as metadata: Open Graph tags, a JSON-LD Article block, meta name=author and article:published_time . Use them when present and return an empty value when not: an invented date is worse than none.
+
+ 3. Plain text or Markdown
+ Plain text is enough to count words, detect language or classify. For an LLM or a knowledge base, prefer Markdown: it keeps headings, lists, links, tables and code blocks for a fraction of the tokens of HTML. See how to turn web pages into Markdown for an LLM .
+
+ 4. Many URLs in one run
+ Plainprobe URL to Markdown takes 1 to 1,000 URLs and, with contentMode: main (the default), returns the main content only, with title , author , publishedAt , language , wordCount and a token estimate, and null when a page does not publish a field. Add "formats": ["markdown", "text"] to get plain text as well. Each URL gets its own status , so a broken link does not stop the batch; PDF, DOCX and PPTX links are converted in the same run. Price on the Apify Store: $0.001 per page with readable content.
+ {"urls": ["https://www.python.org/about/"],
+ "contentMode": "main", "formats": ["markdown", "text"]} 
+
+ 5. Paywalls and JavaScript pages
+ JavaScript : if the downloaded HTML has almost no text, render the page in a headless browser first, only for those pages.
+ Paywalls and logins : content behind them is not public; a fair tool returns what is visible and does not bypass the wall.
+
+ Use article text lawfully
+ Articles belong to their publishers: summarising, analysing and quoting is common, republishing them in full usually is not.
+ Respect robots.txt and the site's terms.
+
+ FAQ
+ How do I get only the article text from a web page?
+ Find the main or article element, or score the page's blocks by text density (the readability approach), then drop navigation, footers, sidebars, share buttons and cookie banners before saving the text.
+
+ Can I get the title, author and publication date too?
+ Usually yes: read them from the page's metadata (Open Graph, JSON-LD Article, meta author and article:published_time). When a site publishes none, the honest answer is an empty value, not a guess.
+
+ Plain text or Markdown?
+ Plain text is enough for counting words or simple NLP. Markdown keeps headings, lists, links and tables, which helps an LLM understand the structure and lets you split long articles at headings.
+
+ Can I extract articles from many URLs at once?
+ Yes. Send the list to a bulk tool that returns one record per URL with a status, so a paywalled or broken link is reported without stopping the batch.
+
+ Related tool
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
