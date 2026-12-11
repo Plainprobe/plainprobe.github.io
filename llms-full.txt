@@ -1181,7 +1181,7 @@ Updated 11 December 2026
  Yes. Set device to custom with a height from 200 to 4,320 px for a fixed-size viewport capture, or give a CSS selector (for example #pricing) to capture one element. Full-page captures stop at 20,000 px.
 
  Do lazy-loaded images show up on full-page captures?
- Yes. For full-page captures the page is scrolled through first (scrollToLoad, on by default), then returned to the top and captured in one shot rather than stitched from tiles, so a sticky header is not repeated down the image.
+ Yes. For full-page captures the page is scrolled through first (scrollToLoad, on by default), then returned to the top and captured in one shot rather than stitched from tiles, so a sticky or fixed header appears only once (covered by an automated test).
 
  Can it capture pages behind a login or bypass bot protection?
  No. Block and challenge pages are detected and returned as status error_page with a reason, and they are not charged.
