@@ -995,6 +995,9 @@ Updated 11 December 2026
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Find a Company's VAT Number From Its Website 
+ Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
+ Guide: How to Look Up a Finnish Company (PRH Business ID API) 
+ Guide: How to Look Up an Estonian Company (e-Business Register Data) 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
 
@@ -1575,9 +1578,6 @@ Updated 11 December 2026
  Guide: How to Verify a European Company: Registry Number, VAT and LEI 
  Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
- Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
- Guide: How to Look Up a Finnish Company (PRH Business ID API) 
- Guide: How to Look Up an Estonian Company (e-Business Register Data) 
  Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
 
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify 
@@ -4513,8 +4513,6 @@ Updated 11 December 2026
  How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
 
- Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
  | jq -r '[.organisasjonsnummer, .navn, .organisasjonsform.kode, .forretningsadresse.kommune, .konkurs, .underAvvikling] | @tsv'
@@ -4533,8 +4531,9 @@ Updated 11 December 2026
  slettedato : the entity has been deleted from the register.
  organisasjonsform.kode : ASA (listed), AS (private limited), ENK (sole proprietorship, a person).
 
- 4. Several countries, one format
- Plainprobe Company Registry Lookup returns the Norwegian record in the same JSON format as France, Finland and Estonia, adds the LEI from GLEIF and risk flags, and leaves out sole proprietorships (personal data), at $0.003 per company.
+ 4. Batch lookups in one format
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put NO:923609016 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Brønnøysund register. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Finnish and Estonian numbers, so a mixed list comes back in one format. It does not return Brreg's bankruptcy and liquidation flags one by one: read them from the API above if you need them.
+ {"companyIds": ["NO:923609016"], "websites": []} 
 
  Limits to keep in mind
  Sole proprietorships (ENK) are registered under a person's name: treat them as personal data.
@@ -4554,10 +4553,9 @@ Updated 11 December 2026
  Yes. The Central Coordinating Register for Legal Entities is published under the Norwegian Licence for Open Government Data (NLOD 2.0), which allows commercial reuse with attribution.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
@@ -4565,8 +4563,6 @@ Updated 11 December 2026
 
  How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
-
- Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -4581,8 +4577,9 @@ Updated 11 December 2026
  3. Check the Business ID first
  For 0112038-9: 0×7 + 1×9 + 1×10 + 2×5 + 0×8 + 3×4 + 8×2 = 57; 57 mod 11 = 2; 11 − 2 = 9, the check digit. Validating locally avoids paying for calls on typos.
 
- 4. Several countries, one format
- Plainprobe Company Registry Lookup returns the Finnish record in the same JSON format as France, Norway and Estonia, with the LEI from GLEIF, the VAT number and risk flags, at $0.003 per company. Sole traders (personal data) are left out.
+ 4. Batch lookups in one format
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put FI:0112038-9 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the PRH open data API. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Norwegian and Estonian numbers. For the full list of historical names and companySituations entries, call PRH directly as above.
+ {"companyIds": ["FI:0112038-9"], "websites": []} 
 
  Limits to keep in mind
  Sole traders (toiminimi) are registered under a person's name: treat them as personal data.
@@ -4602,10 +4599,9 @@ Updated 11 December 2026
  Yes. The PRH open data API is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): cite the Finnish Patent and Registration Office as the source.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
@@ -4613,8 +4609,6 @@ Updated 11 December 2026
 
  How to Look Up an Estonian Company (e-Business Register Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
-
- Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -4632,7 +4626,8 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Registry codes have 8 digits; the last one is a modulo 11 check digit (weights 1 to 7, then a second pass with weights 3 to 9 if the remainder is 10; a second 10 gives 0). Validating locally avoids searching for typos.
 
  4. Without downloading 19 MB
- Plainprobe Company Registry Lookup reads the same file and returns Estonian companies in the same JSON format as France, Norway and Finland, with the LEI from GLEIF and risk flags, at $0.003 per company. Sole proprietors are left out.
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put EE:12417834 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Estonian e-Business Register (RIK). It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. For a one-off check the free file above is enough; the Actor saves the download when you have a list.
+ {"companyIds": ["EE:12417834"], "websites": []} 
 
  Limits to keep in mind
  The file is refreshed daily, so a change made today may appear tomorrow.
@@ -4652,10 +4647,9 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Yes: sole proprietors (FIE) are registered under a person's name. Leave them out unless you have a lawful reason to process personal data.
 
  Related tool
- Company Enrichment by Domain (live)
- Company Registry Lookup (FR, NO, FI, EE + LEI) 
+ Company Enrichment by Domain 
 
- Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
+ Comparing with paid tools? Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
