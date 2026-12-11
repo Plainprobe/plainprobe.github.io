@@ -14910,6 +14910,28 @@ result = asyncio.run(Runner.run(
 print(result.final_output) # uses OPENAI_API_KEY (or any model provider the SDK supports) 
  The tools were tested by invoking them through the SDK ( on_invoke_tool , the same path the Runner uses) and by loading them into an Agent ; the final answer depends on your model provider.
 
+ Or load them through MCP
+ No wrapper code: the SDK connects to the Apify MCP server and gets both Actors as tools. Tested on 11 December 2026: the server listed plainprobe--url-to-markdown and plainprobe--youtube-transcript-ai (plus run and dataset helpers) in 0.6 s. Without a cost cap per call, prefer the function tools above for unattended agents.
+ # pip install openai-agents (no Apify client needed: the tools come from the Apify MCP server)
+import asyncio, os
+from agents import Agent, Runner
+from agents.mcp import MCPServerStreamableHttp
+
+async def main():
+ async with MCPServerStreamableHttp(
+ name="apify",
+ params={
+ "url": "https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai",
+ "headers": {"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
+ },
+ client_session_timeout_seconds=300, # an Actor run takes 5-15 s
+ ) as apify:
+ agent = Agent(name="Researcher", instructions="Read the source before answering.", mcp_servers=[apify])
+ result = await Runner.run(agent, "What does https://arxiv.org/pdf/1706.03762 propose? 5 bullet points.")
+ print(result.final_output)
+
+asyncio.run(main()) 
+
  Many URLs at once
  An agent calls tools one URL at a time. To load a whole list or a whole site first, run url-to-markdown once with all URLs (and sitemap-url-extractor to list a site's pages): see the tested batch code on the LlamaIndex page , which works the same without LlamaIndex.
 
@@ -14927,7 +14949,7 @@ print(result.final_output) # uses OPENAI_API_KEY (or any model provider the SDK 
  Web search returns snippets from search results. These tools read one exact URL in full, including PDFs, DOCX, PPTX and YouTube captions, and return the text itself, so the agent can quote and cite the source.
 
  Can I use the Apify MCP server instead?
- Yes. The Agents SDK supports MCP servers (MCPServerStreamableHttp). Point it at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. See the For AI agents page.
+ Yes, see the MCP section above: MCPServerStreamableHttp pointed at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. The function tools add a cost cap per call and return shorter text.
 
  Other platforms: LangChain and Python · LlamaIndex · CrewAI · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
