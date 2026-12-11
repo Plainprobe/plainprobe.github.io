@@ -14555,7 +14555,10 @@ Updated 11 December 2026
  The tool name exposed to the model is apify_actor_plainprobe_url-to-markdown ; the model passes the Actor input under run_input .
  # pip install langchain-apify (tested with langchain-apify 0.3.0, 10 December 2026)
 # export APIFY_TOKEN=... (Apify Console > Settings > API & Integrations)
+import logging
 from langchain_apify import ApifyActorsTool
+
+logging.disable(logging.INFO) # optional: hides the Actor run log that langchain-apify streams to the console
 
 read_url = ApifyActorsTool("plainprobe/url-to-markdown", max_total_charge_usd=0.10)
 transcript = ApifyActorsTool("plainprobe/youtube-transcript-ai", max_total_charge_usd=0.10)
@@ -14566,8 +14569,11 @@ print(result[:500]) # JSON list of items, wrapped in an untrusted-content marker
 
  2. Give an agent a "read this URL" and a "get this transcript" tool
  # pip install langchain langchain-apify langchain-openai (any chat model with tool calling works)
+import logging
 from langchain.agents import create_agent
 from langchain_apify import ApifyActorsTool
+
+logging.disable(logging.INFO) # optional: keeps the agent's console readable (no streamed run log)
 
 tools = [
  ApifyActorsTool("plainprobe/url-to-markdown", max_total_charge_usd=0.10),
@@ -14587,6 +14593,7 @@ client = ApifyClient(os.environ["APIFY_TOKEN"])
 run = client.actor("plainprobe/youtube-transcript-ai").call(
  run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"], "preferredLanguages": ["en"]},
  max_total_charge_usd=0.05, # hard cap for this run
+ logger=None, # do not stream the run log to the console
 )
 for item in client.dataset(run.default_dataset_id).iterate_items():
  if item["status"] == "ok":
