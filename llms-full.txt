@@ -14872,11 +14872,13 @@ def read_url(url: str) -> str:
  """
  run = client.actor("plainprobe/url-to-markdown").call(
  run_input={"urls": [url]},
+ logger=None, # keep the run log out of your console
  max_total_charge_usd=0.05, # hard cost cap per call
  )
  item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
  if not item or item["status"] != "ok": # failed pages are not charged
- return f"Could not read {url}: {item and item.get('error')}"
+ error = (item or {}).get("error") or {}
+ return f"Could not read {url}: {error.get('message', 'no result')}"
  return f"# {item.get('title') or item['url']}\nSource: {item['url']}\n\n{item['markdown'][:20000]}"
 
 @function_tool
@@ -14888,11 +14890,13 @@ def youtube_transcript(video_url: str) -> str:
  """
  run = client.actor("plainprobe/youtube-transcript-ai").call(
  run_input={"videos": [video_url], "preferredLanguages": ["en"]},
+ logger=None,
  max_total_charge_usd=0.05,
  )
  item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
  if not item or item["status"] != "ok": # videos without captions are not charged
- return f"No transcript for {video_url}: {item and item.get('error')}"
+ error = (item or {}).get("error") or {}
+ return f"No transcript for {video_url}: {error.get('message', 'no result')}"
  return f"{item['title']} ({item['channelName']}, {item['language']})\n\n{item['text']}" 
  The SDK builds each tool's JSON schema from the type hints and the Args: docstring, so the model sees a described url or video_url parameter. Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.
 
