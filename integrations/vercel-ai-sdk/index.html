@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
+<title>Vercel AI SDK Tools: Read Web Pages, PDFs &amp; YouTube Transcripts | Plainprobe</title>
+<meta name="description" content="Tested Vercel AI SDK tools (TypeScript) that read web pages, PDFs and YouTube transcripts through Apify: clean Markdown, cost cap per call, first 100 free.">
+<link rel="canonical" href="https://plainprobe.github.io/integrations/vercel-ai-sdk/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="Vercel AI SDK Tools: Read Web Pages, PDFs &amp; YouTube Transcripts | Plainprobe"><meta property="og:description" content="Tested Vercel AI SDK tools (TypeScript) that read web pages, PDFs and YouTube transcripts through Apify: clean Markdown, cost cap per call, first 100 free.">
+<meta property="og:url" content="https://plainprobe.github.io/integrations/vercel-ai-sdk/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Apify account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one. Each tool call runs a Plainprobe Actor on Apify and bills your account per result. The token is read from the APIFY_TOKEN environment variable; the model provider key is separate."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and maxTotalChargeUsd caps every call."}}, {"@type": "Question", "name": "Does it work with streamText and Next.js route handlers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The tools are plain AI SDK tools, so pass the same tools object to streamText in a route handler. Keep APIFY_TOKEN on the server: never import tools.mjs in client components."}}, {"@type": "Question", "name": "Why log: null?", "acceptedAnswer": {"@type": "Answer", "text": "By default apify-client streams the Actor log to your console. log: null keeps your server logs clean; remove it while debugging."}}, {"@type": "Question", "name": "Older AI SDK versions?", "acceptedAnswer": {"@type": "Answer", "text": "In AI SDK 5 and 6 the stop condition is called stepCountIs(5) instead of isStepCount(5); the tool definitions are unchanged."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Vercel AI SDK Tools: Read Web Pages, PDFs & YouTube Transcripts | Plainprobe", "url": "https://plainprobe.github.io/integrations/vercel-ai-sdk/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "Vercel AI SDK", "item": "https://plainprobe.github.io/integrations/vercel-ai-sdk/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / Vercel AI SDK</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
+<div class="hero"><h1>Give Vercel AI SDK agents web pages, PDFs and YouTube transcripts</h1>
+<div class="answer">Two TypeScript/JavaScript tools for the Vercel AI SDK that call <a href="https://apify.com/plainprobe/url-to-markdown">plainprobe/url-to-markdown</a> and <a href="https://apify.com/plainprobe/youtube-transcript-ai">plainprobe/youtube-transcript-ai</a> on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each.</div></div>
+<section><h2>1. The tools</h2><pre><code>// npm i ai zod apify-client   (tested with ai 7.1.4, zod 4.6.7, apify-client 3.0.0, 11 December 2026)
+import { tool } from &#x27;ai&#x27;;
+import { z } from &#x27;zod&#x27;;
+import { ApifyClient } from &#x27;apify-client&#x27;;
+
+const apify = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+export const readUrl = tool({
+  description: &#x27;Fetch one web page, PDF, DOCX or PPTX URL and return its main content as clean Markdown.&#x27;,
+  inputSchema: z.object({ url: z.string().url().describe(&#x27;Absolute http(s) URL of the page or document&#x27;) }),
+  execute: async ({ url }) =&gt; {
+    const run = await apify.actor(&#x27;plainprobe/url-to-markdown&#x27;).call(
+      { urls: [url] },
+      { maxTotalChargeUsd: 0.05, log: null }, // hard cost cap per call, no log streaming
+    );
+    const { items } = await apify.dataset(run.defaultDatasetId).listItems({ limit: 1 });
+    const item = items[0];
+    if (!item || item.status !== &#x27;ok&#x27;) return `Could not read ${url}: ${item?.error?.message ?? &#x27;no result&#x27;}`; // failed pages are not charged
+    return `# ${item.title || item.url}\nSource: ${item.url}\n\n${String(item.markdown).slice(0, 20000)}`;
+  },
+});
+
+export const youtubeTranscript = tool({
+  description: &#x27;Return the captions of one public YouTube video as plain text, with title and channel.&#x27;,
+  inputSchema: z.object({ videoUrl: z.string().describe(&#x27;YouTube video URL or 11-character video ID&#x27;) }),
+  execute: async ({ videoUrl }) =&gt; {
+    const run = await apify.actor(&#x27;plainprobe/youtube-transcript-ai&#x27;).call(
+      { videos: [videoUrl], preferredLanguages: [&#x27;en&#x27;] },
+      { maxTotalChargeUsd: 0.05, log: null },
+    );
+    const { items } = await apify.dataset(run.defaultDatasetId).listItems({ limit: 1 });
+    const item = items[0];
+    if (!item || item.status !== &#x27;ok&#x27;) return `No transcript for ${videoUrl}: ${item?.error?.message ?? &#x27;no result&#x27;}`; // videos without captions are not charged
+    return `${item.title} (${item.channelName}, ${item.language})\n\n${item.text}`;
+  },
+});</code></pre><p>The zod schemas become the JSON schema the model sees (<code>url</code> with <code>format: uri</code>, <code>videoUrl</code>), so invalid URLs are rejected before any Actor runs. Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.</p></section>
+<section><h2>2. Give them to the model</h2><pre><code>import { generateText, isStepCount } from &#x27;ai&#x27;;
+import { openai } from &#x27;@ai-sdk/openai&#x27;; // any provider with tool calling works
+import { readUrl, youtubeTranscript } from &#x27;./tools.mjs&#x27;;
+
+const { text } = await generateText({
+  model: openai(&#x27;gpt-4.1-mini&#x27;),
+  tools: { readUrl, youtubeTranscript },
+  stopWhen: isStepCount(5), // let the model call a tool, then answer
+  system: &#x27;Answer from primary sources: read the page, PDF or video before you write.&#x27;,
+  prompt: &#x27;Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.&#x27;,
+});
+console.log(text);</code></pre><p>Tested through <code>generateText</code> with <code>isStepCount(5)</code>: the model's tool call ran the real Actor (run umB5oBNU14hMOGWtd, 7.8 s), its output came back as the tool result, and the second step produced the answer. The final text depends on your provider.</p></section>
+<section><h2>Or load them through MCP</h2><p>MCP clients (Claude, Cursor, the AI SDK MCP client) can load both Actors from the Apify MCP server at <code>https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai</code> with an <code>Authorization: Bearer</code> header holding your Apify token: see <a href="/for-ai-agents/">For AI agents</a>. The tools above add a cost cap per call and shorter output.</p></section>
+<section><h2>Many URLs at once</h2><p>A model calls tools one URL at a time. To load a whole list or a whole site, run url-to-markdown once with all URLs (and <a href="https://apify.com/plainprobe/sitemap-url-extractor">sitemap-url-extractor</a> to list a site's pages): see the batch code on the <a href="/integrations/llamaindex/">LlamaIndex page</a>.</p></section>
+<section><h2>When not to use it</h2><p>Pages behind a login are not supported. For a single page on a site that never blocks you, a plain fetch is cheaper.</p></section>
+<section><h2>Questions</h2><details><summary>Do I need an Apify account?</summary><p>Yes, a free one. Each tool call runs a Plainprobe Actor on Apify and bills your account per result. The token is read from the APIFY_TOKEN environment variable; the model provider key is separate.</p></details><details><summary>What does it cost?</summary><p>url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and maxTotalChargeUsd caps every call.</p></details><details><summary>Does it work with streamText and Next.js route handlers?</summary><p>Yes. The tools are plain AI SDK tools, so pass the same tools object to streamText in a route handler. Keep APIFY_TOKEN on the server: never import tools.mjs in client components.</p></details><details><summary>Why log: null?</summary><p>By default apify-client streams the Actor log to your console. log: null keeps your server logs clean; remove it while debugging.</p></details><details><summary>Older AI SDK versions?</summary><p>In AI SDK 5 and 6 the stop condition is called stepCountIs(5) instead of isStepCount(5); the tool definitions are unchanged.</p></details></section>
+<p class="small">Other platforms: <a href="/integrations/openai-agents/">OpenAI Agents SDK</a> · <a href="/integrations/langchain/">LangChain and Python</a> · <a href="/integrations/llamaindex/">LlamaIndex</a> · <a href="/integrations/crewai/">CrewAI</a> · <a href="/integrations/n8n/">n8n</a> · <a href="/integrations/make/">Make</a> · <a href="/integrations/zapier/">Zapier</a> · <a href="/for-ai-agents/">AI agents (MCP)</a> · <a href="/integrations/">All integrations</a></p>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>

@@ -58,6 +58,7 @@
 - LlamaIndex RAG (web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents, tested code): https://plainprobe.github.io/integrations/llamaindex/
 - CrewAI (tested tools: web page or PDF to Markdown, YouTube transcript): https://plainprobe.github.io/integrations/crewai/
 - OpenAI Agents SDK (tested function tools: web page or PDF to Markdown, YouTube transcript): https://plainprobe.github.io/integrations/openai-agents/
+- Vercel AI SDK (tested TypeScript tools: web page or PDF to Markdown, YouTube transcript): https://plainprobe.github.io/integrations/vercel-ai-sdk/
 
 ## Pay per call with x402
 
@@ -635,7 +636,7 @@ Updated 11 December 2026
 
  Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
 
- Step-by-step pages for each tool: n8n · Make · Zapier · LangChain and Python · LlamaIndex (RAG) · CrewAI · OpenAI Agents SDK . Comparing with a paid tool? See alternatives .
+ Step-by-step pages for each tool: n8n · Make · Zapier · LangChain and Python · LlamaIndex (RAG) · CrewAI · OpenAI Agents SDK · Vercel AI SDK . Comparing with a paid tool? See alternatives .
 
  n8n: import a ready workflow
  Download the workflow of the tool you need.
@@ -663,7 +664,7 @@ Updated 11 December 2026
  Without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON, Parse response on, then an Iterator on the returned array.
 
  Code and AI agents
- LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents . CrewAI agents: tested tools for web pages, PDFs and YouTube transcripts . OpenAI Agents SDK: tested function tools for the same two Actors . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
+ LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents . CrewAI agents: tested tools for web pages, PDFs and YouTube transcripts . OpenAI Agents SDK: tested function tools for the same two Actors . TypeScript and Next.js: tested Vercel AI SDK tools . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
 
 ## https://plainprobe.github.io/about/
 
@@ -14952,6 +14953,95 @@ asyncio.run(main())
  Yes, see the MCP section above: MCPServerStreamableHttp pointed at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. The function tools add a cost cap per call and return shorter text.
 
  Other platforms: LangChain and Python · LlamaIndex · CrewAI · n8n · Make · Zapier · AI agents (MCP) · All integrations
+
+## https://plainprobe.github.io/integrations/vercel-ai-sdk/
+
+Updated 11 December 2026 
+
+ Give Vercel AI SDK agents web pages, PDFs and YouTube transcripts
+
+ Two TypeScript/JavaScript tools for the Vercel AI SDK that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each.
+
+ 1. The tools
+ // npm i ai zod apify-client (tested with ai 7.1.4, zod 4.6.7, apify-client 3.0.0, 11 December 2026)
+import { tool } from 'ai';
+import { z } from 'zod';
+import { ApifyClient } from 'apify-client';
+
+const apify = new ApifyClient({ token: process.env.APIFY_TOKEN });
+
+export const readUrl = tool({
+ description: 'Fetch one web page, PDF, DOCX or PPTX URL and return its main content as clean Markdown.',
+ inputSchema: z.object({ url: z.string().url().describe('Absolute http(s) URL of the page or document') }),
+ execute: async ({ url }) => {
+ const run = await apify.actor('plainprobe/url-to-markdown').call(
+ { urls: [url] },
+ { maxTotalChargeUsd: 0.05, log: null }, // hard cost cap per call, no log streaming
+ );
+ const { items } = await apify.dataset(run.defaultDatasetId).listItems({ limit: 1 });
+ const item = items[0];
+ if (!item || item.status !== 'ok') return `Could not read ${url}: ${item?.error?.message ?? 'no result'}`; // failed pages are not charged
+ return `# ${item.title || item.url}\nSource: ${item.url}\n\n${String(item.markdown).slice(0, 20000)}`;
+ },
+});
+
+export const youtubeTranscript = tool({
+ description: 'Return the captions of one public YouTube video as plain text, with title and channel.',
+ inputSchema: z.object({ videoUrl: z.string().describe('YouTube video URL or 11-character video ID') }),
+ execute: async ({ videoUrl }) => {
+ const run = await apify.actor('plainprobe/youtube-transcript-ai').call(
+ { videos: [videoUrl], preferredLanguages: ['en'] },
+ { maxTotalChargeUsd: 0.05, log: null },
+ );
+ const { items } = await apify.dataset(run.defaultDatasetId).listItems({ limit: 1 });
+ const item = items[0];
+ if (!item || item.status !== 'ok') return `No transcript for ${videoUrl}: ${item?.error?.message ?? 'no result'}`; // videos without captions are not charged
+ return `${item.title} (${item.channelName}, ${item.language})\n\n${item.text}`;
+ },
+}); 
+ The zod schemas become the JSON schema the model sees ( url with format: uri , videoUrl ), so invalid URLs are rejected before any Actor runs. Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.
+
+ 2. Give them to the model
+ import { generateText, isStepCount } from 'ai';
+import { openai } from '@ai-sdk/openai'; // any provider with tool calling works
+import { readUrl, youtubeTranscript } from './tools.mjs';
+
+const { text } = await generateText({
+ model: openai('gpt-4.1-mini'),
+ tools: { readUrl, youtubeTranscript },
+ stopWhen: isStepCount(5), // let the model call a tool, then answer
+ system: 'Answer from primary sources: read the page, PDF or video before you write.',
+ prompt: 'Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.',
+});
+console.log(text); 
+ Tested through generateText with isStepCount(5) : the model's tool call ran the real Actor (run umB5oBNU14hMOGWtd, 7.8 s), its output came back as the tool result, and the second step produced the answer. The final text depends on your provider.
+
+ Or load them through MCP
+ MCP clients (Claude, Cursor, the AI SDK MCP client) can load both Actors from the Apify MCP server at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token: see For AI agents . The tools above add a cost cap per call and shorter output.
+
+ Many URLs at once
+ A model calls tools one URL at a time. To load a whole list or a whole site, run url-to-markdown once with all URLs (and sitemap-url-extractor to list a site's pages): see the batch code on the LlamaIndex page .
+
+ When not to use it
+ Pages behind a login are not supported. For a single page on a site that never blocks you, a plain fetch is cheaper.
+
+ Questions
+ Do I need an Apify account?
+ Yes, a free one. Each tool call runs a Plainprobe Actor on Apify and bills your account per result. The token is read from the APIFY_TOKEN environment variable; the model provider key is separate.
+
+ What does it cost?
+ url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and maxTotalChargeUsd caps every call.
+
+ Does it work with streamText and Next.js route handlers?
+ Yes. The tools are plain AI SDK tools, so pass the same tools object to streamText in a route handler. Keep APIFY_TOKEN on the server: never import tools.mjs in client components.
+
+ Why log: null?
+ By default apify-client streams the Actor log to your console. log: null keeps your server logs clean; remove it while debugging.
+
+ Older AI SDK versions?
+ In AI SDK 5 and 6 the stop condition is called stepCountIs(5) instead of isStepCount(5); the tool definitions are unchanged.
+
+ Other platforms: OpenAI Agents SDK · LangChain and Python · LlamaIndex · CrewAI · n8n · Make · Zapier · AI agents (MCP) · All integrations
 
 ## https://plainprobe.github.io/alternatives/screenshotone-alternative/
 

@@ -174,6 +174,7 @@ https://plainprobe.github.io/integrations/langchain/
 https://plainprobe.github.io/integrations/llamaindex/
 https://plainprobe.github.io/integrations/crewai/
 https://plainprobe.github.io/integrations/openai-agents/
+https://plainprobe.github.io/integrations/vercel-ai-sdk/
 https://plainprobe.github.io/alternatives/screenshotone-alternative/
 https://plainprobe.github.io/alternatives/hunter-io-alternative/
 https://plainprobe.github.io/alternatives/builtwith-alternative/
