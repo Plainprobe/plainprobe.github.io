@@ -3148,10 +3148,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 
-Updated 6 December 2026 
+Updated 11 December 2026 
 
  How to Check if a Company Is Hiring (From Its Own Job Board)
  To check if a company is hiring, find its job board from the careers page (Greenhouse, Lever, Ashby, Workable and similar), read the open jobs from the board's public API, then look at how many were posted in the last 7 and 30 days and when the newest one appeared: recent postings, not the total, show active hiring.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Hiring Signals: open jobs by domain is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Find the job board
  Start from the home page footer or the Careers / Jobs page. Most companies embed or link a board hosted by an applicant tracking system (ATS): boards.greenhouse.io/<company> , jobs.lever.co/<company> , jobs.ashbyhq.com/<company> , apply.workable.com/<company> . The part after the slash is the board name you need.
@@ -3195,6 +3197,8 @@ Updated 6 December 2026
  Companies that post jobs only on their own site, on Workday or on LinkedIn, and small companies with no job board at all.
 
  Related tool
+ Company Enrichment by Domain (live)
+ Company Enrichment by Domain (live)
  Company Hiring Signals: open jobs by domain 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
@@ -3273,10 +3277,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Find the Contact E-mail and Phone of a Website
  To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Where contacts are published
  The contact page and the footer of the home page.
@@ -3317,6 +3323,7 @@ Updated 5 December 2026
  Pages are full of digit sequences that look like numbers: company IDs, dates, order numbers. Parse each candidate with a phone library for the site's country and keep only valid numbers, in E.164.
 
  Related tool
+ Company Enrichment by Domain (live)
  Website Contact & Email Finder: Emails, Phones, Socials 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
@@ -3440,10 +3447,12 @@ with sync_playwright() as p:
 
 ## https://plainprobe.github.io/guides/check-french-company-siren/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check a French Company by SIREN or SIRET
  Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
+
+ Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
@@ -3485,6 +3494,7 @@ Updated 5 December 2026
  Look for announcements of sauvegarde, redressement or liquidation judiciaire in BODACC, the official bulletin of legal announcements, available as open data.
 
  Related tool
+ Company Enrichment by Domain (live)
  French Company Data by SIREN, SIRET or Name
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
@@ -3543,6 +3553,8 @@ Updated 11 December 2026
 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
+
+ Update, December 2026. Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) is no longer maintained; its features moved to URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
@@ -3603,10 +3615,12 @@ open("paper.md", "w").write(md)
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Find What Technology a Website Uses: Stack, DNS, SSL
  You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
@@ -3656,16 +3670,19 @@ dig +short MX example.com # mail provider
  Most registries now answer through RDAP, the structured JSON successor of WHOIS; registrant contact details are usually redacted.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Verify a European Company: Registry Number, VAT and LEI
  To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
+
+ Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
@@ -3717,6 +3734,8 @@ Updated 5 December 2026
  Normalise each identifier to its country format, query each official register, and map the answers to one common record. A bulk tool built on the official registers does this and returns the same JSON keys for every country.
 
  Related tool
+ Company Enrichment by Domain (live)
+ Company Enrichment by Domain (live)
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
  French Company Data by SIREN, SIRET or Name 
 
@@ -3724,10 +3743,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/find-company-behind-a-website/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Find the Company Behind a Website (Legal Name, VAT)
  To find the company behind a website, open its legal notice (mentions légales in France, Impressum in Germany and Austria, aviso legal in Spain, note legali in Italy; in other countries the footer, the terms and the privacy policy), copy the legal name and the company or VAT number it publishes, then confirm that number in an official source: the national business register, EU VIES for a VAT number and GLEIF for an LEI. Compare the official name with the brand, because they often differ: sumeria.eu is run by LYDIA SOLUTIONS. On 30 European company websites tested on 5 December 2026, this method confirmed the legal entity of 14 in an official source; 4 refused automated visits.
+
+ Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  Step by step
  Open the legal notice : Look for a link named mentions légales, Impressum, imprint, legal notice, aviso legal or note legali, usually in the footer. If there is none, read the footer, the terms of sale and the privacy policy.
@@ -4198,10 +4219,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
+
+ Update, December 2026. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
@@ -4249,10 +4272,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
+
+ Update, December 2026. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -4304,10 +4329,12 @@ done < urls.txt
 
 ## https://plainprobe.github.io/guides/check-if-a-website-is-down/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with curl
  curl -s -o /dev/null -L --max-time 10 \
@@ -4349,6 +4376,8 @@ Updated 5 December 2026
  Every 1 to 5 minutes for a site that earns money, from at least two locations, and alert only after two failed checks in a row to avoid false alarms. For a list of many sites, a scheduled bulk check every hour or day is usually enough.
 
  Related tool
+ Company Enrichment by Domain (live)
+ Website SEO & AI Readiness Audit (live)
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
@@ -4448,10 +4477,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check SPF, DKIM and DMARC Records of a Domain
  SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
@@ -4495,16 +4526,19 @@ curl -s -H 'accept: application/dns-json' \
  Yes: loop over the domains with a DNS-over-HTTPS query per record, or use a bulk tool that returns one JSON record per domain with the parsed policy and a score.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up a Company's LEI Code (Free GLEIF API)
  Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
+
+ Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -4540,16 +4574,19 @@ Updated 5 December 2026
  Only partly: the LEI registration status (ISSUED, LAPSED, RETIRED) is about the code, not the company. Check the national register for the company's legal status.
 
  Related tool
+ Company Enrichment by Domain (live)
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
 
  Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up a Norwegian Company (Brønnøysund Register API)
  Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
+
+ Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
@@ -4590,16 +4627,19 @@ Updated 5 December 2026
  Yes. The Central Coordinating Register for Legal Entities is published under the Norwegian Licence for Open Government Data (NLOD 2.0), which allows commercial reuse with attribution.
 
  Related tool
+ Company Enrichment by Domain (live)
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
 
  Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up a Finnish Company (PRH Business ID API)
  Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
+
+ Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -4635,16 +4675,19 @@ Updated 5 December 2026
  Yes. The PRH open data API is published under the Creative Commons Attribution 4.0 licence (CC BY 4.0): cite the Finnish Patent and Registration Office as the source.
 
  Related tool
+ Company Enrichment by Domain (live)
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
 
  Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up an Estonian Company (e-Business Register Data)
  The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
+
+ Update, December 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -4682,6 +4725,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Yes: sole proprietors (FIE) are registered under a person's name. Leave them out unless you have a lawful reason to process personal data.
 
  Related tool
+ Company Enrichment by Domain (live)
  Company Registry Lookup (FR, NO, FI, EE + LEI) 
 
  Comparing with paid tools? OpenCorporates alternative , Clearbit alternative .
@@ -4741,10 +4785,12 @@ print(markdownify(str(main), heading_style='ATX'))
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Validate an EU VAT Number (VIES API, with Error Codes)
  To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
+
+ Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Company Registry Lookup (FR, NO, FI, EE + LEI) is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
@@ -4784,15 +4830,19 @@ Updated 5 December 2026
  FR + a 2-digit key + the 9-digit SIREN, where the key is (12 + 3 × (SIREN mod 97)) mod 97. SIREN 552032534 gives FR27552032534. A correct key only proves the format; VIES says whether the number is active.
 
  Related tool
+ Company Enrichment by Domain (live)
+ Company Enrichment by Domain (live)
  French Company Data by SIREN, SIRET or Name 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up a Domain with RDAP (the JSON WHOIS)
  RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
@@ -4827,16 +4877,19 @@ Updated 5 December 2026
  Usually not: since GDPR, registrant names, e-mails and phone numbers are redacted for most domains. RDAP gives the registrar, dates, status and name servers.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check SSL Certificate Expiry (One Site or Hundreds)
  Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -4875,16 +4928,19 @@ Updated 5 December 2026
  Under CA/Browser Forum ballot SC-081, the maximum lifetime of public TLS certificates fell from 398 to 200 days on 15 March 2026, and drops to 100 days in March 2027 and 47 days in March 2029, so expiry checks matter more every year. Let's Encrypt certificates last 90 days.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/check-website-security-headers/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check Website Security Headers (HSTS, CSP)
  Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -4927,6 +4983,7 @@ Updated 5 December 2026
  Yes: curl -sI sends a HEAD request and prints only the response headers. Some servers answer HEAD differently from GET, so confirm with curl -s -D - -o /dev/null for a GET.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
  Website SEO & AI Readiness Audit 
 
@@ -4934,10 +4991,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/dkim-record-lookup/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Look Up a DKIM Record (and Find the Selector)
  A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -4973,6 +5032,7 @@ Updated 5 December 2026
  No. DKIM signs messages, SPF lists allowed senders, and DMARC tells receivers what to do when both fail. A domain needs all three, with a DMARC policy of quarantine or reject.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
@@ -5046,10 +5106,12 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 ## https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Find a Domain's E-mail Provider (MX Record Lookup)
  Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
+
+ Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. Query the MX records
  dig +short MX github.com
@@ -5110,6 +5172,7 @@ curl -s -H 'accept: application/dns-json' \
  Those are security gateways that filter mail before passing it on. The MX record shows the first hop only; the mailbox provider behind the gateway is not visible in DNS.
 
  Related tool
+ Company Enrichment by Domain (live)
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , Clearbit alternative .
@@ -5279,10 +5342,12 @@ with pdfplumber.open("report.pdf") as pdf:
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
  A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
+
+ Update, December 2026. French Company Data by SIREN, SIRET or Name is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  The Luhn checksum in 4 steps
  Read the digits from right to left.
@@ -5332,6 +5397,7 @@ def valid_siret(s: str) -> bool:
  No. The checksum only catches typos. To know whether the company exists and is active, look it up in the official register (free API Recherche d'entreprises).
 
  Related tool
+ Company Enrichment by Domain (live)
  French Company Data by SIREN, SIRET or Name
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
@@ -5524,10 +5590,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  How to Check Broken Links in Bulk in n8n (Status and Redirects)
  To check a list of links in n8n, send all the URLs in one HTTP Request node to a bulk URL status Actor on Apify. Each URL comes back in the same order with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain and the final URL. Filter on the verdict with an IF node and send the dead links to Slack, e-mail or Google Sheets.
+
+ Update, December 2026. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One HTTP Request node for the whole list
  Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~bulk-url-status-checker/run-sync-get-dataset-items , body JSON:
@@ -5561,6 +5629,7 @@ Updated 5 December 2026
  $0.50 per 1,000 URLs with Plainprobe Bulk URL Status Checker ($0.0005 per URL that answered). Invalid, DNS-failed and timed-out URLs are free.
 
  Related tool
+ Website SEO & AI Readiness Audit (live)
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
 
  Comparing with paid tools? Sitebulb alternative .
@@ -15625,11 +15694,13 @@ def valid_siret(s: str) -> bool:
 
 ## https://plainprobe.github.io/fr/guides/trouver-entreprise-derriere-un-site/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  English version 
  Comment trouver l'entreprise derrière un site web (raison sociale, TVA)
  Pour trouver l'entreprise derrière un site web, ouvrez ses mentions légales (en France ; Impressum en Allemagne et en Autriche, aviso legal en Espagne, note legali en Italie ; dans les autres pays, le pied de page, les conditions générales et la politique de confidentialité), relevez la raison sociale et le numéro d'entreprise ou de TVA qui y figurent, puis confirmez ce numéro auprès d'une source officielle : le registre national des entreprises, le service européen VIES pour un numéro de TVA et GLEIF pour un LEI. Comparez le nom officiel à la marque, car ils diffèrent souvent : sumeria.eu est exploité par LYDIA SOLUTIONS. Sur 30 sites d'entreprises européennes testés le 5 décembre 2026, cette méthode a confirmé l'entité juridique de 14 d'entre eux auprès d'une source officielle ; 4 ont refusé les visites automatisées.
+
+ Mise à jour, décembre 2026. Company Registry Lookup (FR, NO, FI, EE + LEI) n'est plus maintenu ; ses fonctions sont passées dans Company Enrichment by Domain (en anglais). La méthode et les chiffres mesurés ci-dessous sont conservés tels quels.
 
  Étape par étape
  Ouvrir les mentions légales : Cherchez un lien intitulé mentions légales, Impressum, imprint, legal notice, aviso legal ou note legali, généralement en pied de page. S'il n'y en a pas, lisez le pied de page, les conditions générales de vente et la politique de confidentialité.
