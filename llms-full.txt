@@ -450,7 +450,7 @@ result = tool.invoke(input={"run_input": {"websites": ["apify.com", "python.org"
 print(result) 
 
  CrewAI (ApifyActorsTool)
- The CrewAI tool uses the Apify integration of langchain-apify and reads the token from APIFY_API_TOKEN . In an agent, pass tools=[tool] and omit run_input . Lighter option with a cost cap per call, tested: CrewAI tools for web pages, PDFs and YouTube transcripts .
+ The CrewAI tool uses the Apify integration of langchain-apify and reads the token from APIFY_API_TOKEN . In an agent, pass tools=[tool] and omit run_input . Lighter option with a cost cap per call, tested: CrewAI tools for web pages, PDFs and YouTube transcripts . OpenAI Agents SDK: tested function tools and MCP connection .
  # pip install 'crewai[tools]' langchain-apify
 # export APIFY_API_TOKEN='YOUR_APIFY_TOKEN'
 from crewai_tools import ApifyActorsTool
