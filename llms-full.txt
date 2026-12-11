@@ -14589,7 +14589,10 @@ run = client.actor("plainprobe/youtube-transcript-ai").call(
  max_total_charge_usd=0.05, # hard cap for this run
 )
 for item in client.dataset(run.default_dataset_id).iterate_items():
- print(item["status"], item["title"], item["text"][:80]) 
+ if item["status"] == "ok":
+ print(item["title"], item["text"][:80])
+ else: # no captions or private video: returned free, with a reason
+ print(item["status"], item["error"]["message"]) 
  In apify-client 3.x, call() returns a Run object: use run.default_dataset_id , not run["defaultDatasetId"] as in 1.x examples.
 
  Tools you can plug in
