@@ -1752,7 +1752,6 @@ Updated 11 December 2026
  Try plainprobe/url-to-markdown (replacement) on Apify 
 
  Use cases with real examples
- Convert a PDF to Markdown in Python (Headings and Tables Kept) 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Split a PDF into Chunks for a Vector Database (with Page Numbers) 
  Extract the Text of a PDF Form Page by Page as JSON 
@@ -2978,6 +2977,7 @@ Updated 11 December 2026
  Try it on Apify 
 
  Use cases with real examples
+ Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Turn Documentation Pages into Markdown for an LLM or RAG
 
@@ -5660,7 +5660,7 @@ Updated 11 December 2026
 Updated 11 December 2026 
 
  Use cases
- 32 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+ 33 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
@@ -5715,6 +5715,16 @@ Updated 11 December 2026
  Find the Contact Page and Contact Form URL of Websites 
  Get the contact page and contact form URLs of a list of websites, even when no e-mail is published. For partnerships, PR and support requests.
 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+ Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ Get the text of a PDF from its URL in Python with one API call, pages separated, with page count, word count, token estimate and date. Real 16-page arXiv paper example.
+
+ Convert a Web Page to Markdown for ChatGPT or Claude 
+ Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
+
+ Turn Documentation Pages into Markdown for an LLM or RAG 
+ Convert several documentation pages to clean Markdown in one run, with title, word count and token estimate per page. Real example on Python, Astro and FastAPI docs.
+
  Sitemap URL Extractor: All URLs, lastmod, hreflang 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  Export every URL of a website's sitemap to CSV or Excel with lastmod, changefreq and priority, nested sitemap indexes included. Real example.
@@ -5758,16 +5768,8 @@ Updated 11 December 2026
  Enrich Company Domains with Legal Name, VAT and Contacts 
  Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.
 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
- Convert a Web Page to Markdown for ChatGPT or Claude 
- Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
-
- Turn Documentation Pages into Markdown for an LLM or RAG 
- Convert several documentation pages to clean Markdown in one run, with title, word count and token estimate per page. Real example on Python, Astro and FastAPI docs.
-
  Archived examples
  Made with Actors that are now deprecated; each page names the Actor that replaces it.
- Convert a PDF to Markdown in Python (Headings and Tables Kept) (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Convert a Web Page to Markdown for RAG (Main Content Only) (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Split a PDF into Chunks for a Vector Database (with Page Numbers) (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
  Extract the Text of a PDF Form Page by Page as JSON (Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR), deprecated) 
@@ -7276,69 +7278,72 @@ Updated 5 December 2026
 
 Updated 11 December 2026 
 
- This Actor is deprecated. The run below was made with plainprobe/document-to-markdown , whose features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ). Use that Actor for new work; check its input fields on its page.
- Convert a PDF to Markdown in Python (Headings and Tables Kept)
- PyPDF and pdfminer give you text without structure: headings become plain lines and tables turn into loose words. Markdown keeps the structure that LLMs and search need.
+ Convert a PDF URL to Text for an LLM in Python (One API Call)
+ You need the text of PDFs for a prompt or a RAG index, from a server or a notebook, without installing poppler or PyMuPDF, and you want to know how many tokens it will cost before sending it to a model.
 
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
  pip install apify-client .
- Send the PDF URL(s) with the code below; local files can be uploaded to an Apify key-value store or any public URL first.
- Read markdown for the whole document, pages for per-page text and tables.
- Check ocrPages : pages without a text layer are read with OCR and charged separately.
+ Send the PDF URL(s) with the code below; the same call also converts HTML pages and DOCX or PPTX links.
+ Read markdown : the text of every page, pages separated by --- .
+ Check tokenEstimate against your model's context window, and status for files that could not be read.
  from apify_client import ApifyClient
 client = ApifyClient("YOUR_APIFY_TOKEN")
-run = client.actor("plainprobe/document-to-markdown").call(
- run_input={"urls": ["https://arxiv.org/pdf/1810.04805"], "includePages": False},
+run = client.actor("plainprobe/url-to-markdown").call(
+ run_input={"urls": ["https://arxiv.org/pdf/1810.04805"]},
  logger=None) # no streamed run log in your console
 doc = next(client.dataset(run.default_dataset_id).iterate_items())
-open("bert.md", "w").write(doc["markdown"]) 
+print(doc["status"], doc["pageCount"], "pages,", doc["tokenEstimate"], "tokens")
+open("bert.md", "w", encoding="utf-8").write(doc["markdown"]) 
 
  The exact input used for the example below:
  {
  "urls": [
  "https://arxiv.org/pdf/1810.04805"
- ],
- "includePages": false
+ ]
 } 
 
  Real result
- Run 4hh8iBHTF3zzugofH on 2026-12-05: status SUCCEEDED, 1 item(s), 6.1 s of run time. Output shortened for reading (long text cut with “…”).
+ Run 8Ues89mbXxuNWYx1T on 2026-12-11: status SUCCEEDED, 1 item(s), 4.6 s of run time. Output shortened for reading (long text cut with “…”).
 
- “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding”: 16 pages, 10,752 words, 0 OCR pages, converted in 2.6 s.
+ The 16-page paper came back as 9,829 words (about 15,913 tokens) in 1.2 s, one block of text per page. The PDF has no Title field, so title is null ; publishedAt comes from the file's metadata.
  [
  {
  "url": "https://arxiv.org/pdf/1810.04805",
  "status": "ok",
- "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+ "contentType": "application/pdf",
+ "title": null,
+ "publishedAt": "2019-05-28T00:07:51.000Z",
  "pageCount": 16,
- "wordCount": 10752,
- "ocrPages": 0,
- "markdown": "## BERT: Pre-training of Deep Bidirectional Transformers for\n\n## Language Understanding\n\nJacob Devlin Ming-Wei Chang\n\nKenton Lee Kristina Toutanova\n\nGoogle AI Language\n{jacobdevlin,mingweichang,kentonl,kristout}@google.com\n\nAbstract\n\nWe introduce a new language representation\nmodel called BERT, which stands for\nBidirectional Encoder Representations from\nTransformers. Unlike recent language represe…",
- "chunks": null
+ "wordCount": 9829,
+ "tokenEstimate": 15913,
+ "extraction": "pdf",
+ "tookMs": 1221,
+ "markdown": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding Jacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com Abstract We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation mode…"
  }
 ] 
 
  Try it now with your own input 
 
  FAQ
- Is there a free way?
- Yes: libraries such as pymupdf4llm or markitdown run locally. Use the Actor when you have many files, scans that need OCR, or a server without heavy dependencies.
+ Are headings and tables rebuilt?
+ No. It returns the text layer of each page in reading order, which is what most prompts and embeddings need. If you need Markdown headings and pipe tables from a PDF, a local library such as pymupdf4llm does layout analysis.
 
  What about scanned PDFs?
- Pages without text are read with Tesseract OCR automatically (ocr: auto) and reported in ocrPages.
+ Pages without a text layer are read with OCR (English, first 10 pages) and the row says <code>extraction: "ocr"</code>. For longer scans or other languages, run a dedicated OCR first.
 
- Which other formats work?
- DOCX, PPTX, HTML and images (PNG, JPEG, TIFF, read with OCR), with the same output fields.
+ What does it cost?
+ $0.001 per URL converted with content, whatever the number of PDF pages; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty URLs are free.
+
+ Is there a free way?
+ Yes: pypdf or pymupdf run locally. Use the Actor when the files are URLs, when you mix PDFs with web pages and DOCX, or when you do not want binary dependencies on your server.
 
  Related
- Split a PDF into Chunks for a Vector Database (with Page Numbers) 
- Extract the Text of a PDF Form Page by Page as JSON 
+ Turn Documentation Pages into Markdown for an LLM or RAG 
+ Convert a Web Page to Markdown for ChatGPT or Claude 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
-
- Comparing options? LlamaParse alternative , Firecrawl alternative .
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
 
 ## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/
 
@@ -7499,7 +7504,7 @@ Updated 11 December 2026
  The first 50 pages are included in the document price; extra pages cost $0.0001 each.
 
  Related
- Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
@@ -7565,7 +7570,7 @@ Updated 11 December 2026
  Files are processed in the run and the result stays in your own Apify storage.
 
  Related
- Convert a PDF to Markdown in Python (Headings and Tables Kept) 
+ Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Split a PDF into Chunks for a Vector Database (with Page Numbers) 
  How to Extract Tables from a PDF (Measured on a Real Paper) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
