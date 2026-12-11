@@ -245,48 +245,6 @@ Updated 11 December 2026
  Where others do better: logiover/website-seo-audit-crawler was faster on this batch (41 s against 57.6 s); fayoussef/seo-geo-aeo-audit also scores answer-engine signals, which Plainprobe reports without scoring.
  Tool details → 
 
- How does Company Registry Lookup (FR, NO, FI, EE + LEI) compare?
- Measured on 20 companies in 4 countries, 1 December 2026. Correct legal entity returned: Plainprobe 20 / 20, trev0n/northdata-scraper 9 / 20 (first result per name); Run time for 20 companies: Plainprobe 9 s, trev0n/northdata-scraper 258 s (rate-limited by its source).
- Benchmark: 20 companies in 4 countries, 1 December 2026
- Plainprobe trev0n/northdata-scraper 
- Correct legal entity returned 20 / 20 9 / 20 (first result per name) 
- Run time for 20 companies 9 s 258 s (rate-limited by its source) 
- LEI attached 16 / 20 Not provided 
- Data source Official registers + GLEIF Third-party aggregator site 
- Price $0.003 per company $0.002 per row + $0.005 per run 
-
- Same 20 company names (5 each in France, Norway, Finland and Estonia), run on Apify the same day. A larger run of 99 queries returned 92 records, typed all 6 invalid inputs and found 1 honest not-found (an absorbed company), in 92 s.
- Where others do better: trev0n/northdata-scraper is cheaper per row and covers more countries, including Germany. It was run on names only, without its country filter.
- Tool details → 
-
- How does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) compare?
- Measured on 20 public PDFs (502 pages), 1 December 2026. Documents converted: Plainprobe 20 / 20, memo23/pdf-text-extractor 20 / 20; Tables returned as Markdown / JSON: Plainprobe 118, memo23/pdf-text-extractor 0.
- Benchmark: 20 public PDFs (502 pages), 1 December 2026
- Plainprobe memo23/pdf-text-extractor 
- Documents converted 20 / 20 20 / 20 
- Tables returned as Markdown / JSON 118 0 
- Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
- Run time for 20 PDFs 56 s 14 s 
- Price for these 20 PDFs $0.08 + start $0.105 
-
- Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
- Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
- Tool details → 
-
- How does Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS compare?
- Measured on 20 public domains, 1 December 2026. Domains answered: Plainprobe 20 / 20, scrapemint/website-tech-stack-detector 14 / 20, gazidev/bulk-dns-lookup 20 / 20; Technologies found: Plainprobe 46, each with evidence, scrapemint/website-tech-stack-detector 30, gazidev/bulk-dns-lookup Not provided (DNS only).
- Benchmark: 20 public domains, 1 December 2026
- Plainprobe scrapemint/website-tech-stack-detector gazidev/bulk-dns-lookup 
- Domains answered 20 / 20 14 / 20 20 / 20 
- Technologies found 46, each with evidence 30 Not provided (DNS only) 
- E-mail grade, SSL, RDAP, security headers All four None E-mail only 
- Time for 20 domains 5.6 s 19.5 s 5.5 s 
- Price for 20 domains $0.06 $0.19 $0.02 
-
- Same 20 domains (github.com, bbc.co.uk, lemonde.fr, stripe.com, gov.uk, notion.so, ikea.com…), default settings, run on Apify the same day. A larger run of 103 inputs returned 100 reports and typed the 3 invalid inputs, in about 20 s.
- Where others do better: scrapemint found Shopify on shopify.com and Amazon S3 on zalando.com where we found nothing; gazidev is cheaper if you only need DNS and e-mail records in bulk.
- Tool details → 
-
  How does Sitemap URL Extractor: All URLs, lastmod, hreflang compare?
  Measured on 5 public sites, 1 December 2026. Sitemap URLs found: Plainprobe 1,191 / 1,191, apify/sitemap-extractor 1,191 / 1,191; Non-sitemap URLs mixed in: Plainprobe 0, apify/sitemap-extractor 5,865.
  Benchmark: 5 public sites, 1 December 2026
@@ -341,18 +299,6 @@ Updated 11 December 2026
 
  The same 30 URLs (articles, docs, product pages, JavaScript sites) run once on the Apify platform with each tool's default settings.
  Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.
- Tool details → 
-
- How does Company Hiring Signals: open jobs by domain compare?
- Measured on 30 European and US companies, 4 December 2026. Companies with jobs found: Plainprobe 26 / 30, factpipe/ats-jobs-feed 25 / 30, fantastic-jobs/career-site-job-listing-api 17 / 30; Time: Plainprobe 16 s, factpipe/ats-jobs-feed 144 s, fantastic-jobs/career-site-job-listing-api 6 s.
- Benchmark: 30 European and US companies, 4 December 2026
- Plainprobe factpipe/ats-jobs-feed fantastic-jobs/career-site-job-listing-api 
- Companies with jobs found 26 / 30 25 / 30 17 / 30 
- Time 16 s 144 s 6 s 
- Cost for these 30 companies $0.08 (3,197 jobs summarised) $0.38 for 76 jobs ~$38 to list all 3,197 jobs 
-
- The same 30 company domains run once on the Apify platform.
- Where others do better: job-listing tools cover career sites this one does not read (Workday, custom sites) and return full job descriptions. Plainprobe is cheaper for a company-level view: how many jobs, which roles, how recent.
  Tool details →
 
 ## https://plainprobe.github.io/for-ai-agents/
@@ -1219,7 +1165,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Website SEO & AI Readiness Audit
 
@@ -1352,6 +1298,7 @@ Updated 10 December 2026
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
+ Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
  Guide: How to Create and Check an llms.txt File (with Real Examples) 
  Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
@@ -1887,7 +1834,6 @@ Updated 11 December 2026
  Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
  Guide: How to Find the Contact E-mail and Phone of a Website 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
- Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
@@ -2141,9 +2087,6 @@ Updated 11 December 2026
  Am I charged for errors?
  No. Only URLs that received an HTTP answer are charged, whatever the status code.
 
- Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
- Guide: How to Check HTTP Status Codes and Redirects in Bulk 
- Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
  Guide: How to Check Broken Links in Bulk in n8n (Status and Redirects) 
 
  Try plainprobe/website-seo-ai-readiness-audit (replacement) on Apify 
@@ -2962,7 +2905,6 @@ Updated 11 December 2026
 
  Related tools
  Sitemap URL Extractor: All URLs, lastmod, hreflang : Need every URL of a site first? Sitemap URL Extractor lists them from robots.txt and sitemaps, ready to pass to URL to Markdown.
- Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) : Files instead of web pages? Document to Markdown converts PDF, Word, PowerPoint and Excel files to Markdown.
 
  Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  Guide: How to Get a YouTube Transcript for AI and RAG 
@@ -3575,8 +3517,6 @@ Updated 11 December 2026
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
  To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
 
- Update, December 2026. Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) is no longer maintained; its features moved to URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
 
@@ -3594,17 +3534,8 @@ open("paper.md", "w").write(md)
  Other options include Docling, Marker and pdfplumber (good for tables). Check the licence of each library before using it in a commercial product, and plan for OCR separately if you have scans.
 
  Option 2: a converter on Apify
- When documents come as public URLs, in batches, or must be read by an AI agent, a hosted converter avoids installing anything. We measured two of them on the same 20 public PDFs (502 pages) on 1 December 2026:
- Plainprobe memo23/pdf-text-extractor 
- Documents converted 20 / 20 20 / 20 
- Tables returned as Markdown / JSON 118 0 
- Text recovered on a two-column paper (LLaMA-2) 47.4k words 42.6k words 
- Run time for 20 PDFs 56 s 14 s 
- Price for these 20 PDFs $0.08 + start $0.105 
-
- Same 20 public PDFs (research papers, government forms, manuals), run on Apify the same day with default settings.
- Where others do better: memo23/pdf-text-extractor is about 4 times faster because it extracts plain text only, without table detection or layout analysis.
- A plain text extractor is the faster choice when you only need the words; Plainprobe Document to Markdown is the one to use when tables, reading order and chunks matter.
+ When documents come as public URLs, in batches, or must be read by an AI agent, a hosted converter avoids installing anything. Plainprobe URL to Markdown takes up to 1,000 URLs per run, detects PDF, DOCX and PPTX links and returns one JSON record per document with the Markdown (tables kept), title, author, date, language and a token estimate. Scanned PDFs get English OCR on the first 10 pages only; files over 20 MB, legacy .doc/.ppt and files behind a login are out of scope. The first 100 documents are free (launch offer until 31 January 2027), then $0.001 per document with content; failed and empty results are free.
+ A plain text extractor is the faster choice when you only need the words; a layout-aware converter is the one to use when tables and reading order matter. Spot-check a few tables against the original either way.
 
  Chunking for RAG
  Split on paragraph or heading boundaries, never in the middle of a sentence or table.
@@ -4245,8 +4176,6 @@ Updated 11 December 2026
  How to Find Broken Links on a Website (and Which Errors Matter)
  To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
 
- Update, December 2026. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
-
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
  | while read u; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 8 "$u")" "$u"; done | grep -v '^[23]' 
@@ -4287,7 +4216,6 @@ Updated 11 December 2026
  Related tool
  Website SEO & AI Readiness Audit 
  Sitemap URL Extractor: All URLs, lastmod, hreflang 
- Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
 
  Comparing with paid tools? Sitebulb alternative .
 
@@ -4297,8 +4225,6 @@ Updated 11 December 2026
 
  How to Check HTTP Status Codes and Redirects in Bulk
  To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
-
- Update, December 2026. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -4321,7 +4247,7 @@ done < urls.txt
  5xx and timeouts : retry later before acting.
 
  5. Hundreds or thousands of URLs
- Plainprobe Bulk URL Status & Redirect Checker returns, for each URL, the status, a verdict (ok, broken, refused, server_error, error), the final URL, every redirect hop, the content type and the response time as JSON, at $0.0005 per URL. Private and internal addresses are blocked. To get the URL list of a site first, see find all pages of a website ; to find broken links inside pages, see find broken links .
+ For a flat list of URLs, the curl loop above run in parallel (for example with xargs -P 8 ) is enough and costs nothing; keep 401, 403 and 429 apart from real failures. When the URLs are pages of your own sites and you also want to know which links inside them are broken, Plainprobe Website SEO & AI Audit audits many sites in one run and reports, per page, up to 50 broken links with their status codes (401/403/429 excluded) and redirect chains, plus titles, canonicals and AI-crawler rules, at $0.003 per audited page. To get the URL list of a site first, see find all pages of a website ; to find broken links inside pages, see find broken links .
 
  Limits to keep in mind
  A status code says the server answered, not that the content is right: a soft 404 returns 200 with an error page.
@@ -4342,9 +4268,8 @@ done < urls.txt
  Some servers refuse automated requests with 401, 403 or 429, or need cookies or JavaScript. Treat these as refused checks rather than broken pages.
 
  Related tool
- Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
- Sitemap URL Extractor: All URLs, lastmod, hreflang 
  Website SEO & AI Readiness Audit 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang 
 
  Comparing with paid tools? Sitebulb alternative .
 
@@ -4354,8 +4279,6 @@ Updated 11 December 2026
 
  How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
  To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
-
- Update, December 2026. Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is no longer maintained; its features moved to Company Enrichment by Domain ( on Apify ). Check that page for exactly what it covers before you rely on it. Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links is no longer maintained; its features moved to Website SEO & AI Readiness Audit ( on Apify ). Check that page for exactly what it covers before you rely on it. The method and the real-run figures below are kept as they were measured.
 
  1. One site with curl
  curl -s -o /dev/null -L --max-time 10 \
@@ -4376,7 +4299,7 @@ Updated 11 December 2026
  401, 403, 429 : the site is up but refuses automated requests; not an outage.
 
  5. Many sites at once
- Plainprobe Bulk URL Status & Redirect Checker checks a list of URLs and returns, for each one, the status, a verdict (ok, broken, refused, server_error, error), a stable error code such as DNS_FAILED , the final URL and the response time as JSON, at $0.0005 per URL. Schedule it on Apify to watch client sites or partner links every hour or every day. For status codes and redirect chains, see check HTTP status codes in bulk .
+ For uptime, a monitoring service that checks every minute from several locations is the right tool. For a periodic health check of many sites, Plainprobe Website SEO & AI Audit loads each start page, returns a status per site with an error when it cannot be audited, and adds broken links, redirect chains and a ranked fix list, at $0.003 per audited page; schedule it on Apify to run every day. For status codes and redirect chains of a URL list, see check HTTP status codes in bulk .
 
  Limits to keep in mind
  One check from one place is a snapshot: confirm a failure with a second check before alerting.
@@ -4397,10 +4320,7 @@ Updated 11 December 2026
  Every 1 to 5 minutes for a site that earns money, from at least two locations, and alert only after two failed checks in a row to avoid false alarms. For a list of many sites, a scheduled bulk check every hour or day is usually enough.
 
  Related tool
- Company Enrichment by Domain (live)
- Website SEO & AI Readiness Audit (live)
- Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links 
- Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS 
+ Website SEO & AI Readiness Audit 
 
  Comparing with paid tools? Sitebulb alternative .
 
