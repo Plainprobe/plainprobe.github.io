@@ -14641,9 +14641,12 @@ Updated 11 December 2026
 
  1. One Document per page with ApifyActor
  # pip install llama-index-core llama-index-readers-apify
+import logging
 import os
 from llama_index.core import Document
 from llama_index.readers.apify import ApifyActor
+
+logging.disable(logging.INFO) # the reader streams the Actor run log otherwise
 
 reader = ApifyActor(os.environ["APIFY_TOKEN"])
 docs = reader.load_data(
@@ -14723,7 +14726,7 @@ chunk_docs = [
 
  5. Index a whole site: sitemap, then Markdown
  plainprobe/sitemap-url-extractor reads a site's sitemaps (robots.txt, indexes, gzip) and returns its page URLs, filtered by path or date. Pass them to url-to-markdown and you get a whole section of a site as Documents, without crawling links:
- # pip install apify-client llama-index-core
+ # pip install apify-client llama-index-core llama-index-embeddings-openai
 import os
 from apify_client import ApifyClient
 from llama_index.core import Document, VectorStoreIndex
@@ -14751,7 +14754,7 @@ docs = [
  for item in client.dataset(run.default_dataset_id).iterate_items()
  if item["status"] == "ok"
 ]
-index = VectorStoreIndex.from_documents(docs) # needs an embedding model, OpenAI by default 
+index = VectorStoreIndex.from_documents(docs) # default embeddings: OpenAI, needs OPENAI_API_KEY 
  Test result (11 December 2026, runs q3US4RKP4siIh8PI3 and xfbAsPKnxWqSeTu8e): 5 URLs from the sitemap, 5 Documents of 4,560 to 18,016 characters, 35 s end to end with both Actor starts, $0.0025 of compute for both runs. For a full site, raise maxUrlsPerSite or use since to take only pages changed after a date; keep the content_hash values and pass them in knownHashes next time so unchanged pages are free. Sitemap price: first 5,000 URLs free (launch offer, until 31 January 2027), then $0.10 per 1,000 URLs; sites without a sitemap are never charged.
 
  Useful options
