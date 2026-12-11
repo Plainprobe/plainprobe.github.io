@@ -28,6 +28,7 @@ https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
+https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
 https://plainprobe.github.io/guides/bulk-website-screenshots/
 https://plainprobe.github.io/guides/check-french-company-siren/
 https://plainprobe.github.io/guides/ai-crawler-readiness/

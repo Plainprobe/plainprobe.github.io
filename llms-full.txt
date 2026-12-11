@@ -140,6 +140,7 @@ Updated 11 December 2026
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
+ How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Screenshot Websites in Bulk (2026 Guide) 
  How to Check a French Company by SIREN or SIRET 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -457,6 +458,9 @@ Updated 11 December 2026
 
  How to Get a YouTube Transcript for AI and RAG 
  Get YouTube transcripts in the spoken language, split into RAG chunks with chapters and timestamps, for playlists and channels in bulk. Tested on 50 videos.
+
+ How to Download All Transcripts From a YouTube Channel or Playlist 
+ Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
 
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
@@ -2364,7 +2368,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -2492,6 +2496,7 @@ Updated 10 December 2026
  No. Only public captions and metadata are read; age-restricted and members-only videos return a status instead.
 
  Guide: How to Get a YouTube Transcript for AI and RAG 
+ Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
 
  Try it on Apify 
@@ -2900,6 +2905,7 @@ Updated 11 December 2026
 
  Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  Guide: How to Get a YouTube Transcript for AI and RAG 
+ Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -3298,7 +3304,7 @@ Updated 11 December 2026
  We sampled 50 videos: 40 from ten searches in French, Spanish, German, Japanese, Hindi and English, 8 from science and programming channels, a classic video and one non-existent ID. 41 had a transcript; 8 had no captions at all (music mixes, Shorts, one cooking video) and one did not exist. Of the 41, the spoken language was French, Spanish, German, Hindi or English; several English videos were auto-dubbed into more than 20 languages.
 
  5. Playlists, channels and thousands of videos
- Plainprobe YouTube Transcript for AI takes video, playlist, channel or search URLs and returns one JSON record per video with a status, the metadata, the text, timestamped segments and RAG chunks per chapter, plus optional Markdown, SRT and VTT, at $0.002 per transcript; videos without captions are free. On the same 50 videos it returned all 41 transcripts in the spoken language, in about 0.6 s of compute per video. For documents and web pages rather than videos, see PDF to Markdown for LLMs .
+ Plainprobe YouTube Transcript for AI takes video, playlist, channel or search URLs and returns one JSON record per video with a status, the metadata, the text, timestamped segments and RAG chunks per chapter, plus optional Markdown, SRT and VTT, at $0.002 per transcript; videos without captions are free. On the same 50 videos it returned all 41 transcripts in the spoken language, in about 0.6 s of compute per video. To fetch a whole channel or playlist and search it for a word, see how to download all transcripts from a YouTube channel . For documents and web pages rather than videos, see PDF to Markdown for LLMs .
 
  Limits to keep in mind
  Transcripts belong to their creators: quoting and summarising is common, republishing whole transcripts may not be allowed.
@@ -3317,6 +3323,60 @@ Updated 11 December 2026
 
  How should I split a transcript for RAG?
  Split along chapters when the video has them, keep chunks of about 1,000 to 2,000 characters, and store the start time with each chunk so the answer can link to the exact second.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
+
+Updated 11 December 2026 
+
+ How to Download All Transcripts From a YouTube Channel or Playlist
+ YouTube shows transcripts one video at a time, so to get a whole channel or playlist you need a tool that first lists the videos (a channel URL or @handle, or a playlist URL), then fetches the caption track of each one in the spoken language and returns one record per video. Plan for videos with no captions, live replays and long channels: a good bulk run marks each failure with a status instead of stopping, and lets you resume where it stopped.
+
+ 1. Which links to start from
+ Channel : https://www.youtube.com/@handle or https://www.youtube.com/channel/UC... . Videos are listed newest first.
+ Playlist : any URL with list=PL... , including a watch URL that carries a playlist.
+ Search : a YouTube search results URL, when you want the videos about a topic rather than from one creator.
+ Set a maximum number of videos per channel or playlist before you start: a large channel can hold thousands of videos, and you rarely need all of them.
+
+ 2. What goes wrong in bulk
+ No captions : music videos, many Shorts and some old uploads have neither uploaded nor automatic captions.
+ Live replays : a stream ended without a public replay has nothing to read.
+ Wrong language : auto-dubbed videos list automatic tracks in 20 or more languages; taking the first one often gives a translation instead of the spoken language.
+ Members-only and age-restricted videos need a signed-in account and should be skipped, not forced.
+ Run time : hundreds of videos take minutes; the job must save what it already has if it is interrupted.
+
+ 3. Search a whole channel for a word
+ Once you have every transcript with timestamped lines, finding where a brand, product or topic is mentioned is a simple search. Keep the start second of each matching line and build a link such as https://www.youtube.com/watch?v=ID&t=754s to open the video at that moment. Ignore case and accents, and search the uploaded captions when they exist: automatic captions often mishear names.
+
+ 4. One run for a channel or a playlist
+ Plainprobe YouTube Transcript for AI takes channel, playlist, search or video URLs, up to 1,000 videos per channel or playlist, and returns one JSON record per video with a status , the metadata, the text, timestamped segments and RAG chunks. Give it searchTerms and each record also lists every line that mentions them, with a link to the exact second. In our tests, 240 videos from a playlist and a channel took 160 seconds. Videos without captions, private or blocked are returned with their status and are free; if the run timeout gets close, it stops cleanly and lists the remaining videos in RETRY_INPUT so the next run picks up from there. Price: $0.002 per transcript, and the first 100 transcripts of each Apify account are free until 31 January 2027.
+ {"videos": ["https://www.youtube.com/@3blue1brown"],
+ "maxVideosPerSource": 50,
+ "searchTerms": ["neural network"],
+ "includeSegments": false} 
+ To prepare one video for an AI model instead, see how to get a YouTube transcript for AI and RAG .
+
+ Use transcripts lawfully
+ Transcripts belong to their creators: analysing and quoting is common, republishing whole transcripts may not be allowed.
+ Only public videos are read; nothing that needs an account.
+
+ FAQ
+ Can I download the transcripts of a whole YouTube channel?
+ YouTube itself only shows one transcript at a time. A bulk tool can list the channel's videos (newest first), fetch each caption track and return one record per video; videos without captions simply come back marked as such.
+
+ How do I get the transcripts of a YouTube playlist?
+ Give the playlist URL (with list=...) to a tool that expands playlists: it reads every video in the playlist and returns the transcripts in one dataset, with the video ID, title and publish date next to each text.
+
+ What happens to videos that have no transcript?
+ Music, many Shorts and some live replays have no caption track at all. A good tool returns a clear status such as no_captions for them instead of failing the whole batch, and does not charge for them.
+
+ How can I find every video of a channel that mentions a word?
+ Fetch the channel's transcripts and search them for the word, keeping the start time of each caption line so you can open the video at that second.
 
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
