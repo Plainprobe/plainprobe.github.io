@@ -62,7 +62,7 @@
     },
     {
       "name": "plainprobe--url-to-markdown",
-      "title": "URL to Markdown: clean page text for LLMs and RAG",
+      "title": "URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG",
       "documentationUrl": "https://plainprobe.github.io/tools/url-to-markdown/",
       "actor": "plainprobe/url-to-markdown"
     }

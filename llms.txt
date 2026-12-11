@@ -42,7 +42,7 @@
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
 - [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
-- [URL to Markdown: clean page text for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+- [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
   - Apify Actor: https://apify.com/plainprobe/url-to-markdown (id `plainprobe/url-to-markdown`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items
   - Example input: `{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}`

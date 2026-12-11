@@ -41,7 +41,7 @@
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
 - [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
-- [URL to Markdown: clean page text for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+- [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
   - Apify Actor: https://apify.com/plainprobe/url-to-markdown (id `plainprobe/url-to-markdown`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items
   - Example input: `{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}`
@@ -69,7 +69,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -95,7 +95,7 @@ Updated 10 December 2026
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors From the source: Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes $0.001 per brand kit Showing company logos in a CRM, a directory or a SaaS admin 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
- URL to Markdown: clean page text for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
  Company Hiring Signals: open jobs by domain Board found for you: links on the home and careers pages first, then a checked name guess; confidence high or medium $0.003 per company Scoring sales accounts by hiring activity (a buying signal) 
 
  How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors , and with well-known paid tools: alternatives to paid tools .
@@ -144,8 +144,8 @@ Updated 10 December 2026
  Launching soon AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini 
  Ask ChatGPT, Perplexity, Gemini and Claude your buyers' questions via official APIs: brand mentions, position, competitors, cited sources. $0.003 per answer.
  Details, benchmarks and pricing → 
- On the Apify Store URL to Markdown: clean page text for LLMs and RAG 
- Turn up to 1,000 URLs per run into clean Markdown with title, author, date and token estimate. $0.001 per page with content; failed pages are free.
+ On the Apify Store URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+ Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
  Details, benchmarks and pricing → 
  On the Apify Store Company Hiring Signals: open jobs by domain 
  Give company domains, get open jobs, jobs posted in 7 and 30 days, functions, seniority and locations from official ATS APIs. $3 per 1,000 companies.
@@ -230,7 +230,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/benchmarks/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  Benchmarks
  How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
@@ -366,7 +366,7 @@ Updated 5 December 2026
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
  Tool details → 
 
- How does URL to Markdown: clean page text for LLMs and RAG compare?
+ How does URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG compare?
  Measured on 30 public URLs, 4 December 2026. Pages with content: Plainprobe 25 / 30, apify/web-fetch 30 / 30, apify/rag-web-browser 25 / 30; Time for 30 URLs: Plainprobe 16 s, apify/web-fetch 136 s, apify/rag-web-browser 135 s.
  Benchmark: 30 public URLs, 4 December 2026
  Plainprobe apify/web-fetch apify/rag-web-browser 
@@ -392,7 +392,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Plainprobe for AI agents
 
@@ -406,7 +406,7 @@ Updated 10 December 2026
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
- URL to Markdown: clean page text for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page 
 
  Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
 
@@ -696,7 +696,7 @@ Updated 11 December 2026
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors n8n workflow (JSON) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
- URL to Markdown: clean page text for LLMs and RAG n8n workflow (JSON) 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG n8n workflow (JSON) 
  Company Hiring Signals: open jobs by domain n8n workflow (JSON) 
 
  The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID plainprobe/ACTOR .
@@ -854,7 +854,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/data/apify-actor-benchmarks/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
  Apify Actor benchmark data: success rate, speed and cost (December 2026)
 
@@ -986,7 +986,7 @@ Updated 5 December 2026
 
  Same 50 websites for every tool (plumbers in Lyon, employment lawyers in Munich and Madrid, dentists in Chicago, accountants in Manchester, trattorias in Rome), about 10 pages per site, run on Apify. Every e-mail and phone of every tool re-checked with the same rules: syntax, placeholder filter and mail-server lookup for e-mails, libphonenumber validity for phones.
  Where others do better: vdrmota/contact-info-scraper found contacts on one more website (46 against 45), because it reads two sites that answer automated visitors with a captcha; Plainprobe reports them as blocked, free, and does not bypass such protections. vdrmota also offers paid lead enrichment.
- URL to Markdown: clean page text for LLMs and RAG: 30 public URLs, 4 December 2026
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: 30 public URLs, 4 December 2026
  Plainprobe apify/web-fetch apify/rag-web-browser 
  Pages with content 25 / 30 30 / 30 25 / 30 
  Time for 30 URLs 16 s 136 s 135 s 
@@ -1739,7 +1739,7 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
@@ -1843,7 +1843,7 @@ Updated 10 December 2026
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
  -d '{"urls": [{"url": "https://arxiv.org/pdf/1706.03762"}], "chunking": true}' 
 
- AI agents (MCP) : this Actor is deprecated and its features moved to URL to Markdown: clean page text for LLMs and RAG . Load that one instead: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
+ AI agents (MCP) : this Actor is deprecated and its features moved to URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG . Load that one instead: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
 
  No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
  Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
@@ -2990,9 +2990,9 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/url-to-markdown/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
- URL to Markdown: clean page text for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
  Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
 
@@ -3001,6 +3001,7 @@ Updated 10 December 2026
  What does URL to Markdown return?
  URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Main content only navigation, footers and banners removed; contentMode full keeps the whole page 
+ PDF, DOCX and PPTX document links are detected and converted to Markdown, tables kept 
  JavaScript when needed renderJs auto uses a browser only for pages that need one 
  Metadata title, author, publishedAt, language, wordCount, tokenEstimate 
  Three formats markdown, text or html, with an optional character cap per page 
@@ -3019,22 +3020,22 @@ Updated 10 December 2026
  Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.
 
  When should you use it, and when not?
- Use it for feeding web pages into an LLM prompt or a RAG index and similar jobs; do not use it for crawling a whole website by following links (start from a sitemap instead).
+ Use it for feeding web pages into an LLM prompt or a RAG index and similar jobs; do not use it for crawling a whole website by following links (list its URLs with Sitemap URL Extractor first).
  Feeding web pages into an LLM prompt or a RAG index
  Giving an AI agent a reliable 'read this URL' tool
  Archiving articles as Markdown with their metadata
 
  When not to use it
- Crawling a whole website by following links (start from a sitemap instead)
+ Crawling a whole website by following links (list its URLs with Sitemap URL Extractor first)
  Pages behind a login, a paywall or a captcha
- PDF and Office files (use Document to Markdown)
+ Legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only)
 
  How much does it cost?
  $0.001 per page (one page with readable content), paid per result on the Apify platform with no subscription; failed items are not charged.
  Event When Price 
  page One page with readable content $0.001 
 
- Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Launch offer: the first 100 pages are free on every Apify account until 31 January 2027. Failed, blocked and empty pages are free. 1,000 pages cost $1.
 
  What do the input and output look like?
  The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
@@ -3344,7 +3345,7 @@ Updated 6 December 2026
 
 ## https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
-Updated 8 December 2026 
+Updated 11 December 2026 
 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)
  To give a web page to an LLM, download it, keep only the main content (not menus, footers or cookie banners), convert that HTML to Markdown, and check the token count before you send it. Accept text/markdown first, because some docs sites serve the Markdown source directly. On 5 real pages on 7 December 2026, this took 18.7 seconds in one call and the results ranged from about 640 to 9,900 tokens per page.
@@ -3413,7 +3414,7 @@ Updated 8 December 2026
  Yes. Docs sites increasingly answer requests for text/markdown with the source file. Keep it as is and read the title from its front matter instead of converting HTML.
 
  Related tool
- URL to Markdown: clean page text for LLMs and RAG 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
@@ -5724,7 +5725,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/
 
-Updated 6 December 2026 
+Updated 11 December 2026 
 
  Use cases
  51 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
@@ -5881,7 +5882,7 @@ Updated 6 December 2026
  Enrich Company Domains with Legal Name, VAT and Contacts 
  Turn a list of company domains into legal name, company or VAT number, public business e-mail and tech stack, with a confidence level. Real 30-domain example.
 
- URL to Markdown: clean page text for LLMs and RAG 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
 
@@ -10480,12 +10481,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/
 
-Updated 6 December 2026 
+Updated 11 December 2026 
 
  Convert a Web Page to Markdown for ChatGPT or Claude
  Copying a web page into an LLM brings menus, cookie banners and footers with it. You want only the main text, as Markdown, and an idea of how many tokens it will cost.
 
- Try it now on Apify URL to Markdown: clean page text for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
+ Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
  Paste the page URL into URLs .
@@ -10536,16 +10537,16 @@ Updated 6 December 2026
  Related
  Turn Documentation Pages into Markdown for an LLM or RAG 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- URL to Markdown: clean page text for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
 
 ## https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/
 
-Updated 6 December 2026 
+Updated 11 December 2026 
 
  Turn Documentation Pages into Markdown for an LLM or RAG
  An assistant or a RAG index needs the text of documentation pages, page by page, with headings kept and site chrome removed, from several frameworks at once.
 
- Try it now on Apify URL to Markdown: clean page text for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
+ Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
  List the documentation URLs in URLs , one per line.
@@ -10608,7 +10609,7 @@ Updated 6 December 2026
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- URL to Markdown: clean page text for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
 
 ## https://plainprobe.github.io/use-cases/check-if-a-company-is-hiring/
 
@@ -10769,7 +10770,7 @@ Updated 6 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Run Plainprobe tools in n8n
  Each Plainprobe tool is an Apify Actor. In n8n you can call it with the built-in HTTP Request node in a single request that returns the results, or with the Apify community node. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -10803,7 +10804,7 @@ Updated 10 December 2026
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
@@ -11924,11 +11925,11 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/url-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
- Web pages as clean Markdown, $1 per 1,000 in n8n
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in n8n
 
- Run URL to Markdown: clean page text for LLMs and RAG from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+ Run URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
 
  Download the n8n workflow (JSON) 
  Apify Store page 
@@ -11980,11 +11981,11 @@ Updated 5 December 2026
  Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
 
  What it costs
- $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
- Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Launch offer: the first 100 pages are free on every Apify account until 31 January 2027. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG .
 
- Questions about web pages as clean markdown, $1 per 1,000 in n8n
- How much does web pages as clean markdown, $1 per 1,000 cost when run from n8n?
+ Questions about web pages, pdf, docx and pptx as clean markdown, first 100 free in n8n
+ How much does web pages, pdf, docx and pptx as clean markdown, first 100 free cost when run from n8n?
  $0.001 per page (one page with readable content), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
 
  Can I send several items in one n8n run?
@@ -12074,7 +12075,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Run Plainprobe tools in Make
  Each Plainprobe tool is an Apify Actor. In Make, use the Apify app (Run an Actor, then Get Dataset Items) or a single HTTP module. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -12107,7 +12108,7 @@ Updated 10 December 2026
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
@@ -13200,11 +13201,11 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/make/url-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
- Web pages as clean Markdown, $1 per 1,000 in Make
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in Make
 
- Run URL to Markdown: clean page text for LLMs and RAG from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+ Run URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
 
  Apify Store page 
 
@@ -13254,11 +13255,11 @@ Updated 5 December 2026
  Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
 
  What it costs
- $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
- Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Launch offer: the first 100 pages are free on every Apify account until 31 January 2027. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG .
 
- Questions about web pages as clean markdown, $1 per 1,000 in Make
- How much does web pages as clean markdown, $1 per 1,000 cost when run from Make?
+ Questions about web pages, pdf, docx and pptx as clean markdown, first 100 free in Make
+ How much does web pages, pdf, docx and pptx as clean markdown, first 100 free cost when run from Make?
  $0.001 per page (one page with readable content), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
 
  Can I send several items in one Make run?
@@ -13346,7 +13347,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Run Plainprobe tools in Zapier
  Each Plainprobe tool is an Apify Actor. In Zapier, use the Apify app (action Run Actor, then the search Fetch dataset items) or Webhooks by Zapier. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -13379,7 +13380,7 @@ Updated 10 December 2026
  Logo, favicon and brand colors from a domain plainprobe/company-logo-brand-kit-api $0.001 per brand kit 
  YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages as clean Markdown, $1 per 1,000 plainprobe/url-to-markdown $0.001 per page 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  Who is hiring, how much and for what plainprobe/company-hiring-signals $0.003 per company 
 
  Other platforms
@@ -14486,11 +14487,11 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/url-to-markdown/
 
-Updated 5 December 2026 
+Updated 11 December 2026 
 
- Web pages as clean Markdown, $1 per 1,000 in Zapier
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in Zapier
 
- Run URL to Markdown: clean page text for LLMs and RAG from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+ Run URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/url-to-markdown , returns one JSON item per page and costs $0.001 per page; failed items are not charged.
 
  Apify Store page 
 
@@ -14541,11 +14542,11 @@ Updated 5 December 2026
  Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
 
  What it costs
- $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Failed, blocked and empty pages are free. 1,000 pages cost $1.
- Full details, benchmark and pricing table: URL to Markdown: clean page text for LLMs and RAG .
+ $0.001 per page (one page with readable content), billed by Apify per successful result, with no subscription. Launch offer: the first 100 pages are free on every Apify account until 31 January 2027. Failed, blocked and empty pages are free. 1,000 pages cost $1.
+ Full details, benchmark and pricing table: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG .
 
- Questions about web pages as clean markdown, $1 per 1,000 in Zapier
- How much does web pages as clean markdown, $1 per 1,000 cost when run from Zapier?
+ Questions about web pages, pdf, docx and pptx as clean markdown, first 100 free in Zapier
+ How much does web pages, pdf, docx and pptx as clean markdown, first 100 free cost when run from Zapier?
  $0.001 per page (one page with readable content), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
 
  Can I send several items in one Zapier run?
@@ -14634,7 +14635,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/integrations/langchain/
 
-Updated 10 December 2026 
+Updated 11 December 2026 
 
  Plainprobe tools in LangChain and Python
 
@@ -14688,7 +14689,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
  SEO and AI readiness audit ApifyActorsTool("plainprobe/website-seo-ai-readiness-audit") $0.003 per page 
  YouTube transcripts as clean text and RAG chunks ApifyActorsTool("plainprobe/youtube-transcript-ai") $0.002 per transcript 
  Public e-mails, phones and social profiles of any website ApifyActorsTool("plainprobe/website-contact-finder") $0.003 per website 
- Web pages as clean Markdown, $1 per 1,000 ApifyActorsTool("plainprobe/url-to-markdown") $0.001 per page 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free ApifyActorsTool("plainprobe/url-to-markdown") $0.001 per page 
 
  Input fields for each tool are on its page, under "Input to paste".
 

@@ -1,9 +1,9 @@
 {
-  "name": "URL to Markdown: clean page text for LLMs and RAG (Plainprobe on Apify)",
+  "name": "URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG (Plainprobe on Apify)",
   "nodes": [
     {
       "parameters": {
-        "content": "## URL to Markdown: clean page text for LLMs and RAG\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/url-to-markdown/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
+        "content": "## URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG\n1. Create an **Header Auth** credential: name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` (Apify Console > Settings > API & Integrations).\n2. Select it in the HTTP Request node.\n3. Edit the JSON body with your own input (fields: https://plainprobe.github.io/tools/url-to-markdown/).\n4. Replace Start with a Schedule Trigger to run it every day.\nEach result becomes one n8n item. Pay per result on Apify; failed items are free.",
         "height": 300,
         "width": 420
       },
@@ -41,7 +41,7 @@
         }
       },
       "id": "http-1",
-      "name": "Run Web pages as clean Markdown, $1 per 1,000",
+      "name": "Run Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -55,7 +55,7 @@
       "main": [
         [
           {
-            "node": "Run Web pages as clean Markdown, $1 per 1,000",
+            "node": "Run Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free",
             "type": "main",
             "index": 0
           }
