@@ -4527,7 +4527,7 @@ curl -s -H 'accept: application/dns-json' \
  A temporary DNS failure read as “no record”: retry before concluding that SPF is missing.
 
  4. Many domains
- Plainprobe Domain & Tech Stack Intelligence returns SPF, DMARC, DKIM (common selectors), MTA-STS, an e-mail security score, SSL, RDAP dates and the detected technologies as one JSON record per domain, at $0.003 per domain. For the DKIM key and how to find its selector, see How to look up a DKIM record . To see which provider receives the mail, see How to find a domain's e-mail provider .
+ Plainprobe Company Enrichment by Domain returns, in its domainProfile block, spf , dmarcPolicy , an emailSecurityScore , the MX records and e-mail provider, sslIssuer , sslValidTo and the registration date, next to the company identity and detected technologies, as one JSON record per website ($5 per 1,000 companies, charged only when a legal identity or business contact is found (other rows are free)). It does not test DKIM selectors: for that, see How to look up a DKIM record . To see which provider receives the mail, see How to find a domain's e-mail provider .
 
  Limits to keep in mind
  DKIM selectors cannot be listed from DNS, so a missing DKIM result is not proof of absence.
@@ -5173,7 +5173,7 @@ curl -s -H 'accept: application/dns-json' \
  Assuming the provider that receives mail also sends it: check the SPF record too (see How to check SPF, DKIM and DMARC ).
 
  5. Many domains
- Plainprobe Domain & Tech Stack Intelligence reads the MX records of each domain and names the provider (about 30 patterns, gateways included), together with SPF, DMARC, DKIM, an e-mail security score, SSL and RDAP dates, as one JSON record per domain at $0.003 per domain.
+ Plainprobe Company Enrichment by Domain reads the MX records of each website's domain and returns them with the detected emailProvider , spf , dmarcPolicy and an emailSecurityScore in its domainProfile block, alongside the company identity, as one JSON record per website ($5 per 1,000 companies, charged only when a legal identity or business contact is found (other rows are free)).
 
  Limits to keep in mind
  MX shows who receives mail, not who sends it or which mailbox app people use.
