@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
+<title>OpenAI Agents SDK Tools: Read Web Pages, PDFs &amp; YouTube Transcripts | Plainprobe</title>
+<meta name="description" content="Tested OpenAI Agents SDK function tools that read web pages, PDFs and YouTube transcripts through Apify: clean Markdown, cost cap per call, first 100 free.">
+<link rel="canonical" href="https://plainprobe.github.io/integrations/openai-agents/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
+<meta property="og:title" content="OpenAI Agents SDK Tools: Read Web Pages, PDFs &amp; YouTube Transcripts | Plainprobe"><meta property="og:description" content="Tested OpenAI Agents SDK function tools that read web pages, PDFs and YouTube transcripts through Apify: clean Markdown, cost cap per call, first 100 free.">
+<meta property="og:url" content="https://plainprobe.github.io/integrations/openai-agents/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Apify account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one. Each tool call runs a Plainprobe Actor on Apify and bills your account per result. The token is read from the APIFY_TOKEN environment variable; the LLM key is separate."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and max_total_charge_usd caps every call."}}, {"@type": "Question", "name": "Why not the SDK's hosted WebSearchTool?", "acceptedAnswer": {"@type": "Answer", "text": "Web search returns snippets from search results. These tools read one exact URL in full, including PDFs, DOCX, PPTX and YouTube captions, and return the text itself, so the agent can quote and cite the source."}}, {"@type": "Question", "name": "Can I use the Apify MCP server instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Agents SDK supports MCP servers (MCPServerStreamableHttp). Point it at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. See the For AI agents page."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "OpenAI Agents SDK Tools: Read Web Pages, PDFs & YouTube Transcripts | Plainprobe", "url": "https://plainprobe.github.io/integrations/openai-agents/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "OpenAI Agents SDK", "item": "https://plainprobe.github.io/integrations/openai-agents/"}]}</script>
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
+<nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
+<div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / OpenAI Agents SDK</div>
+<main class="wrap">
+<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
+<div class="hero"><h1>Give OpenAI Agents SDK agents web pages, PDFs and YouTube transcripts</h1>
+<div class="answer">Two <code>@function_tool</code> tools for the OpenAI Agents SDK that call <a href="https://apify.com/plainprobe/url-to-markdown">plainprobe/url-to-markdown</a> and <a href="https://apify.com/plainprobe/youtube-transcript-ai">plainprobe/youtube-transcript-ai</a> on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (openai-agents 0.27.0, apify-client 3.6.0): a 15-page PDF read in 8.9 s (run GcalyQPlYxSr51NJW) and a YouTube transcript in 10.9 s (run SsBK93QeiBvefBXpj), Actor start included, under $0.001 of compute each.</div></div>
+<section><h2>1. The tools</h2><pre><code># pip install openai-agents apify-client
+import os
+from apify_client import ApifyClient
+from agents import function_tool
+
+client = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;])
+
+
+@function_tool
+def read_url(url: str) -&gt; str:
+    &quot;&quot;&quot;Fetch one web page, PDF, DOCX or PPTX URL and return its main content as clean Markdown.
+
+    Args:
+        url: Absolute http(s) URL of the page or document.
+    &quot;&quot;&quot;
+    run = client.actor(&quot;plainprobe/url-to-markdown&quot;).call(
+        run_input={&quot;urls&quot;: [url]},
+        max_total_charge_usd=0.05,  # hard cost cap per call
+    )
+    item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
+    if not item or item[&quot;status&quot;] != &quot;ok&quot;:  # failed pages are not charged
+        return f&quot;Could not read {url}: {item and item.get(&#x27;error&#x27;)}&quot;
+    return f&quot;# {item.get(&#x27;title&#x27;) or item[&#x27;url&#x27;]}\nSource: {item[&#x27;url&#x27;]}\n\n{item[&#x27;markdown&#x27;][:20000]}&quot;
+
+
+@function_tool
+def youtube_transcript(video_url: str) -&gt; str:
+    &quot;&quot;&quot;Return the captions of one public YouTube video as plain text, with title and channel.
+
+    Args:
+        video_url: YouTube video URL or 11-character video ID.
+    &quot;&quot;&quot;
+    run = client.actor(&quot;plainprobe/youtube-transcript-ai&quot;).call(
+        run_input={&quot;videos&quot;: [video_url], &quot;preferredLanguages&quot;: [&quot;en&quot;]},
+        max_total_charge_usd=0.05,
+    )
+    item = next(client.dataset(run.default_dataset_id).iterate_items(), None)
+    if not item or item[&quot;status&quot;] != &quot;ok&quot;:  # videos without captions are not charged
+        return f&quot;No transcript for {video_url}: {item and item.get(&#x27;error&#x27;)}&quot;
+    return f&quot;{item[&#x27;title&#x27;]} ({item[&#x27;channelName&#x27;]}, {item[&#x27;language&#x27;]})\n\n{item[&#x27;text&#x27;]}&quot;</code></pre><p>The SDK builds each tool's JSON schema from the type hints and the <code>Args:</code> docstring, so the model sees a described <code>url</code> or <code>video_url</code> parameter. Each tool returns a string; the Markdown is cut at 20,000 characters to protect the context window.</p></section>
+<section><h2>2. Give them to an agent</h2><pre><code>import asyncio
+from agents import Agent, Runner
+
+researcher = Agent(
+    name=&quot;Researcher&quot;,
+    instructions=&quot;Answer from primary sources: read the page, PDF or video before you write.&quot;,
+    tools=[read_url, youtube_transcript],
+)
+result = asyncio.run(Runner.run(
+    researcher,
+    &quot;Summarise the key idea of https://arxiv.org/pdf/1706.03762 in 5 bullet points.&quot;,
+))
+print(result.final_output)  # uses OPENAI_API_KEY (or any model provider the SDK supports)</code></pre><p>The tools were tested by invoking them through the SDK (<code>on_invoke_tool</code>, the same path the Runner uses) and by loading them into an <code>Agent</code>; the final answer depends on your model provider.</p></section>
+<section><h2>Many URLs at once</h2><p>An agent calls tools one URL at a time. To load a whole list or a whole site first, run url-to-markdown once with all URLs (and <a href="https://apify.com/plainprobe/sitemap-url-extractor">sitemap-url-extractor</a> to list a site's pages): see the tested batch code on the <a href="/integrations/llamaindex/">LlamaIndex page</a>, which works the same without LlamaIndex.</p></section>
+<section><h2>When not to use it</h2><p>Pages behind a login are not supported. For a single page on a site that never blocks you, a plain HTTP fetch is cheaper.</p></section>
+<section><h2>Questions</h2><details><summary>Do I need an Apify account?</summary><p>Yes, a free one. Each tool call runs a Plainprobe Actor on Apify and bills your account per result. The token is read from the APIFY_TOKEN environment variable; the LLM key is separate.</p></details><details><summary>What does it cost?</summary><p>url-to-markdown: first 100 pages free (launch offer, until 31 January 2027), then $1 per 1,000 pages. youtube-transcript-ai: first 100 videos free, then $2 per 1,000. Failed pages and videos without captions are never charged, and max_total_charge_usd caps every call.</p></details><details><summary>Why not the SDK&#x27;s hosted WebSearchTool?</summary><p>Web search returns snippets from search results. These tools read one exact URL in full, including PDFs, DOCX, PPTX and YouTube captions, and return the text itself, so the agent can quote and cite the source.</p></details><details><summary>Can I use the Apify MCP server instead?</summary><p>Yes. The Agents SDK supports MCP servers (MCPServerStreamableHttp). Point it at https://mcp.apify.com/?tools=plainprobe/url-to-markdown,plainprobe/youtube-transcript-ai with an Authorization: Bearer header holding your Apify token. See the For AI agents page.</p></details></section>
+<p class="small">Other platforms: <a href="/integrations/langchain/">LangChain and Python</a> · <a href="/integrations/llamaindex/">LlamaIndex</a> · <a href="/integrations/crewai/">CrewAI</a> · <a href="/integrations/n8n/">n8n</a> · <a href="/integrations/make/">Make</a> · <a href="/integrations/zapier/">Zapier</a> · <a href="/for-ai-agents/">AI agents (MCP)</a> · <a href="/integrations/">All integrations</a></p>
+</main>
+<footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
+<a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
+<a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
+</body></html>
