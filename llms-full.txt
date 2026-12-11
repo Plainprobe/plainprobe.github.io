@@ -7333,7 +7333,7 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
  No. It returns the text layer of each page in reading order, which is what most prompts and embeddings need. If you need Markdown headings and pipe tables from a PDF, a local library such as pymupdf4llm does layout analysis.
 
  What about scanned PDFs?
- Pages without a text layer are read with OCR (English, first 10 pages) and the row says <code>extraction: "ocr"</code>. For longer scans or other languages, run a dedicated OCR first.
+ Pages without a text layer are read with OCR (English, first 10 pages) and the row says extraction: "ocr" . For longer scans or other languages, run a dedicated OCR first.
 
  What does it cost?
  $0.001 per URL converted with content, whatever the number of PDF pages; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty URLs are free.
@@ -7410,10 +7410,10 @@ Updated 11 December 2026
 
  FAQ
  Does it run JavaScript?
- Yes, when needed: with <strong>JavaScript rendering</strong> on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
+ Yes, when needed: with JavaScript rendering on auto , a page is opened in a browser only when the plain HTML has too little text.
 
  Why keep links?
- Links are context for the model and let answers cite sources; turn off <strong>Include links</strong> if you prefer plain text.
+ Links are context for the model and let answers cite sources; turn off Keep links if you prefer plain text.
 
  Can it crawl a whole site?
  It converts the URLs you give. To list every page of a site first, use the sitemap extractor and pass its URLs.
@@ -10406,7 +10406,7 @@ Updated 11 December 2026
  How to do it, step by step
  Paste the page URL into URLs .
  Keep Content mode on main to drop navigation, header and footer.
- Turn off Include links if you only need the text for a prompt.
+ Turn off Keep links if you only need the text for a prompt.
  Copy markdown into your prompt; check tokenEstimate against the context window of your model.
 
  The exact input used for the example below:
@@ -10441,7 +10441,7 @@ Updated 11 December 2026
 
  FAQ
  Does it work on pages that need JavaScript?
- Yes. With <strong>JavaScript rendering</strong> on <code>auto</code>, a page is opened in a browser only when the plain HTML has too little text.
+ Yes. With JavaScript rendering on auto , a page is opened in a browser only when the plain HTML has too little text.
 
  How is the token count estimated?
  It is an estimate from the text length, good for sizing a prompt; the exact count depends on the model's tokenizer.
@@ -10512,13 +10512,13 @@ Updated 11 December 2026
 
  FAQ
  How many pages per run?
- A list of URLs of any length; pages are fetched in parallel (<strong>Parallel pages</strong>, 10 by default).
+ A list of URLs of any length; pages are fetched in parallel ( Parallel pages , 10 by default).
 
  Does it follow links to crawl the whole site?
  No, it converts the URLs you give. To list every page of a documentation site first, use Sitemap URL Extractor.
 
  Is a very long page cut?
- Only above <strong>Max characters per page</strong> (200,000 by default); the row then says <code>truncated: true</code>.
+ Only above Max characters per page (200,000 by default); the row then says truncated: true .
 
  Related
  Convert a Web Page to Markdown for ChatGPT or Claude 
@@ -10593,7 +10593,7 @@ Updated 11 December 2026
  The row says so with a clear status and no jobs; check the careers page by hand.
 
  Can I get the job list itself?
- Yes, turn on <strong>Include every job</strong> to add each job's title, department, location and date.
+ Yes, turn on Include every job to add each job's title, department, location and date.
 
  Related
  Find Which Companies Are Hiring for a Role (Keyword Search) 
@@ -10672,13 +10672,13 @@ Updated 11 December 2026
 
  FAQ
  Can I give several keywords?
- Yes, <strong>Title keywords</strong> is a list; each matching title is counted once.
+ Yes, Title keywords is a list; each matching title is counted once.
 
  Does it search all companies on the web?
  No. You bring the list of company domains; it reads the public job board of each one.
 
  How fresh is the data?
- Jobs are read live at run time; each row carries <code>fetchedAt</code> and the job dates.
+ Jobs are read live at run time; each row carries fetchedAt and the job dates.
 
  Related
  Check If a Company Is Hiring (from Its Domain) 
