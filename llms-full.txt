@@ -4551,7 +4551,7 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 ## https://plainprobe.github.io/guides/convert-docx-to-markdown/
 
-Updated 11 December 2026 
+Updated 14 December 2026 
 
  How to Convert Word (DOCX) and PowerPoint to Markdown
  To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
@@ -4567,7 +4567,7 @@ Updated 11 December 2026
  Headings made by hand : use real heading styles in the source if you control it.
 
  3. Preparing the result for AI
- Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk. Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs and HTML to Markdown .
+ Keep the heading hierarchy, split the Markdown into chunks along headings, and store the file name and conversion date with each chunk (worked example with a real run: Word .docx to Markdown for RAG ). Tables are easier for a model to use as JSON rows than as long pipe tables. See also PDF to Markdown for LLMs and HTML to Markdown .
 
  4. Many files
  Plainprobe URL to Markdown takes up to 1,000 public URLs per run, detects DOCX, PPTX and PDF files by their content and returns each as Markdown with its title, word count, token estimate and page count, plus optional chunks for RAG ( chunkTokens ); the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per page with content; failed, blocked and empty pages are free. Web pages go through the same call, so a mixed list of links needs no sorting.
