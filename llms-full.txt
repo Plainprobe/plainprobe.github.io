@@ -2934,6 +2934,7 @@ Updated 14 December 2026
  Use cases with real examples
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
+ Convert an RSS or Atom Feed to Markdown for an LLM 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Turn Documentation Pages into Markdown for an LLM or RAG
@@ -5719,7 +5720,7 @@ Updated 11 December 2026
 Updated 14 December 2026 
 
  Use cases
- 35 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
+ 36 concrete tasks, each solved step by step with one tool, with the input and the real output of a run. Pick the task closest to yours and press Try it now.
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
@@ -5780,6 +5781,9 @@ Updated 14 December 2026
 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Turn .pptx slides and .xlsx sheets from URLs into Markdown with tables, chart data and slide titles, ready for a prompt or a RAG index. Real run on a deck and a 2-sheet workbook.
+
+ Convert an RSS or Atom Feed to Markdown for an LLM 
+ Turn an RSS or Atom feed URL into one Markdown document: each post as a linked heading with its date, author and summary, ready to summarise with a model. Real run on a public blog feed.
 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Turn web pages into clean Markdown without menus, headers and footers, split into token-sized chunks with heading paths for a vector store. Real example on a Wikipedia article.
@@ -7480,6 +7484,66 @@ Updated 14 December 2026
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Turn Documentation Pages into Markdown for an LLM or RAG 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+
+## https://plainprobe.github.io/use-cases/rss-feed-to-markdown-for-llms/
+
+Updated 14 December 2026 
+
+ Convert an RSS or Atom Feed to Markdown for an LLM
+ You want a model to summarise or watch a blog, a changelog or a news feed, but feed XML is noisy (CDATA, HTML inside tags, namespaces) and wastes tokens.
+
+ Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
+
+ How to do it, step by step
+ Put the feed URL (RSS 2.0 or Atom) in URLs ; mix it with web pages or PDFs if you like.
+ The feed title becomes the # heading ; each post becomes a ## [title](link) section with its ISO 8601 date and author.
+ Read tokenEstimate to check the size, then send markdown to your model with your summary prompt.
+ Schedule the run on Apify to get the feed again every day.
+
+ The exact input used for the example below:
+ {
+ "urls": [
+ "https://blog.python.org/feeds/posts/default?alt=rss"
+ ]
+} 
+
+ Real result
+ Run 7TWLTeeslg51ealhl on 2026-12-14: status SUCCEEDED, 1 item(s), 1.8 s of run time. Output shortened for reading (long text cut with “…”).
+
+ The feed “Python Insider” came back in 45 ms as 1,192 words (about 3,186 tokens), one linked section per post with its date and author.
+ [
+ {
+ "url": "https://blog.python.org/feeds/posts/default?alt=rss",
+ "status": "ok",
+ "title": "Python Insider",
+ "wordCount": 1192,
+ "tokenEstimate": 3186,
+ "extraction": "feed",
+ "tookMs": 45,
+ "markdown": "# Python Insider\n\nThe official blog of the Python core development team.\n\nWebsite: https://blog.python.org/\n\n## [Python 3.15.3 and 3.14.11 are out](https://blog.python.org/2026/12/python-3153-31411/)\n\n*2026-12-08T00:00:00.000Z · Hugo van Kemenade*\n\nGet yer bug fixes\n\n## [XTM Transifex sponsors Python’s documentation translations](https://blog.python.org/2026/11/transifex-sponsors-python-docs/)\n\n*2026-11-16T00:00:00.000Z · Stan Ulbrych*\n\nXTM Transifex is supporting Python’s documentation translat…"
+ }
+] 
+
+ Try it now with your own input 
+
+ FAQ
+ Does it fetch the full article of each post?
+ No. It converts what the feed contains (title, link, date, author, summary or content). To get full articles, send the post links to the same Actor as URLs.
+
+ Which feed formats?
+ RSS 2.0 and Atom, gzipped or not. The format is detected from the content, not the file extension.
+
+ What does it cost?
+ $0.001 per URL converted with content; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty URLs are free.
+
+ Is there a free way?
+ Yes: feedparser in Python. Use the Actor when you also convert web pages, PDFs or Office files in the same call, or from an AI agent through the Apify MCP server.
+
+ Related
+ Convert a Web Page to Markdown for ChatGPT or Claude 
+ Convert PowerPoint and Excel Files to Markdown for an LLM 
+ How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
 
 ## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/

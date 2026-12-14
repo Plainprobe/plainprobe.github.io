@@ -91,6 +91,7 @@ https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/
 https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/
 https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/
 https://plainprobe.github.io/use-cases/powerpoint-and-excel-to-markdown-for-llms/
+https://plainprobe.github.io/use-cases/rss-feed-to-markdown-for-llms/
 https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/
 https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/
 https://plainprobe.github.io/use-cases/pdf-form-to-json/
