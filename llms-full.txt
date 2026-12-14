@@ -7669,10 +7669,20 @@ Updated 14 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Put the .docx or .odt URLs in URLs (direct download links; mix them with web pages or PDFs if you like).
+ Put the .docx or .odt URLs in URLs , or call it from Python with the code below (direct download links; mix them with web pages or PDFs if you like).
  Set chunkTokens (tokens per chunk) to get chunks ready to embed, each with its heading path.
  Headings become # levels, numbered and bulleted lists stay lists, tables become Markdown tables and hyperlinks stay [text](url) .
  Send chunks to your embedding model, or markdown to your LLM as context.
+ from apify_client import ApifyClient
+client = ApifyClient("YOUR_APIFY_TOKEN")
+run = client.actor("plainprobe/url-to-markdown").call(
+ run_input={"urls": ["https://calibre-ebook.com/downloads/demos/demo.docx"],
+ "chunkTokens": 400},
+ logger=None)
+for doc in client.dataset(run.default_dataset_id).iterate_items():
+ print(doc["status"], doc["wordCount"], len(doc["chunks"] or []))
+ for chunk in doc["chunks"] or []:
+ print(" > ".join(chunk["headings"]), chunk["tokenEstimate"]) 
 
  The exact input used for the example below:
  {
