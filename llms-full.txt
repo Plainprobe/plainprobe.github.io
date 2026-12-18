@@ -73,7 +73,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 11 December 2026 
+Updated 18 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -140,6 +140,10 @@ Updated 11 December 2026
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
  How to Find the Contact E-mail and Phone of a Website 
  How to Get a YouTube Transcript for AI and RAG 
+ How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel) 
+ How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
+ youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
+ How to Translate a YouTube Transcript (Any Video, Any Language) 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  How to Extract the Article Text From a URL (Without Menus and Ads) 
@@ -442,7 +446,7 @@ print(results)
 
 ## https://plainprobe.github.io/guides/
 
-Updated 11 December 2026 
+Updated 18 December 2026 
 
  Guides
  Practical answers with the free options included and real numbers where we have them.
@@ -461,6 +465,18 @@ Updated 11 December 2026
 
  How to Get a YouTube Transcript for AI and RAG 
  Get YouTube transcripts in the spoken language, split into RAG chunks with chapters and timestamps, for playlists and channels in bulk. Tested on 50 videos.
+
+ How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel) 
+ Download YouTube captions as SRT or WebVTT files for any public video, playlist or channel, in the language you choose, with timestamps intact.
+
+ How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
+ Summarize YouTube videos with any LLM: fetch the transcript in the spoken language, split it by chapter, summarize with links to the exact second. Works for whole channels.
+
+ youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
+ Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, the two ways to fix it, and a hosted API that also handles playlists and channels.
+
+ How to Translate a YouTube Transcript (Any Video, Any Language) 
+ Get a YouTube transcript in your language: pick the right caption track, use YouTube's auto-translate through an API, and flag machine translations for AI pipelines.
 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
@@ -2382,7 +2398,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 11 December 2026 
+Updated 18 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -2510,6 +2526,10 @@ Updated 11 December 2026
  No. Only public captions and metadata are read; age-restricted and members-only videos return a status instead.
 
  Guide: How to Get a YouTube Transcript for AI and RAG 
+ Guide: How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel) 
+ Guide: How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
+ Guide: youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
+ Guide: How to Translate a YouTube Transcript (Any Video, Any Language) 
  Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
 
@@ -3347,6 +3367,209 @@ Updated 11 December 2026
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/download-youtube-subtitles-srt-vtt/
+
+Updated 18 December 2026 
+
+ How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel)
+ To download YouTube subtitles as SRT or VTT, read the video's caption track (uploaded captions first, then automatic ones) and write each caption line with its start and end time in the subtitle format. For one of your own videos, YouTube Studio offers a download button; for any public video, playlist or channel, Plainprobe YouTube Transcript for AI returns the SRT and WebVTT files as strings when includeSrt and includeVtt are on, at $0.002 per video with captions.
+
+ 1. Your own videos: YouTube Studio
+ In YouTube Studio, open Subtitles , pick the video and the language, then use the three-dot menu to download the track as .srt , .vtt or .sbv . This only works for videos on your channel.
+
+ 2. Any public video, playlist or channel
+ Send the URLs to Plainprobe YouTube Transcript for AI with the subtitle outputs switched on:
+ {
+ "videos": ["https://www.youtube.com/@channel"],
+ "maxVideosPerSource": 50,
+ "preferredLanguages": ["en"],
+ "includeSrt": true,
+ "includeVtt": true
+} 
+ Each record has srt and vtt fields: save them as VIDEO_ID.srt and VIDEO_ID.vtt . With cleanText on (the default), sound annotations such as [Music] are removed; turn it off to keep them for accessibility.
+
+ 3. Save the files from the API
+ curl -s -X POST "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw"], "includeSrt": true}' \
+ | jq -r '.[] | select(.status=="ok") | .srt' > video.srt 
+ For several videos, loop over the records and write one file per videoId .
+
+ 4. Only part of a video
+ startTime and endTime (for example "1:30" and "4:00" ) cut the transcript, segments and subtitle files to that range, which is handy for clips and Shorts made from a longer video.
+
+ Limits to keep in mind
+ Subtitles belong to the video's creator: reuse them for accessibility, study or your own edits, and ask before republishing.
+ Automatic captions are speech recognition: names and technical terms may be misheard, and some languages come without punctuation.
+ Videos without any caption track (often music and some Shorts) have nothing to download.
+
+ FAQ
+ How do I download YouTube subtitles as an SRT file?
+ YouTube Studio lets you download captions only for your own videos. For any public video, use a tool that reads the caption track and writes it as SRT: with Plainprobe YouTube Transcript for AI, set includeSrt to true and each video record gets an srt field holding the whole file.
+
+ What is the difference between SRT and VTT?
+ Both are plain-text subtitle files with numbered or timed cues. SRT uses commas in timestamps (00:01:02,500) and is read by most video players and editors; WebVTT (.vtt) starts with a WEBVTT line, uses dots (00:01:02.500) and is the format of the HTML5 track element on the web.
+
+ Can I download subtitles for a whole playlist or channel?
+ Yes: pass the playlist or channel URL instead of a video URL and set maxVideosPerSource (up to 1,000). Each video comes back as one record with its own srt and vtt strings; videos without captions are marked and not charged.
+
+ Can I get the subtitles in another language?
+ Set preferredLanguages to the languages you want, in order. If a video has no track in those languages, translateTo asks YouTube's own auto-translate for the language you name.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/
+
+Updated 18 December 2026 
+
+ How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM
+ To summarize a YouTube video with an LLM, fetch its transcript in the language actually spoken, split it into chunks along the chapters, summarize each chunk with its start time, then merge the partial summaries into one. Keeping a timestamped link per chunk lets the summary cite the exact second. Plainprobe YouTube Transcript for AI returns the text, chapters and ready RAG chunks for videos, playlists and channels at $0.002 per transcript.
+
+ 1. Get the transcript, not the video
+ A model summarizes words, so the transcript is the input that matters. Take the caption track in the original spoken language (a common mistake is to take an auto-dubbed track in another language), and remove annotations such as [Music] . See how to get a YouTube transcript for AI for the details.
+
+ 2. Short video: one prompt
+ Under about 20 minutes, the whole text fits in one prompt for current models:
+ Summarize this YouTube transcript in 5 bullet points, then list
+the 3 most useful takeaways. Title: {title}. Channel: {channelName}.
+
+{text} 
+
+ 3. Long video: map, then reduce
+ Ask the transcript tool for chunks (on by default in Plainprobe YouTube Transcript for AI, up to chunkMaxChars characters, never crossing a chapter). Each chunk has start , end , the chapter title and a url to the exact second.
+ Map : summarize each chunk in 2 or 3 sentences, keeping its url .
+ Reduce : send the list of partial summaries and ask for one summary with a link after each point.
+ import os, requests
+API = "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items"
+items = requests.post(API, headers={"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
+ json={"videos": ["https://www.youtube.com/watch?v=VIDEO_ID"]}, timeout=300).json()
+for v in items:
+ if v["status"] != "ok":
+ continue
+ parts = [summarize(c["text"]) + " " + c["url"] for c in v["chunks"]] # your LLM call
+ print(merge(parts)) 
+
+ 4. A whole channel or playlist
+ Pass a channel or playlist URL with maxVideosPerSource , and publishedAfter (for example "7 days" ) to keep only recent uploads. Run it on a schedule for a weekly digest of the channels you follow; the n8n template does this without code.
+
+ Limits to keep in mind
+ A transcript misses what is only shown on screen (slides, code, charts): say so in the summary when it matters.
+ Automatic captions mishear names; check them before quoting.
+ Summarizing and quoting is common practice; republishing full transcripts may need the creator's permission.
+
+ FAQ
+ Can ChatGPT or Claude watch a YouTube video?
+ Most chat assistants cannot reliably open a YouTube link themselves. Give them the transcript instead: it holds every spoken word, and with timestamps the model can point to the exact moment.
+
+ How do I summarize a video longer than the model's context?
+ Split the transcript into chunks along the video's chapters, summarize each chunk, then summarize the summaries (map-reduce). Chunks of about 1,500 characters, roughly 350 tokens, keep each call small.
+
+ How do I make the summary cite the moment in the video?
+ Keep the start time of each chunk and a link like https://www.youtube.com/watch?v=ID&t=754s, and ask the model to end every point with the link of the chunk it came from.
+
+ How much does it cost to summarize 100 videos?
+ Fetching 100 transcripts with Plainprobe YouTube Transcript for AI costs $0.20 at $0.002 each; the model cost depends on your provider and the length of the videos.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/youtube-transcript-api-blocked/
+
+Updated 18 December 2026 
+
+ youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained
+ youtube-transcript-api raises RequestBlocked or IpBlocked when YouTube refuses requests from cloud IP addresses, which is why the same script works locally and fails on AWS, Google Cloud, Azure or a CI runner. There are two fixes: route the library through rotating residential proxies, or call a hosted transcript API that handles the network side, such as Plainprobe YouTube Transcript for AI on Apify ($0.002 per transcript).
+
+ 1. What the error means
+ youtube-transcript-api is a popular open-source Python library that reads YouTube's caption data directly. It needs no API key, which makes it ideal on a laptop. On servers, YouTube often treats traffic from data-centre IP ranges as automated and refuses it, and the library reports RequestBlocked or IpBlocked . Retrying from the same machine rarely helps.
+
+ 2. Fix A: proxies
+ The library accepts a proxy configuration, and its documentation describes rotating residential proxies for this case. You then manage a proxy subscription, retries and the library's updates when YouTube changes its pages.
+
+ 3. Fix B: a hosted transcript API
+ Replace the library call with one HTTP request to Plainprobe YouTube Transcript for AI :
+ import os, requests
+API = "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items"
+items = requests.post(API, headers={"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
+ json={"videos": ["VIDEO_ID"], "preferredLanguages": ["en"]}, timeout=300).json()
+segments = items[0].get("segments", []) # [{"start": 0.0, "duration": 2.1, "text": "..."}] 
+ Segments come back as start , duration and text , the same shape as the library's output, so most code downstream keeps working. You also get text , chapters, RAG chunks , metadata, and optional Markdown, SRT and VTT.
+
+ 4. What you gain beyond single videos
+ Playlists, channels (newest first) and YouTube searches as input, up to 1,000 videos per source.
+ The transcript in the language actually spoken, with a fallback flag when your preferred language is missing.
+ A status per video: videos without captions, private or removed videos are reported and not charged.
+
+ When to keep the library
+ For a script on your own computer, a handful of videos, or a residential connection, the open-source library is free and works well. A hosted API pays off when the code runs on a server, in a scheduled job or inside an AI agent.
+
+ FAQ
+ Why does youtube-transcript-api fail on my server?
+ YouTube blocks many requests that come from cloud and data-centre IP addresses (AWS, Google Cloud, Azure and similar). The open-source library then raises RequestBlocked or IpBlocked, even though the same code works on your laptop.
+
+ How do I fix RequestBlocked in youtube-transcript-api?
+ The library's own documentation suggests routing requests through rotating residential proxies. The alternative is a hosted transcript API that manages the network side for you, such as an Apify Actor called over HTTP.
+
+ Is there a youtube-transcript-api alternative for production?
+ Plainprobe YouTube Transcript for AI is an Apify Actor called with one HTTP request; it returns the text, timestamped segments, chapters, RAG chunks and metadata at $0.002 per transcript, and it also accepts playlists, channels and searches.
+
+ Does it work from n8n, LangChain or an AI agent?
+ Yes: it is a plain HTTPS endpoint, and it is also exposed as a tool through the Apify MCP server, so Claude, Cursor and other MCP clients can call it directly.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/translate-youtube-transcript/
+
+Updated 18 December 2026 
+
+ How to Translate a YouTube Transcript (Any Video, Any Language)
+ To translate a YouTube transcript, first take the caption track in the original spoken language, then ask YouTube's own auto-translate for the target language, which the player exposes for most captioned videos. Plainprobe YouTube Transcript for AI does both in one call: preferredLanguages picks the track, translateTo returns it machine-translated, and each record says which language it holds, at $0.002 per transcript.
+
+ 1. In the YouTube player
+ Open the video, click the gear icon, then Subtitles/CC and Auto-translate , and choose a language. The subtitles change on screen, but the transcript panel stays in the original language, so this does not give you text to copy.
+
+ 2. Through the API
+ {
+ "videos": ["https://www.youtube.com/watch?v=VIDEO_ID"],
+ "preferredLanguages": ["fr"],
+ "translateTo": "en"
+} 
+ Plainprobe YouTube Transcript for AI picks the French track (uploaded captions before automatic ones), asks YouTube for the English translation, and returns the text, segments and chunks in English with the same timestamps.
+
+ 3. Many languages in one channel
+ For channels that publish in several languages, list them all in preferredLanguages (for example ["en", "es", "pt-BR"] ) and keep languageFallback on: each video comes back in its best available language, flagged with languageMatched , and you translate only the ones that need it.
+
+ Limits to keep in mind
+ Machine translation of automatic captions compounds two kinds of errors: check names and numbers before quoting.
+ Videos without any caption track cannot be translated this way.
+ Translations remain derived from the creator's work: summarizing is common, republishing in full may need permission.
+
+ FAQ
+ Can I get a YouTube transcript in another language?
+ Yes, if the video has a caption track. YouTube can machine-translate a caption track into many languages (the Auto-translate option in the player). With Plainprobe YouTube Transcript for AI, set translateTo to the language code you want, for example en, es or de.
+
+ Which language should I ask for first?
+ List your languages in preferredLanguages, in order. Uploaded captions in one of them are taken first, then automatic ones; only if none exists does translateTo or languageFallback apply.
+
+ How do I know if the transcript was translated?
+ Each record says which language it returned and whether it matched your preferred languages (languageMatched), so you can treat machine translations differently.
+
+ Is a translated transcript good enough for RAG?
+ Usually yes for search and summaries. For quotes, prefer the original-language track and translate only the passages you cite.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
 
  Comparing with paid tools? Supadata alternative .
 

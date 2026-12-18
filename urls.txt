@@ -28,6 +28,10 @@ https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
+https://plainprobe.github.io/guides/download-youtube-subtitles-srt-vtt/
+https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/
+https://plainprobe.github.io/guides/youtube-transcript-api-blocked/
+https://plainprobe.github.io/guides/translate-youtube-transcript/
 https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
 https://plainprobe.github.io/guides/convert-a-whole-website-to-markdown/
 https://plainprobe.github.io/guides/extract-article-text-from-a-url/
