@@ -73,7 +73,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 18 December 2026 
+Updated 21 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -144,6 +144,7 @@ Updated 18 December 2026
  How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
  youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
  How to Translate a YouTube Transcript (Any Video, Any Language) 
+ How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
  How to Extract the Article Text From a URL (Without Menus and Ads) 
@@ -446,7 +447,7 @@ print(results)
 
 ## https://plainprobe.github.io/guides/
 
-Updated 18 December 2026 
+Updated 21 December 2026 
 
  Guides
  Practical answers with the free options included and real numbers where we have them.
@@ -477,6 +478,9 @@ Updated 18 December 2026
 
  How to Translate a YouTube Transcript (Any Video, Any Language) 
  Get a YouTube transcript in your language: pick the right caption track, use YouTube's auto-translate through an API, and flag machine translations for AI pipelines.
+
+ How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
+ Get the transcript of every new video of a YouTube channel on a schedule: skip videos already transcribed, resume interrupted batches, and pay only for new videos.
 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
@@ -2398,7 +2402,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 18 December 2026 
+Updated 21 December 2026 
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -2530,6 +2534,7 @@ Updated 18 December 2026
  Guide: How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
  Guide: youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
  Guide: How to Translate a YouTube Transcript (Any Video, Any Language) 
+ Guide: How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
  Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
 
@@ -3567,6 +3572,53 @@ Updated 18 December 2026
 
  Is a translated transcript good enough for RAG?
  Usually yes for search and summaries. For quotes, prefer the original-language track and translate only the passages you cite.
+
+ Related tool
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+
+ Comparing with paid tools? Supadata alternative .
+
+## https://plainprobe.github.io/guides/monitor-a-youtube-channel-transcripts/
+
+Updated 21 December 2026 
+
+ How to Monitor a YouTube Channel's Transcripts Without Paying Twice
+ To monitor a YouTube channel's transcripts, schedule a run on the channel URL that lists its newest videos and fetches only the ones you do not have yet. Plainprobe YouTube Transcript for AI does this with one field: stateKey remembers, in your own Apify account, every video already transcribed under that key, so later runs skip them for free and you pay $0.002 only for each new transcript.
+
+ 1. The input
+ {
+ "videos": ["https://www.youtube.com/@3blue1brown"],
+ "stateKey": "3b1b-monitor",
+ "maxVideosPerSource": 50
+} 
+ Give one or more channel, playlist or video URLs to Plainprobe YouTube Transcript for AI . The first run transcribes up to 50 recent videos; every later run with the same stateKey returns only videos that were not transcribed before.
+
+ 2. Schedule it
+ In Apify Console, save the input as a task and add a schedule (daily or weekly), or call the Actor from n8n, Make, cron or an AI agent. Each run's dataset then holds only the new transcripts, ready to embed or summarize. RUN_STATS.skippedAlreadyDone tells you how many videos were skipped.
+
+ 3. What it costs
+ Skipped videos are not charged, nor are videos without captions, private or removed. In our test of 20 December 2026, a second run with the same key skipped the video already transcribed in 3.7 seconds and charged nothing. New transcripts cost $0.002 each, and the first 100 of each Apify account are free until 31 January 2027.
+
+ 4. Resume an interrupted batch
+ The same key protects large one-off jobs: if a run over a long playlist hits its timeout or spending limit, start it again with the same input. Videos already returned are skipped, the rest are processed.
+
+ Good to know
+ The memory lives in your own Apify account (key-value store youtube-transcript-ai-seen ), up to 50,000 video IDs per key. Delete the record to start over.
+ Use a different key per project, so two pipelines on the same channel each get every video.
+ Only public videos are read; transcripts belong to their creators, so republishing them in full may need permission.
+
+ FAQ
+ How do I get the transcript of every new video a YouTube channel publishes?
+ Schedule a job that lists the channel's latest videos (newest first), skips the ones you already have and fetches the transcript of the new ones only. Keep a list of the video IDs already processed so the next run starts where the last one stopped.
+
+ How do I avoid paying twice for the same YouTube transcript?
+ Remember which video IDs were already transcribed and skip them before fetching. With Plainprobe YouTube Transcript for AI, set stateKey to any name: videos already returned under that key are skipped and never charged.
+
+ What if a long batch stops halfway?
+ Start it again with the same input and the same stateKey: videos already done are skipped for free, and only the remaining ones are processed.
+
+ Should I use publishedAfter or stateKey?
+ publishedAfter (for example 7 days) only looks at recent uploads, which is cheap when you run on a fixed schedule. stateKey remembers exactly what you already have, so it also survives missed runs, re-runs and overlapping lists. You can combine both.
 
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
