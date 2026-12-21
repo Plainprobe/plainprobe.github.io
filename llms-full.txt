@@ -3600,7 +3600,7 @@ Updated 21 December 2026
  Skipped videos are not charged, nor are videos without captions, private or removed. In our test of 20 December 2026, a second run with the same key skipped the video already transcribed in 3.7 seconds and charged nothing. New transcripts cost $0.002 each, and the first 100 of each Apify account are free until 31 January 2027.
 
  4. Resume an interrupted batch
- The same key protects large one-off jobs: if a run over a long playlist hits its timeout or spending limit, start it again with the same input. Videos already returned are skipped, the rest are processed.
+ The same key protects large one-off jobs: if a run over a long playlist hits its timeout or spending limit, start it again with the same input. Videos already returned are skipped, the rest are processed. Videos that failed (for example blocked ) are not remembered, so the next run retries them: in our test of 21 December 2026 on 5 videos, the second run skipped the 3 already transcribed and returned the 2 that YouTube had blocked the first time.
 
  Good to know
  The memory lives in your own Apify account (key-value store youtube-transcript-ai-seen ), up to 50,000 video IDs per key. Delete the record to start over.
