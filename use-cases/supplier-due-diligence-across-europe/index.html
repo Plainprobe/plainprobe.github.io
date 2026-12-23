@@ -12,87 +12,151 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)", "description": "Check suppliers in several European registers in one run: legal name, status, VAT, LEI and risk signals from official open data. Real 3-country example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Write each supplier as COUNTRY:number or COUNTRY:name (FR, NO, FI, EE)."}, {"@type": "HowToStep", "position": 2, "text": "Keep With LEI and With risk signals on."}, {"@type": "HowToStep", "position": 3, "text": "Run; every record has the same fields whatever the country."}, {"@type": "HowToStep", "position": 4, "text": "Review riskSignals (bankruptcy, liquidation, deregistration) and the LEI status."}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which countries are covered?", "acceptedAnswer": {"@type": "Answer", "text": "France, Norway, Finland and Estonia from their official open registers, plus the global LEI index (GLEIF)."}}, {"@type": "Question", "name": "What is an LEI?", "acceptedAnswer": {"@type": "Answer", "text": "A 20-character Legal Entity Identifier required for many financial transactions; ISSUED means it is up to date."}}, {"@type": "Question", "name": "Is the data official?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; each record states its source register."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)", "url": "https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)", "description": "Check suppliers in several European registers in one run: legal name, status, VAT, LEI and risk signals from official open data. Real 3-country example.", "step": [{"@type": "HowToStep", "position": 1, "text": "Write each supplier as COUNTRY:number (FR, NO, FI, EE) or LEI: and its code."}, {"@type": "HowToStep", "position": 2, "text": "Paste the list in Company IDs."}, {"@type": "HowToStep", "position": 3, "text": "Run; every record has the same fields whatever the country."}, {"@type": "HowToStep", "position": 4, "text": "Review companyStatus, riskSignals and the lei status."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which countries are covered?", "acceptedAnswer": {"@type": "Answer", "text": "France, Norway, Finland and Estonia by national number, plus the global LEI index (GLEIF)."}}, {"@type": "Question", "name": "Can I search by name?", "acceptedAnswer": {"@type": "Answer", "text": "No, by number only."}}, {"@type": "Question", "name": "Is the data official?", "acceptedAnswer": {"@type": "Answer", "text": "Yes; each record names its source register."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)", "url": "https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Supplier Due Diligence Across Europe", "item": "https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/"}]}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Supplier Due Diligence Across Europe</div>
 <main class="wrap">
-<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
-<div class="answer"><strong>This Actor is deprecated.</strong> The run below was made with <code>plainprobe/company-registry-lookup</code>, whose features are now part of <a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain</a> (<code>plainprobe/company-enrichment-by-domain</code>). Use that Actor for new work; check its input fields on its page.</div><div class="hero"><h1>Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)</h1><div class="answer">Onboarding suppliers from several countries means visiting one register per country, each in its own language and format.</div>
-<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=supplier-due-diligence-across-europe">Try it now on Apify</a> <span class="small muted">Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free</span></p></div>
-<section><h2>How to do it, step by step</h2><ol><li>Write each supplier as <code>COUNTRY:number</code> or <code>COUNTRY:name</code> (FR, NO, FI, EE).</li><li>Keep <strong>With LEI</strong> and <strong>With risk signals</strong> on.</li><li>Run; every record has the same fields whatever the country.</li><li>Review <code>riskSignals</code> (bankruptcy, liquidation, deregistration) and the LEI status.</li></ol>
-<p>The exact input used for the example below, run with the former Company Registry Lookup (FR, NO, FI, EE + LEI) Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.</p><pre><code>{
-  &quot;queries&quot;: [
+<p class="small muted updated">Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<div class="hero"><h1>Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)</h1><div class="answer">Onboarding suppliers from several countries means visiting one register per country, each in its own language and format.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=supplier-due-diligence-across-europe">Try it now on Apify</a> <span class="small muted">Company Enrichment by Domain · $0.005 per website or company found · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Write each supplier as <code>COUNTRY:number</code> (FR, NO, FI, EE) or <code>LEI:</code> and its code.</li><li>Paste the list in <strong>Company IDs</strong>.</li><li>Run; every record has the same fields whatever the country.</li><li>Review <code>companyStatus</code>, <code>riskSignals</code> and the <code>lei</code> status.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;companyIds&quot;: [
     &quot;FR:855200887&quot;,
     &quot;NO:923609016&quot;,
-    &quot;FI:Nokia Oyj&quot;
-  ]
+    &quot;FI:0112038-9&quot;
+  ],
+  &quot;includeContacts&quot;: false,
+  &quot;verifyEmails&quot;: false
 }</code></pre></section>
-<section><h2>Real result</h2><p class="small muted">Run <code>RaUIKM5hfle5sPu2s</code> on 2026-12-05: status SUCCEEDED, 3 item(s), 3.0 s of run time. Output shortened for reading (long text cut with “…”).</p>
-<ul><li><strong>EQUINOR ASA</strong> (NO): NO-ORGNR 923609016, VAT NO923609016MVA, active, LEI OW6OFBNCKXC4US5C7523 (ISSUED), risk signals: 0</li><li><strong>COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)</strong> (FR): FR-SIREN 855200887, VAT FR09855200887, active, LEI 549300SOSI58J6VIW052 (ISSUED), risk signals: 0</li><li><strong>Nokia Oyj</strong> (FI): FI-YTUNNUS 0112038-9, VAT FI01120389, active, LEI 549300A0JPRWG1KI7U06 (ISSUED), risk signals: 0</li></ul><pre><code>[
+<section><h2>Real result</h2><p class="small muted">Run <code>9vyHpV0PcYgMRB2o0</code> on 2026-12-23: status SUCCEEDED, 3 item(s), 3.6 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<ul><li><strong>EQUINOR ASA</strong>: active, VAT <code>NO923609016MVA</code>, LEI <code>OW6OFBNCKXC4US5C7523</code></li><li><strong>Nokia Oyj</strong>: active, VAT <code>FI01120389</code>, LEI <code>549300A0JPRWG1KI7U06</code></li><li><strong>COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)</strong>: active, VAT <code>FR09855200887</code>, LEI <code>549300SOSI58J6VIW052</code></li></ul><pre><code>[
   {
-    &quot;country&quot;: &quot;NO&quot;,
-    &quot;legalName&quot;: &quot;EQUINOR ASA&quot;,
-    &quot;identifiers&quot;: {
-      &quot;national&quot;: &quot;923609016&quot;,
-      &quot;nationalScheme&quot;: &quot;NO-ORGNR&quot;,
-      &quot;vat&quot;: &quot;NO923609016MVA&quot;,
-      &quot;lei&quot;: &quot;OW6OFBNCKXC4US5C7523&quot;
-    },
-    &quot;companyStatus&quot;: &quot;active&quot;,
-    &quot;incorporationDate&quot;: &quot;1972-09-18&quot;,
-    &quot;lei&quot;: {
-      &quot;status&quot;: &quot;ISSUED&quot;,
-      &quot;nextRenewalDate&quot;: &quot;2027-11-09&quot;
-    },
-    &quot;riskSignals&quot;: []
+    &quot;input&quot;: &quot;NO:923609016&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;registry&quot;: {
+      &quot;query&quot;: {
+        &quot;country&quot;: &quot;NO&quot;,
+        &quot;id&quot;: &quot;923609016&quot;,
+        &quot;name&quot;: null,
+        &quot;lei&quot;: null
+      },
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;country&quot;: &quot;NO&quot;,
+      &quot;legalName&quot;: &quot;EQUINOR ASA&quot;,
+      &quot;identifiers&quot;: {
+        &quot;national&quot;: &quot;923609016&quot;,
+        &quot;nationalScheme&quot;: &quot;NO-ORGNR&quot;,
+        &quot;vat&quot;: &quot;NO923609016MVA&quot;,
+        &quot;lei&quot;: &quot;OW6OFBNCKXC4US5C7523&quot;
+      },
+      &quot;legalForm&quot;: {
+        &quot;code&quot;: &quot;ASA&quot;,
+        &quot;label&quot;: &quot;Allmennaksjeselskap&quot;
+      },
+      &quot;companyStatus&quot;: &quot;active&quot;,
+      &quot;incorporationDate&quot;: &quot;1972-09-18&quot;,
+      &quot;dissolutionDate&quot;: null,
+      &quot;registeredAddress&quot;: {
+        &quot;street&quot;: &quot;Forusbeen 50&quot;,
+        &quot;postalCode&quot;: &quot;4035&quot;,
+        &quot;city&quot;: &quot;STAVANGER&quot;,
+        &quot;country&quot;: &quot;NO&quot;
+      },
+      &quot;activity&quot;: {
+        &quot;code&quot;: &quot;06.100&quot;,
+        &quot;scheme&quot;: &quot;NACE (SN2007)&quot;,
+        &quot;label&quot;: &quot;Utvinning av råolje&quot;
+      },
+      &quot;shareCapital&quot;: {
+        &quot;amount&quot;: 5976872600,
+        &quot;currency&quot;: &quot;NOK&quot;
+      },
+      &quot;lei&quot;: {
+        &quot;status&quot;: &quot;ISSUED&quot;,
+        &quot;nextRenewalDate&quot;: &quot;2027-11-09&quot;
+      },
+      &quot;riskSignals&quot;: [],
+      &quot;source&quot;: {
+        &quot;name&quot;: &quot;Brønnøysund Register Centre (Enhetsregisteret)&quot;,
+        &quot;licence&quot;: &quot;NLOD 2.0&quot;,
+        &quot;url&quot;: &quot;https://data.brreg.no/enhetsregisteret/api/enheter/923609016&quot;,
+        &quot;retrievedAt&quot;: &quot;2026-12-23T08:02:39.858Z&quot;
+      },
+      &quot;error&quot;: null,
+      &quot;leiError&quot;: null
+    }
   },
   {
-    &quot;country&quot;: &quot;FR&quot;,
-    &quot;legalName&quot;: &quot;COMPAGNIE GENERALE DES ETABLISSEMENTS MICHELIN (CGEM)&quot;,
-    &quot;identifiers&quot;: {
-      &quot;national&quot;: &quot;855200887&quot;,
-      &quot;nationalScheme&quot;: &quot;FR-SIREN&quot;,
-      &quot;vat&quot;: &quot;FR09855200887&quot;,
-      &quot;lei&quot;: &quot;549300SOSI58J6VIW052&quot;
-    },
-    &quot;companyStatus&quot;: &quot;active&quot;,
-    &quot;incorporationDate&quot;: &quot;1955-01-01&quot;,
-    &quot;lei&quot;: {
-      &quot;status&quot;: &quot;ISSUED&quot;,
-      &quot;nextRenewalDate&quot;: &quot;2027-11-28&quot;
-    },
-    &quot;riskSignals&quot;: []
-  },
-  {
-    &quot;country&quot;: &quot;FI&quot;,
-    &quot;legalName&quot;: &quot;Nokia Oyj&quot;,
-    &quot;identifiers&quot;: {
-      &quot;national&quot;: &quot;0112038-9&quot;,
-      &quot;nationalScheme&quot;: &quot;FI-YTUNNUS&quot;,
-      &quot;vat&quot;: &quot;FI01120389&quot;,
-      &quot;lei&quot;: &quot;549300A0JPRWG1KI7U06&quot;
-    },
-    &quot;companyStatus&quot;: &quot;active&quot;,
-    &quot;incorporationDate&quot;: &quot;1896-12-19&quot;,
-    &quot;lei&quot;: {
-      &quot;status&quot;: &quot;ISSUED&quot;,
-      &quot;nextRenewalDate&quot;: &quot;2027-10-09&quot;
-    },
-    &quot;riskSignals&quot;: []
+    &quot;input&quot;: &quot;FI:0112038-9&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;registry&quot;: {
+      &quot;query&quot;: {
+        &quot;country&quot;: &quot;FI&quot;,
+        &quot;id&quot;: &quot;0112038-9&quot;,
+        &quot;name&quot;: null,
+        &quot;lei&quot;: null
+      },
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;country&quot;: &quot;FI&quot;,
+      &quot;legalName&quot;: &quot;Nokia Oyj&quot;,
+      &quot;identifiers&quot;: {
+        &quot;national&quot;: &quot;0112038-9&quot;,
+        &quot;nationalScheme&quot;: &quot;FI-YTUNNUS&quot;,
+        &quot;vat&quot;: &quot;FI01120389&quot;,
+        &quot;lei&quot;: &quot;549300A0JPRWG1KI7U06&quot;
+      },
+      &quot;legalForm&quot;: {
+        &quot;code&quot;: &quot;17&quot;,
+        &quot;label&quot;: &quot;Public limited company&quot;
+      },
+      &quot;companyStatus&quot;: &quot;active&quot;,
+      &quot;incorporationDate&quot;: &quot;1896-12-19&quot;,
+      &quot;dissolutionDate&quot;: null,
+      &quot;registeredAddress&quot;: {
+        &quot;street&quot;: &quot;Karakaari 7&quot;,
+        &quot;postalCode&quot;: &quot;02610&quot;,
+        &quot;city&quot;: &quot;ESPOO&quot;,
+        &quot;country&quot;: &quot;FI&quot;
+      },
+      &quot;activity&quot;: {
+        &quot;code&quot;: &quot;70100&quot;,
+        &quot;scheme&quot;: &quot;TOL 2008 (NACE)&quot;,
+        &quot;label&quot;: &quot;Activities of head offices&quot;
+      },
+      &quot;shareCapital&quot;: {
+        &quot;amount&quot;: null,
+        &quot;currency&quot;: null
+      },
+      &quot;lei&quot;: {
+        &quot;status&quot;: &quot;ISSUED&quot;,
+        &quot;nextRenewalDate&quot;: &quot;2027-10-09&quot;
+      },
+      &quot;riskSignals&quot;: [],
+      &quot;source&quot;: {
+        &quot;name&quot;: &quot;Finnish Patent and Registration Office (PRH), YTJ open data&quot;,
+        &quot;licence&quot;: &quot;CC BY 4.0&quot;,
+        &quot;url&quot;: &quot;https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9&quot;,
+        &quot;retrievedAt&quot;: &quot;2026-12-23T08:02:40.534Z&quot;
+      },
+      &quot;error&quot;: null,
+      &quot;registrySituations&quot;: [],
+      &quot;leiError&quot;: null
+    }
   }
 ]</code></pre>
 <p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=supplier-due-diligence-across-europe">Try it now with your own input</a></p></section>
-<section><h2>FAQ</h2><details><summary>Which countries are covered?</summary><p>France, Norway, Finland and Estonia from their official open registers, plus the global LEI index (GLEIF).</p></details><details><summary>What is an LEI?</summary><p>A 20-character Legal Entity Identifier required for many financial transactions; ISSUED means it is up to date.</p></details><details><summary>Is the data official?</summary><p>Yes; each record states its source register.</p></details></section>
-<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/check-if-a-french-company-is-closed/">Check if a French Company Is Closed or in Insolvency (BODACC)</a></li><li><a href="/use-cases/french-vat-number-from-siren/">Get and Validate the French VAT Number from a SIREN</a></li><li><a href="/use-cases/verify-supplier-legal-entity-from-website/">Verify the Legal Entity of Suppliers from Their Websites (KYB)</a></li><li><a href="/guides/lei-code-lookup/">How to Look Up a Company&#x27;s LEI Code (Free GLEIF API)</a></li><li><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain: features, benchmark and prices</a></li></ul></section>
-<p class="small">Comparing options? <a href="/alternatives/opencorporates-alternative/">OpenCorporates alternative</a>, <a href="/alternatives/clearbit-alternative/">Clearbit alternative</a>.</p>
+<section><h2>FAQ</h2><details><summary>Which countries are covered?</summary><p>France, Norway, Finland and Estonia by national number, plus the global LEI index (GLEIF).</p></details><details><summary>Can I search by name?</summary><p>No, by number only.</p></details><details><summary>Is the data official?</summary><p>Yes; each record names its source register.</p></details></section>
+<section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/check-if-a-french-company-is-closed/">Check if a French Company Is Closed or in Insolvency (BODACC)</a></li><li><a href="/use-cases/french-vat-number-from-siren/">Get the French VAT Number from a SIREN (Bulk)</a></li><li><a href="/use-cases/verify-supplier-legal-entity-from-website/">Verify the Legal Entity of Suppliers from Their Websites (KYB)</a></li><li><a href="/guides/lei-code-lookup/">How to Look Up a Company&#x27;s LEI Code (Free GLEIF API)</a></li><li><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain: features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/clearbit-alternative/">Clearbit alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
-Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 23 December 2026. ·
 <a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
 </body></html>

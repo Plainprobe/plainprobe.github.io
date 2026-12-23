@@ -12,94 +12,104 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Check if a French Company Is Closed or in Insolvency (BODACC)", "description": "See whether a French company is still active and whether it went through receivership or liquidation, from Sirene and the official BODACC notices.", "step": [{"@type": "HowToStep", "position": 1, "text": "Enter the SIREN or the company name."}, {"@type": "HowToStep", "position": 2, "text": "Turn on BODACC to add official legal notices."}, {"@type": "HowToStep", "position": 3, "text": "Read status and closed_on (register), then bodacc.insolvency_proceedings and latest_insolvency_proceeding."}, {"@type": "HowToStep", "position": 4, "text": "Treat any recent collective proceeding as a red flag, whatever the status."}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is BODACC?", "acceptedAnswer": {"@type": "Answer", "text": "The official bulletin of civil and commercial notices: creations, sales, receiverships and liquidations, published by DILA."}}, {"@type": "Question", "name": "Why is a liquidated company still active?", "acceptedAnswer": {"@type": "Answer", "text": "The legal unit stays registered until the liquidation is closed, which can take years."}}, {"@type": "Question", "name": "Is it charged extra?", "acceptedAnswer": {"@type": "Answer", "text": "BODACC is a separate small event; see the tool page for prices."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Check if a French Company Is Closed or in Insolvency (BODACC)", "url": "https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Check if a French Company Is Closed or in Insolvency (BODACC)", "description": "See whether a French company is still active and whether it went through receivership or liquidation, from Sirene and the official BODACC notices.", "step": [{"@type": "HowToStep", "position": 1, "text": "Put FR: and the SIREN in Company IDs."}, {"@type": "HowToStep", "position": 2, "text": "Read registry.companyStatus: what the register says."}, {"@type": "HowToStep", "position": 3, "text": "Read registry.riskSignals: INSOLVENCY_PROCEEDING gives the number of BODACC notices and the latest date."}, {"@type": "HowToStep", "position": 4, "text": "Treat a recent proceeding as a red flag, even when the status is active."}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is BODACC?", "acceptedAnswer": {"@type": "Answer", "text": "The official bulletin of civil and commercial notices, including receiverships and liquidations, published by DILA."}}, {"@type": "Question", "name": "Why is a liquidated company still active?", "acceptedAnswer": {"@type": "Answer", "text": "The legal unit stays registered until it is struck off, which can take years."}}, {"@type": "Question", "name": "Is BODACC charged extra?", "acceptedAnswer": {"@type": "Answer", "text": "No. The run shown here was one company, $0.005."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Check if a French Company Is Closed or in Insolvency (BODACC)", "url": "https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Use cases", "item": "https://plainprobe.github.io/use-cases/"}, {"@type": "ListItem", "position": 3, "name": "Check if a French Company Is Closed or in Insolvency", "item": "https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/"}]}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/use-cases/">Use cases</a> / Check if a French Company Is Closed or in Insolvency</div>
 <main class="wrap">
-<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
-<div class="answer"><strong>This Actor is deprecated.</strong> The run below was made with <code>plainprobe/french-company-profile</code>, whose features are now part of <a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain</a> (<code>plainprobe/company-enrichment-by-domain</code>). Use that Actor for new work; check its input fields on its page.</div><div class="hero"><h1>Check if a French Company Is Closed or in Insolvency (BODACC)</h1><div class="answer">A company can still be “active” in the register while it is in receivership or liquidation. Before paying a supplier or signing a client, you need both the status and the court notices.</div>
-<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-if-a-french-company-is-closed">Try it now on Apify</a> <span class="small muted">Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free</span></p></div>
-<section><h2>How to do it, step by step</h2><ol><li>Enter the SIREN or the company name.</li><li>Turn on <strong>BODACC</strong> to add official legal notices.</li><li>Read <code>status</code> and <code>closed_on</code> (register), then <code>bodacc.insolvency_proceedings</code> and <code>latest_insolvency_proceeding</code>.</li><li>Treat any recent collective proceeding as a red flag, whatever the status.</li></ol>
-<p>The exact input used for the example below, run with the former French Company Data by SIREN, SIRET or Name Actor. Its features now live in Company Enrichment by Domain, whose input fields differ: use the input form on Apify rather than pasting this JSON.</p><pre><code>{
-  &quot;queries&quot;: [
-    &quot;Camaieu International&quot;
+<p class="small muted updated">Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<div class="hero"><h1>Check if a French Company Is Closed or in Insolvency (BODACC)</h1><div class="answer">A company can still be “active” in the register while it is in receivership or liquidation. Before paying a supplier or signing a client, you need both the status and the court notices.</div>
+<p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-if-a-french-company-is-closed">Try it now on Apify</a> <span class="small muted">Company Enrichment by Domain · $0.005 per website or company found · failed items are free</span></p></div>
+<section><h2>How to do it, step by step</h2><ol><li>Put <code>FR:</code> and the SIREN in <strong>Company IDs</strong>.</li><li>Read <code>registry.companyStatus</code>: what the register says.</li><li>Read <code>registry.riskSignals</code>: <code>INSOLVENCY_PROCEEDING</code> gives the number of BODACC notices and the latest date.</li><li>Treat a recent proceeding as a red flag, even when the status is active.</li></ol>
+<p>The exact input used for the example below:</p><pre><code>{
+  &quot;companyIds&quot;: [
+    &quot;FR:345086177&quot;
   ],
-  &quot;bodacc&quot;: true
+  &quot;includeContacts&quot;: false,
+  &quot;verifyEmails&quot;: false
 }</code></pre></section>
-<section><h2>Real result</h2><p class="small muted">Run <code>aPr58avSTnCnkxtPf</code> on 2026-12-05: status SUCCEEDED, 1 item(s), 2.6 s of run time. Output shortened for reading (long text cut with “…”).</p>
-<p><strong>CAMAIEU INTERNATIONAL</strong> (SIREN 345086177) is still <code>active</code> in the register, with 664 of 812 establishments open, but BODACC lists 6 insolvency notices, the latest on 2023-11-23 (Greffe du Tribunal de Commerce de Lille Métropole). The register status alone would have missed this.</p><pre><code>[
+<section><h2>Real result</h2><p class="small muted">Run <code>bkSKGDmw6OWfcZDbs</code> on 2026-12-23: status SUCCEEDED, 1 item(s), 5.3 s of run time. Output shortened for reading (long text cut with “…”).</p>
+<p><strong>CAMAIEU INTERNATIONAL</strong> is still <code>active</code> in the register, with these signals:</p><ul><li><code>LEI_LAPSED</code>: LEI 969500P9U1WU4S74XI49 was not renewed (next renewal date 2021-01-08)</li><li><code>INSOLVENCY_PROCEEDING</code>: BODACC lists 6 collective-proceeding notice(s) (receivership, safeguard or liquidation); latest published 2023-11-23 (Avis initial). The registry still lists the company as active until it is struck off.</li></ul><pre><code>[
   {
-    &quot;query&quot;: &quot;Camaieu International&quot;,
-    &quot;siren&quot;: &quot;345086177&quot;,
-    &quot;vat_number&quot;: &quot;FR47345086177&quot;,
-    &quot;name&quot;: &quot;CAMAIEU INTERNATIONAL&quot;,
-    &quot;status&quot;: &quot;active&quot;,
-    &quot;created_on&quot;: &quot;1988-01-01&quot;,
-    &quot;closed_on&quot;: null,
-    &quot;naf_code&quot;: &quot;47.71Z&quot;,
-    &quot;headcount_range&quot;: null,
-    &quot;head_office&quot;: {
-      &quot;siret&quot;: &quot;34508617702461&quot;,
-      &quot;is_head_office&quot;: true,
-      &quot;status&quot;: &quot;active&quot;,
-      &quot;address&quot;: &quot;211 AVENUE JULES BRAME 59100 ROUBAIX&quot;,
-      &quot;postal_code&quot;: &quot;59100&quot;,
-      &quot;city&quot;: &quot;ROUBAIX&quot;,
-      &quot;city_code&quot;: &quot;59512&quot;,
-      &quot;department&quot;: &quot;59&quot;,
-      &quot;region&quot;: &quot;32&quot;,
-      &quot;naf_code&quot;: &quot;70.10Z&quot;,
-      &quot;created_on&quot;: &quot;1996-04-23&quot;,
-      &quot;closed_on&quot;: null,
-      &quot;latitude&quot;: 50.688315705,
-      &quot;longitude&quot;: 3.2051956768
-    },
-    &quot;bodacc&quot;: {
-      &quot;status&quot;: &quot;ok&quot;,
-      &quot;total_notices&quot;: 38,
-      &quot;insolvency_proceedings&quot;: 6,
-      &quot;latest_insolvency_proceeding&quot;: {
-        &quot;id&quot;: &quot;A202302262166&quot;,
-        &quot;date&quot;: &quot;2023-11-23&quot;,
-        &quot;family&quot;: &quot;collective&quot;,
-        &quot;family_label&quot;: &quot;Procédures collectives&quot;,
-        &quot;type&quot;: &quot;Avis initial&quot;,
-        &quot;court&quot;: &quot;Greffe du Tribunal de Commerce de Lille Métropole&quot;
+    &quot;input&quot;: &quot;FR:345086177&quot;,
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;registry&quot;: {
+      &quot;query&quot;: {
+        &quot;country&quot;: &quot;FR&quot;,
+        &quot;id&quot;: &quot;345086177&quot;,
+        &quot;name&quot;: null,
+        &quot;lei&quot;: null
       },
-      &quot;latest_notices&quot;: [
+      &quot;status&quot;: &quot;ok&quot;,
+      &quot;country&quot;: &quot;FR&quot;,
+      &quot;legalName&quot;: &quot;CAMAIEU INTERNATIONAL&quot;,
+      &quot;identifiers&quot;: {
+        &quot;national&quot;: &quot;345086177&quot;,
+        &quot;nationalScheme&quot;: &quot;FR-SIREN&quot;,
+        &quot;vat&quot;: &quot;FR47345086177&quot;,
+        &quot;lei&quot;: &quot;969500P9U1WU4S74XI49&quot;
+      },
+      &quot;legalForm&quot;: {
+        &quot;code&quot;: &quot;5710&quot;,
+        &quot;label&quot;: null
+      },
+      &quot;companyStatus&quot;: &quot;active&quot;,
+      &quot;incorporationDate&quot;: &quot;1988-01-01&quot;,
+      &quot;dissolutionDate&quot;: null,
+      &quot;registeredAddress&quot;: {
+        &quot;street&quot;: &quot;211 AVENUE JULES BRAME 59100 ROUBAIX&quot;,
+        &quot;postalCode&quot;: &quot;59100&quot;,
+        &quot;city&quot;: &quot;ROUBAIX&quot;,
+        &quot;country&quot;: &quot;FR&quot;
+      },
+      &quot;activity&quot;: {
+        &quot;code&quot;: &quot;47.71Z&quot;,
+        &quot;scheme&quot;: &quot;NAF rev. 2 (NACE-based)&quot;,
+        &quot;label&quot;: null
+      },
+      &quot;shareCapital&quot;: {
+        &quot;amount&quot;: null,
+        &quot;currency&quot;: null
+      },
+      &quot;lei&quot;: {
+        &quot;status&quot;: &quot;LAPSED&quot;,
+        &quot;nextRenewalDate&quot;: &quot;2021-01-08&quot;
+      },
+      &quot;riskSignals&quot;: [
         {
-          &quot;id&quot;: &quot;A202302262166&quot;,
+          &quot;code&quot;: &quot;LEI_LAPSED&quot;,
+          &quot;detail&quot;: &quot;LEI 969500P9U1WU4S74XI49 was not renewed (next renewal date 2021-01-08)&quot;
+        },
+        {
+          &quot;code&quot;: &quot;INSOLVENCY_PROCEEDING&quot;,
+          &quot;detail&quot;: &quot;BODACC lists 6 collective-proceeding notice(s) (receivership, safeguard or liquidation); latest published 2023-11-23 (Avis initial). The registry still lists th…&quot;,
           &quot;date&quot;: &quot;2023-11-23&quot;,
-          &quot;family&quot;: &quot;collective&quot;,
-          &quot;family_label&quot;: &quot;Procédures collectives&quot;,
-          &quot;type&quot;: &quot;Avis initial&quot;,
-          &quot;court&quot;: &quot;Greffe du Tribunal de Commerce de Lille Métropole&quot;
-        },
-        {
-          &quot;id&quot;: &quot;A202201452109&quot;,
-          &quot;date&quot;: &quot;2022-07-28&quot;,
-          &quot;family&quot;: &quot;collective&quot;,
-          &quot;family_label&quot;: &quot;Procédures collectives&quot;,
-          &quot;type&quot;: &quot;Avis initial&quot;,
-          &quot;court&quot;: &quot;Greffe du Tribunal de Commerce de Lille Métropole&quot;
-        },
-        &quot;… 3 more&quot;
+          &quot;source&quot;: &quot;BODACC (DILA), Licence Ouverte&quot;
+        }
       ],
-      &quot;source&quot;: &quot;BODACC (DILA), licence ouverte&quot;
+      &quot;source&quot;: {
+        &quot;name&quot;: &quot;French government company search API (recherche-entreprises.api.gouv.fr, INSEE Sirene + RNE)&quot;,
+        &quot;licence&quot;: &quot;Etalab Open Licence 2.0&quot;,
+        &quot;url&quot;: &quot;https://recherche-entreprises.api.gouv.fr/search?q=345086177&quot;,
+        &quot;retrievedAt&quot;: &quot;2026-12-23T08:02:02.349Z&quot;,
+        &quot;updatedAt&quot;: &quot;2026-12-21T10:07:29&quot;
+      },
+      &quot;error&quot;: null,
+      &quot;leiError&quot;: null
     }
   }
 ]</code></pre>
 <p><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-if-a-french-company-is-closed">Try it now with your own input</a></p></section>
-<section><h2>FAQ</h2><details><summary>What is BODACC?</summary><p>The official bulletin of civil and commercial notices: creations, sales, receiverships and liquidations, published by DILA.</p></details><details><summary>Why is a liquidated company still active?</summary><p>The legal unit stays registered until the liquidation is closed, which can take years.</p></details><details><summary>Is it charged extra?</summary><p>BODACC is a separate small event; see the tool page for prices.</p></details></section>
+<section><h2>FAQ</h2><details><summary>What is BODACC?</summary><p>The official bulletin of civil and commercial notices, including receiverships and liquidations, published by DILA.</p></details><details><summary>Why is a liquidated company still active?</summary><p>The legal unit stays registered until it is struck off, which can take years.</p></details><details><summary>Is BODACC charged extra?</summary><p>No. The run shown here was one company, $0.005.</p></details></section>
 <section><h2>Related</h2><ul class="clean"><li><a href="/use-cases/bulk-siren-lookup-from-a-csv/">Bulk SIREN Lookup from a CSV (French Company Data)</a></li><li><a href="/use-cases/supplier-due-diligence-across-europe/">Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)</a></li><li><a href="/guides/verify-european-company/">How to Verify a European Company: Registry Number, VAT and LEI</a></li><li><a href="/tools/company-enrichment-by-domain/">Company Enrichment by Domain: features, benchmark and prices</a></li></ul></section>
+<p class="small">Comparing options? <a href="/alternatives/clearbit-alternative/">Clearbit alternative</a>.</p>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
-Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 23 December 2026. ·
 <a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
 </body></html>
