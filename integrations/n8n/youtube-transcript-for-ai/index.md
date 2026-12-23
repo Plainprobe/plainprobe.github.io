@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # YouTube transcripts as clean text and RAG chunks in n8n
 
@@ -15,7 +15,7 @@ Run [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.gi
 1. **Import the workflow.** Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items.
 2. **Add your Apify token.** Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
 3. **Set the input.** Edit the JSON body of the HTTP Request node: put your own values in videos. Click Test workflow; each result comes back as one n8n item.
-4. **Send results to an OpenAI or AI Agent step.** Add an If node (status equals ok) and then a an OpenAI or AI Agent step node, and map the fields listed in the table below.
+4. **Send results to an OpenAI or AI Agent step.** Add an If node (status equals ok) and then an OpenAI or AI Agent step, and map the fields listed in the table below.
 5. **Schedule it.** Replace the manual trigger with a Schedule Trigger node and activate the workflow.
 
 Alternative: if you installed the Apify community node, use its operation **Run an Actor and get dataset** with the Actor `plainprobe/youtube-transcript-ai` and the same input.
@@ -42,11 +42,11 @@ Each result contains these fields (shortened example below). A useful mapping to
 
 | Result field | Where it goes |
 | --- | --- |
-| `title` | page title |
-| `channelName` | channel property |
-| `text` | prompt sent to the AI step |
-| `chunks` | pieces for a vector store (RAG) |
-| `language` | language property |
+| `title` | context for the prompt, or page title in Notion |
+| `channelName` | who is speaking: useful in the prompt |
+| `text` | text sent to the AI step |
+| `chunks` | pieces with start time and link, for a vector store or for quotes |
+| `language` | tell the model the source language |
 
 ```
 {

@@ -44,7 +44,7 @@ These work the same way in n8n, Make and Zapier.
 
 Every day, take the videos you saved to a list, fetch their transcripts, ask an AI step for a summary and key points from the text field, and save title, channel and summary to Notion.
 
-Fields to map: `title` (page title), `channelName` (channel property), `text` (prompt sent to the AI step), `chunks` (pieces for a vector store (RAG)), `language` (language property). Filter: status equals ok. [Input and output example](https://plainprobe.github.io/tools/youtube-transcript-for-ai/).
+Fields to map: `title` (context for the prompt, or page title in Notion), `channelName` (who is speaking: useful in the prompt), `text` (text sent to the AI step), `chunks` (pieces with start time and link, for a vector store or for quotes), `language` (tell the model the source language). Filter: status equals ok. [Input and output example](https://plainprobe.github.io/tools/youtube-transcript-for-ai/).
 
 ### Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free
 

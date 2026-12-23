@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # YouTube transcripts as clean text and RAG chunks in Zapier
 
@@ -11,7 +11,7 @@ Run [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.gi
 1. **Choose a trigger.** Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
 2. **Run the Actor.** Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/youtube-transcript-ai and paste the input JSON below.
 3. **Get the results.** Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
-4. **Send results to an OpenAI or AI Agent step.** Add a Filter by Zapier step (status equals ok) and a an OpenAI or AI Agent step action, and map the fields listed in the table below.
+4. **Send results to an OpenAI or AI Agent step.** Add a Filter by Zapier step (status equals ok) and an OpenAI or AI Agent step, and map the fields listed in the table below.
 5. **Turn the Zap on.** Test each step, then publish the Zap.
 
 Alternative: **Webhooks by Zapier**, event POST, URL `https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items`, header `Authorization: Bearer YOUR_APIFY_TOKEN`, payload type JSON with the input above. The response is the array of results.
@@ -38,11 +38,11 @@ Each result contains these fields (shortened example below). A useful mapping to
 
 | Result field | Where it goes |
 | --- | --- |
-| `title` | page title |
-| `channelName` | channel property |
-| `text` | prompt sent to the AI step |
-| `chunks` | pieces for a vector store (RAG) |
-| `language` | language property |
+| `title` | context for the prompt, or page title in Notion |
+| `channelName` | who is speaking: useful in the prompt |
+| `text` | text sent to the AI step |
+| `chunks` | pieces with start time and link, for a vector store or for quotes |
+| `language` | tell the model the source language |
 
 ```
 {

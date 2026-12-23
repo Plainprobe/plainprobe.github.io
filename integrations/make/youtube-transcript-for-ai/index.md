@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # YouTube transcripts as clean text and RAG chunks in Make
 
@@ -10,7 +10,7 @@ Run [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.gi
 
 1. **Run the Actor.** Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/youtube-transcript-ai, paste the input JSON below and set Run synchronously to Yes.
 2. **Get the results.** Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
-3. **Send results to an OpenAI or AI Agent step.** Add a filter (status equals ok) and a an OpenAI or AI Agent step module, and map the fields listed in the table below.
+3. **Send results to an OpenAI or AI Agent step.** Add a filter (status equals ok) and an OpenAI or AI Agent step, and map the fields listed in the table below.
 4. **Schedule it.** Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
 
 Alternative without the Apify app: one **HTTP > Make a request** module, method POST, URL `https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items`, header `Authorization: Bearer YOUR_APIFY_TOKEN`, body type JSON with the input above, response parsed, then an **Iterator** on the returned array.
@@ -37,11 +37,11 @@ Each result contains these fields (shortened example below). A useful mapping to
 
 | Result field | Where it goes |
 | --- | --- |
-| `title` | page title |
-| `channelName` | channel property |
-| `text` | prompt sent to the AI step |
-| `chunks` | pieces for a vector store (RAG) |
-| `language` | language property |
+| `title` | context for the prompt, or page title in Notion |
+| `channelName` | who is speaking: useful in the prompt |
+| `text` | text sent to the AI step |
+| `chunks` | pieces with start time and link, for a vector store or for quotes |
+| `language` | tell the model the source language |
 
 ```
 {

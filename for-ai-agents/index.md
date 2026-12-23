@@ -135,9 +135,17 @@ results = tool.run(run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC
 print(results)
 ```
 
+## Can an agent run these Actors without an Apify account?
+
+Yes, with [Apify agentic payments](https://docs.apify.com/agents/payments), which Apify marks as experimental. The agent buys a prepaid Apify token, then uses it like a normal API token, over HTTP or with the MCP server.
+
+- How to pay: stablecoins through x402 (Base or Solana) or MPP, a Skyfire token, or a card issued in the US.
+- Minimum: $1. The balance is a hard cap, expires after 14 days and is not refunded.
+- What to spend it on: any Actor on this page, YouTube transcripts and URL to Markdown included, at the same price per result.
+
 ## Pay per call with x402, without an account
 
-Five of these services are also sold over HTTP with the [x402](https://www.x402.org/) protocol: the agent calls the endpoint, receives `402 Payment Required` with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: `https://plainprobe-x402.plainprobe.workers.dev`. OpenAPI 3.1 description: [/openapi.json](https://plainprobe.github.io/openapi.json) (also served at `/openapi.json` on the service itself).
+Five of our services, mostly company and domain checks, are also sold over HTTP with the [x402](https://www.x402.org/) protocol: the agent calls the endpoint, receives `402 Payment Required` with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: `https://plainprobe-x402.plainprobe.workers.dev`. OpenAPI 3.1 description: [/openapi.json](https://plainprobe.github.io/openapi.json) (also served at `/openapi.json` on the service itself).
 
 | Endpoint | What it returns | Price |
 | --- | --- | --- |
