@@ -2956,7 +2956,7 @@ page-2.md Large language model - Wikipedia 16343 words, 48534 tokens
  What does URL to Markdown return?
  URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Main content only navigation, footers and banners removed; contentMode full keeps the whole page 
- PDF, DOCX and PPTX document links are detected and converted to Markdown, tables kept 
+ PDF, DOCX and PPTX document links are detected and converted to Markdown; tables in PDF files come out as lines of text, not rows 
  JavaScript when needed renderJs auto uses a browser only for pages that need one 
  Metadata title, author, publishedAt, language, wordCount, tokenEstimate 
  Three formats markdown, text or html, with an optional character cap per page 
