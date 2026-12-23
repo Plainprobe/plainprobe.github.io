@@ -7914,15 +7914,15 @@ Updated 23 December 2026
  "https://www.python.org/this-page-is-gone",
  "https://docs.python.org/3/library/os.html",
  "https://docs.python.org/3/library/nonexistent-module.html",
- "https://pypi.org/project/requests/",
- "https://pypi.org/project/this-package-does-not-exist-xyz/"
+ "https://en.wikipedia.org/wiki/HTTP_404",
+ "https://en.wikipedia.org/wiki/This_article_does_not_exist_xyz"
  ]
 } 
 
  Real result
- Run 59CN1l4p2r7o4HcWC on 2026-12-23: status SUCCEEDED, 6 item(s), 2.3 s of run time. Output shortened for reading (long text cut with “…”).
+ Run 3jQOU5RucWzrZ89OU on 2026-12-23: status SUCCEEDED, 6 item(s), 5.1 s of run time. Output shortened for reading (long text cut with “…”).
 
- 4 ok , 2 broken , 6 URLs in 2.3 s of run time.
+ 3 ok , 3 broken , 6 URLs in 5.1 s of run time.
  [
  {
  "inputUrl": "https://www.python.org/about/",
@@ -7953,18 +7953,18 @@ Updated 23 December 2026
  "isBroken": true
  },
  {
- "inputUrl": "https://pypi.org/project/requests/",
+ "inputUrl": "https://en.wikipedia.org/wiki/HTTP_404",
  "httpStatus": 200,
  "verdict": "ok",
- "finalUrl": "https://pypi.org/project/requests/",
+ "finalUrl": "https://en.wikipedia.org/wiki/HTTP_404",
  "isBroken": false
  },
  {
- "inputUrl": "https://pypi.org/project/this-package-does-not-exist-xyz/",
- "httpStatus": 200,
- "verdict": "ok",
- "finalUrl": "https://pypi.org/project/this-package-does-not-exist-xyz/",
- "isBroken": false
+ "inputUrl": "https://en.wikipedia.org/wiki/This_article_does_not_exist_xyz",
+ "httpStatus": 404,
+ "verdict": "broken",
+ "finalUrl": "https://en.wikipedia.org/wiki/This_article_does_not_exist_xyz",
+ "isBroken": true
  }
 ] 
 
@@ -7972,7 +7972,7 @@ Updated 23 December 2026
 
  FAQ
  Can a missing page show as ok?
- Yes, when the site answers 200 for it. In this run, a PyPI project that does not exist came back 200, so the checker says ok.
+ Yes, when the site answers 200 for it, for example with a bot-check page or its home page. Open a few ok links by hand on sites you do not know.
 
  What is the difference between 404 and 410?
  404 means not found; 410 means gone on purpose.
