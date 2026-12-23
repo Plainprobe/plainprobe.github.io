@@ -935,7 +935,7 @@ Updated 23 December 2026
  When not to use it
  Headcount, revenue or funding estimates (use a firmographics provider)
  Named employees or decision makers
- Registry lookups by company name or number (use Company Registry Lookup)
+ Registry lookups by company name (a national number or an LEI works)
  Registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only)
 
  How much does it cost?
@@ -1055,7 +1055,7 @@ Updated 23 December 2026
  Check If a Company Is Hiring (from Its Domain) 
 
  Compared with paid tools
- Fair comparisons with dated prices, including when the paid tool is the better choice: Clearbit alternative .
+ Fair comparisons with dated prices, including when the paid tool is the better choice: BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
  Version française de cette page
 
@@ -2264,7 +2264,10 @@ page-2.md Large language model - Wikipedia 16343 words, 48534 tokens
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Split a PDF into Chunks for a Vector Database 
  Convert a Web Page to Markdown for ChatGPT or Claude 
- Turn Documentation Pages into Markdown for an LLM or RAG
+ Turn Documentation Pages into Markdown for an LLM or RAG 
+
+ Compared with paid tools
+ Fair comparisons with dated prices, including when the paid tool is the better choice: LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 
@@ -2381,7 +2384,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
@@ -2455,7 +2458,9 @@ Updated 23 December 2026
  Yes. Docs sites increasingly answer requests for text/markdown with the source file. Keep it as is and read the title from its front matter instead of converting HTML.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
@@ -2978,7 +2983,9 @@ Updated 23 December 2026
  Yes. Send the list to a bulk tool that returns one record per URL with a status, so a paywalled or broken link is reported without stopping the batch.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/get-company-logo-from-domain/
 
@@ -3026,7 +3033,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
@@ -3145,7 +3152,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
@@ -3250,7 +3257,9 @@ open("paper.md", "w").write(md)
  A common starting point is a few hundred words per chunk, split on paragraph or heading boundaries, keeping the heading path and page numbers with each chunk so answers can cite their source.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
@@ -3299,7 +3308,7 @@ dig +short MX example.com # mail provider
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
@@ -3350,7 +3359,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/find-company-behind-a-website/
 
@@ -3465,7 +3474,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
  Version française de cette page
 
@@ -3608,7 +3617,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
@@ -4070,7 +4079,9 @@ Updated 23 December 2026
  A PPTX converts slide by slide: titles become headings and text boxes become paragraphs or lists. Speaker notes and images need explicit handling.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
@@ -4123,7 +4134,7 @@ curl -s -H 'accept: application/dns-json' \
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
@@ -4168,7 +4179,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
@@ -4219,7 +4230,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
@@ -4265,7 +4276,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
@@ -4313,7 +4324,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
@@ -4366,7 +4377,9 @@ print(markdownify(str(main), heading_style='ATX'))
  Only if the HTML you download already contains the text. For single-page apps, render the page in a headless browser first and convert the rendered HTML.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
@@ -4415,7 +4428,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
@@ -4459,7 +4472,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
@@ -4604,7 +4617,7 @@ Updated 23 December 2026
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/create-llms-txt-file/
 
@@ -4741,7 +4754,7 @@ curl -s -H 'accept: application/dns-json' \
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/test-robots-txt/
 
@@ -4904,7 +4917,9 @@ with pdfplumber.open("report.pdf") as pdf:
  A scanned page is an image: it needs OCR first. Text recognition errors then flow into the table, so check numbers on scans by hand.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
@@ -4963,7 +4978,7 @@ def valid_siret(s: str) -> bool:
  Related tool
  Company Enrichment by Domain 
 
- Comparing with paid tools? Clearbit alternative .
+ Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
 
@@ -5154,7 +5169,9 @@ Updated 23 December 2026
  With Plainprobe URL to Markdown, the first 100 pages are free (launch offer until 31 January 2027), then $0.001 per document or page with content. Failed, blocked and empty results are free.
 
  Related tool
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
@@ -6856,7 +6873,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Convert a PDF URL to Text for an LLM in Python (One API Call)
  You need the text of PDFs for a prompt or a RAG index, from a server or a notebook, without installing poppler or PyMuPDF, and you want to know how many tokens it will cost before sending it to a model.
@@ -6923,11 +6940,13 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
  Turn Documentation Pages into Markdown for an LLM or RAG 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/powerpoint-and-excel-to-markdown-for-llms/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  Convert PowerPoint and Excel Files to Markdown for an LLM
  Decks and spreadsheets hold the numbers your assistant needs, but a model cannot read a .pptx or .xlsx file directly, and exporting them by hand to text loses the tables and the chart values.
@@ -6996,11 +7015,13 @@ Updated 14 December 2026
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Turn Documentation Pages into Markdown for an LLM or RAG 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/rss-feed-to-markdown-for-llms/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  Convert an RSS or Atom Feed to Markdown for an LLM
  You want a model to summarise or watch a blog, a changelog or a news feed, but feed XML is noisy (CDATA, HTML inside tags, namespaces) and wastes tokens.
@@ -7056,11 +7077,13 @@ Updated 14 December 2026
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/batch-convert-urls-to-markdown/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown
  Your list of sources mixes HTML pages, PDF papers and Office files, and a few links are dead. You want one call that returns clean text for all of them, tells you which ones failed, and does not stop at the first error.
@@ -7161,11 +7184,13 @@ Updated 14 December 2026
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Convert an RSS or Atom Feed to Markdown for an LLM 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/word-docx-to-markdown-for-rag/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  Convert Word .docx Files to Markdown for RAG
  Your knowledge base lives in Word documents shared as links. Copy-paste loses the headings and tables, and plain-text extraction flattens lists, so retrieval returns chunks without context.
@@ -7252,11 +7277,13 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Convert a Web Page to Markdown for RAG (Main Content Only)
  Raw HTML is mostly navigation, scripts and boilerplate. Embedding it wastes tokens and pollutes retrieval; you want the article itself, as Markdown, in chunks that know which section they come from.
@@ -7333,7 +7360,9 @@ Updated 11 December 2026
  YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  How to Convert HTML and Web Pages to Markdown (for LLMs too) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/
 
@@ -7402,7 +7431,9 @@ Updated 23 December 2026
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/sitemap-xml-to-csv/
 
@@ -8189,7 +8220,7 @@ Updated 23 December 2026
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/
 
@@ -8291,7 +8322,7 @@ Updated 23 December 2026
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/
 
@@ -8429,7 +8460,7 @@ Updated 23 December 2026
  How to Check SPF, DKIM and DMARC Records of a Domain 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/find-saas-tools-a-company-uses/
 
@@ -8591,7 +8622,7 @@ Updated 23 December 2026
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/
 
@@ -8722,7 +8753,7 @@ Updated 23 December 2026
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/
 
@@ -9545,7 +9576,7 @@ Updated 23 December 2026
  How to Check a French Company by SIREN or SIRET 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/
 
@@ -9666,7 +9697,7 @@ Updated 23 December 2026
  How to Verify a European Company: Registry Number, VAT and LEI 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/french-vat-number-from-siren/
 
@@ -9776,7 +9807,7 @@ Updated 23 December 2026
  How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/
 
@@ -9945,11 +9976,11 @@ Updated 23 December 2026
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/verify-supplier-legal-entity-from-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Verify the Legal Entity of Suppliers from Their Websites (KYB)
  Supplier onboarding (KYB) starts with a website and needs the registered legal entity behind it: the exact name, the company number, a valid VAT number and an active status, each from an official source rather than from what the website says.
@@ -10073,7 +10104,7 @@ Updated 5 December 2026
  How to Find the Company Behind a Website (Legal Name, VAT) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/
 
@@ -10223,11 +10254,11 @@ Updated 23 December 2026
  How to Find the Company Behind a Website (Legal Name, VAT) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Convert a Web Page to Markdown for ChatGPT or Claude
  Copying a web page into an LLM brings menus, cookie banners and footers with it. You want only the main text, as Markdown, and an idea of how many tokens it will cost.
@@ -10283,11 +10314,13 @@ Updated 11 December 2026
  Related
  Turn Documentation Pages into Markdown for an LLM or RAG 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Turn Documentation Pages into Markdown for an LLM or RAG
  An assistant or a RAG index needs the text of documentation pages, page by page, with headings kept and site chrome removed, from several frameworks at once.
@@ -10355,7 +10388,9 @@ Updated 11 December 2026
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
+
+ Comparing options? LlamaParse alternative , Firecrawl alternative .
 
 ## https://plainprobe.github.io/use-cases/check-if-a-company-is-hiring/
 
@@ -10477,7 +10512,7 @@ Updated 23 December 2026
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
 
- Comparing options? Clearbit alternative .
+ Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/integrations/n8n/
 
@@ -13203,48 +13238,46 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/domain-tech-stack-intelligence , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
- BuiltWith alternative: tech stack and domain checks per domain
+ BuiltWith alternative: tech stack of a list of domains, no plan
 
  Try Company Enrichment by Domain on Apify 
- Plainprobe Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is a pay-per-result tool on the Apify platform that covers part of what BuiltWith does: $0.003 per domain, no subscription, JSON output, usable from the API, MCP and n8n. BuiltWith is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
+ Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that covers part of what BuiltWith does: $0.005 per company, no subscription, JSON output, usable from the API, MCP and n8n. BuiltWith is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do BuiltWith and Plainprobe compare?
  The table lists only facts read on the BuiltWith pricing page and on the Plainprobe tool page.
  BuiltWith Plainprobe 
  Pricing model Monthly or yearly subscription; free individual site lookups Pay per successful result on Apify, no subscription; failures not charged 
- Price Basic $295/month, Pro $495/month, Team $995/month (yearly plans with two months free) $0.003 per domain (one full report for one distinct domain) 
- Input Individual site lookups; technology, keyword and retail reports (per plan) A list of domains 
- Output format Excel/CSV export on all plans One JSON report per domain: technologies with evidence, DNS, SPF/DKIM/DMARC grade, SSL and registration expiry, security headers 
+ Price Basic $295/month, Pro $495/month, Team $995/month (yearly plans with two months free) $0.005 per company (one website with a legal identity or a public business contact found) 
+ Input Individual site lookups; technology, keyword and retail reports (per plan) Websites or domains, one per line 
+ Output format Excel/CSV export on all plans One JSON row per website: name and category of each technology, mail provider, SPF and DMARC policy, certificate, domain age, company name and public contacts 
  API / MCP APIs and MCP tools are mentioned; which plans include them is not stated on the pricing page Apify REST API, Apify MCP server, n8n template 
  Free tier Individual site lookups free Apify's free plan includes a monthly usage credit 
 
  BuiltWith facts as listed on the BuiltWith pricing page on 5 December 2026: https://builtwith.com/plans . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When BuiltWith is the better choice
- You need lead lists of every website using a given technology: BuiltWith lists data from 541 million domains and 129,010 tracked technologies on its pricing page; Plainprobe only checks the domains you give it.
- You need historical technology data, contact and business location data, or market-share reports.
- You need a much broader detection base: Plainprobe uses 66 detection rules.
+ You need lead lists of every website using a given technology: BuiltWith lists data from 541 million domains and 129,010 tracked technologies on its pricing page.
+ You need historical technology data or market-share reports.
+ You need a much broader detection base.
 
  When Plainprobe fits better
- You already have a list of domains and want a fresh check of each one at $0.003 per domain, with no subscription.
- You also need e-mail authentication grades (SPF, DKIM, DMARC), SSL and domain expiry and security headers in the same report.
- You want each detected technology returned with the evidence that triggered it.
- You want monitoring between runs with expiry alerts and change detection.
- Not covered by Plainprobe Domain Intelligence API: people search or contact data (none is returned); technologies only visible after login or deep in a site; historical DNS or WHOIS records; port scanning or vulnerability testing.
+ You already have a list of domains and want a fresh check of each one, with no subscription.
+ You want the company name, public contacts, mail provider and DMARC policy in the same row.
+ Rows where no legal identity or public contact is found come back as no_data: they are free and still list the technologies.
+ Not covered by Plainprobe Company Enrichment by Domain: headcount, revenue or funding estimates (use a firmographics provider); named employees or decision makers; registry lookups by company name (a national number or an LEI works); registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only).
 
  How to try Plainprobe
  Read the Company Enrichment by Domain page for features, benchmarks and input examples, or run it on the Apify Store: Company Enrichment by Domain on Apify .
 
  Frequently asked questions
  Can Plainprobe find all websites using a technology?
- No. It analyses the domains you send. Building lists of sites by technology is what BuiltWith's database is for.
+ No. It analyses the domains you send.
 
- How much does Plainprobe cost for 1,000 domains?
- About $3, at $0.003 per domain report. Invalid and non-existent domains are free.
+ How much do 1,000 domains cost?
+ At most $5, at $0.005 per company found. Rows without a legal identity or public contact are free.
 
- How many technologies does Plainprobe detect?
- It uses 66 detection rules covering CMS, frameworks, analytics, CDN, payments, consent tools and servers, and returns the evidence for each match.
+ Does it show where each technology was seen?
+ No, only its name and category.
 
  BuiltWith is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13300,48 +13333,47 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/document-to-markdown , compared below, is deprecated; its features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ), with its own prices on that page.
- LlamaParse alternative: PDF and DOCX to Markdown without an AI model
+ LlamaParse alternative: PDF, DOCX and PPTX to Markdown, one price per document
 
  Try URL to Markdown on Apify 
- Plainprobe Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) is a pay-per-result tool on the Apify platform that covers part of what LlamaParse does: $0.004 per document, no subscription, JSON output, usable from the API, MCP and n8n. LlamaParse is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
+ For text PDFs, Word and PowerPoint files, Plainprobe URL to Markdown returns Markdown for $0.001 per document, whatever its page count, with no plan. It uses no AI model. LlamaParse is the better fit for complex layouts, tables, charts, handwriting and long scans; it charges credits per page, as listed on 5 December 2026.
 
  How do LlamaParse and Plainprobe compare?
  The table lists only facts read on the LlamaParse pricing page and on the Plainprobe tool page.
  LlamaParse Plainprobe 
  Pricing model Credits per page, pay-as-you-go or monthly plan Pay per successful result on Apify, no subscription; failures not charged 
- Price Pay-as-you-go $1.50 per 1,000 credits after 10,000 free credits a month; Pro $500/month with 400,000 credits; parsing costs 1 credit per page (Fast) up to 25 (Agentic Plus) $0.004 per document (one document converted, first 50 pages included) 
- Input Not verified here Public URLs of PDF, DOCX, PPTX, HTML or image files (up to 1,000 per run) 
- Output format Not verified here Markdown plus JSON: tables as records, RAG chunks with heading path and page range, OCR confidence 
+ Price Pay-as-you-go $1.50 per 1,000 credits after 10,000 free credits a month; Pro $500/month with 400,000 credits; parsing costs 1 credit per page (Fast) up to 25 (Agentic Plus) $0.001 per page (one page with readable content) 
+ Input Not verified here Up to 1,000 public URLs per run: PDF, DOCX, PPTX or web pages, 20 MB per file at most 
+ Output format Not verified here Markdown, plain text or HTML, with title, author, date, word count, token estimate and optional RAG chunks with their headings 
  API / MCP Not verified here Apify REST API, Apify MCP server, n8n template 
  Free tier 10,000 credits per month Apify's free plan includes a monthly usage credit 
 
  LlamaParse facts as listed on the LlamaParse pricing page on 5 December 2026: https://www.llamaindex.ai/pricing . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When LlamaParse is the better choice
- You need AI-based parsing of complex layouts, charts or handwriting: their agentic tiers use models; Plainprobe's conversion is deterministic and does not describe charts.
- You need extraction to a schema or other features of their platform beyond parsing.
- You parse mostly short documents in volume: at the Fast tier listed, a page costs about $0.0015.
+ You need reliable tables from PDFs: ours can lose a table's structure, as we saw on a research paper on 23 December 2026.
+ You need AI-based parsing of complex layouts, charts or handwriting.
+ You have long scanned documents: our OCR is English only and reads the first 10 pages.
+ You need extraction to a schema or page numbers on each chunk.
 
  When Plainprobe fits better
- You convert long text documents: $0.004 per document with the first 50 pages included, $0.0001 per extra page.
- You want the same output every time for the same file (no model in the loop).
- You want tables as JSON records and RAG chunks that keep their headings and pages.
- You run conversions from Apify, n8n or an MCP client and pay per document, failed documents free.
- Not covered by Plainprobe Document to Markdown & JSON: files behind a login (public URLs only); handwriting and complex formulas; pixel-perfect layout reproduction; describing charts in words.
+ Your files are mostly running text: a long PDF costs the same $0.001 as a short one.
+ You want documents and web pages converted by the same tool, in one format.
+ You run conversions from Apify, n8n or an MCP client, with failed documents free.
+ Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
 
  How to try Plainprobe
  Read the URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG page for features, benchmarks and input examples, or run it on the Apify Store: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG on Apify .
 
  Frequently asked questions
  Does Plainprobe use an AI model to parse documents?
- No. Conversion is deterministic and runs inside the tool; scanned pages are read with Tesseract OCR.
+ No. Text is extracted directly; scanned pages go through OCR.
 
  How much does a 200-page PDF cost?
- About $0.019 with Plainprobe ($0.004 for the first 50 pages plus $0.0001 per extra page), without OCR.
+ $0.001, if it is under 20 MB and has readable text.
 
  When is LlamaParse a better choice?
- When you need model-based parsing of complex layouts, charts or handwriting, or schema extraction. Plainprobe does not do those.
+ For complex tables, charts, handwriting, long scans or schema extraction.
 
  LlamaParse is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13349,48 +13381,46 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/domain-tech-stack-intelligence , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
- Wappalyzer alternative: tech stack lookups paid per domain
+ Wappalyzer alternative: tech stack of a list of domains, no plan
 
  Try Company Enrichment by Domain on Apify 
- If you already have a list of domains and need each one's tech stack, Plainprobe Domain Intelligence checks them for $0.003 per domain with no plan, and adds DNS, an SPF/DKIM/DMARC grade, SSL and domain expiry and security headers to the same JSON record. Wappalyzer is the better fit for lead lists of sites by technology, a browser extension and CRM integrations; its paid plans start at $250 a month as listed on 5 December 2026.
+ If you already have a list of domains, Plainprobe Company Enrichment by Domain returns each one's technologies, mail provider, DMARC policy, certificate and company name in one JSON row, for $0.005 per company found and no plan. Wappalyzer is the better fit for lead lists by technology, a browser extension and CRM integrations; its paid plans start at $250 a month as listed on 5 December 2026.
 
  How do Wappalyzer and Plainprobe compare?
  The table lists only facts read on the Wappalyzer pricing page and on the Plainprobe tool page.
  Wappalyzer Plainprobe 
  Pricing model Monthly or yearly subscription with lookups and API credits; credits are typically 1 per website and plan credits expire after 60 days Pay per successful result on Apify, no subscription; failures not charged 
- Price Pro $250/month, Business $450/month (20,000 technology lookups and 20,000 API credits, 5 users), Enterprise from $850/month; yearly billing saves 17% $0.003 per domain (one full report for one distinct domain) 
- Input Websites looked up one by one or through the API; lead lists by technology on paid plans A list of domains 
- Output format Not verified here One JSON report per domain: technologies with the evidence for each, DNS, e-mail provider, SPF/DKIM/DMARC grade, SSL and registration expiry, security headers 
+ Price Pro $250/month, Business $450/month (20,000 technology lookups and 20,000 API credits, 5 users), Enterprise from $850/month; yearly billing saves 17% $0.005 per company (one website with a legal identity or a public business contact found) 
+ Input Websites looked up one by one or through the API; lead lists by technology on paid plans Websites or domains, one per line 
+ Output format Not verified here One JSON row per website: name and category of each technology, mail provider, SPF and DMARC policy, certificate, domain age, company name and public contacts 
  API / MCP APIs, lead lists and CRM integrations require a paid plan Apify REST API, Apify MCP server, n8n template 
  Free tier 50 technology lookups and 50 e-mail verifications per month, 5 website alerts, sample lead lists Apify's free plan includes a monthly usage credit 
 
  Wappalyzer facts as listed on the Wappalyzer pricing page on 5 December 2026: https://www.wappalyzer.com/pricing/ . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When Wappalyzer is the better choice
- You want lists of websites that use a given technology: Wappalyzer sells lead lists by technology; Plainprobe only checks the domains you send.
- You want e-mail verification, website alerts or CRM integrations in the same product.
- You need the widest detection base: Plainprobe uses 66 detection rules, so niche technologies can be missed.
+ You want lists of websites that use a given technology: Plainprobe only checks the domains you send.
+ You want website alerts, a browser extension or CRM integrations in the same product.
+ You need the widest detection base or proof of where each tool was seen: Plainprobe returns only a name and a category.
 
  When Plainprobe fits better
- You already have the domains and want each one checked fresh at $0.003, with no plan and no credits that expire: 20,000 domains cost $60.
- You need e-mail authentication (SPF, DKIM, DMARC grade with fixes), SSL and domain expiry and security headers in the same record as the tech stack.
- You want to see why a technology was detected: each one comes with the evidence that matched.
- You want monitor mode: expiry alerts and DNS, mail server and technology changes between runs, with a webhook.
- Not covered by Plainprobe Domain Intelligence API: people search or contact data (none is returned); technologies only visible after login or deep in a site; historical DNS or WHOIS records; port scanning or vulnerability testing.
+ You already have the domains and want a fresh check, with no plan and no credits that expire.
+ You want the company name, public contacts, mail provider and DMARC policy in the same row as the stack.
+ Rows where no legal identity or public contact is found come back as no_data: they are free and still list the technologies.
+ Not covered by Plainprobe Company Enrichment by Domain: headcount, revenue or funding estimates (use a firmographics provider); named employees or decision makers; registry lookups by company name (a national number or an LEI works); registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only).
 
  How to try Plainprobe
  Read the Company Enrichment by Domain page for features, benchmarks and input examples, or run it on the Apify Store: Company Enrichment by Domain on Apify .
 
  Frequently asked questions
  Is Plainprobe a free Wappalyzer alternative?
- Not free, but there is no plan: $0.003 per domain report, so 1,000 domains cost $3. Invalid and non-existent domains are not charged. Apify's free plan includes a monthly usage credit you can use for small tests.
+ Partly. You pay $0.005 when a legal identity or public contact is found; other rows are free and still list the technologies. An Apify account is needed.
 
- Can Plainprobe build a list of all sites using Shopify or WordPress?
- No. It analyses the domains you send. Lists of sites by technology come from a database such as Wappalyzer's or BuiltWith's.
+ Can Plainprobe list all sites using Shopify or WordPress?
+ No. It analyses the domains you send.
 
- Does Plainprobe use Wappalyzer's fingerprints?
- No. It uses its own 66 detection rules on the HTML, HTTP headers, cookies and DNS, and returns the evidence for every technology it reports.
+ Does it open the site in a browser?
+ No. It reads the HTML, headers and public DNS records, so heavy client-side apps may reveal less.
 
  Wappalyzer is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13398,48 +13428,47 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/document-to-markdown , compared below, is deprecated; its features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ), with its own prices on that page.
- Firecrawl alternative: documents and web pages to Markdown, paid per file
+ Firecrawl alternative: web pages, PDF, DOCX and PPTX to Markdown, paid per page
 
  Try URL to Markdown on Apify 
- For PDF, Word, PowerPoint, scanned images and static HTML pages, Plainprobe Document to Markdown converts each public file to Markdown and JSON for $0.004 per document (first 50 pages included), with tables as JSON records, OCR and RAG chunks, and no plan. Firecrawl is built for web pages: it is cheaper per page at volume on its monthly plans (from $19 a month as listed on 5 December 2026) and is the better fit for scraping web pages in bulk.
+ Plainprobe URL to Markdown turns a list of URLs (web pages, PDF, DOCX, PPTX) into clean Markdown for $0.001 per page with readable content, with no plan. It renders JavaScript pages when needed, and failed or blocked pages are free. Firecrawl is the better fit when you need its wider platform; its monthly plans start at $19 as listed on 5 December 2026, and a page costs about the same at its Standard volume.
 
  How do Firecrawl and Plainprobe compare?
  The table lists only facts read on the Firecrawl pricing page and on the Plainprobe tool page.
  Firecrawl Plainprobe 
  Pricing model Monthly credit plans, extra credits sold in packs on paid plans Pay per successful result on Apify, no subscription; failures not charged 
- Price Hobby $19/month (5,000 credits), Standard $99/month (100,000 credits), Growth $399/month (500,000 credits), Scale $749/month (1,000,000 credits); lower prices billed annually; 1 credit per scraped page, 4 more credits per page for JSON format $0.004 per document (one document converted, first 50 pages included) 
- Input Web pages (scrape, 1 credit per page) Public URLs of PDF, DOCX, PPTX, HTML or image files (up to 1,000 per run) 
- Output format Markdown; JSON format listed at 4 extra credits per page Markdown plus JSON: tables as records, RAG chunks with heading path and page range, OCR confidence per page 
+ Price Hobby $19/month (5,000 credits), Standard $99/month (100,000 credits), Growth $399/month (500,000 credits), Scale $749/month (1,000,000 credits); lower prices billed annually; 1 credit per scraped page, 4 more credits per page for JSON format $0.001 per page (one page with readable content) 
+ Input Web pages (scrape, 1 credit per page) Up to 1,000 URLs per run: web pages, PDF, DOCX or PPTX 
+ Output format Markdown; JSON format listed at 4 extra credits per page Markdown, plain text or HTML, with title, author, date, word count, token estimate and optional RAG chunks with their headings 
  API / MCP Not verified here Apify REST API, Apify MCP server, n8n template 
  Free tier Free plan with 1,000 credits, no credit card Apify's free plan includes a monthly usage credit 
 
  Firecrawl facts as listed on the Firecrawl pricing page on 5 December 2026: https://www.firecrawl.dev/pricing . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When Firecrawl is the better choice
- Your inputs are mostly web pages at high volume: at the Standard plan listed, a page costs about $0.001 (100,000 credits for $99 a month).
- Your pages build their content with JavaScript: Plainprobe converts the HTML the server returns and does not run scripts, so it misses content added in the browser.
+ You use a full monthly allowance: at the Standard plan listed, a page costs about $0.001 (100,000 credits for $99 a month), the same as here.
  You want structured JSON extracted from web pages (listed at 4 extra credits per page), or other features of their platform; check their documentation.
+ You want a free monthly start without an Apify account: their free plan lists 1,000 credits, no credit card.
 
  When Plainprobe fits better
- Your inputs are documents more than web pages: PDF, Word, PowerPoint and scanned images in the same run, with Tesseract OCR on pages without text.
- You want tables as JSON records and RAG chunks that keep their heading path and page range.
- Your volume is irregular: $0.004 per document with the first 50 pages included, $0.0001 per extra page, no plan; failed documents are free.
- You want the same output every time for the same file: conversion is deterministic, with no AI model in the loop.
- Not covered by Plainprobe Document to Markdown & JSON: files behind a login (public URLs only); handwriting and complex formulas; pixel-perfect layout reproduction; describing charts in words.
+ Your volume is irregular: $0.001 per page, no plan and no credits to use up.
+ A long PDF counts as one page: the 19-page RAG paper we ran on 23 December 2026 was one record.
+ You already work in Apify, n8n or an MCP client.
+ You refresh the same pages often: send back the content hashes and get only what changed.
+ Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
 
  How to try Plainprobe
  Read the URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG page for features, benchmarks and input examples, or run it on the Apify Store: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG on Apify .
 
  Frequently asked questions
- Is Plainprobe a Firecrawl replacement for web scraping?
- Only for converting public HTML pages that do not need JavaScript. It does not crawl sites, search the web or render scripts. Its strength is documents: PDF, DOCX, PPTX and scans.
+ Does Plainprobe render JavaScript pages?
+ Yes. In auto mode it uses a browser only for the pages that need one.
 
- How much do 1,000 PDFs cost with Plainprobe?
- $4 if each has 50 pages or fewer, plus $0.0001 per page beyond 50 and $0.002 per page read with OCR. Documents that fail are not charged.
+ Does it crawl a whole site?
+ No. It converts the URLs you give it. List them first with Sitemap URL Extractor.
 
- Can Plainprobe drop menus and footers from web pages?
- Yes. The htmlMainContentOnly option removes navigation, header, footer and sidebars from HTML pages before conversion.
+ How much do 1,000 pages cost with Plainprobe?
+ $1 for 1,000 pages with readable content. Failed, blocked and empty pages are free.
 
  Firecrawl is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13447,19 +13476,18 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/company-registry-lookup , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
  OpenCorporates alternative: European company records paid per result
 
  Try Company Enrichment by Domain on Apify 
- For companies in France, Norway, Finland and Estonia, Plainprobe Company Registry Lookup returns the official register record, the GLEIF LEI and risk signals as one JSON record for $0.003 per company found, with no plan. OpenCorporates covers far more countries and offers bulk data, with API plans from £225 a month as listed on 5 December 2026, and free access for public-benefit work.
+ For companies in France, Norway, Finland and Estonia, Plainprobe Company Enrichment by Domain looks up a national number and returns the official register record, LEI and risk signals for $0.005 per company found, with no plan. OpenCorporates covers far more countries and offers bulk data, with API plans from £225 a month as listed on 5 December 2026, and free access for public-benefit work.
 
  How do OpenCorporates and Plainprobe compare?
  The table lists only facts read on the OpenCorporates pricing page and on the Plainprobe tool page.
  OpenCorporates Plainprobe 
  Pricing model Monthly or yearly API subscription with a call quota; bulk data delivery on Enterprise Pay per successful result on Apify, no subscription; failures not charged 
- Price API Essentials £225/month or £2,250/year (up to 500 calls a month), Starter £660/month or £6,600/year (2,500 calls), Basic £1,200/month or £12,000/year (5,000 calls); Enterprise on request $0.003 per company (one company record returned with status ok) 
- Input API calls (quota per month and per day) Registration number, company name, VAT number or LEI; up to 1,000 queries per run 
- Output format Structured data through the API; bulk delivery by SFTP on Enterprise One JSON record per company with the same keys in every country: legal name, status, legal form, address, activity code, VAT, LEI, risk signals, source URL 
+ Price API Essentials £225/month or £2,250/year (up to 500 calls a month), Starter £660/month or £6,600/year (2,500 calls), Basic £1,200/month or £12,000/year (5,000 calls); Enterprise on request $0.005 per company (one website with a legal identity or a public business contact found) 
+ Input API calls (quota per month and per day) Company IDs such as FR:, NO:, FI: or EE: plus the national number, or an LEI; or a website 
+ Output format Structured data through the API; bulk delivery by SFTP on Enterprise One JSON row per company: legal name, status, legal form, address, activity code, VAT, LEI, risk signals and source 
  API / MCP Yes, on all paid plans, for internal and external use Apify REST API, Apify MCP server, n8n template 
  Free tier Free at-scale access on application for public-benefit work (journalists, NGOs, universities, anti-corruption research) Apify's free plan includes a monthly usage credit 
 
@@ -13467,28 +13495,29 @@ Updated 23 December 2026
 
  When OpenCorporates is the better choice
  You need companies outside France, Norway, Finland and Estonia: OpenCorporates describes itself as the world's largest open legal-entity database.
- You need bulk data files delivered on a schedule, or a bespoke API (Enterprise).
- Your project is public-benefit research or journalism: they offer free access at scale on application.
+ You search by company name: Plainprobe needs a number, an LEI or a website.
+ You need bulk data files delivered on a schedule.
+ Your project is public-benefit research or journalism: they offer free access on application.
 
  When Plainprobe fits better
- Your companies are in France, Norway, Finland or Estonia and you want one schema for all four, at $0.003 per company found, with no plan.
- You want the GLEIF LEI and risk signals (dissolved, bankrupt, in liquidation, recently incorporated, lapsed LEI) in the same record.
- You check a few hundred companies a month: 500 companies cost $1.50, and not-found or invalid queries are free.
- You want provenance on every record: register name, licence, exact URL and retrieval time.
- Not covered by Plainprobe Company Registry Lookup: owners, directors or beneficial owners (personal data, never returned); sole proprietorships (excluded on purpose); credit scores or financial statements; countries other than FR, NO, FI and EE (UK planned).
+ Your companies are in those four countries and you want one schema for all, with no plan.
+ You want the LEI and risk signals, such as French insolvency notices, in the same record.
+ You check a few hundred companies a month: 500 companies cost $2.50, and companies not found are free.
+ You want the source register named on every record.
+ Not covered by Plainprobe Company Enrichment by Domain: headcount, revenue or funding estimates (use a firmographics provider); named employees or decision makers; registry lookups by company name (a national number or an LEI works); registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only).
 
  How to try Plainprobe
  Read the Company Enrichment by Domain page for features, benchmarks and input examples, or run it on the Apify Store: Company Enrichment by Domain on Apify .
 
  Frequently asked questions
- Which countries does Plainprobe cover?
- France, Norway, Finland and Estonia, from their official open registers, plus the LEI from GLEIF. For other countries, OpenCorporates or the national register is the better source.
+ Which countries does Plainprobe cover by number?
+ France, Norway, Finland and Estonia, plus any LEI through GLEIF.
 
  Does Plainprobe return directors or shareholders?
- No. Owners, directors and beneficial owners are personal data and are never returned. Sole proprietorships are excluded on purpose.
+ No.
 
  How much do 1,000 company checks cost?
- $3 for 1,000 companies found. Queries that find nothing, or invalid numbers, are free.
+ $5 for 1,000 companies found. Companies that are not found are free.
 
  OpenCorporates is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13496,49 +13525,47 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Update: plainprobe/company-registry-lookup , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
- Clearbit alternative: official company data without a CRM plan
+ Clearbit alternative: company data from a domain, without a CRM plan
 
  Try Company Enrichment by Domain on Apify 
- Clearbit is now HubSpot Breeze Intelligence: its data enrichment comes with paid HubSpot subscriptions and fills CRM records from a domain or a work e-mail. If you need official company facts outside HubSpot, Plainprobe Company Registry Lookup returns the register record, VAT number, LEI and risk signals for companies in France, Norway, Finland and Estonia, as JSON, for $0.003 per company found. It does not provide firmographics such as company size, nor contact enrichment.
+ Clearbit is now HubSpot Breeze Intelligence: its data enrichment comes with paid HubSpot subscriptions and fills CRM records. Outside HubSpot, Plainprobe Company Enrichment by Domain starts from a company website and returns its legal name, public contacts, tech stack and mail provider as JSON, for $0.005 per company found. It gives no headcount, revenue or named employees.
 
  How do Clearbit and Plainprobe compare?
  The table lists only facts read on the HubSpot help page and HubSpot Credits page and on the Plainprobe tool page.
  Clearbit Plainprobe 
  Pricing model Included in Marketing, Sales, Service, Data and Content Hub at Starter, Professional or Enterprise; data enrichment does not consume HubSpot Credits, smart properties do Pay per successful result on Apify, no subscription; failures not charged 
- Price Not sold separately: data enrichment comes with paid HubSpot subscriptions; HubSpot Credits capacity packs are listed at $10 per 1,000 credits $0.003 per company (one company record returned with status ok) 
- Input Company domain for company enrichment; name and work e-mail for contact enrichment Registration number, company name, VAT number or LEI (not a domain) 
- Output format Properties written to HubSpot CRM records One JSON record per company: legal name, status, legal form, registered address, activity code, VAT, LEI, risk signals, source URL 
+ Price Not sold separately: data enrichment comes with paid HubSpot subscriptions; HubSpot Credits capacity packs are listed at $10 per 1,000 credits $0.005 per company (one website with a legal identity or a public business contact found) 
+ Input Company domain for company enrichment; name and work e-mail for contact enrichment Websites or domains; or company IDs such as FR: plus a SIREN 
+ Output format Properties written to HubSpot CRM records One JSON row per company: legal name with its level of proof, public contacts, technologies, mail provider and domain age 
  API / MCP Not verified here Apify REST API, Apify MCP server, n8n template 
  Free tier Not verified here Apify's free plan includes a monthly usage credit 
 
  Clearbit facts as listed on the HubSpot help page and HubSpot Credits page on 5 December 2026: https://knowledge.hubspot.com/ai-tools/get-started-using-breeze-intelligence and https://www.hubspot.com/products/artificial-intelligence/credits . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When Clearbit is the better choice
- You work in HubSpot and want company and contact records enriched inside the CRM, automatically or in bulk.
- You start from a domain or a work e-mail: Breeze Intelligence enriches from those; Plainprobe Company Registry Lookup needs a name, a registration number, a VAT number or an LEI.
- You need commercial firmographics such as industry and company size from a commercial dataset, or contact enrichment of people: Plainprobe returns no personal data.
+ You work in HubSpot and want records enriched inside the CRM.
+ You start from a work e-mail or need named people: Plainprobe starts from a website and returns no employees.
+ You need company size, revenue or industry from a commercial dataset.
 
  When Plainprobe fits better
- You want official facts from government registers in France, Norway, Finland and Estonia, with the source URL and retrieval time on every record.
- You need legal status and risk signals (dissolved, bankrupt, in liquidation, lapsed LEI) for KYB, supplier checks or CRM hygiene.
- You do not use HubSpot, or you enrich data in your own code, n8n, Make or an AI agent: $0.003 per company found, no subscription.
- You want the GLEIF LEI and the VAT number in the same JSON record.
- Not covered by Plainprobe Company Registry Lookup: owners, directors or beneficial owners (personal data, never returned); sole proprietorships (excluded on purpose); credit scores or financial statements; countries other than FR, NO, FI and EE (UK planned).
+ You do not use HubSpot, or you enrich data in your own code, n8n, Make or an AI agent.
+ You want to know how far to trust a legal name: each row says whether it was confirmed in a register or only declared on the site.
+ You pay only for companies found, with no subscription.
+ Not covered by Plainprobe Company Enrichment by Domain: headcount, revenue or funding estimates (use a firmographics provider); named employees or decision makers; registry lookups by company name (a national number or an LEI works); registry verification outside FR, NO, FI and CZ (other EU countries are checked through VAT only).
 
  How to try Plainprobe
  Read the Company Enrichment by Domain page for features, benchmarks and input examples, or run it on the Apify Store: Company Enrichment by Domain on Apify .
- Related Plainprobe tools cover other parts of the job: Company Enrichment by Domain starts from a domain, like Clearbit: verified legal entity, VAT, contacts and tech stack in one call; Website Contact & Email Finder returns the contact details a company publishes on its own website.
+ Related Plainprobe tools cover other parts of the job: Website Contact & Email Finder returns more of the contact details a company publishes on its own website.
 
  Frequently asked questions
  Is there a Clearbit alternative that works without HubSpot?
- For official company data in France, Norway, Finland and Estonia, yes: Plainprobe Company Registry Lookup runs on Apify, returns JSON and costs $0.003 per company found, with no CRM plan. It does not provide Clearbit-style firmographics such as company size or contact enrichment.
+ For a legal name, public contacts and tech stack from a website, yes: this tool runs on Apify, with no CRM plan. It does not give company size or named contacts.
 
  Can Plainprobe enrich a company from its domain?
- Not this tool: it looks companies up by name, registration number, VAT number or LEI. Plainprobe Domain Intelligence reports a domain's technologies and e-mail setup, and Website Contact Finder returns the contacts published on the site.
+ Yes. A website that blocks robots comes back as blocked and is not charged.
 
  Does Plainprobe return personal data?
- Company Registry Lookup returns no personal data: no directors, owners or beneficial owners, and sole proprietorships are excluded.
+ It returns business contacts that the company publishes, which can include personal data. You are responsible for lawful use, including the right to object.
 
  Clearbit is a trademark of its owner; Plainprobe is not affiliated. Other comparisons: alternatives to paid tools .
 
@@ -13593,7 +13620,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/alternatives/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Alternatives to paid data and web tools
 
@@ -13602,13 +13629,13 @@ Updated 5 December 2026
  Comparisons
  ScreenshotOne alternative : website screenshots paid per result with Plainprobe Website Screenshot & Visual Change Monitor ($0.002 per screenshot).
  Hunter.io alternative : public website contacts without a subscription with Plainprobe Website Contact & Email Finder: Emails, Phones, Socials ($0.003 per website).
- BuiltWith alternative : tech stack and domain checks per domain with Plainprobe Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS ($0.003 per domain).
+ BuiltWith alternative : tech stack of a list of domains, no plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
  Supadata alternative : YouTube transcripts for LLMs paid per transcript with Plainprobe YouTube Transcript for AI: RAG Chunks, Chapters, SRT ($0.002 per transcript).
- LlamaParse alternative : PDF and DOCX to Markdown without an AI model with Plainprobe Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) ($0.004 per document).
- Wappalyzer alternative : tech stack lookups paid per domain with Plainprobe Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS ($0.003 per domain).
- Firecrawl alternative : documents and web pages to Markdown, paid per file with Plainprobe Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) ($0.004 per document).
- OpenCorporates alternative : European company records paid per result with Plainprobe Company Registry Lookup (FR, NO, FI, EE + LEI) ($0.003 per company).
- Clearbit (now HubSpot Breeze Intelligence) alternative : official company data without a CRM plan with Plainprobe Company Registry Lookup (FR, NO, FI, EE + LEI) ($0.003 per company).
+ LlamaParse alternative : PDF, DOCX and PPTX to Markdown, one price per document with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
+ Wappalyzer alternative : tech stack of a list of domains, no plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
+ Firecrawl alternative : web pages, PDF, DOCX and PPTX to Markdown, paid per page with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
+ OpenCorporates alternative : European company records paid per result with Plainprobe Company Enrichment by Domain ($0.005 per company).
+ Clearbit (now HubSpot Breeze Intelligence) alternative : company data from a domain, without a CRM plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
  Sitebulb alternative : SEO and AI-crawler audits paid per page with Plainprobe Website SEO & AI Readiness Audit ($0.003 per page).
 
  Frequently asked questions

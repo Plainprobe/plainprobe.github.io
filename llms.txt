@@ -135,16 +135,16 @@
 - [About Plainprobe](https://plainprobe.github.io/about/): who publishes the site, what it offers, principles and contact.
 
 ## Comparisons with paid tools
-- [BuiltWith alternative: tech stack per domain](https://plainprobe.github.io/alternatives/builtwith-alternative/): BuiltWith alternative for checking a domain list: tech stack with evidence, SPF/DMARC grade, SSL and domain expiry at $0.003 per domain.
-- [Clearbit alternative: company data from registers](https://plainprobe.github.io/alternatives/clearbit-alternative/): Clearbit (Breeze Intelligence) alternative outside HubSpot: official company register data, LEI and risk signals at $0.003 per company, no CRM plan.
-- [Firecrawl alternative: PDF and HTML to Markdown](https://plainprobe.github.io/alternatives/firecrawl-alternative/): Firecrawl alternative for PDF, DOCX, PPTX and HTML to Markdown: tables as JSON, OCR and RAG chunks at $0.004 per document, no plan.
+- [BuiltWith alternative: tech stack per domain](https://plainprobe.github.io/alternatives/builtwith-alternative/): BuiltWith alternative for a list of domains you already have: technologies, mail provider, DMARC and company name, $0.005 per company found, no plan.
+- [Clearbit alternative: company data from a domain](https://plainprobe.github.io/alternatives/clearbit-alternative/): Clearbit (Breeze Intelligence) alternative outside HubSpot: legal name, public contacts and tech stack from a domain, $0.005 per company, no CRM plan.
+- [Firecrawl alternative: URL to Markdown, no plan](https://plainprobe.github.io/alternatives/firecrawl-alternative/): Firecrawl alternative to turn web pages, PDF, DOCX and PPTX into Markdown for $0.001 per page, with no monthly plan.
 - [Hunter.io alternative: public website contacts](https://plainprobe.github.io/alternatives/hunter-io-alternative/): Hunter.io alternative for the e-mails, phones and social profiles a website publishes: $0.003 per site with contacts found, no subscription.
-- [LlamaParse alternative: PDF to Markdown](https://plainprobe.github.io/alternatives/llamaparse-alternative/): LlamaParse alternative: deterministic PDF, DOCX and PPTX to Markdown with tables as JSON and OCR at $0.004 per document, no AI model.
-- [OpenCorporates alternative: official company records](https://plainprobe.github.io/alternatives/opencorporates-alternative/): OpenCorporates alternative for France, Norway, Finland and Estonia: official register data with LEI and risk signals at $0.003 per company, no plan.
+- [LlamaParse alternative: PDF to Markdown](https://plainprobe.github.io/alternatives/llamaparse-alternative/): LlamaParse alternative for text PDFs, DOCX and PPTX to Markdown: $0.001 per document, whatever its page count, with no plan.
+- [OpenCorporates alternative: official company records](https://plainprobe.github.io/alternatives/opencorporates-alternative/): OpenCorporates alternative for France, Norway, Finland and Estonia: register data with LEI and risk signals at $0.005 per company found, no plan.
 - [ScreenshotOne alternative: bulk website screenshots](https://plainprobe.github.io/alternatives/screenshotone-alternative/): ScreenshotOne alternative: bulk website screenshots and visual change monitoring at $0.002 per screenshot, no monthly plan.
 - [Sitebulb alternative: SEO audits of many sites](https://plainprobe.github.io/alternatives/sitebulb-alternative/): Sitebulb alternative for auditing many websites at once: SEO, broken links, AI crawler access and llms.txt, $0.003 per page, nothing to install.
 - [Supadata alternative: YouTube transcripts for AI](https://plainprobe.github.io/alternatives/supadata-alternative/): Supadata alternative: YouTube transcripts with timestamps, chapters and RAG chunks at $2 per 1,000 videos, charged only when captions exist.
-- [Wappalyzer alternative: tech stack lookups in bulk](https://plainprobe.github.io/alternatives/wappalyzer-alternative/): Wappalyzer alternative: check the tech stack, SPF/DMARC, SSL and domain expiry of a domain list for $0.003 per domain, no plan.
+- [Wappalyzer alternative: tech stack lookups in bulk](https://plainprobe.github.io/alternatives/wappalyzer-alternative/): Wappalyzer alternative for a list of domains: tech stack, mail provider, DMARC and company name in one row, $0.005 per company found, no plan.
 
 ## Use cases
 - [Use cases with real runs](https://plainprobe.github.io/use-cases/): step-by-step solutions to concrete data tasks, each with the input and the real output of a run.
