@@ -37,7 +37,6 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
-- [Company Logo API & Brand Kit: Logo, Favicon, Brand Colors](https://plainprobe.github.io/tools/company-logo-brand-kit-api/): deprecated; use `plainprobe/company-enrichment-by-domain`, which now includes these features.
 - [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/): launching soon on the Apify Store (not callable yet).
 
 ## Use from an AI agent
@@ -123,14 +122,11 @@ Updated 23 December 2026
  For AI agents → 
 
  Public data, used lawfully
- Official open data and public pages only, no login and no bypassing of protections. Business contact details are collected only where published, with GDPR guidance.
+ Official open data and public pages only, never behind a login. Captchas are not solved; public YouTube captions are fetched through rotating proxy addresses. Business contact details are collected only where published, with GDPR guidance.
 
  Where do I start?
  Pick the guide that matches your task: each gives the free options first, then a tool, with real numbers.
- How to Find Decision Makers From a List of Company Domains (Real Run) 
- How to Check if a Company Is Hiring (From Its Own Job Board) 
- How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- How to Find the Contact E-mail and Phone of a Website 
+ YouTube transcripts
  How to Get a YouTube Transcript for AI and RAG 
  Download YouTube Subtitles as SRT or VTT, Even in Bulk 
  Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
@@ -138,33 +134,47 @@ Updated 23 December 2026
  Translate a YouTube Transcript and Keep the Timestamps 
  Monitor a YouTube Channel's Transcripts, Pay Only Once 
  Download All Transcripts of a YouTube Channel or Playlist 
- How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
- How to Extract the Article Text From a URL (Without Menus and Ads) 
- How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
- How to Screenshot Websites in Bulk (2026 Guide) 
- How to Check a French Company by SIREN or SIRET 
- Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ Get YouTube Transcripts in n8n (Free Workflow Template) 
+ Web pages, PDF and Office files to Markdown
+ Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
+ Convert a Whole Website or Docs Site to Markdown for RAG 
+ Extract the Article Text From a URL, Without Menus or Ads 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ How to Convert Word (DOCX) and PowerPoint to Markdown 
+ How to Convert HTML and Web Pages to Markdown (for LLMs too) 
+ How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Extract Text from a PDF in n8n: Scans, Tables and URLs 
+ Website screenshots and changes
+ How to Screenshot Websites in Bulk (2026 Guide) 
+ How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ How to Convert a URL to PDF (One Page or Thousands) 
+ How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Contacts and company data
+ How to Find Decision Makers From a List of Company Domains (Real Run) 
+ How to Check if a Company Is Hiring (From Its Own Job Board) 
+ How to Find the Contact E-mail and Phone of a Website 
+ How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
+ How to Check a French Company by SIREN or SIRET 
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
  How to Verify a European Company: Registry Number, VAT and LEI 
  How to Find the Company Behind a Website (Legal Name, VAT) 
  How to Find a Company's VAT Number From Its Website 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
- How to Find the New Pages a Website Published (Since a Date) 
- How to Monitor News by Topic From Google News Sitemaps (Real Run) 
- How to Monitor a Website for Changes (Screenshots and Text Diffs) 
- How to Find Broken Links on a Website (and Which Errors Matter) 
- How to Check HTTP Status Codes and Redirects in Bulk 
- How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
- How to Convert a URL to PDF (One Page or Thousands) 
- How to Convert Word (DOCX) and PowerPoint to Markdown 
- How to Check SPF, DKIM and DMARC Records of a Domain 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  How to Look Up a Norwegian Company (Brønnøysund Register API) 
  How to Look Up a Finnish Company (PRH Business ID API) 
  How to Look Up an Estonian Company (e-Business Register Data) 
- How to Convert HTML and Web Pages to Markdown (for LLMs too) 
  How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Sitemaps, SEO and website checks
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ How to Find the New Pages a Website Published (Since a Date) 
+ How to Monitor News by Topic From Google News Sitemaps (Real Run) 
+ How to Find Broken Links on a Website (and Which Errors Matter) 
+ How to Check HTTP Status Codes and Redirects in Bulk 
+ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ How to Check SPF, DKIM and DMARC Records of a Domain 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  How to Check SSL Certificate Expiry (One Site or Hundreds) 
  How to Check Website Security Headers (HSTS, CSP) 
@@ -173,12 +183,6 @@ Updated 23 December 2026
  How to Find a Domain's E-mail Provider (MX Record Lookup) 
  How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
- How to Extract Tables from a PDF (Measured on a Real Paper) 
- How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
- Get YouTube Transcripts in n8n (Free Workflow Template) 
- How to Find E-mails From a List of Websites (Bulk, CSV Export) 
- How to Take Website Screenshots in n8n (and Get Change Alerts) 
- How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
  How to Check Broken Links in Bulk in n8n (Status and Redirects) 
 
  What do people often ask?
@@ -312,13 +316,13 @@ Updated 23 December 2026
 
  Tools
  Tool Apify Actor Price MCP URL (this tool only) 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page https://mcp.apify.com?tools=plainprobe/url-to-markdown 
  Company Enrichment by Domain plainprobe/company-enrichment-by-domain from $0.005 per company https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain 
  Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot https://mcp.apify.com?tools=plainprobe/website-screenshot-monitor 
  Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page https://mcp.apify.com?tools=plainprobe/website-seo-ai-readiness-audit 
  Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL https://mcp.apify.com?tools=plainprobe/sitemap-url-extractor 
- YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai 
  Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website https://mcp.apify.com?tools=plainprobe/website-contact-finder 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page https://mcp.apify.com?tools=plainprobe/url-to-markdown 
 
  Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
 
@@ -444,18 +448,7 @@ Updated 23 December 2026
  Guides
  Practical answers with the free options included and real numbers where we have them.
 
- How to Find Decision Makers From a List of Company Domains (Real Run) 
- Find founders and directors from a company's own about, team and legal pages, without testimonials or former staff, for a list of domains. Real run.
-
- How to Check if a Company Is Hiring (From Its Own Job Board) 
- Find a company's job board, read open jobs and posting dates from the official ATS API, and tell active hiring from stale postings. Real data from 6 companies.
-
- How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- Keep a page's main content, convert it to Markdown and count tokens before sending it to a model. Real run on 5 pages: 18.7 s, $0.005.
-
- How to Find the Contact E-mail and Phone of a Website 
- Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
-
+ YouTube transcripts
  How to Get a YouTube Transcript for AI and RAG 
  Get YouTube transcripts in the spoken language, split into RAG chunks with chapters and timestamps, for playlists and channels in bulk. Tested on 50 videos.
 
@@ -477,26 +470,62 @@ Updated 23 December 2026
  Download All Transcripts of a YouTube Channel or Playlist 
  Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
 
- How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
+ Get YouTube Transcripts in n8n (Free Workflow Template) 
+ A ready-to-import n8n workflow that fetches YouTube transcripts with timestamps and metadata for an AI node or a sheet; channels on a schedule, no duplicates.
+
+ Web pages, PDF and Office files to Markdown
+ Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
+ Keep a page's main content, convert it to Markdown and count tokens before sending it to a model. Real run on 5 pages: 18.7 s, $0.005.
+
+ Convert a Whole Website or Docs Site to Markdown for RAG 
  Turn a whole website or docs site into clean Markdown: list its pages from the sitemap, keep the sections you need, convert, and refresh only changes.
 
- How to Extract the Article Text From a URL (Without Menus and Ads) 
+ Extract the Article Text From a URL, Without Menus or Ads 
  Get the article text, title, author and date from web page URLs, in plain text or Markdown, and what to do with paywalls and JavaScript pages.
+
+ How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
+ Why Markdown beats plain text for LLMs, how to keep tables, two-column order and scanned pages, how to chunk for RAG, with a real benchmark on 20 PDFs.
+
+ How to Convert Word (DOCX) and PowerPoint to Markdown 
+ Convert DOCX and PPTX files to clean Markdown with pandoc or in bulk: headings, lists, tables, images, what breaks, and how to prepare the result for AI.
+
+ How to Convert HTML and Web Pages to Markdown (for LLMs too) 
+ Convert HTML or a web page URL to clean Markdown with pandoc or markdownify, strip menus and footers first, and cut LLM tokens by up to 10x.
+
+ How to Extract Tables from a PDF (Measured on a Real Paper) 
+ Free Python libraries vs a ready-made converter, measured on the same 15-page PDF: tables found, columns kept, false positives, and how to get CSV or JSON.
+
+ Extract Text from a PDF in n8n: Scans, Tables and URLs 
+ Get the text of PDFs in n8n: Extract From File for simple files, one HTTP Request node for URLs, scans (OCR), tables and RAG chunks. Free workflow template.
+
+ Website screenshots and changes
+ How to Screenshot Websites in Bulk (2026 Guide) 
+ Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
+
+ How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Get alerted when a web page changes: what to compare (HTML, text or screenshots), thresholds against false alarms, schedules, webhooks, and the cost per page.
+
+ How to Convert a URL to PDF (One Page or Thousands) 
+ Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
+
+ How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
+
+ Contacts and company data
+ How to Find Decision Makers From a List of Company Domains (Real Run) 
+ Find founders and directors from a company's own about, team and legal pages, without testimonials or former staff, for a list of domains. Real run.
+
+ How to Check if a Company Is Hiring (From Its Own Job Board) 
+ Find a company's job board, read open jobs and posting dates from the official ATS API, and tell active hiring from stale postings. Real data from 6 companies.
+
+ How to Find the Contact E-mail and Phone of a Website 
+ Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
 
  How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
  Domain in, logo out: where websites publish their logo, favicon and brand colour, how to pick the best one, and how to replace the free Clearbit Logo API.
 
- How to Screenshot Websites in Bulk (2026 Guide) 
- Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
-
  How to Check a French Company by SIREN or SIRET 
  SIREN vs SIRET, free official sources, how to compute and verify a French VAT number, how to spot insolvency in BODACC, and how to check in bulk.
-
- Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
- How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
-
- How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
- Why Markdown beats plain text for LLMs, how to keep tables, two-column order and scanned pages, how to chunk for RAG, with a real benchmark on 20 PDFs.
 
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Find a website's CMS, frameworks and analytics, check SPF, DKIM and DMARC, SSL and domain expiry, by hand or in bulk, with a real benchmark on 20 domains.
@@ -510,36 +539,6 @@ Updated 23 December 2026
  How to Find a Company's VAT Number From Its Website 
  Where websites print their VAT number (legal notice, Impressum, footer), the labels and formats in each EU country, and how to check it in VIES.
 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
- List every page of a website from its XML sitemaps: where to find them, sitemap indexes and .gz files, lastmod dates, new pages since a date, and a benchmark.
-
- How to Find the New Pages a Website Published (Since a Date) 
- Get the pages a website added or updated in the last 7 days from its sitemaps: lastmod dates, weekly schedules, list comparison. Real example.
-
- How to Monitor News by Topic From Google News Sitemaps (Real Run) 
- Track new articles on a topic from publishers' Google News sitemaps: headline, date, publisher, and a keyword filter. Real run on Le Monde and Le Figaro.
-
- How to Monitor a Website for Changes (Screenshots and Text Diffs) 
- Get alerted when a web page changes: what to compare (HTML, text or screenshots), thresholds against false alarms, schedules, webhooks, and the cost per page.
-
- How to Find Broken Links on a Website (and Which Errors Matter) 
- Find broken links on any website: extract links, check status codes, avoid false positives from 403/429, fix redirect chains, and audit many sites in bulk.
-
- How to Check HTTP Status Codes and Redirects in Bulk 
- Check HTTP status codes and redirect chains for a list of URLs: curl one-liners, what each code means, real measurements, and a bulk checker priced per URL.
-
- How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
- Check if a website is down for everyone or just you: a curl test, how to read 5xx, DNS, SSL and timeout errors, real measurements, and a bulk check.
-
- How to Convert a URL to PDF (One Page or Thousands) 
- Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
-
- How to Convert Word (DOCX) and PowerPoint to Markdown 
- Convert DOCX and PPTX files to clean Markdown with pandoc or in bulk: headings, lists, tables, images, what breaks, and how to prepare the result for AI.
-
- How to Check SPF, DKIM and DMARC Records of a Domain 
- Check a domain's SPF, DMARC and DKIM records with one DNS query each, read the policy, spot common mistakes, and audit many domains in bulk.
-
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Find a company's Legal Entity Identifier (LEI) by name or validate one with the free GLEIF API, read its status, and link it to national registers.
 
@@ -552,11 +551,39 @@ Updated 23 December 2026
  How to Look Up an Estonian Company (e-Business Register Data) 
  Look up an Estonian company by registry code or name in the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT, address.
 
- How to Convert HTML and Web Pages to Markdown (for LLMs too) 
- Convert HTML or a web page URL to clean Markdown with pandoc or markdownify, strip menus and footers first, and cut LLM tokens by up to 10x.
-
  How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Check EU VAT numbers with the free VIES REST API: request, answer, error codes like MS_MAX_CONCURRENT_REQ, VAT groups, and bulk checks with retries.
+
+ How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
+
+ How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Turn a list of domains into a sheet of e-mails, phones and social profiles: what to crawl, how to check addresses, CSV export, n8n template. Tested on 50 sites.
+
+ Sitemaps, SEO and website checks
+ Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
+ How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
+
+ How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ List every page of a website from its XML sitemaps: where to find them, sitemap indexes and .gz files, lastmod dates, new pages since a date, and a benchmark.
+
+ How to Find the New Pages a Website Published (Since a Date) 
+ Get the pages a website added or updated in the last 7 days from its sitemaps: lastmod dates, weekly schedules, list comparison. Real example.
+
+ How to Monitor News by Topic From Google News Sitemaps (Real Run) 
+ Track new articles on a topic from publishers' Google News sitemaps: headline, date, publisher, and a keyword filter. Real run on Le Monde and Le Figaro.
+
+ How to Find Broken Links on a Website (and Which Errors Matter) 
+ Find broken links on any website: extract links, check status codes, avoid false positives from 403/429, fix redirect chains, and audit many sites in bulk.
+
+ How to Check HTTP Status Codes and Redirects in Bulk 
+ Check HTTP status codes and redirect chains for a list of URLs: curl one-liners, what each code means, real measurements, and a bulk checker priced per URL.
+
+ How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Check if a website is down for everyone or just you: a curl test, how to read 5xx, DNS, SSL and timeout errors, real measurements, and a bulk check.
+
+ How to Check SPF, DKIM and DMARC Records of a Domain 
+ Check a domain's SPF, DMARC and DKIM records with one DNS query each, read the policy, spot common mistakes, and audit many domains in bulk.
 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Find a domain's registrar, creation and expiry dates, status and name servers with one free RDAP query in JSON, and check many domains in bulk.
@@ -582,30 +609,12 @@ Updated 23 December 2026
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
  Check Core Web Vitals with the PageSpeed Insights API: field vs lab data, LCP, INP and CLS thresholds, a curl command and real results for 4 sites.
 
- How to Extract Tables from a PDF (Measured on a Real Paper) 
- Free Python libraries vs a ready-made converter, measured on the same 15-page PDF: tables found, columns kept, false positives, and how to get CSV or JSON.
-
- How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
- The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
-
- Get YouTube Transcripts in n8n (Free Workflow Template) 
- A ready-to-import n8n workflow that fetches YouTube transcripts with timestamps and metadata for an AI node or a sheet; channels on a schedule, no duplicates.
-
- How to Find E-mails From a List of Websites (Bulk, CSV Export) 
- Turn a list of domains into a sheet of e-mails, phones and social profiles: what to crawl, how to check addresses, CSV export, n8n template. Tested on 50 sites.
-
- How to Take Website Screenshots in n8n (and Get Change Alerts) 
- Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
-
- How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
- Get the text of PDFs in n8n: Extract From File for simple files, one HTTP Request node for URLs, scans (OCR), tables and RAG chunks. Free workflow template.
-
  How to Check Broken Links in Bulk in n8n (Status and Redirects) 
  Check up to 1,000 URLs for 404s, server errors and redirect chains in n8n with one HTTP Request node, then alert or log dead links. Not charged per URL.
 
 ## https://plainprobe.github.io/integrations/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  n8n and Make templates
 
@@ -621,13 +630,13 @@ Updated 11 December 2026
  Replace the manual trigger with a Schedule Trigger to run it daily.
 
  Tool Template 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG n8n workflow (JSON) 
  Company Enrichment by Domain n8n workflow (JSON) 
  Website Screenshot & Visual Change Monitor n8n workflow (JSON) 
  Website SEO & AI Readiness Audit n8n workflow (JSON) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang n8n workflow (JSON) 
- YouTube Transcript for AI: RAG Chunks, Chapters, SRT n8n workflow (JSON) 
  Website Contact & Email Finder: Emails, Phones, Socials n8n workflow (JSON) 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG n8n workflow (JSON) 
 
  The token never goes into the workflow file: it stays in your n8n credentials. You can also use the Apify node for n8n (Run an Actor, then Get dataset items) with the Actor ID plainprobe/ACTOR .
 
@@ -652,8 +661,8 @@ Updated 23 December 2026
  Plainprobe publishes small, dependable tools on the Apify platform that do one job well and return clean, documented JSON for people, scripts and AI agents. Every tool is priced per successful result, with no subscription.
 
  Principles
- Public pages and official open data only; no login, no bypassing of protections.
- No personal data in outputs.
+ Public pages and official open data only, never behind a login. Captchas are not solved; public YouTube captions are fetched through rotating proxy addresses.
+ Personal data only where the tool is made for it: the contact finder returns contact details that a website publishes itself, with GDPR guidance on its page.
  Measured claims: every benchmark has a date and a method, and says where alternatives do better.
  Failed or blocked items are never charged.
 
@@ -1489,7 +1498,7 @@ Updated 23 December 2026
  Are compressed sitemaps supported?
  Yes, .xml.gz files are decompressed, up to 50 MB each.
 
- Guide: How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
+ Guide: Convert a Whole Website or Docs Site to Markdown for RAG 
  Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
  Guide: How to Find the New Pages a Website Published (Since a Date) 
  Guide: How to Monitor News by Topic From Google News Sitemaps (Real Run) 
@@ -1507,95 +1516,6 @@ Updated 23 December 2026
 
  Compared with paid tools
  Fair comparisons with dated prices, including when the paid tool is the better choice: Sitebulb alternative .
-
-## https://plainprobe.github.io/tools/company-logo-brand-kit-api/
-
-Updated 23 December 2026 
-
- Company Logo API & Brand Kit: Logo, Favicon, Brand Colors
-
- Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
- Plainprobe Company Logo API & Brand Kit is a pay-per-result tool on the Apify platform: give it domains and it returns each company's logo, app icon, favicon, primary brand color, name, description and social profiles, read from the company's own website, with every image checked (format, width, height). Domains where no logo is found are not charged.
-
- What does Company Logo API & Brand Kit return?
- Company Logo API & Brand Kit returns one JSON item per brand kit, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
- From the source Logo read from the company's own site (JSON-LD, header, icons), so a rebrand shows as soon as the site changes 
- Checked images Each URL downloaded and measured: format, width, height, bytes; partner and customer logos ignored 
- Brand kit Name, description, primary color, favicon, app icon and social profiles in one record 
- Failures free Unreachable, blocked, invalid, duplicate and logo-less domains are not charged 
- Fast 3 domains in 4 s in our launch run 
-
- When should you use it, and when not?
- Use it for showing company logos in a CRM, a directory or a SaaS admin and similar jobs; do not use it for logos of companies without a website.
- Showing company logos in a CRM, a directory or a SaaS admin
- Replacing the retired free Clearbit Logo endpoint
- Giving an AI agent a company's name, colors and socials from a domain
-
- When not to use it
- Logos of companies without a website
- Trademark or licensing checks: logos belong to their owners
- Personal data about employees
-
- How much does it cost?
- $0.001 per brand kit (one domain with a logo or icon found), paid per result on the Apify platform with no subscription; failed items are not charged.
- Event When Price 
- brand_kit One domain with a logo or icon found $0.001 
- logo_stored Optional copy of the logo file in the run's storage $0.0005 
-
- 1,000 brand kits cost $1. Domains with no logo are free.
-
- What do the input and output look like?
- The input is a small JSON object like the one below; each result is one JSON item in the run's dataset.
- Input
- {
- "domains": [
- "stripe.com",
- "notion.so",
- "airbnb.com"
- ]
-} 
- Output (one item per result, shortened)
- {
- "domain": "stripe.com",
- "status": "ok",
- "name": "Stripe",
- "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
- "faviconUrl": "https://stripe.com/favicon.ico",
- "primaryColor": "#533AFD",
- "logo": {
- "source": "json-ld",
- "format": "svg",
- "width": 512,
- "height": 512
- }
-} 
-
- How do I call it from code, an AI agent or n8n?
-
- Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
-
- API (returns the results directly):
-
- curl -X POST "https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items" \
- -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
- -d '{"domains": ["stripe.com", "notion.so", "airbnb.com"]}' 
-
- AI agents (MCP) : this Actor is deprecated and its features moved to Company Enrichment by Domain . Load that one instead: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain . See For AI agents .
-
- No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
- Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples .
-
- What do people often ask?
- Is it a Clearbit Logo API alternative?
- Yes. The free logo.clearbit.com endpoint was shut down in December 2025; this tool reads the logo from the company's own website instead of a third-party database.
-
- Can I store the logo files?
- Yes. Turn on the logo copy option and each file is saved in the run's key-value store for $0.0005.
-
- Am I charged when no logo is found?
- No. Only domains with a logo or icon found are charged.
-
- Try plainprobe/company-enrichment-by-domain (replacement) on Apify
 
 ## https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
@@ -2244,25 +2164,25 @@ page-2.md Large language model - Wikipedia 16343 words, 48534 tokens
  Related tools
  Sitemap URL Extractor: All URLs, lastmod, hreflang : Need every URL of a site first? Sitemap URL Extractor lists them from robots.txt and sitemaps, ready to pass to URL to Markdown.
 
- Guide: How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
+ Guide: Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
  Guide: How to Get a YouTube Transcript for AI and RAG 
  Guide: Download All Transcripts of a YouTube Channel or Playlist 
- Guide: How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
- Guide: How to Extract the Article Text From a URL (Without Menus and Ads) 
+ Guide: Convert a Whole Website or Docs Site to Markdown for RAG 
+ Guide: Extract the Article Text From a URL, Without Menus or Ads 
  Guide: How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
  Guide: How to Convert Word (DOCX) and PowerPoint to Markdown 
  Guide: How to Convert HTML and Web Pages to Markdown (for LLMs too) 
  Guide: How to Extract Tables from a PDF (Measured on a Real Paper) 
- Guide: How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
+ Guide: Extract Text from a PDF in n8n: Scans, Tables and URLs 
 
  Try it on Apify 
 
  Use cases with real examples
- Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ PDF URL to Markdown Text in Python, in One API Call 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Convert an RSS or Atom Feed to Markdown for an LLM 
- Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown 
+ Batch Convert URLs, PDFs and Office Files to Markdown 
  Convert Word .docx Files to Markdown for RAG 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Split a PDF into Chunks for a Vector Database 
@@ -2393,7 +2313,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)
+ Turn Web Pages Into Clean Markdown for an LLM (Real Run)
  Try URL to Markdown on Apify To give a web page to an LLM, download it, keep only the main content (not menus, footers or cookie banners), convert that HTML to Markdown, and check the token count before you send it. Accept text/markdown first, because some docs sites serve the Markdown source directly. On 5 real pages on 7 December 2026, this took 18.7 seconds in one call and the results ranged from about 640 to 9,900 tokens per page.
 
  1. Keep the main content, not the whole page
@@ -2895,7 +2815,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Convert a Whole Website or Docs Site to Markdown (for RAG)
+ Convert a Whole Website or Docs Site to Markdown for RAG
  Try Sitemap URL Extractor on Apify To convert a whole website to Markdown, first list its pages from the XML sitemap (found in robots.txt or at /sitemap.xml), keep only the sections you need with a path filter, then fetch each page, keep its main content and convert it to Markdown. For RAG, split each page at headings and store the URL with every chunk; to stay current, re-convert only pages whose lastmod or content hash changed.
 
  1. List the pages from the sitemap
@@ -2947,7 +2867,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Extract the Article Text From a URL (Without Menus and Ads)
+ Extract the Article Text From a URL, Without Menus or Ads
  Try URL to Markdown on Apify To extract the article from a URL, download the page, keep only its main content (the article element or the densest block of text), drop navigation, footers, sidebars and cookie banners, and read the title, author and publication date from the page's metadata. Return plain text for simple processing or Markdown to keep headings and links for an LLM; for many URLs, use a bulk tool that reports each failure separately.
 
  1. Find the main content
@@ -5138,7 +5058,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
+ Extract Text from a PDF in n8n: Scans, Tables and URLs
  Try URL to Markdown on Apify To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
 
  1. Simple case: the built-in node
@@ -5280,7 +5200,7 @@ Updated 23 December 2026
  Get the contact page and contact form URLs of a list of websites, even when no e-mail is published. For partnerships, PR and support requests.
 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
- Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ PDF URL to Markdown Text in Python, in One API Call 
  Get the text of a PDF from its URL in Python with one API call, pages separated, with page count and token estimate. Real 16-page arXiv example.
 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
@@ -5289,7 +5209,7 @@ Updated 23 December 2026
  Convert an RSS or Atom Feed to Markdown for an LLM 
  Turn an RSS or Atom feed into one Markdown document: each post as a linked heading with its date, author and summary. Real run on a public blog feed.
 
- Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown 
+ Batch Convert URLs, PDFs and Office Files to Markdown 
  Send web page, PDF, Word, PowerPoint and Excel links in one call and get one Markdown row per URL, with token counts. Broken links are free. Real run.
 
  Convert Word .docx Files to Markdown for RAG 
@@ -6878,7 +6798,7 @@ Updated 5 December 2026
 
 Updated 23 December 2026 
 
- Convert a PDF URL to Text for an LLM in Python (One API Call)
+ PDF URL to Markdown Text in Python, in One API Call
  You need the text of PDFs for a prompt or a RAG index, from a server or a notebook, without installing poppler or PyMuPDF, and you want to know how many tokens it will cost before sending it to a model.
 
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
@@ -6905,21 +6825,30 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
 } 
 
  Real result
- Run 8Ues89mbXxuNWYx1T on 2026-12-11: status SUCCEEDED, 1 item(s), 4.6 s of run time. Output shortened for reading (long text cut with “…”).
+ Run ZDYRY7Mj71ZBjchhC on 2026-12-23: status SUCCEEDED, 1 item(s), 2.3 s of run time. Output shortened for reading (long text cut with “…”).
 
- The 16-page paper came back as 9,829 words (about 15,913 tokens) in 1.2 s, one block of text per page. The PDF has no Title field, so title is null ; publishedAt comes from the file's metadata.
+ The 16-page paper came back as 9,670 words (about 16,260 tokens) in 0.4 s, pages separated by --- . publishedAt comes from the file's metadata.
+ Table 1 of the paper, copied from the markdown field of this run:
+ | System | MNLI-(m/mm) | QQP | QNLI | SST-2 | CoLA | STS-B | MRPC | RTE | Average |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | 392k | 363k | 108k | 67k | 8.5k | 5.7k | 3.5k | 2.5k | - |
+| Pre-OpenAI SOTA | 80.6/80.1 | 66.1 | 82.3 | 93.2 | 35.0 | 81.0 | 86.0 | 61.7 | 74.0 |
+| BiLSTM+ELMo+Attn | 76.4/76.1 | 64.8 | 79.8 | 90.4 | 36.0 | 73.3 | 84.9 | 56.8 | 71.0 |
+| OpenAI GPT | 82.1/81.4 | 70.3 | 87.4 | 91.3 | 45.4 | 80.0 | 82.3 | 56.0 | 75.1 |
+| BERTBASE | 84.6/83.4 | 71.2 | 90.5 | 93.5 | 52.1 | 85.8 | 88.9 | 66.4 | 79.6 |
+| BERTLARGE | 86.7/85.9 | 72.1 | 92.7 | 94.9 | 60.5 | 86.5 | 89.3 | 70.1 | 82.1 | 
  [
  {
  "url": "https://arxiv.org/pdf/1810.04805",
  "status": "ok",
  "contentType": "application/pdf",
- "title": null,
+ "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
  "publishedAt": "2019-05-28T00:07:51.000Z",
  "pageCount": 16,
- "wordCount": 9829,
- "tokenEstimate": 15913,
+ "wordCount": 9670,
+ "tokenEstimate": 16260,
  "extraction": "pdf",
- "tookMs": 1221,
+ "tookMs": 441,
  "markdown": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding Jacob Devlin Ming-Wei Chang Kenton Lee Kristina Toutanova Google AI Language {jacobdevlin,mingweichang,kentonl,kristout}@google.com Abstract We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation mode…"
  }
 ] 
@@ -6928,7 +6857,7 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
 
  FAQ
  Are headings and tables rebuilt?
- No. It returns the text layer of each page in reading order, which is what most prompts and embeddings need. If you need Markdown headings and pipe tables from a PDF, a local library such as pymupdf4llm does layout analysis.
+ Tables yes, when their columns line up; headings no. On 23 December 2026, all 8 numbered tables of the BERT paper above came back as Markdown pipe tables. On the harder 26-page LoRA paper (arXiv 2106.09685) most did, but in one of them 6 of 14 rows stayed squeezed into a single cell. An unclear table stays as lines of text, so check the tables you rely on. If you need Markdown headings from a PDF, a local library such as pymupdf4llm does layout analysis.
 
  What about scanned PDFs?
  Pages without a text layer are read with OCR (English, first 10 pages) and the row says extraction: "ocr" . For longer scans or other languages, run a dedicated OCR first.
@@ -7015,7 +6944,7 @@ Updated 23 December 2026
  Yes: python-pptx and openpyxl run locally if you have the files. Use the Actor when the files are URLs, when you mix them with web pages and PDFs, or from an AI agent through the Apify MCP server.
 
  Related
- Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ PDF URL to Markdown Text in Python, in One API Call 
  Turn Documentation Pages into Markdown for an LLM or RAG 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
@@ -7079,7 +7008,7 @@ Updated 23 December 2026
  Related
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
- How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
+ Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
 
  Comparing options? LlamaParse alternative , Firecrawl alternative .
@@ -7088,7 +7017,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown
+ Batch Convert URLs, PDFs and Office Files to Markdown
  Your list of sources mixes HTML pages, PDF papers and Office files, and a few links are dead. You want one call that returns clean text for all of them, tells you which ones failed, and does not stop at the first error.
 
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
@@ -7186,7 +7115,7 @@ Updated 23 December 2026
  Related
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Convert an RSS or Atom Feed to Markdown for an LLM 
- How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
+ Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
 
  Comparing options? LlamaParse alternative , Firecrawl alternative .
@@ -7278,7 +7207,7 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 
  Related
  Convert PowerPoint and Excel Files to Markdown for an LLM 
- Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown 
+ Batch Convert URLs, PDFs and Office Files to Markdown 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
 
@@ -7431,9 +7360,9 @@ Updated 23 December 2026
  $0.001 per page or document with readable content. This 19-page PDF counts as one.
 
  Related
- Convert a PDF URL to Text for an LLM in Python (One API Call) 
+ PDF URL to Markdown Text in Python, in One API Call 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- How to Extract Text from a PDF in n8n (Scans, Tables and URLs) 
+ Extract Text from a PDF in n8n: Scans, Tables and URLs 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
 
  Comparing options? LlamaParse alternative , Firecrawl alternative .
@@ -10519,7 +10448,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Run Plainprobe tools in n8n
  Each Plainprobe tool is an Apify Actor. In n8n you can call it with the built-in HTTP Request node in a single request that returns the results, or with the Apify community node. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -10539,13 +10468,13 @@ Updated 11 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
 
  Other platforms
  Make · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
@@ -10869,76 +10798,6 @@ Updated 5 December 2026
 
  Same tool in other platforms: Make · Zapier · all n8n workflows
 
-## https://plainprobe.github.io/integrations/n8n/company-logo-brand-kit-api/
-
-Updated 11 December 2026 
-
- This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
- Logo, favicon and brand colors from a domain in n8n
-
- Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in domains. Click Test workflow; each result comes back as one n8n item.
- Send results to Google Sheets. Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-logo-brand-kit-api and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "domains": [
- "stripe.com",
- "notion.so",
- "airbnb.com"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- status column B: HTTP status 
-
- {
- "domain": "stripe.com",
- "status": "ok",
- "name": "Stripe",
- "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
- "faviconUrl": "https://stripe.com/favicon.ico",
- "primaryColor": "#533AFD",
- "logo": {
- "source": "json-ld",
- "format": "svg",
- "width": 512,
- "height": 512
- }
-} 
-
- A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
-
- What it costs
- $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
- Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
-
- Questions about logo, favicon and brand colors from a domain in n8n
- How much does logo, favicon and brand colors from a domain cost when run from n8n?
- $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
-
 ## https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 
 Updated 5 December 2026 
@@ -11186,7 +11045,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/integrations/make/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Run Plainprobe tools in Make
  Each Plainprobe tool is an Apify Actor. In Make, use the Apify app (Run an Actor, then Get Dataset Items) or a single HTTP module. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -11205,13 +11064,13 @@ Updated 11 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
 
  Other platforms
  n8n · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
@@ -11527,74 +11386,6 @@ Updated 5 December 2026
 
  Same tool in other platforms: n8n · Zapier · all Make workflows
 
-## https://plainprobe.github.io/integrations/make/company-logo-brand-kit-api/
-
-Updated 11 December 2026 
-
- This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
- Logo, favicon and brand colors from a domain in Make
-
- Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Make for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-logo-brand-kit-api, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Google Sheets. Add a filter (verdict is not ok) and a Google Sheets module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "domains": [
- "stripe.com",
- "notion.so",
- "airbnb.com"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- status column B: HTTP status 
-
- {
- "domain": "stripe.com",
- "status": "ok",
- "name": "Stripe",
- "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
- "faviconUrl": "https://stripe.com/favicon.ico",
- "primaryColor": "#533AFD",
- "logo": {
- "source": "json-ld",
- "format": "svg",
- "width": 512,
- "height": 512
- }
-} 
-
- A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
-
- What it costs
- $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
- Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
-
- Questions about logo, favicon and brand colors from a domain in Make
- How much does logo, favicon and brand colors from a domain cost when run from Make?
- $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
-
 ## https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 
 Updated 5 December 2026 
@@ -11836,7 +11627,7 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Run Plainprobe tools in Zapier
  Each Plainprobe tool is an Apify Actor. In Zapier, use the Apify app (action Run Actor, then the search Fetch dataset items) or Webhooks by Zapier. Replace ACTOR with the Actor name from the table below. Usage is billed per result by Apify; failed items are not charged.
@@ -11855,13 +11646,13 @@ Updated 11 December 2026
 
  Step-by-step pages per tool
  Tool Actor Price 
+ YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
  company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
  Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
  SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
  Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
  Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
 
  Other platforms
  n8n · Make · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
@@ -12178,75 +11969,6 @@ Updated 5 December 2026
 
  Can I use Zapier without the Apify app?
  Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
-
-## https://plainprobe.github.io/integrations/zapier/company-logo-brand-kit-api/
-
-Updated 11 December 2026 
-
- This Actor is deprecated. Its features are now part of company enrichment by domain ( plainprobe/company-enrichment-by-domain ). Use that page for new workflows: only the Actor ID changes.
- Logo, favicon and brand colors from a domain in Zapier
-
- Run Company Logo API & Brand Kit: Logo, Favicon, Brand Colors from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as plainprobe/company-logo-brand-kit-api , returns one JSON item per brand kit and costs $0.001 per brand kit; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-logo-brand-kit-api and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Google Sheets. Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "domains": [
- "stripe.com",
- "notion.so",
- "airbnb.com"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- status column B: HTTP status 
-
- {
- "domain": "stripe.com",
- "status": "ok",
- "name": "Stripe",
- "logoUrl": "https://images.stripeassets.com/.../favicon.svg",
- "faviconUrl": "https://stripe.com/favicon.ico",
- "primaryColor": "#533AFD",
- "logo": {
- "source": "json-ld",
- "format": "svg",
- "width": 512,
- "height": 512
- }
-} 
-
- A scheduled workflow you can copy
- Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
-
- What it costs
- $0.001 per brand kit (one domain with a logo or icon found), billed by Apify per successful result, with no subscription. 1,000 brand kits cost $1. Domains with no logo are free.
- Full details, benchmark and pricing table: Company Logo API & Brand Kit: Logo, Favicon, Brand Colors .
-
- Questions about logo, favicon and brand colors from a domain in Zapier
- How much does logo, favicon and brand colors from a domain cost when run from Zapier?
- $0.001 per brand kit (one domain with a logo or icon found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the domains list of the input; one Actor run returns one result per brand kit, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~company-logo-brand-kit-api/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
 
  Same tool in other platforms: n8n · Make · all Zapier workflows
 
@@ -12582,7 +12304,7 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 
 ## https://plainprobe.github.io/integrations/llamaindex/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Web pages and PDFs into LlamaIndex as clean Markdown
 
@@ -13630,13 +13352,13 @@ Updated 23 December 2026
  Plainprobe tools are paid per result on the Apify platform, with no subscription and JSON output for code, AI agents and n8n. These pages compare them with well-known subscription tools, using prices as listed on each pricing page on 5 December 2026, and say when the paid tool is the better choice.
 
  Comparisons
+ Supadata alternative : YouTube transcripts for LLMs paid per transcript with Plainprobe YouTube Transcript for AI: RAG Chunks, Chapters, SRT ($0.002 per transcript).
+ LlamaParse alternative : PDF, DOCX and PPTX to Markdown, one price per document with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
+ Firecrawl alternative : web pages, PDF, DOCX and PPTX to Markdown, paid per page with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
  ScreenshotOne alternative : website screenshots paid per result with Plainprobe Website Screenshot & Visual Change Monitor ($0.002 per screenshot).
  Hunter.io alternative : public website contacts without a subscription with Plainprobe Website Contact & Email Finder: Emails, Phones, Socials ($0.003 per website).
  BuiltWith alternative : tech stack of a list of domains, no plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
- Supadata alternative : YouTube transcripts for LLMs paid per transcript with Plainprobe YouTube Transcript for AI: RAG Chunks, Chapters, SRT ($0.002 per transcript).
- LlamaParse alternative : PDF, DOCX and PPTX to Markdown, one price per document with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
  Wappalyzer alternative : tech stack of a list of domains, no plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
- Firecrawl alternative : web pages, PDF, DOCX and PPTX to Markdown, paid per page with Plainprobe URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ($0.001 per page).
  OpenCorporates alternative : European company records paid per result with Plainprobe Company Enrichment by Domain ($0.005 per company).
  Clearbit (now HubSpot Breeze Intelligence) alternative : company data from a domain, without a CRM plan with Plainprobe Company Enrichment by Domain ($0.005 per company).
  Sitebulb alternative : SEO and AI-crawler audits paid per page with Plainprobe Website SEO & AI Readiness Audit ($0.003 per page).

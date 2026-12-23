@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e">
-<title>URL to Markdown for LlamaIndex RAG: Web Pages and PDFs | Plainprobe</title>
+<title>URL to Markdown for LlamaIndex: Pages, PDFs | Plainprobe</title>
 <meta name="description" content="Load web pages, PDFs and YouTube transcripts into LlamaIndex with the Apify reader, url-to-markdown and youtube-transcript-ai: tested code, chunks, cost caps.">
 <link rel="canonical" href="https://plainprobe.github.io/integrations/llamaindex/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Plainprobe">
-<meta property="og:title" content="URL to Markdown for LlamaIndex RAG: Web Pages and PDFs | Plainprobe"><meta property="og:description" content="Load web pages, PDFs and YouTube transcripts into LlamaIndex with the Apify reader, url-to-markdown and youtube-transcript-ai: tested code, chunks, cost caps.">
+<meta property="og:title" content="URL to Markdown for LlamaIndex: Pages, PDFs | Plainprobe"><meta property="og:description" content="Load web pages, PDFs and YouTube transcripts into LlamaIndex with the Apify reader, url-to-markdown and youtube-transcript-ai: tested code, chunks, cost caps.">
 <meta property="og:url" content="https://plainprobe.github.io/integrations/llamaindex/"><meta property="og:image" content="https://plainprobe.github.io/assets/og-default.png"><meta property="og:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://plainprobe.github.io/assets/og-default.png"><meta name="twitter:image:alt" content="Plainprobe logo: data and web tools for AI agents and developers">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-512.png">
@@ -13,14 +13,14 @@
 <link rel="alternate" type="application/atom+xml" title="Plainprobe guides" href="/guides/feed.xml">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Apify account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one. The reader runs plainprobe/url-to-markdown (or youtube-transcript-ai) on Apify and bills your account per page converted. Pass your token to ApifyActor (here from the APIFY_TOKEN environment variable)."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first 100 pages are free (launch offer, until 31 January 2027), then $1 per 1,000 pages converted. Failed, blocked or empty pages are never charged."}}, {"@type": "Question", "name": "Can it read PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give the PDF URL like any page: its text is converted to Markdown in the same run. Scanned PDFs without a text layer return little text."}}, {"@type": "Question", "name": "Built-in chunks or a LlamaIndex parser?", "acceptedAnswer": {"@type": "Answer", "text": "Either. chunkTokens splits at headings, then paragraphs, and returns each chunk with its heading path, ready to become one Document. Or keep one Document per page and let MarkdownNodeParser split it inside LlamaIndex."}}, {"@type": "Question", "name": "How do I refresh an index without paying for unchanged pages?", "acceptedAnswer": {"@type": "Answer", "text": "Keep each page's contentHash and pass the list in knownHashes on the next run. Unchanged pages come back with status unchanged and no body, and are free."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "URL to Markdown for LlamaIndex RAG: Web Pages and PDFs | Plainprobe", "url": "https://plainprobe.github.io/integrations/llamaindex/", "dateModified": "2026-12-11", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "URL to Markdown for LlamaIndex: Pages, PDFs | Plainprobe", "url": "https://plainprobe.github.io/integrations/llamaindex/", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "LlamaIndex", "item": "https://plainprobe.github.io/integrations/llamaindex/"}]}</script>
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/logo-512.png" alt="" width="30" height="30">Plainprobe</a>
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / LlamaIndex</div>
 <main class="wrap">
-<p class="small muted updated">Updated <time datetime="2026-12-11">11 December 2026</time></p>
+<p class="small muted updated">Updated <time datetime="2026-12-23">23 December 2026</time></p>
 <div class="hero"><h1>Web pages and PDFs into LlamaIndex as clean Markdown</h1>
 <div class="answer">The official LlamaIndex Apify reader can run <a href="https://apify.com/plainprobe/url-to-markdown">plainprobe/url-to-markdown</a> to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run on 10 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0, run zAKdsxOnAqTwB4Uf5): 2 of 2 URLs converted in 28 s end to end, Actor start included.</div></div>
 <section><h2>1. One Document per page with ApifyActor</h2><pre><code># pip install llama-index-core llama-index-readers-apify
@@ -128,6 +128,6 @@ index = VectorStoreIndex.from_documents(docs)  # default embeddings: OpenAI, nee
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a><br>
-Benchmark figures are our own measurements; each table gives its date and method. Page updated 11 December 2026. ·
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 23 December 2026. ·
 <a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
 </body></html>
