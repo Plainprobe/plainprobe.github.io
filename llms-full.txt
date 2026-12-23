@@ -146,44 +146,44 @@ Updated 23 December 2026
  Extract Text from a PDF in n8n: Scans, Tables and URLs 
  Website screenshots and changes
  How to Screenshot Websites in Bulk (2026 Guide) 
- How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Monitor a Website for Changes: Screenshots, Text Diffs 
  How to Convert a URL to PDF (One Page or Thousands) 
- How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Take Website Screenshots in n8n and Get Change Alerts 
  Contacts and company data
- How to Find Decision Makers From a List of Company Domains (Real Run) 
+ Find Decision Makers From a List of Company Domains 
  How to Check if a Company Is Hiring (From Its Own Job Board) 
  How to Find the Contact E-mail and Phone of a Website 
- How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
+ Get a Company Logo From a Domain Without Clearbit 
  How to Check a French Company by SIREN or SIRET 
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
- How to Verify a European Company: Registry Number, VAT and LEI 
+ Verify a European Company: Registry Number, VAT and LEI 
  How to Find the Company Behind a Website (Legal Name, VAT) 
  How to Find a Company's VAT Number From Its Website 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
- How to Look Up a Norwegian Company (Brønnøysund Register API) 
+ Look Up a Norwegian Company: Brønnøysund Register API 
  How to Look Up a Finnish Company (PRH Business ID API) 
- How to Look Up an Estonian Company (e-Business Register Data) 
- How to Validate an EU VAT Number (VIES API, with Error Codes) 
- How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
- How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Look Up an Estonian Company: e-Business Register Data 
+ Validate an EU VAT Number: VIES API and Error Codes 
+ Validate a SIREN or SIRET Number: Luhn Check, With Code 
+ Find E-mails From a List of Websites, With CSV Export 
  Sitemaps, SEO and website checks
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Find All Pages of a Website: Sitemap, robots.txt, Bulk 
  How to Find the New Pages a Website Published (Since a Date) 
- How to Monitor News by Topic From Google News Sitemaps (Real Run) 
- How to Find Broken Links on a Website (and Which Errors Matter) 
+ Monitor News by Topic From Google News Sitemaps 
+ Find Broken Links on a Website, and Which Errors Matter 
  How to Check HTTP Status Codes and Redirects in Bulk 
- How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Check if a Website Is Down: Status, DNS, SSL, Timeouts 
  How to Check SPF, DKIM and DMARC Records of a Domain 
  How to Look Up a Domain with RDAP (the JSON WHOIS) 
  How to Check SSL Certificate Expiry (One Site or Hundreds) 
  How to Check Website Security Headers (HSTS, CSP) 
  How to Look Up a DKIM Record (and Find the Selector) 
- How to Create and Check an llms.txt File (with Real Examples) 
+ Create and Check an llms.txt File, With Real Examples 
  How to Find a Domain's E-mail Provider (MX Record Lookup) 
- How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
+ Test a robots.txt File: Allow, Disallow, AI Crawlers 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
- How to Check Broken Links in Bulk in n8n (Status and Redirects) 
+ Check Broken Links in Bulk in n8n: Status and Redirects 
 
  What do people often ask?
  What is Plainprobe?
@@ -502,17 +502,17 @@ Updated 23 December 2026
  How to Screenshot Websites in Bulk (2026 Guide) 
  Four ways to capture many web pages at once (browser, Playwright, APIs, Apify), with real benchmark numbers, costs and the pitfalls to avoid.
 
- How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Monitor a Website for Changes: Screenshots, Text Diffs 
  Get alerted when a web page changes: what to compare (HTML, text or screenshots), thresholds against false alarms, schedules, webhooks, and the cost per page.
 
  How to Convert a URL to PDF (One Page or Thousands) 
  Save web pages as PDF: browser print, headless Chromium with Playwright, fixes for lazy images and cookie banners, and bulk conversion priced per page.
 
- How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Take Website Screenshots in n8n and Get Change Alerts 
  Capture websites as PNG, WebP or PDF from n8n with one HTTP Request node, save or post the images, and get alerts when a page changes. Free workflow template.
 
  Contacts and company data
- How to Find Decision Makers From a List of Company Domains (Real Run) 
+ Find Decision Makers From a List of Company Domains 
  Find founders and directors from a company's own about, team and legal pages, without testimonials or former staff, for a list of domains. Real run.
 
  How to Check if a Company Is Hiring (From Its Own Job Board) 
@@ -521,7 +521,7 @@ Updated 23 December 2026
  How to Find the Contact E-mail and Phone of a Website 
  Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
 
- How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
+ Get a Company Logo From a Domain Without Clearbit 
  Domain in, logo out: where websites publish their logo, favicon and brand colour, how to pick the best one, and how to replace the free Clearbit Logo API.
 
  How to Check a French Company by SIREN or SIRET 
@@ -530,7 +530,7 @@ Updated 23 December 2026
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
  Find a website's CMS, frameworks and analytics, check SPF, DKIM and DMARC, SSL and domain expiry, by hand or in bulk, with a real benchmark on 20 domains.
 
- How to Verify a European Company: Registry Number, VAT and LEI 
+ Verify a European Company: Registry Number, VAT and LEI 
  Check that a company in France, Norway, Finland or Estonia exists and is active: registry number formats, free official registers, VIES, LEI and bulk checks.
 
  How to Find the Company Behind a Website (Legal Name, VAT) 
@@ -542,44 +542,44 @@ Updated 23 December 2026
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Find a company's Legal Entity Identifier (LEI) by name or validate one with the free GLEIF API, read its status, and link it to national registers.
 
- How to Look Up a Norwegian Company (Brønnøysund Register API) 
+ Look Up a Norwegian Company: Brønnøysund Register API 
  Look up a Norwegian company by organisation number or name with the free Brønnøysund (Brreg) API: legal form, address, status, bankruptcy flags. Examples.
 
  How to Look Up a Finnish Company (PRH Business ID API) 
  Look up a Finnish company by Business ID (Y-tunnus) or name with the free PRH open data API: legal form, address, business line, bankruptcy status.
 
- How to Look Up an Estonian Company (e-Business Register Data) 
+ Look Up an Estonian Company: e-Business Register Data 
  Look up an Estonian company by registry code or name in the free daily e-Business Register (Äriregister) open data file: status, legal form, VAT, address.
 
- How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ Validate an EU VAT Number: VIES API and Error Codes 
  Check EU VAT numbers with the free VIES REST API: request, answer, error codes like MS_MAX_CONCURRENT_REQ, VAT groups, and bulk checks with retries.
 
- How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ Validate a SIREN or SIRET Number: Luhn Check, With Code 
  The Luhn checksum for French SIREN and SIRET numbers explained, a tested Python function, the La Poste exception, and how to check the company really exists.
 
- How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Find E-mails From a List of Websites, With CSV Export 
  Turn a list of domains into a sheet of e-mails, phones and social profiles: what to crawl, how to check addresses, CSV export, n8n template. Tested on 50 sites.
 
  Sitemaps, SEO and website checks
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
  How ChatGPT, Claude and Perplexity crawlers read your site: robots.txt user agents, llms.txt, JavaScript, structured data, and how to audit in bulk.
 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Find All Pages of a Website: Sitemap, robots.txt, Bulk 
  List every page of a website from its XML sitemaps: where to find them, sitemap indexes and .gz files, lastmod dates, new pages since a date, and a benchmark.
 
  How to Find the New Pages a Website Published (Since a Date) 
  Get the pages a website added or updated in the last 7 days from its sitemaps: lastmod dates, weekly schedules, list comparison. Real example.
 
- How to Monitor News by Topic From Google News Sitemaps (Real Run) 
+ Monitor News by Topic From Google News Sitemaps 
  Track new articles on a topic from publishers' Google News sitemaps: headline, date, publisher, and a keyword filter. Real run on Le Monde and Le Figaro.
 
- How to Find Broken Links on a Website (and Which Errors Matter) 
+ Find Broken Links on a Website, and Which Errors Matter 
  Find broken links on any website: extract links, check status codes, avoid false positives from 403/429, fix redirect chains, and audit many sites in bulk.
 
  How to Check HTTP Status Codes and Redirects in Bulk 
  Check HTTP status codes and redirect chains for a list of URLs: curl one-liners, what each code means, real measurements, and a bulk checker priced per URL.
 
- How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Check if a Website Is Down: Status, DNS, SSL, Timeouts 
  Check if a website is down for everyone or just you: a curl test, how to read 5xx, DNS, SSL and timeout errors, real measurements, and a bulk check.
 
  How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -597,19 +597,19 @@ Updated 23 December 2026
  How to Look Up a DKIM Record (and Find the Selector) 
  Check a domain's DKIM key with one DNS query, find the selector in e-mail headers, try common selectors, and audit SPF, DKIM and DMARC in bulk.
 
- How to Create and Check an llms.txt File (with Real Examples) 
+ Create and Check an llms.txt File, With Real Examples 
  Write a valid llms.txt: H1 title, summary, sections of links. Real examples from Stripe, Cloudflare and Apify, common mistakes, and a quick checker.
 
  How to Find a Domain's E-mail Provider (MX Record Lookup) 
  Find a domain's e-mail provider from its MX records: one DNS query, host patterns (Google, Microsoft 365, Proton, OVHcloud), real examples and bulk checks.
 
- How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
+ Test a robots.txt File: Allow, Disallow, AI Crawlers 
  Test robots.txt the way crawlers read it: RFC 9309 longest-match rule, user-agent groups, error codes, a Python pitfall, and a bulk check for AI crawlers.
 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
  Check Core Web Vitals with the PageSpeed Insights API: field vs lab data, LCP, INP and CLS thresholds, a curl command and real results for 4 sites.
 
- How to Check Broken Links in Bulk in n8n (Status and Redirects) 
+ Check Broken Links in Bulk in n8n: Status and Redirects 
  Check up to 1,000 URLs for 404s, server errors and redirect chains in n8n with one HTTP Request node, then alert or log dead links. Not charged per URL.
 
 ## https://plainprobe.github.io/integrations/
@@ -1030,22 +1030,22 @@ Updated 23 December 2026
 
  Guide: How to Check if a Company Is Hiring (From Its Own Job Board) 
  Guide: How to Find the Contact E-mail and Phone of a Website 
- Guide: How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
+ Guide: Get a Company Logo From a Domain Without Clearbit 
  Guide: How to Check a French Company by SIREN or SIRET 
  Guide: How to Find What Technology a Website Uses: Stack, DNS, SSL 
- Guide: How to Verify a European Company: Registry Number, VAT and LEI 
+ Guide: Verify a European Company: Registry Number, VAT and LEI 
  Guide: How to Find the Company Behind a Website (Legal Name, VAT) 
  Guide: How to Find a Company's VAT Number From Its Website 
  Guide: How to Check SPF, DKIM and DMARC Records of a Domain 
  Guide: How to Look Up a Company's LEI Code (Free GLEIF API) 
- Guide: How to Look Up a Norwegian Company (Brønnøysund Register API) 
+ Guide: Look Up a Norwegian Company: Brønnøysund Register API 
  Guide: How to Look Up a Finnish Company (PRH Business ID API) 
- Guide: How to Look Up an Estonian Company (e-Business Register Data) 
- Guide: How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ Guide: Look Up an Estonian Company: e-Business Register Data 
+ Guide: Validate an EU VAT Number: VIES API and Error Codes 
  Guide: How to Look Up a Domain with RDAP (the JSON WHOIS) 
  Guide: How to Look Up a DKIM Record (and Find the Selector) 
  Guide: How to Find a Domain's E-mail Provider (MX Record Lookup) 
- Guide: How to Validate a SIREN or SIRET Number (Luhn Check, With Code) 
+ Guide: Validate a SIREN or SIRET Number: Luhn Check, With Code 
 
  Try it on Apify 
 
@@ -1056,10 +1056,10 @@ Updated 23 December 2026
  Find the SaaS Tools a Company Uses from Its Domain 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Bulk SIREN Lookup from a CSV (French Companies) 
- Check if a French Company Is Closed or in Insolvency (BODACC) 
+ Check if a French Company Is Closed or Insolvent (BODACC) 
  Get the French VAT Number from a SIREN (Bulk) 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
- Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
+ Verify Suppliers' Legal Entity from Their Websites (KYB) 
  Enrich Company Domains with Legal Name, VAT and Contacts 
  Check If a Company Is Hiring (from Its Domain) 
 
@@ -1210,9 +1210,9 @@ Updated 23 December 2026
  The first capture becomes the baseline. Each later run compares against it and reports the changed-pixel percentage, a diff image and the text lines added or removed, and can call your webhook.
 
  Guide: How to Screenshot Websites in Bulk (2026 Guide) 
- Guide: How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Guide: Monitor a Website for Changes: Screenshots, Text Diffs 
  Guide: How to Convert a URL to PDF (One Page or Thousands) 
- Guide: How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Guide: Take Website Screenshots in n8n and Get Change Alerts 
 
  Try it on Apify 
 
@@ -1357,16 +1357,16 @@ Updated 23 December 2026
  $3 for 1,000 audited pages plus a tiny start fee per run; platform compute is included.
 
  Guide: Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
- Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
- Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
+ Guide: Find All Pages of a Website: Sitemap, robots.txt, Bulk 
+ Guide: Find Broken Links on a Website, and Which Errors Matter 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
- Guide: How to Check if a Website Is Down (Status, DNS, SSL, Timeouts) 
+ Guide: Check if a Website Is Down: Status, DNS, SSL, Timeouts 
  Guide: How to Check SSL Certificate Expiry (One Site or Hundreds) 
  Guide: How to Check Website Security Headers (HSTS, CSP) 
- Guide: How to Create and Check an llms.txt File (with Real Examples) 
- Guide: How to Test a robots.txt File (Allow, Disallow and AI Crawlers) 
+ Guide: Create and Check an llms.txt File, With Real Examples 
+ Guide: Test a robots.txt File: Allow, Disallow, AI Crawlers 
  Guide: How to Check Core Web Vitals (LCP, INP, CLS) for Any URL 
- Guide: How to Check Broken Links in Bulk in n8n (Status and Redirects) 
+ Guide: Check Broken Links in Bulk in n8n: Status and Redirects 
 
  Try it on Apify 
 
@@ -1499,18 +1499,18 @@ Updated 23 December 2026
  Yes, .xml.gz files are decompressed, up to 50 MB each.
 
  Guide: Convert a Whole Website or Docs Site to Markdown for RAG 
- Guide: How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Guide: Find All Pages of a Website: Sitemap, robots.txt, Bulk 
  Guide: How to Find the New Pages a Website Published (Since a Date) 
- Guide: How to Monitor News by Topic From Google News Sitemaps (Real Run) 
- Guide: How to Monitor a Website for Changes (Screenshots and Text Diffs) 
- Guide: How to Find Broken Links on a Website (and Which Errors Matter) 
+ Guide: Monitor News by Topic From Google News Sitemaps 
+ Guide: Monitor a Website for Changes: Screenshots, Text Diffs 
+ Guide: Find Broken Links on a Website, and Which Errors Matter 
  Guide: How to Check HTTP Status Codes and Redirects in Bulk 
 
  Try it on Apify 
 
  Use cases with real examples
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Extract All URLs from a Sitemap Index, Nested or Image 
  Find the Recently Updated Pages of Any Website 
  List All Blog Posts of a Website (from Its Sitemap) 
 
@@ -1869,14 +1869,14 @@ Updated 23 December 2026
  Related tools
  Company Enrichment by Domain : Need the legal entity too? Company Enrichment by Domain adds the legal name, company number and VAT checked in official registers and EU VIES to the same public business contacts.
 
- Guide: How to Find Decision Makers From a List of Company Domains (Real Run) 
+ Guide: Find Decision Makers From a List of Company Domains 
  Guide: How to Find the Contact E-mail and Phone of a Website 
- Guide: How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Guide: Find E-mails From a List of Websites, With CSV Export 
 
  Try it on Apify 
 
  Use cases with real examples
- Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Extract E-mail Addresses from a Website's Own Pages 
  Find the Phone Numbers of Company Websites (E.164 Format) 
  Find the Social Media Profiles of a Company from Its Website 
  Get E-mails for a Google Sheet of Websites (No Code) 
@@ -2196,7 +2196,7 @@ page-2.md Large language model - Wikipedia 16343 words, 48534 tokens
 
 Updated 23 December 2026 
 
- How to Find Decision Makers From a List of Company Domains (Real Run)
+ Find Decision Makers From a List of Company Domains
  Try Website Contact & Email Finder on Apify To find the decision makers of a company from its domain, read its own public pages (about, team, leadership, legal notice and schema.org markup), keep the people whose title is a founder, C-level, VP or director role at that company, and discard testimonials, investors and former staff. On 8 December 2026 this returned 5 named executives for apify.com and 2 founders for plausible.io in about 3 seconds per run.
 
  1. Where companies name their leaders
@@ -2947,7 +2947,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Get a Company Logo From a Domain (Clearbit Logo API Alternative)
+ Get a Company Logo From a Domain Without Clearbit
  Try Company Enrichment by Domain on Apify To get a company's logo from its domain, load the home page and read the logo the site publishes itself: the JSON-LD Organization logo, the apple-touch-icon and icon tags, the web app manifest icons, Open Graph images and the favicon. Download each candidate, keep the largest square or SVG one, ignore partner and customer logos, and read the brand colour from theme-color or the manifest. For many domains, use a bulk tool that returns the image URLs with their size and format, and a clear empty value when no logo exists.
 
  1. Where a website publishes its logo
@@ -3270,7 +3270,7 @@ dig +short MX example.com # mail provider
 
 Updated 23 December 2026 
 
- How to Verify a European Company: Registry Number, VAT and LEI
+ Verify a European Company: Registry Number, VAT and LEI
  Try Company Enrichment by Domain on Apify To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
 
  Registration numbers by country
@@ -3579,7 +3579,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
+ Find All Pages of a Website: Sitemap, robots.txt, Bulk
  Try Sitemap URL Extractor on Apify The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
 
  1. Find the sitemaps
@@ -3693,7 +3693,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Monitor News by Topic From Google News Sitemaps (Real Run)
+ Monitor News by Topic From Google News Sitemaps
  Try Sitemap URL Extractor on Apify To follow a topic across news sites, read each publisher's Google News sitemap: it lists the articles of the last two days with headline, publication date, publisher and sometimes keywords. Keep the entries whose headline or keywords match your topic, then schedule the check every hour or day and keep only URLs you have not seen. No article page is loaded, so it takes seconds per publisher.
 
  Step by step
@@ -3749,7 +3749,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Monitor a Website for Changes (Screenshots and Text Diffs)
+ Monitor a Website for Changes: Screenshots, Text Diffs
  Try Website Screenshot & Visual Change Monitor on Apify To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
 
  1. Choose what to compare
@@ -3794,7 +3794,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Find Broken Links on a Website (and Which Errors Matter)
+ Find Broken Links on a Website, and Which Errors Matter
  Try Website SEO & AI Readiness Audit on Apify To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
 
  1. One page in a few lines
@@ -3898,7 +3898,7 @@ done < urls.txt
 
 Updated 23 December 2026 
 
- How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
+ Check if a Website Is Down: Status, DNS, SSL, Timeouts
  Try Website SEO & AI Readiness Audit on Apify To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
 
  1. One site with curl
@@ -4141,7 +4141,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Look Up a Norwegian Company (Brønnøysund Register API)
+ Look Up a Norwegian Company: Brønnøysund Register API
  Try Company Enrichment by Domain on Apify Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
 
  1. By organisation number
@@ -4238,7 +4238,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Look Up an Estonian Company (e-Business Register Data)
+ Look Up an Estonian Company: e-Business Register Data
  Try Company Enrichment by Domain on Apify The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
 
  1. Download and search the file
@@ -4341,7 +4341,7 @@ print(markdownify(str(main), heading_style='ATX'))
 
 Updated 23 December 2026 
 
- How to Validate an EU VAT Number (VIES API, with Error Codes)
+ Validate an EU VAT Number: VIES API and Error Codes
  Try Company Enrichment by Domain on Apify To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
 
  1. One number with curl
@@ -4579,7 +4579,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Create and Check an llms.txt File (with Real Examples)
+ Create and Check an llms.txt File, With Real Examples
  Try Website SEO & AI Readiness Audit on Apify To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
 
  1. A minimal valid file
@@ -4716,7 +4716,7 @@ curl -s -H 'accept: application/dns-json' \
 
 Updated 23 December 2026 
 
- How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
+ Test a robots.txt File: Allow, Disallow, AI Crawlers
  Try Website SEO & AI Readiness Audit on Apify Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
 
  1. Fetch the file the crawler sees
@@ -4881,7 +4881,7 @@ with pdfplumber.open("report.pdf") as pdf:
 
 Updated 23 December 2026 
 
- How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
+ Validate a SIREN or SIRET Number: Luhn Check, With Code
  Try Company Enrichment by Domain on Apify A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
 
  The Luhn checksum in 4 steps
@@ -4995,7 +4995,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Find E-mails From a List of Websites (Bulk, CSV Export)
+ Find E-mails From a List of Websites, With CSV Export
  Try Website Contact & Email Finder on Apify To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
 
  1. Clean the list first
@@ -5047,7 +5047,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Take Website Screenshots in n8n (and Get Change Alerts)
+ Take Website Screenshots in n8n and Get Change Alerts
  Try Website Screenshot & Visual Change Monitor on Apify To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
 
  1. The HTTP Request node
@@ -5133,7 +5133,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- How to Check Broken Links in Bulk in n8n (Status and Redirects)
+ Check Broken Links in Bulk in n8n: Status and Redirects
  Try Website SEO & AI Readiness Audit on Apify To check a list of links in n8n, send all the URLs in one HTTP Request node to the SEO & AI Readiness Audit Actor on Apify with "mode": "status". Each URL comes back as one item with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain, the final URL and isBroken. Route on the verdict with a Switch node and send the dead links to Slack, e-mail or Google Sheets.
 
  1. One HTTP Request node for the whole list
@@ -5214,7 +5214,7 @@ Updated 23 December 2026
  Add YouTube transcripts to a Make scenario with the Apify app: run the Actor, get dataset items, send the text to OpenAI, Notion or Google Docs.
 
  Website Contact & Email Finder: Emails, Phones, Socials 
- Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Extract E-mail Addresses from a Website's Own Pages 
  Find the e-mail addresses a website publishes on its contact, legal and footer pages, including obfuscated ones, with an MX check. Real example and GDPR notes.
 
  Find the Phone Numbers of Company Websites (E.164 Format) 
@@ -5264,7 +5264,7 @@ Updated 23 December 2026
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  Export every URL of a website's sitemap to CSV or Excel with lastmod, changefreq and priority, nested sitemap indexes included. Real example.
 
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Extract All URLs from a Sitemap Index, Nested or Image 
  Follow a sitemap index into all its child sitemaps (pages, posts, images, videos, news) and get one clean list of URLs. Real example on WordPress.org.
 
  Find the Recently Updated Pages of Any Website 
@@ -5311,16 +5311,16 @@ Updated 23 December 2026
  Bulk SIREN Lookup from a CSV (French Companies) 
  Paste a column of SIREN or SIRET numbers and get each French company's legal name, status, VAT number, LEI, activity and address from official data.
 
- Check if a French Company Is Closed or in Insolvency (BODACC) 
+ Check if a French Company Is Closed or Insolvent (BODACC) 
  See whether a French company is still active and whether it went through receivership or liquidation, from Sirene and the official BODACC notices.
 
  Get the French VAT Number from a SIREN (Bulk) 
  Get the French intra-EU VAT number (FR + key + SIREN) of each company in a list, with its legal name and status. Formula and real example.
 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
  Check suppliers in several European registers in one run: legal name, status, VAT, LEI and risk signals from official open data. Real 3-country example.
 
- Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Verify Suppliers' Legal Entity from Their Websites (KYB) 
  From a list of supplier websites to legal names and company or VAT numbers confirmed in official registers and EU VIES. Real results on 30 European sites.
 
  Enrich Company Domains with Legal Name, VAT and Contacts 
@@ -6204,9 +6204,9 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/extract-emails-from-a-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
- Extract E-mail Addresses from a Website (Contact and Legal Pages)
+ Extract E-mail Addresses from a Website's Own Pages
  Addresses are rarely on the home page: they sit on the contact page, the imprint or legal notice, or behind Cloudflare e-mail protection and “name [at] domain” spellings that copy-paste and simple regex miss.
 
  Try it now on Apify Website Contact & Email Finder: Emails, Phones, Socials · $0.003 per one website where at least one contact was found · failed items are free 
@@ -6508,7 +6508,7 @@ Updated 23 December 2026
  Share and intent links are filtered out; only profile URLs are kept.
 
  Related
- Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Extract E-mail Addresses from a Website's Own Pages 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
 
@@ -6516,7 +6516,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/emails-from-a-google-sheet-of-websites/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Get E-mails for a Google Sheet of Websites (No Code)
  You have a spreadsheet with a column of websites and want the next columns filled with each organisation's public e-mail and phone, without opening every site.
@@ -6636,16 +6636,16 @@ Updated 5 December 2026
  No; only websites where at least one contact was found are charged.
 
  Related
- Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Extract E-mail Addresses from a Website's Own Pages 
  Find the Phone Numbers of Company Websites (E.164 Format) 
- How to Find E-mails From a List of Websites (Bulk, CSV Export) 
+ Find E-mails From a List of Websites, With CSV Export 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
 
  Comparing options? Hunter.io alternative , Clearbit alternative .
 
 ## https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find the E-mail Address of a Domain Name
  You know a company's domain (from a signup, an invoice or a list) and need a way to write to it. Guessing info@domain bounces when the address does not exist.
@@ -6756,7 +6756,7 @@ Updated 5 December 2026
  Many domains do not have it, and mail to a non-existent address hurts your sender reputation.
 
  Related
- Extract E-mail Addresses from a Website (Contact and Legal Pages) 
+ Extract E-mail Addresses from a Website's Own Pages 
  Check DMARC and SPF for a List of Domains (Bulk) 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
 
@@ -7402,7 +7402,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/sitemap-xml-to-csv/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Convert a Sitemap.xml to CSV (All URLs with lastmod)
  A sitemap is XML, often split into an index and several child files (sometimes gzipped). For an SEO audit, a migration or a content inventory you want one flat table.
@@ -7467,18 +7467,18 @@ Updated 5 December 2026
  No, it reads sitemaps only; that is what makes it fast and cheap.
 
  Related
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Extract All URLs from a Sitemap Index, Nested or Image 
  Find the Recently Updated Pages of Any Website 
- How to Find All Pages of a Website (Sitemap, robots.txt, Bulk) 
+ Find All Pages of a Website: Sitemap, robots.txt, Bulk 
  Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices 
 
  Comparing options? Sitebulb alternative .
 
 ## https://plainprobe.github.io/use-cases/extract-urls-from-a-sitemap-index/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps)
+ Extract All URLs from a Sitemap Index, Nested or Image
  Large sites publish a sitemap index pointing to dozens of child sitemaps by type. Online converters often read only the first level and return a list of sitemap files, not pages.
 
  Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
@@ -7731,7 +7731,7 @@ Updated 23 December 2026
  Enter the subdomain itself (blog.example.com).
 
  Related
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Extract All URLs from a Sitemap Index, Nested or Image 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices 
 
@@ -7948,7 +7948,7 @@ Updated 23 December 2026
  Related
  403 or 404? Tell a Blocked Link from a Dead Link 
  Check Redirect Chains After a Site Migration 
- How to Check Broken Links in Bulk in n8n (Status and Redirects) 
+ Check Broken Links in Bulk in n8n: Status and Redirects 
  Website SEO & AI Readiness Audit: features, benchmark and prices 
 
  Comparing options? Sitebulb alternative .
@@ -8034,7 +8034,7 @@ Updated 23 December 2026
  Related
  Bulk Check a List of URLs for 404 Errors 
  Check Redirect Chains After a Site Migration 
- How to Find Broken Links on a Website (and Which Errors Matter) 
+ Find Broken Links on a Website, and Which Errors Matter 
  Website SEO & AI Readiness Audit: features, benchmark and prices 
 
  Comparing options? Sitebulb alternative .
@@ -9181,7 +9181,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Take a Mobile Screenshot of a Website (iPhone Size)
  Most traffic is mobile, yet QA and competitor reviews are often done on desktop. You need true phone renderings, with the mobile layout and touch behaviour.
@@ -9234,14 +9234,14 @@ Updated 5 December 2026
  Related
  Website Thumbnail API: WebP Previews of Any URL 
  Take Dark Mode Screenshots of Websites 
- How to Take Website Screenshots in n8n (and Get Change Alerts) 
+ Take Website Screenshots in n8n and Get Change Alerts 
  Website Screenshot & Visual Change Monitor: features, benchmark and prices 
 
  Comparing options? ScreenshotOne alternative .
 
 ## https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Track Changes on a Competitor's Pricing Page
  Price changes, new plans and removed features show up first on pricing pages. Checking them by hand is easy to forget; generic change monitors fire on every rotating banner.
@@ -9306,7 +9306,7 @@ Updated 5 December 2026
  Related
  Find the Recently Updated Pages of Any Website 
  Website Thumbnail API: WebP Previews of Any URL 
- How to Monitor a Website for Changes (Screenshots and Text Diffs) 
+ Monitor a Website for Changes: Screenshots, Text Diffs 
  Website Screenshot & Visual Change Monitor: features, benchmark and prices 
 
  Comparing options? ScreenshotOne alternative .
@@ -9547,7 +9547,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Check if a French Company Is Closed or in Insolvency (BODACC)
+ Check if a French Company Is Closed or Insolvent (BODACC)
  A company can still be “active” in the register while it is in receivership or liquidation. Before paying a supplier or signing a client, you need both the status and the court notices.
 
  Try it now on Apify Company Enrichment by Domain · $0.005 per website or company found · failed items are free 
@@ -9658,8 +9658,8 @@ Updated 23 December 2026
 
  Related
  Bulk SIREN Lookup from a CSV (French Companies) 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
- How to Verify a European Company: Registry Number, VAT and LEI 
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
+ Verify a European Company: Registry Number, VAT and LEI 
  Company Enrichment by Domain: features, benchmark and prices 
 
  Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
@@ -9768,8 +9768,8 @@ Updated 23 December 2026
 
  Related
  Bulk SIREN Lookup from a CSV (French Companies) 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
- How to Validate an EU VAT Number (VIES API, with Error Codes) 
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
+ Validate an EU VAT Number: VIES API and Error Codes 
  Company Enrichment by Domain: features, benchmark and prices 
 
  Comparing options? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
@@ -9778,7 +9778,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers)
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers
  Onboarding suppliers from several countries means visiting one register per country, each in its own language and format.
 
  Try it now on Apify Company Enrichment by Domain · $0.005 per website or company found · failed items are free 
@@ -9935,9 +9935,9 @@ Updated 23 December 2026
  Yes; each record names its source register.
 
  Related
- Check if a French Company Is Closed or in Insolvency (BODACC) 
+ Check if a French Company Is Closed or Insolvent (BODACC) 
  Get the French VAT Number from a SIREN (Bulk) 
- Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Verify Suppliers' Legal Entity from Their Websites (KYB) 
  How to Look Up a Company's LEI Code (Free GLEIF API) 
  Company Enrichment by Domain: features, benchmark and prices 
 
@@ -9947,7 +9947,7 @@ Updated 23 December 2026
 
 Updated 23 December 2026 
 
- Verify the Legal Entity of Suppliers from Their Websites (KYB)
+ Verify Suppliers' Legal Entity from Their Websites (KYB)
  Supplier onboarding (KYB) starts with a website and needs the registered legal entity behind it: the exact name, the company number, a valid VAT number and an active status, each from an official source rather than from what the website says.
 
  Try it now on Apify Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free 
@@ -10065,7 +10065,7 @@ Updated 23 December 2026
 
  Related
  Enrich Company Domains with Legal Name, VAT and Contacts 
- Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
+ Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
  How to Find the Company Behind a Website (Legal Name, VAT) 
  Company Enrichment by Domain: features, benchmark and prices 
 
@@ -10213,7 +10213,7 @@ Updated 23 December 2026
  No. Give a website, an LEI, or a national number from France, Norway, Finland or Estonia in Company IDs.
 
  Related
- Verify the Legal Entity of Suppliers from Their Websites (KYB) 
+ Verify Suppliers' Legal Entity from Their Websites (KYB) 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Find the E-mail Address of a Domain Name 
  How to Find the Company Behind a Website (Legal Name, VAT) 
@@ -10351,7 +10351,7 @@ Updated 23 December 2026
 
  Related
  Convert a Web Page to Markdown for ChatGPT or Claude 
- Extract All URLs from a Sitemap Index (Nested and Image Sitemaps) 
+ Extract All URLs from a Sitemap Index, Nested or Image 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
 
@@ -13648,7 +13648,7 @@ def valid_siret(s: str) -> bool:
 
 ## https://plainprobe.github.io/fr/guides/trouver-entreprise-derriere-un-site/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  English version 
  Comment trouver l'entreprise derrière un site web (raison sociale, TVA)
