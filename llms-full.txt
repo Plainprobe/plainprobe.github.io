@@ -73,7 +73,7 @@
 
 ## https://plainprobe.github.io/
 
-Updated 21 December 2026 
+Updated 23 December 2026 
 
  Reliable data and web tools for AI agents and developers
 
@@ -143,7 +143,7 @@ Updated 21 December 2026
  How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel) 
  How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
  youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
- How to Translate a YouTube Transcript (Any Video, Any Language) 
+ How to Translate a YouTube Transcript and Keep the Timestamps 
  How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
  How to Download All Transcripts From a YouTube Channel or Playlist 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
@@ -476,7 +476,7 @@ Updated 23 December 2026
  youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
  Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, the two ways to fix it, and a hosted API that also handles playlists and channels.
 
- How to Translate a YouTube Transcript (Any Video, Any Language) 
+ How to Translate a YouTube Transcript and Keep the Timestamps 
  Get a YouTube transcript in your language: pick the right caption track, translate it chunk by chunk with timestamps kept, and know when YouTube's auto-translate fails.
 
  How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
@@ -904,13 +904,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/company-enrichment-by-domain/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Company Enrichment by Domain
 
- Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.
-
  Try it on Apify Use it from an AI agent 
+ Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.
 
  What does Company Enrichment by Domain return?
  Company Enrichment by Domain returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -1060,13 +1059,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/website-screenshot/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Website Screenshot & Visual Change Monitor
 
+ Try it on Apify Use it from an AI agent 
  Plainprobe Website Screenshot is a pay-per-result tool on the Apify platform that captures public web pages in bulk as PNG, JPEG, WebP or PDF (viewport, full page or a single element, desktop to mobile), hides cookie banners automatically, and can alert you when a page changes visually. It costs $0.002 per screenshot; failed or blocked pages are never charged. In our 1 December 2026 test on 100 websites it captured 89 of 89 reachable sites in 7.6 minutes.
 
- Try it on Apify Use it from an AI agent 
  Switching from apify/screenshot-url or cheapapi/website-screenshot-api? Keep your input and your automation: urls, url, delay, viewportWidth, scrollToBottom, selectorsToHide and waitUntil networkidle2 are understood, and each result also carries screenshotUrl and screenshotKey (or key and url_). Only the Actor ID changes in n8n, Make or your code.
 
  What does Website Screenshot & Visual Change Monitor return?
@@ -1217,13 +1216,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/website-seo-ai-audit/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Website SEO & AI Readiness Audit
 
+ Try it on Apify Use it from an AI agent 
  Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
 
- Try it on Apify Use it from an AI agent 
  Switching from josh99smith/pagespeed-insights-audit or smart-digital/complete-seo-audit-tool? Keep your input and your automation: startUrls, maxPages, strategy and apiKey are understood, with url, success and overallScore in each result. Only the Actor ID changes in n8n, Make or your code.
 
  What does Website SEO & AI Readiness Audit return?
@@ -1370,13 +1369,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/french-company-data/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  French Company Data by SIREN, SIRET or Name
 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Plainprobe French Company Data is a pay-per-result tool on the Apify platform that returns the official profile of a French company from a SIREN, a SIRET or a company name: legal status, NAF activity code, head office, headcount band, published revenue and VAT number, with optional live EU VIES VAT validation and BODACC insolvency flags. Data comes from French government open data (Etalab Open Licence 2.0) and no personal data is returned. It costs $0.005 per profile; not-found and invalid inputs are free.
 
- Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from dltik/pappers-sirene-scraper or euroscrape/france-companies? Keep your input and your automation: query, sirens, activite_principale, etat_administratif, departments and nafCodes are understood, with nom_complet, siege_code_postal, numero_tva_intracommunautaire (or legalName, nafCode, headquarters) in each profile. Only the Actor ID changes in n8n, Make or your code.
 
  What does French Company Data by SIREN, SIRET or Name return?
@@ -1492,13 +1491,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/company-registry-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Company Registry Lookup (FR, NO, FI, EE + LEI)
 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Plainprobe Company Registry Lookup is a pay-per-result tool on the Apify platform that checks companies in the official business registers of France, Norway, Finland and Estonia, by registration number, name, VAT number or LEI. Each company comes back as one JSON record with the same keys for every country: legal name, status, legal form, registered address, activity code, VAT number, LEI from GLEIF and risk signals. Data comes from open government registers and no personal data is returned. It costs $0.003 per company found; not-found and invalid queries are free.
 
- Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from the North Data scrapers (solidcode, trev0n)? Keep your input and your automation: searchQueries or queries with country or countries are understood for France, Norway, Finland and Estonia, with name, registerNumber, status, city, legalForm, lei and vatId in each record. Only the Actor ID changes in n8n, Make or your code.
 
  What does Company Registry Lookup (FR, NO, FI, EE + LEI) return?
@@ -1627,13 +1626,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/document-to-markdown/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR)
 
+ Try plainprobe/url-to-markdown (replacement) on Apify Use it from an AI agent 
  Plainprobe Document to Markdown is a pay-per-document tool on the Apify platform that converts public PDF, Word, PowerPoint, HTML and image files into clean Markdown and JSON for LLMs and RAG pipelines. It keeps headings and paragraphs, returns tables as JSON records, reads two-column papers in the right order, runs OCR on scanned pages and can split the result into chunks with their heading path and page range. Conversion is deterministic and runs inside the tool, without any AI model. It costs $0.004 per document, first 50 pages included; failed documents are free.
 
- Try plainprobe/url-to-markdown (replacement) on Apify Use it from an AI agent 
  Switching from memo23/pdf-text-extractor or automation-lab/pdf-text-extractor? Keep your input and your automation: urls, urlsText, pageRange from page 1 and firstNPages are understood, and each result also carries text, charCount, fileName (or pdfUrl, fullText, textExtractionStatus). Only the Actor ID changes in n8n, Make or your code.
 
  What does Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) return?
@@ -1748,13 +1747,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/domain-intelligence/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS
 
+ Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Plainprobe Domain Intelligence is a pay-per-domain tool on the Apify platform that returns one JSON report per domain: the technologies the website runs (with the evidence for each), its DNS records, its e-mail provider and an SPF, DKIM and DMARC grade with concrete fixes, its SSL certificate and domain registration expiry (RDAP), and its HTTP security headers grade. In monitor mode it compares each run with the previous one and reports expiring certificates and domains, DNS, mail server and technology changes, with an optional webhook. It costs $0.003 per domain; invalid or non-existent domains are free. It never returns registrant or personal data.
 
- Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
  Switching from builtwith/builtwith-official-technology-scraper or scrapemint/website-tech-stack-detector? Keep your input and your automation: startDomains and websites are understood, and each report also carries techs (or cms, ecommerce, byCategory, techCount). Only the Actor ID changes in n8n, Make or your code.
 
  What does Domain Intelligence API return?
@@ -1886,13 +1885,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/sitemap-url-extractor/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Sitemap URL Extractor: All URLs, lastmod, hreflang
 
+ Try it on Apify Use it from an AI agent 
  Plainprobe Sitemap URL Extractor is a pay-per-URL tool on the Apify platform that finds a website's XML sitemaps (from robots.txt, then the standard paths), follows sitemap indexes and gzip files, and returns one JSON row per URL with its last modification date in ISO 8601, change frequency, priority, images and hreflang alternates. It can keep only URLs changed since a date or matching a pattern, and in monitor mode returns only new and updated URLs and lists removed ones. It costs $0.0001 per URL returned; sites without a sitemap give a free, explicit error row. It reads sitemaps only and never crawls pages.
 
- Try it on Apify Use it from an AI agent 
  Switching from apify/sitemap-extractor or boxbox10/sitemap-extractor? Keep your input and your automation: startUrls, urls and maxUrls are understood, and the dataset then holds URL rows only with url, lastmod and sourceSite. Only the Actor ID changes in n8n, Make or your code.
 
  What does Sitemap URL Extractor return?
@@ -2022,13 +2021,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/bulk-url-status-checker/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Bulk URL Status Checker: HTTP Codes, Redirects, Broken Links
 
+ Try plainprobe/website-seo-ai-readiness-audit (replacement) on Apify Use it from an AI agent 
  Plainprobe Bulk URL Status Checker is a pay-per-URL tool on the Apify platform that requests each URL you give it and returns, in the same order, the HTTP status code, a verdict (ok, broken, refused, server_error or error), every redirect hop with its status, the final URL, the content type and the response time. It treats 401, 403 and 429 as refused checks rather than broken links, refuses private and internal addresses, and reads only the status line and headers. It costs $0.0005 per URL that answered; invalid URLs, DNS failures, blocked addresses and timeouts are free.
 
- Try plainprobe/website-seo-ai-readiness-audit (replacement) on Apify Use it from an AI agent 
  Switching from logiover/bulk-url-status-checker or khadinakbar/broken-link-checker (list mode)? Keep your input and your automation: startUrls, startUrl and urls are understood, and each record also carries statusCode, statusMessage, isBroken, isRedirect, redirectChain and responseTime. Only the Actor ID changes in n8n, Make or your code.
 
  What does Bulk URL Status Checker return?
@@ -2131,13 +2130,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/product-price-stock-tracker/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Product Price & Stock Tracker: Any Online Store
 
- Plainprobe Product Price & Stock Tracker is a pay-per-product tool on the Apify platform: give it product page URLs from any online store and it returns the price, currency, stock status, brand, SKU, GTIN and rating the shop publishes for search engines (schema.org JSON-LD, microdata, Open Graph, Shopify product JSON), and, on repeat runs with the same monitor name, what changed: price drop, price increase, back in stock or out of stock.
-
  See the current tools Use it from an AI agent 
+ Plainprobe Product Price & Stock Tracker is a pay-per-product tool on the Apify platform: give it product page URLs from any online store and it returns the price, currency, stock status, brand, SKU, GTIN and rating the shop publishes for search engines (schema.org JSON-LD, microdata, Open Graph, Shopify product JSON), and, on repeat runs with the same monitor name, what changed: price drop, price increase, back in stock or out of stock.
 
  What does Product Price & Stock Tracker return?
  Product Price & Stock Tracker returns one JSON item per product, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2221,13 +2219,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/decision-makers-by-domain/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Decision Makers by Domain: Founders, CEOs, Executives
 
- Plainprobe Decision Makers by Domain is a pay-per-result tool on the Apify platform: give it company domains and it returns the founders, CEOs, C-level executives, VPs and directors each company names on its own website (team, about and legal-notice pages), with title, seniority and the page each name was read on. It never uses LinkedIn or a people database, and domains where nobody is found are free.
-
  Try plainprobe/website-contact-finder (replacement) on Apify Use it from an AI agent 
+ Plainprobe Decision Makers by Domain is a pay-per-result tool on the Apify platform: give it company domains and it returns the founders, CEOs, C-level executives, VPs and directors each company names on its own website (team, about and legal-notice pages), with title, seniority and the page each name was read on. It never uses LinkedIn or a people database, and domains where nobody is found are free.
 
  What does Decision Makers by Domain return?
  Decision Makers by Domain returns one JSON item per decision maker, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2312,13 +2309,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/company-logo-brand-kit-api/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Company Logo API & Brand Kit: Logo, Favicon, Brand Colors
 
- Plainprobe Company Logo API & Brand Kit is a pay-per-result tool on the Apify platform: give it domains and it returns each company's logo, app icon, favicon, primary brand color, name, description and social profiles, read from the company's own website, with every image checked (format, width, height). Domains where no logo is found are not charged.
-
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
+ Plainprobe Company Logo API & Brand Kit is a pay-per-result tool on the Apify platform: give it domains and it returns each company's logo, app icon, favicon, primary brand color, name, description and social profiles, read from the company's own website, with every image checked (format, width, height). Domains where no logo is found are not charged.
 
  What does Company Logo API & Brand Kit return?
  Company Logo API & Brand Kit returns one JSON item per brand kit, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2406,9 +2402,9 @@ Updated 23 December 2026
 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
+ Try it on Apify Use it from an AI agent 
  Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify platform that takes YouTube video, playlist, channel or search URLs and returns one record per video: a status (ok, no_captions, private, unavailable, age_restricted and others), the title, channel, publish date, duration, views and description, the transcript as plain text, timestamped segments, and RAG chunks that never cross a chapter and carry a link to the exact second. It reads the original audio track to return the transcript in the language actually spoken, preferring captions uploaded by the creator. It costs $0.002 per transcript returned; videos without a transcript are free. It reads only public captions and metadata, without an account, and never downloads video or audio.
 
- Try it on Apify Use it from an AI agent 
  Switching from johnvc/YoutubeTranscripts or starvibe/youtube-video-transcript? Keep your input and your automation: youtube_url, channel, channel_url, languages, language, max_videos and output_formats are understood, and each record also carries their field names (video_id, timestamped, non_timestamped, transcript_text). Only the Actor ID changes in n8n, Make or your code.
 
  How do I connect it to my agent, my code or n8n?
@@ -2587,7 +2583,7 @@ https://www.youtube.com/watch?v=T-D1OfcDW1M&t=187s This can be closed like some 
  Guide: How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel) 
  Guide: How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
  Guide: youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained 
- Guide: How to Translate a YouTube Transcript (Any Video, Any Language) 
+ Guide: How to Translate a YouTube Transcript and Keep the Timestamps 
  Guide: How to Monitor a YouTube Channel's Transcripts Without Paying Twice 
  Guide: How to Download All Transcripts From a YouTube Channel or Playlist 
  Guide: How to Get YouTube Transcripts in n8n (Free Workflow Template) 
@@ -2612,13 +2608,13 @@ https://www.youtube.com/watch?v=T-D1OfcDW1M&t=187s This can be closed like some 
 
 ## https://plainprobe.github.io/tools/website-contact-finder/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Website Contact & Email Finder: Emails, Phones, Socials
 
+ Try it on Apify Use it from an AI agent 
  Plainprobe Website Contact & Email Finder is a pay-per-website tool on the Apify platform that visits the home page and the pages where an organisation publishes its contacts (contact, legal notice, about, team) and returns one record per website: the public e-mails with their mail-server check and a generic or personal flag, phone numbers in E.164 with their type, social profiles on 13 networks, the contact page and form, and the company name and address when published. It respects robots.txt, does not bypass bot protection, refuses private addresses and never probes mailboxes. It costs $0.003 per website where at least one contact was found; other websites are free.
 
- Try it on Apify Use it from an AI agent 
  Switching from vdrmota/contact-info-scraper or automation-lab/website-contact-finder? Keep your input and your automation: startUrls, maxRequestsPerStartUrl, urls and maxPagesPerSite are understood, and each record also carries their field names (emails and phones as plain lists, linkedIns, facebooks, socialLinks, scanStatus). Only the Actor ID changes in n8n, Make or your code.
 
  What does Website Contact & Email Finder return?
@@ -2768,14 +2764,13 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/tools/ai-brand-visibility/
 
-Updated 10 December 2026 
+Updated 23 December 2026 
 
  Launching soon 
  AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
 
- Plainprobe AI Brand Visibility Tracker is a pay-per-answer tool on the Apify platform that sends your buyers' questions to the official APIs of OpenAI (with web search), Perplexity Sonar, Gemini (with Google Search grounding) and Claude (with web search), using your own API keys, and returns one JSON row per answer: whether your brand is mentioned, its position among the competitors you list, the competitors mentioned, the sources cited with their domains, and a simple explained sentiment label. Each run also produces a share-of-voice report per engine and the questions where only competitors are mentioned. It costs $0.003 per analysed answer plus $0.01 per report; failed calls are free. API answers can differ from what the consumer chat apps show.
-
  Launching on the Apify Store soon Use it from an AI agent 
+ Plainprobe AI Brand Visibility Tracker is a pay-per-answer tool on the Apify platform that sends your buyers' questions to the official APIs of OpenAI (with web search), Perplexity Sonar, Gemini (with Google Search grounding) and Claude (with web search), using your own API keys, and returns one JSON row per answer: whether your brand is mentioned, its position among the competitors you list, the competitors mentioned, the sources cited with their domains, and a simple explained sentiment label. Each run also produces a share-of-voice report per engine and the questions where only competitors are mentioned. It costs $0.003 per analysed answer plus $0.01 per report; failed calls are free. API answers can differ from what the consumer chat apps show.
 
  What does AI Brand Visibility Tracker return?
  AI Brand Visibility Tracker returns one JSON item per answer, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -2886,13 +2881,12 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/tools/url-to-markdown/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
- Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
-
  Try it on Apify Use it from an AI agent 
+ Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
 
  What does URL to Markdown return?
  URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -3022,13 +3016,12 @@ Updated 14 December 2026
 
 ## https://plainprobe.github.io/tools/company-hiring-signals/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Company Hiring Signals: open jobs by domain
 
- Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company's job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS's official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.
-
  Try plainprobe/company-enrichment-by-domain (replacement) on Apify Use it from an AI agent 
+ Plainprobe Company Hiring Signals is a pay-per-result tool on the Apify platform that takes a list of company domains, finds each company's job board by itself (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio) and reads it through the ATS's official public API. It returns one profile per company: open jobs, jobs posted in the last 7 and 30 days, functions (engineering, sales, data...), seniority, departments, locations, countries, remote share and keyword matches. It costs $0.003 per company whose board was found; companies without a board are free, and the full job list is optional at $0.0002 per job. No personal data is collected.
 
  What does Company Hiring Signals return?
  Company Hiring Signals returns one JSON item per company, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
@@ -3143,10 +3136,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find Decision Makers From a List of Company Domains (Real Run)
- To find the decision makers of a company from its domain, read its own public pages (about, team, leadership, legal notice and schema.org markup), keep the people whose title is a founder, C-level, VP or director role at that company, and discard testimonials, investors and former staff. On 8 December 2026 this returned 5 named executives for apify.com and 2 founders for plausible.io in about 3 seconds per run.
+ Try Website Contact & Email Finder on Apify To find the decision makers of a company from its domain, read its own public pages (about, team, leadership, legal notice and schema.org markup), keep the people whose title is a founder, C-level, VP or director role at that company, and discard testimonials, investors and former staff. On 8 December 2026 this returned 5 named executives for apify.com and 2 founders for plausible.io in about 3 seconds per run.
 
  1. Where companies name their leaders
  Most companies name their founders and executives on their own website: an About , Team , Leadership or Company page, the legal notice (imprint) in Europe, which must name the managing directors of a company, and often schema.org markup ( founder , employee ) in the home page source. These pages are public, written by the company itself, and more up to date than a third-party database copied months ago.
@@ -3206,10 +3199,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-if-a-company-is-hiring/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check if a Company Is Hiring (From Its Own Job Board)
- To check if a company is hiring, find its job board from the careers page (Greenhouse, Lever, Ashby, Workable and similar), read the open jobs from the board's public API, then look at how many were posted in the last 7 and 30 days and when the newest one appeared: recent postings, not the total, show active hiring.
+ Try Company Enrichment by Domain on Apify To check if a company is hiring, find its job board from the careers page (Greenhouse, Lever, Ashby, Workable and similar), read the open jobs from the board's public API, then look at how many were posted in the last 7 and 30 days and when the newest one appeared: recent postings, not the total, show active hiring.
 
  1. Find the job board
  Start from the home page footer or the Careers / Jobs page. Most companies embed or link a board hosted by an applicant tracking system (ATS): boards.greenhouse.io/<company> , jobs.lever.co/<company> , jobs.ashbyhq.com/<company> , apply.workable.com/<company> . The part after the slash is the board name you need.
@@ -3259,10 +3252,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)
- To give a web page to an LLM, download it, keep only the main content (not menus, footers or cookie banners), convert that HTML to Markdown, and check the token count before you send it. Accept text/markdown first, because some docs sites serve the Markdown source directly. On 5 real pages on 7 December 2026, this took 18.7 seconds in one call and the results ranged from about 640 to 9,900 tokens per page.
+ Try URL to Markdown on Apify To give a web page to an LLM, download it, keep only the main content (not menus, footers or cookie banners), convert that HTML to Markdown, and check the token count before you send it. Accept text/markdown first, because some docs sites serve the Markdown source directly. On 5 real pages on 7 December 2026, this took 18.7 seconds in one call and the results ranged from about 640 to 9,900 tokens per page.
 
  1. Keep the main content, not the whole page
  A full page carries navigation, footers, related links and consent banners that waste tokens and confuse retrieval. Look for the main or article element, or use a readability algorithm, and convert only that part. Keep the page title as the first heading so each chunk still says where it comes from.
@@ -3332,10 +3325,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find the Contact E-mail and Phone of a Website
- To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
+ Try Website Contact & Email Finder on Apify To find the contact details of a website, read the home page, the contact page, the legal notice and the about or team pages, collect mailto and tel links, decode obfuscated and Cloudflare-protected e-mails, check each e-mail domain's mail servers (MX), and normalise phone numbers to E.164 with a phone library so dates and company IDs are rejected. On 50 small-business websites measured on 4 December 2026, 37 published a valid e-mail, 41 a valid phone and 36 social profiles; 2 refused automated visitors with a captcha.
 
  1. Where contacts are published
  The contact page and the footer of the home page.
@@ -3386,7 +3379,7 @@ Updated 11 December 2026
 Updated 23 December 2026 
 
  How to Get a YouTube Transcript for AI and RAG
- To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
+ Try YouTube Transcript for AI on Apify To get a YouTube transcript ready for an AI model, fetch the caption track in the language actually spoken (uploaded captions first, then automatic ones), clean sound annotations such as [Music], then split the text into chunks along the video's chapters and keep the start time of each chunk to cite the exact second. On 50 videos in 7 languages measured on 4 December 2026, 41 had a transcript and 9 had none at all; tools that took the first track in YouTube's list returned the wrong language on 11 of 40 videos.
 
  1. One video by hand
  On youtube.com, open the video description, click Show transcript , then use the three-dot menu to hide or show timestamps and copy the text. This is fine for one video; it does not give you the chapters, the metadata or a format a program can read.
@@ -3437,7 +3430,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Download YouTube Subtitles as SRT or VTT (One Video or a Whole Channel)
- To download YouTube subtitles as SRT or VTT, read the video's caption track (uploaded captions first, then automatic ones) and write each caption line with its start and end time in the subtitle format. For one of your own videos, YouTube Studio offers a download button; for any public video, playlist or channel, Plainprobe YouTube Transcript for AI returns the SRT and WebVTT files as strings when includeSrt and includeVtt are on, at $0.002 per video with captions.
+ Try YouTube Transcript for AI on Apify To download YouTube subtitles as SRT or VTT, read the video's caption track (uploaded captions first, then automatic ones) and write each caption line with its start and end time in the subtitle format. For one of your own videos, YouTube Studio offers a download button; for any public video, playlist or channel, Plainprobe YouTube Transcript for AI returns the SRT and WebVTT files as strings when includeSrt and includeVtt are on, at $0.002 per video with captions.
 
  1. Your own videos: YouTube Studio
  In YouTube Studio, open Subtitles , pick the video and the language, then use the three-dot menu to download the track as .srt , .vtt or .sbv . This only works for videos on your channel.
@@ -3494,7 +3487,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Summarize a YouTube Video with ChatGPT, Claude or Any LLM
- To summarize a YouTube video with an LLM, fetch its transcript in the language actually spoken, split it into chunks along the chapters, summarize each chunk with its start time, then merge the partial summaries into one. Keeping a timestamped link per chunk lets the summary cite the exact second. Plainprobe YouTube Transcript for AI returns the text, chapters and ready RAG chunks for videos, playlists and channels at $0.002 per transcript.
+ Try YouTube Transcript for AI on Apify To summarize a YouTube video with an LLM, fetch its transcript in the language actually spoken, split it into chunks along the chapters, summarize each chunk with its start time, then merge the partial summaries into one. Keeping a timestamped link per chunk lets the summary cite the exact second. Plainprobe YouTube Transcript for AI returns the text, chapters and ready RAG chunks for videos, playlists and channels at $0.002 per transcript.
 
  1. Get the transcript, not the video
  A model summarizes words, so the transcript is the input that matters. Take the caption track in the original spoken language (a common mistake is to take an auto-dubbed track in another language), and remove annotations such as [Music] . See how to get a YouTube transcript for AI for the details.
@@ -3554,7 +3547,7 @@ for v in items:
 Updated 23 December 2026 
 
  youtube-transcript-api Blocked on a Server? RequestBlocked and IpBlocked Explained
- youtube-transcript-api raises RequestBlocked or IpBlocked when YouTube refuses requests from cloud IP addresses, which is why the same script works locally and fails on AWS, Google Cloud, Azure or a CI runner. There are two fixes: route the library through rotating residential proxies, or call a hosted transcript API that handles the network side, such as Plainprobe YouTube Transcript for AI on Apify ($0.002 per transcript).
+ Try YouTube Transcript for AI on Apify youtube-transcript-api raises RequestBlocked or IpBlocked when YouTube refuses requests from cloud IP addresses, which is why the same script works locally and fails on AWS, Google Cloud, Azure or a CI runner. There are two fixes: route the library through rotating residential proxies, or call a hosted transcript API that handles the network side, such as Plainprobe YouTube Transcript for AI on Apify ($0.002 per transcript).
 
  1. What the error means
  youtube-transcript-api is a popular open-source Python library that reads YouTube's caption data directly. It needs no API key, which makes it ideal on a laptop. On servers, YouTube often treats traffic from data-centre IP ranges as automated and refuses it, and the library reports RequestBlocked or IpBlocked . Retrying from the same machine rarely helps.
@@ -3604,8 +3597,8 @@ segments = items[0].get("segments", []) # [{"start": 0.0, "duration": 2.1, "text
 
 Updated 23 December 2026 
 
- How to Translate a YouTube Transcript (Any Video, Any Language)
- To translate a YouTube transcript, first take the caption track in the original spoken language, then translate it chunk by chunk with a language model, keeping the timestamps. YouTube's own auto-translate works in the player, but it often refuses requests made by a program: it refused all 7 in our test on 23 December 2026. Plainprobe YouTube Transcript for AI returns the original track in timed chunks, at $0.002 per transcript.
+ How to Translate a YouTube Transcript and Keep the Timestamps
+ Try YouTube Transcript for AI on Apify To translate a YouTube transcript, first take the caption track in the original spoken language, then translate it chunk by chunk with a language model, keeping the timestamps. YouTube's own auto-translate works in the player, but it often refuses requests made by a program: it refused all 7 in our test on 23 December 2026. Plainprobe YouTube Transcript for AI returns the original track in timed chunks, at $0.002 per transcript.
 
  1. In the YouTube player
  Open the video, click the gear icon, then Subtitles/CC and Auto-translate , and choose a language. The subtitles change on screen, but the transcript panel stays in the original language, so this does not give you text to copy.
@@ -3654,7 +3647,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Monitor a YouTube Channel's Transcripts Without Paying Twice
- To monitor a YouTube channel's transcripts, schedule a run on the channel URL that lists its newest videos and fetches only the ones you do not have yet. Plainprobe YouTube Transcript for AI does this with one field: stateKey remembers, in your own Apify account, every video already transcribed under that key, so later runs skip them for free and you pay $0.002 only for each new transcript.
+ Try YouTube Transcript for AI on Apify To monitor a YouTube channel's transcripts, schedule a run on the channel URL that lists its newest videos and fetches only the ones you do not have yet. Plainprobe YouTube Transcript for AI does this with one field: stateKey remembers, in your own Apify account, every video already transcribed under that key, so later runs skip them for free and you pay $0.002 only for each new transcript.
 
  1. The input
  {
@@ -3704,7 +3697,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Download All Transcripts From a YouTube Channel or Playlist
- YouTube shows transcripts one video at a time, so to get a whole channel or playlist you need a tool that first lists the videos (a channel URL or @handle, or a playlist URL), then fetches the caption track of each one in the spoken language and returns one record per video. Plan for videos with no captions, live replays and long channels: a good bulk run marks each failure with a status instead of stopping, and lets you resume where it stopped.
+ Try YouTube Transcript for AI on Apify YouTube shows transcripts one video at a time, so to get a whole channel or playlist you need a tool that first lists the videos (a channel URL or @handle, or a playlist URL), then fetches the caption track of each one in the spoken language and returns one record per video. Plan for videos with no captions, live replays and long channels: a good bulk run marks each failure with a status instead of stopping, and lets you resume where it stopped.
 
  1. Which links to start from
  Channel : https://www.youtube.com/@handle or https://www.youtube.com/channel/UC... . Videos are listed newest first.
@@ -3758,10 +3751,10 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/guides/convert-a-whole-website-to-markdown/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG)
- To convert a whole website to Markdown, first list its pages from the XML sitemap (found in robots.txt or at /sitemap.xml), keep only the sections you need with a path filter, then fetch each page, keep its main content and convert it to Markdown. For RAG, split each page at headings and store the URL with every chunk; to stay current, re-convert only pages whose lastmod or content hash changed.
+ Try Sitemap URL Extractor on Apify To convert a whole website to Markdown, first list its pages from the XML sitemap (found in robots.txt or at /sitemap.xml), keep only the sections you need with a path filter, then fetch each page, keep its main content and convert it to Markdown. For RAG, split each page at headings and store the URL with every chunk; to stay current, re-convert only pages whose lastmod or content hash changed.
 
  1. List the pages from the sitemap
  Most sites publish an XML sitemap, declared in robots.txt or served at /sitemap.xml , /sitemap_index.xml or /wp-sitemap.xml . It lists the pages the owner wants indexed, often with a lastmod date. Large sites split it into an index of several sitemaps, sometimes gzipped. See how to find all pages of a website for the details.
@@ -3810,10 +3803,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/extract-article-text-from-a-url/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Extract the Article Text From a URL (Without Menus and Ads)
- To extract the article from a URL, download the page, keep only its main content (the article element or the densest block of text), drop navigation, footers, sidebars and cookie banners, and read the title, author and publication date from the page's metadata. Return plain text for simple processing or Markdown to keep headings and links for an LLM; for many URLs, use a bulk tool that reports each failure separately.
+ Try URL to Markdown on Apify To extract the article from a URL, download the page, keep only its main content (the article element or the densest block of text), drop navigation, footers, sidebars and cookie banners, and read the title, author and publication date from the page's metadata. Return plain text for simple processing or Markdown to keep headings and links for an LLM; for many URLs, use a bulk tool that reports each failure separately.
 
  1. Find the main content
  Well-built pages wrap the story in <article> or <main> . When they do not, readability-style algorithms score each block by its amount of text and links and keep the densest one. Then remove what is left of share buttons, related-article lists, newsletter boxes and consent banners.
@@ -3855,10 +3848,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/get-company-logo-from-domain/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Get a Company Logo From a Domain (Clearbit Logo API Alternative)
- To get a company's logo from its domain, load the home page and read the logo the site publishes itself: the JSON-LD Organization logo, the apple-touch-icon and icon tags, the web app manifest icons, Open Graph images and the favicon. Download each candidate, keep the largest square or SVG one, ignore partner and customer logos, and read the brand colour from theme-color or the manifest. For many domains, use a bulk tool that returns the image URLs with their size and format, and a clear empty value when no logo exists.
+ Try Company Enrichment by Domain on Apify To get a company's logo from its domain, load the home page and read the logo the site publishes itself: the JSON-LD Organization logo, the apple-touch-icon and icon tags, the web app manifest icons, Open Graph images and the favicon. Download each candidate, keep the largest square or SVG one, ignore partner and customer logos, and read the brand colour from theme-color or the manifest. For many domains, use a bulk tool that returns the image URLs with their size and format, and a clear empty value when no logo exists.
 
  1. Where a website publishes its logo
  JSON-LD : an Organization block with a logo property, the most explicit signal.
@@ -3903,10 +3896,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/bulk-website-screenshots/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Screenshot Websites in Bulk (2026 Guide)
- To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
+ Try Website Screenshot & Visual Change Monitor on Apify To screenshot many websites at once you can script a headless browser yourself (free, but you handle retries, cookie banners and blocked pages), use a paid screenshot API, or run a ready-made tool on a platform like Apify that takes a list of URLs and returns one image per page. For a few hundred pages, a ready-made bulk tool is usually the fastest route; for millions of captures, your own infrastructure or a dedicated API plan is often cheaper.
 
  Option 1: by hand in the browser
  Chrome and Firefox can capture a full page from their developer tools (Chrome: open DevTools, press Ctrl+Shift+P, type screenshot , choose Capture full size screenshot ). It is free and fine for a handful of pages, but it does not scale and gives inconsistent sizes.
@@ -3971,10 +3964,10 @@ with sync_playwright() as p:
 
 ## https://plainprobe.github.io/guides/check-french-company-siren/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check a French Company by SIREN or SIRET
- Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
+ Try Company Enrichment by Domain on Apify Every French company has a 9-digit SIREN number, and each of its establishments a 14-digit SIRET (SIREN plus 5 digits). You can check a company for free on the official Annuaire des Entreprises website or through the free government API Recherche d'entreprises, verify its intra-EU VAT number with the European Commission's VIES service, and look for insolvency proceedings in BODACC. To check hundreds of companies at once and get clean JSON, use a bulk tool built on these official sources.
 
  SIREN, SIRET and VAT number
  SIREN : 9 digits, identifies the legal unit. Its last digit is a Luhn check digit, so typos can be caught before any lookup.
@@ -4022,10 +4015,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
- AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
+ Try Website SEO & AI Readiness Audit on Apify AI assistants can only cite pages their crawlers are allowed to fetch and able to read. Check that robots.txt does not block the AI crawlers you care about (such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended), that your main content is in the HTML without needing JavaScript, that pages have clear titles, descriptions and valid structured data, and consider publishing an llms.txt file that summarises your site for language models.
 
  1. Who are the AI crawlers?
  Each AI company publishes the user agents of its crawlers and how to allow or block them. Examples include GPTBot and OAI-SearchBot (OpenAI), ClaudeBot (Anthropic), PerplexityBot (Perplexity), Google-Extended (a robots.txt token that controls use of content for Google's AI models, not Google Search), Applebot-Extended (Apple) and CCBot (Common Crawl). Some are used to train models, others to answer users in real time: check each company's documentation to decide which ones to allow.
@@ -4072,10 +4065,10 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
- To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
+ Try URL to Markdown on Apify To feed a PDF to an LLM or a RAG index, convert it to Markdown rather than plain text: headings, lists and tables survive, and the result is easy to split into chunks. Simple text extractors are fast but flatten tables and mix up two-column layouts; layout-aware converters keep tables as Markdown or JSON, read columns in order and run OCR on scanned pages. For a few files a local library is enough; for many public documents from URLs, a ready-made converter that returns JSON per document saves the plumbing.
 
  Why Markdown and not plain text
  An LLM reads tokens, not pages. Plain text loses the signals that tell the model what is a title, a list or a table, and a flattened table becomes a puzzle of numbers. Markdown keeps that structure for very few extra tokens: # for headings, | for table cells. It also gives natural split points for RAG chunks.
@@ -4127,10 +4120,10 @@ open("paper.md", "w").write(md)
 
 ## https://plainprobe.github.io/guides/find-website-technology-stack/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find What Technology a Website Uses: Stack, DNS, SSL
- You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
+ Try Company Enrichment by Domain on Apify You can find what a website runs by reading its HTML and HTTP headers for known signatures: a generator tag, script paths, cookies and server headers reveal the CMS, frameworks, analytics and CDN. Its DNS records show the e-mail provider and whether SPF, DKIM and DMARC are set; its certificate and RDAP record give SSL and domain expiry. Browser extensions answer for one site; for hundreds of domains, a bulk tool that returns one JSON record per domain with the evidence for each finding is faster.
 
  1. Read the signatures yourself
  HTML : <meta name="generator"> , paths such as /wp-content/ (WordPress) or /_next/ (Next.js), analytics snippets.
@@ -4176,10 +4169,10 @@ dig +short MX example.com # mail provider
 
 ## https://plainprobe.github.io/guides/verify-european-company/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Verify a European Company: Registry Number, VAT and LEI
- To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
+ Try Company Enrichment by Domain on Apify To verify a European company, find its national registration number, check it in the official business register of its country (most offer free public search, and several a free open API), confirm its VAT number in the EU VIES service, and look up its LEI in the free GLEIF database. Check the status (active or dissolved), the legal name and the registered address against what the company told you. For many companies across several countries, a bulk tool built on the official registers saves mapping each format by hand.
 
  Registration numbers by country
  France : SIREN, 9 digits with a Luhn check digit (SIRET = SIREN + 5 digits per establishment). VAT: FR + 2-digit key + SIREN.
@@ -4227,10 +4220,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/find-company-behind-a-website/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find the Company Behind a Website (Legal Name, VAT)
- To find the company behind a website, open its legal notice (mentions légales in France, Impressum in Germany and Austria, aviso legal in Spain, note legali in Italy; in other countries the footer, the terms and the privacy policy), copy the legal name and the company or VAT number it publishes, then confirm that number in an official source: the national business register, EU VIES for a VAT number and GLEIF for an LEI. Compare the official name with the brand, because they often differ: sumeria.eu is run by LYDIA SOLUTIONS. On 30 European company websites tested on 5 December 2026, this method confirmed the legal entity of 14 in an official source; 4 refused automated visits.
+ Try Company Enrichment by Domain on Apify To find the company behind a website, open its legal notice (mentions légales in France, Impressum in Germany and Austria, aviso legal in Spain, note legali in Italy; in other countries the footer, the terms and the privacy policy), copy the legal name and the company or VAT number it publishes, then confirm that number in an official source: the national business register, EU VIES for a VAT number and GLEIF for an LEI. Compare the official name with the brand, because they often differ: sumeria.eu is run by LYDIA SOLUTIONS. On 30 European company websites tested on 5 December 2026, this method confirmed the legal entity of 14 in an official source; 4 refused automated visits.
 
  Step by step
  Open the legal notice : Look for a link named mentions légales, Impressum, imprint, legal notice, aviso legal or note legali, usually in the footer. If there is none, read the footer, the terms of sale and the privacy policy.
@@ -4344,10 +4337,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/find-company-vat-number-from-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Find a Company's VAT Number From Its Website
- A European company's VAT number is usually printed in its legal notice (Impressum in Germany and Austria, mentions légales in France, imprint, aviso legal, note legali), linked from the footer; failing that, look in the footer itself, the terms of sale, the privacy policy and on invoices. Search the page for the local label (VAT, TVA, USt-IdNr, P.IVA, BTW, NIF/CIF, MOMS, ALV), add the two-letter country prefix if it is missing, check the format, then confirm it in EU VIES. VIES says valid or invalid and, for most countries, returns the registered name: adyen.com publishes NL817154243B01, which VIES returns as ADYEN N.V. For Germany it returns no name, so hetzner.com's DE812871812 comes back only as valid.
+ Try Company Enrichment by Domain on Apify A European company's VAT number is usually printed in its legal notice (Impressum in Germany and Austria, mentions légales in France, imprint, aviso legal, note legali), linked from the footer; failing that, look in the footer itself, the terms of sale, the privacy policy and on invoices. Search the page for the local label (VAT, TVA, USt-IdNr, P.IVA, BTW, NIF/CIF, MOMS, ALV), add the two-letter country prefix if it is missing, check the format, then confirm it in EU VIES. VIES says valid or invalid and, for most countries, returns the registered name: adyen.com publishes NL817154243B01, which VIES returns as ADYEN N.V. For Germany it returns no name, so hetzner.com's DE812871812 comes back only as valid.
 
  Step by step
  Open the legal notice : Follow the footer link named Impressum, mentions légales, imprint, legal notice, aviso legal or note legali. If there is none, read the footer, the terms of sale and the privacy policy.
@@ -4485,10 +4478,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Find All Pages of a Website (Sitemap, robots.txt, Bulk)
- The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
+ Try Sitemap URL Extractor on Apify The fastest way to find all pages of a website is to read the XML sitemaps it publishes: robots.txt usually names them, otherwise /sitemap.xml or /sitemap_index.xml is the standard place. A sitemap index points to child sitemaps, sometimes gzip-compressed, and each URL may carry a lastmod date. This gives the pages the site wants indexed in seconds, without crawling. Pages that are only linked and never listed need a crawler, which is slower and puts more load on the site.
 
  1. Find the sitemaps
  curl -s https://example.com/robots.txt | grep -i '^sitemap:'
@@ -4543,10 +4536,10 @@ curl -sI https://example.com/sitemap_index.xml
 
 ## https://plainprobe.github.io/guides/find-new-pages-a-website-published/
 
-Updated 9 December 2026 
+Updated 23 December 2026 
 
  How to Find the New Pages a Website Published (Since a Date)
- To see what a website published recently, read its XML sitemaps and keep the URLs whose lastmod is after your date, or within a window such as the last 7 days. Sitemaps are found through robots.txt or /sitemap.xml, and a sitemap index can skip child sitemaps older than your date, so this takes seconds even on large sites. When a site gives no reliable dates, compare today's URL list with the previous one instead.
+ Try Sitemap URL Extractor on Apify To see what a website published recently, read its XML sitemaps and keep the URLs whose lastmod is after your date, or within a window such as the last 7 days. Sitemaps are found through robots.txt or /sitemap.xml, and a sitemap index can skip child sitemaps older than your date, so this takes seconds even on large sites. When a site gives no reliable dates, compare today's URL list with the previous one instead.
 
  Step by step
  Pick the sites : List the domains to watch: competitors' blogs, documentation, news or product sections.
@@ -4599,10 +4592,10 @@ Updated 9 December 2026
 
 ## https://plainprobe.github.io/guides/monitor-news-by-topic-from-news-sitemaps/
 
-Updated 10 December 2026 
+Updated 23 December 2026 
 
  How to Monitor News by Topic From Google News Sitemaps (Real Run)
- To follow a topic across news sites, read each publisher's Google News sitemap: it lists the articles of the last two days with headline, publication date, publisher and sometimes keywords. Keep the entries whose headline or keywords match your topic, then schedule the check every hour or day and keep only URLs you have not seen. No article page is loaded, so it takes seconds per publisher.
+ Try Sitemap URL Extractor on Apify To follow a topic across news sites, read each publisher's Google News sitemap: it lists the articles of the last two days with headline, publication date, publisher and sometimes keywords. Keep the entries whose headline or keywords match your topic, then schedule the check every hour or day and keep only URLs you have not seen. No article page is loaded, so it takes seconds per publisher.
 
  Step by step
  Find the news sitemaps : Read each publisher's robots.txt for a sitemap URL containing news, or try /sitemap_news.xml.
@@ -4655,10 +4648,10 @@ Updated 10 December 2026
 
 ## https://plainprobe.github.io/guides/monitor-website-changes/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Monitor a Website for Changes (Screenshots and Text Diffs)
- To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
+ Try Website Screenshot & Visual Change Monitor on Apify To monitor a website for changes, capture the page on a schedule, compare each capture with the previous one, and alert only when the difference passes a threshold. Comparing raw HTML is noisy because of tracking codes and tokens; comparing the visible text and a screenshot shows what a visitor actually sees. Hide cookie banners and other moving parts before comparing, keep the first capture as a baseline, and send changes to a webhook, Slack or e-mail.
 
  1. Choose what to compare
  Raw HTML : cheap, but changes on every load (analytics IDs, CSRF tokens, ad slots). Useful only on a precise element.
@@ -4700,10 +4693,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find Broken Links on a Website (and Which Errors Matter)
- To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
+ Try Website SEO & AI Readiness Audit on Apify To find broken links, extract every <a href> from each page, request each target and keep those that answer 404, 410 or 5xx, or whose domain does not resolve. Treat 401, 403 and 429 as refused checks, not broken links, because many servers block automated checkers. Follow redirects but count them: internal links that redirect should point to the final URL. For a whole site, take the pages from its sitemap; for many sites, a bulk audit returns the broken links per page as JSON.
 
  1. One page in a few lines
  curl -s https://example.com/ | grep -o 'href="http[^"]*"' | cut -d'"' -f2 | sort -u \
@@ -4750,10 +4743,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check HTTP Status Codes and Redirects in Bulk
- To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
+ Try Website SEO & AI Readiness Audit on Apify To check HTTP status codes in bulk, request each URL, follow its redirects hop by hop and record the first status, every redirect, the final URL and the final status. With curl, curl -sIL shows the full chain for one URL; a loop handles a few dozen. Separate 404/410 and DNS failures (broken) from 401/403/429 (refused) and 5xx (retry later). For hundreds or thousands of URLs, a bulk checker returns one JSON row per URL with the verdict, final URL and redirect hops.
 
  1. One URL with curl
  curl -sIL --max-time 10 http://python.org | grep -i -E '^(HTTP|location)' 
@@ -4804,10 +4797,10 @@ done < urls.txt
 
 ## https://plainprobe.github.io/guides/check-if-a-website-is-down/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check if a Website Is Down (Status, DNS, SSL, Timeouts)
- To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
+ Try Website SEO & AI Readiness Audit on Apify To check if a website is down, request it from a network other than yours and read the answer: a 2xx or 3xx status means it is up; 5xx means the server is up but failing; no answer at all means a DNS failure, a refused connection, an SSL error or a timeout. If it works from elsewhere but not for you, the problem is local. For many sites, a bulk checker returns one verdict per URL with the status code, the error code and the response time.
 
  1. One site with curl
  curl -s -o /dev/null -L --max-time 10 \
@@ -4855,10 +4848,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/convert-url-to-pdf/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Convert a URL to PDF (One Page or Thousands)
- To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
+ Try Website Screenshot & Visual Change Monitor on Apify To convert a URL to PDF, open it in a browser and print to PDF, or, for many pages, let a headless browser such as Chromium (through Playwright or Puppeteer) load each URL and print it with fixed settings. Scroll the page first so lazy images load, hide cookie banners with CSS, choose the paper size and backgrounds, and keep the source URL and date with each file. For thousands of URLs, a bulk tool adds parallel pages, retries and clear errors for pages that block automated browsers.
 
  1. One page: the browser
  Print (Ctrl+P or Cmd+P), destination Save as PDF , enable Background graphics if colours matter. Quick, but manual and not repeatable.
@@ -4903,10 +4896,10 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
 
 ## https://plainprobe.github.io/guides/convert-docx-to-markdown/
 
-Updated 14 December 2026 
+Updated 23 December 2026 
 
  How to Convert Word (DOCX) and PowerPoint to Markdown
- To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
+ Try URL to Markdown on Apify To convert a Word document to Markdown, run pandoc input.docx -t gfm -o output.md --extract-media=media: headings, lists, emphasis, simple tables and images come through as GitHub-flavoured Markdown. Merged table cells, text boxes and tracked changes need checking by hand. For many DOCX and PPTX files, or to feed documents to an AI model, a bulk converter that returns Markdown plus tables as JSON and ready-made chunks saves the scripting.
 
  1. One file with pandoc
  pandoc input.docx -t gfm -o output.md --extract-media=media 
@@ -4947,10 +4940,10 @@ Updated 14 December 2026
 
 ## https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check SPF, DKIM and DMARC Records of a Domain
- SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
+ Try Company Enrichment by Domain on Apify SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&type=TXT' returns v=DMARC1; p=reject.
 
  1. Query the records
  curl -s -H 'accept: application/dns-json' \
@@ -5000,10 +4993,10 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/lei-code-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up a Company's LEI Code (Free GLEIF API)
- Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
+ Try Company Enrichment by Domain on Apify Use the free GLEIF API, no key needed: https://api.gleif.org/api/v1/lei-records?filter[entity.legalName]=Equinor%20ASA returns LEI OW6OFBNCKXC4US5C7523 for EQUINOR ASA (status ISSUED, jurisdiction NO). To check a known code, call https://api.gleif.org/api/v1/lei-records/&lt;LEI&gt;.
 
  1. Search by name
  curl -s 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=Equinor%20ASA&page%5Bsize%5D=2' \
@@ -5045,10 +5038,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/norway-company-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up a Norwegian Company (Brønnøysund Register API)
- Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
+ Try Company Enrichment by Domain on Apify Norway's official company register (Enhetsregisteret, Brønnøysund Register Centre) has a free JSON API with no key: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns EQUINOR ASA, legal form ASA, Stavanger, not bankrupt, not in liquidation. Search by name with /enheter?navn=equinor.
 
  1. By organisation number
  curl -s 'https://data.brreg.no/enhetsregisteret/api/enheter/923609016' \
@@ -5096,10 +5089,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/finland-company-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up a Finnish Company (PRH Business ID API)
- Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
+ Try Company Enrichment by Domain on Apify Finland's Patent and Registration Office (PRH) publishes the trade register as a free JSON API with no key: https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9 returns Nokia Oyj. The companySituations field lists bankruptcy (KONK), liquidation (SELTILA) and restructuring (SANE).
 
  1. By Business ID
  curl -s 'https://avoindata.prh.fi/opendata-ytj-api/v3/companies?businessId=0112038-9' \
@@ -5142,10 +5135,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/estonia-company-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up an Estonian Company (e-Business Register Data)
- The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
+ Try Company Enrichment by Domain on Apify The Estonian e-Business Register publishes a free daily CSV of all registered legal entities (about 19 MB zipped, CC BY 4.0). Download ettevotja_rekvisiidid__lihtandmed.csv.zip from avaandmed.ariregister.rik.ee and search it: registry code 12417834 is Bolt Technology OÜ, status R (registered), VAT EE102090374, Tallinn.
 
  1. Download and search the file
  curl -s -o ee.zip 'https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip'
@@ -5190,10 +5183,10 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
 
 ## https://plainprobe.github.io/guides/convert-html-to-markdown/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Convert HTML and Web Pages to Markdown (for LLMs too)
- To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
+ Try URL to Markdown on Apify To convert a web page to Markdown, download the HTML, keep only the main or article element, and run pandoc main.html -f html -t gfm-raw_html -o page.md (or markdownify in Python). Removing menus and footers first matters most: on python.org/about, 41 KB of HTML gave 11.4 KB of Markdown converted whole, but 3.7 KB with only the main content.
 
  1. Whole page with pandoc
  curl -s -o page.html https://www.python.org/about/
@@ -5243,10 +5236,10 @@ print(markdownify(str(main), heading_style='ATX'))
 
 ## https://plainprobe.github.io/guides/validate-eu-vat-number/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Validate an EU VAT Number (VIES API, with Error Codes)
- To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
+ Try Company Enrichment by Domain on Apify To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.
 
  1. One number with curl
  curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
@@ -5292,10 +5285,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up a Domain with RDAP (the JSON WHOIS)
- RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
+ Try Company Enrichment by Domain on Apify RDAP is the JSON replacement for WHOIS. curl -sL https://rdap.org/domain/python.org returns the registrar (Gandi SAS), the registration date (1995-03-27), the expiry date (2033-03-28) and the status (client transfer prohibited) as structured JSON. An unregistered name returns HTTP 404. Owner contact details are redacted for most domains.
 
  1. One domain with curl
  curl -sL https://rdap.org/domain/python.org | jq '{domain: .ldhName, status, events: [.events[] | {(.eventAction): .eventDate}]}' 
@@ -5336,10 +5329,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-ssl-certificate-expiry/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check SSL Certificate Expiry (One Site or Hundreds)
- Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
+ Try Website SEO & AI Readiness Audit on Apify Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -5384,10 +5377,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-website-security-headers/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check Website Security Headers (HSTS, CSP)
- Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
+ Try Website SEO & AI Readiness Audit on Apify Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -5436,10 +5429,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/dkim-record-lookup/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Look Up a DKIM Record (and Find the Selector)
- A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
+ Try Company Enrichment by Domain on Apify A DKIM key lives in the TXT record selector._domainkey.domain. curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=google._domainkey.python.org&type=TXT' returned a v=DKIM1; k=rsa key on 2 December 2026, while selector1, s1 and default returned NXDOMAIN. The selector is in the s= tag of the DKIM-Signature header of any e-mail from the domain.
 
  1. One selector with DNS over HTTPS
  curl -s -H 'accept: application/dns-json' \
@@ -5481,10 +5474,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/create-llms-txt-file/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Create and Check an llms.txt File (with Real Examples)
- To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
+ Try Website SEO & AI Readiness Audit on Apify To create an llms.txt file, write a Markdown file with an H1 title on the first line, a one-line summary in a blockquote (> ...), then H2 sections listing your key pages as Markdown links with a short note each, and serve it at https://yoursite.com/llms.txt with HTTP 200 as plain text. On 2 December 2026, docs.apify.com, developers.cloudflare.com and docs.stripe.com all served one; python.org returned 404.
 
  1. A minimal valid file
  # Example Inc
@@ -5548,10 +5541,10 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
 
 ## https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Find a Domain's E-mail Provider (MX Record Lookup)
- Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
+ Try Company Enrichment by Domain on Apify Query the domain's MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.
 
  1. Query the MX records
  dig +short MX github.com
@@ -5618,10 +5611,10 @@ curl -s -H 'accept: application/dns-json' \
 
 ## https://plainprobe.github.io/guides/test-robots-txt/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Test a robots.txt File (Allow, Disallow and AI Crawlers)
- Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
+ Try Website SEO & AI Readiness Audit on Apify Fetch /robots.txt from the bare domain over HTTPS, find the group that names the crawler (or the * group if none does), then apply the rule with the longest matching path; on a tie, Allow wins. Check the HTTP status too: a 404 allows everything, a 5xx blocks everything. Test each crawler by name, because a named group replaces the * group instead of adding to it.
 
  1. Fetch the file the crawler sees
  curl -sL -o robots.txt -w '%{http_code} %{url_effective}\n' https://example.com/robots.txt 
@@ -5675,10 +5668,10 @@ Disallow: /
 
 ## https://plainprobe.github.io/guides/check-core-web-vitals/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
- Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
+ Try Website SEO & AI Readiness Audit on Apify Call the PageSpeed Insights API with the URL and strategy=mobile, then read loadingExperience.metrics for real-user field data (LCP, INP, CLS at the 75th percentile) and lighthouseResult for lab data. Good means LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1. Read field data first when it exists: on 2 December 2026, lab and field LCP gave different verdicts on 2 of 4 sites, and only field data shows INP.
 
  1. One API call
  curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://www.python.org/&strategy=mobile&category=performance&key=YOUR_KEY" \
@@ -5731,10 +5724,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/extract-tables-from-pdf/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Extract Tables from a PDF (Measured on a Real Paper)
- To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
+ Try URL to Markdown on Apify To extract tables from a PDF you can use a free Python library such as pdfplumber, Camelot or Tabula, or a ready-made converter that returns every table as rows. On a 15-page paper with 4 borderless tables, pdfplumber's default settings found 2 of the 4 tables, collapsed both into a single column and reported 8 false tables in figures, while Plainprobe Document to Markdown returned the 4 tables with their columns in 2.3 seconds.
 
  The test: one real PDF, two methods
  We used the paper Attention Is All You Need (arXiv 1706.03762, 15 pages). It contains 4 tables, on pages 6, 8, 9 and 10, drawn without vertical lines, as in most papers and reports. Measured on 4 December 2026.
@@ -5781,10 +5774,10 @@ with pdfplumber.open("report.pdf") as pdf:
 
 ## https://plainprobe.github.io/guides/validate-siren-siret-number/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Validate a SIREN or SIRET Number (Luhn Check, With Code)
- A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
+ Try Company Enrichment by Domain on Apify A SIREN is valid when it has 9 digits and passes the Luhn checksum; a SIRET when it has 14 digits, starts with a valid SIREN and passes Luhn on all 14 digits. La Poste (SIREN 356000000) is the exception: many of its SIRET numbers do not pass Luhn. A valid checksum only catches typos: to know whether the company exists and is active, look it up in the official register.
 
  The Luhn checksum in 4 steps
  Read the digits from right to left.
@@ -5843,7 +5836,7 @@ def valid_siret(s: str) -> bool:
 Updated 23 December 2026 
 
  How to Get YouTube Transcripts in n8n (Free Workflow Template)
- To get YouTube transcripts in n8n, add one HTTP Request node that POSTs the video, playlist or channel URLs to the run-sync-get-dataset-items endpoint of a transcript Actor on Apify, with your Apify token in a Header Auth credential. Each video comes back as one n8n item with the text, timestamped segments, RAG chunks and metadata, ready for an AI node, Google Sheets or Notion. A free template is below.
+ Try YouTube Transcript for AI on Apify To get YouTube transcripts in n8n, add one HTTP Request node that POSTs the video, playlist or channel URLs to the run-sync-get-dataset-items endpoint of a transcript Actor on Apify, with your Apify token in a Header Auth credential. Each video comes back as one n8n item with the text, timestamped segments, RAG chunks and metadata, ready for an AI node, Google Sheets or Notion. A free template is below.
 
  1. One node: HTTP Request
  Create a Header Auth credential in n8n (name Authorization , value Bearer YOUR_APIFY_TOKEN ). Then add an HTTP Request node:
@@ -5895,10 +5888,10 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Find E-mails From a List of Websites (Bulk, CSV Export)
- To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
+ Try Website Contact & Email Finder on Apify To find e-mails from a list of websites, give the domains to a crawler that reads only the pages where companies publish contacts (home, contact, legal notice, about and team pages), decodes hidden addresses, checks each e-mail domain's mail servers and returns one row per website. With Plainprobe Website Contact & Email Finder, 50 small-business sites took 22 seconds and gave a valid e-mail for 37 of them; export the rows as CSV or send them to a Google Sheet with n8n or Make.
 
  1. Clean the list first
  One domain per line; the scheme and paths are optional ( acme.fr , https://www.acme.fr/en/ ).
@@ -5947,10 +5940,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/website-screenshots-in-n8n/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  How to Take Website Screenshots in n8n (and Get Change Alerts)
- To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
+ Try Website Screenshot & Visual Change Monitor on Apify To take website screenshots in n8n, call a screenshot Actor on Apify from an HTTP Request node: POST the list of URLs and options (device, full page, format) to its run-sync-get-dataset-items endpoint with your Apify token. Each result comes back with a public imageUrl. Run it on a schedule in monitor mode to be told when a page changes visually.
 
  1. The HTTP Request node
  Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items , body JSON:
@@ -5991,10 +5984,10 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Extract Text from a PDF in n8n (Scans, Tables and URLs)
- To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
+ Try URL to Markdown on Apify To get the text of a PDF in n8n, use the built-in Extract From File node (Extract From PDF) when the file is already a binary in your workflow and has a text layer. For PDFs given by URL, scanned pages, tables or long documents for an AI model, call a document conversion Actor on Apify from an HTTP Request node: it returns Markdown, tables as JSON, OCR text and chunks ready for a vector store.
 
  1. Simple case: the built-in node
  Read Binary File, Google Drive or an HTTP Request node with response format File gives you the PDF as binary data; then Extract From File , operation Extract From PDF , returns its text. It is free and runs inside n8n. Its limits: no OCR (a scanned PDF returns an empty string), tables come out as loose lines, multi-column pages can be read across the columns, and headings are lost, which hurts chunking for RAG.
@@ -6031,10 +6024,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  How to Check Broken Links in Bulk in n8n (Status and Redirects)
- To check a list of links in n8n, send all the URLs in one HTTP Request node to the SEO & AI Readiness Audit Actor on Apify with "mode": "status". Each URL comes back as one item with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain, the final URL and isBroken. Route on the verdict with a Switch node and send the dead links to Slack, e-mail or Google Sheets.
+ Try Website SEO & AI Readiness Audit on Apify To check a list of links in n8n, send all the URLs in one HTTP Request node to the SEO & AI Readiness Audit Actor on Apify with "mode": "status". Each URL comes back as one item with its HTTP status code, a verdict that separates real broken links (4xx) from servers that only block checkers (401, 403, 429), the full redirect chain, the final URL and isBroken. Route on the verdict with a Switch node and send the dead links to Slack, e-mail or Google Sheets.
 
  1. One HTTP Request node for the whole list
  Header Auth credential: Authorization = Bearer YOUR_APIFY_TOKEN . Node: POST https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items , body JSON:
@@ -6873,7 +6866,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Get a YouTube Transcript in French, Spanish or Any Language
  Most transcript tools return English or whatever comes first. For French, Spanish or German videos, or for videos that offer several caption tracks, you need to choose the language and know which one you got.
@@ -6950,7 +6943,7 @@ Updated 5 December 2026
  With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged.
 
  Does it translate?
- No. It returns caption tracks that exist on YouTube, including YouTube's automatic captions in the spoken language.
+ Not reliably. It returns the caption tracks that exist on YouTube. The translateTo option asks YouTube for a machine translation, but YouTube refused all 7 we requested on 23 December 2026; you then get the original text, with translationStatus set to translation_failed. To translate, send the chunks to a language model.
 
  How do I know which languages a video has?
  availableLanguages lists every track with its code and whether it is manual or automatic.
