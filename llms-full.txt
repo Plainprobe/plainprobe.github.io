@@ -16004,10 +16004,11 @@ print(agent.run_sync("test", model=FunctionModel(scripted)).output)
 
 ## https://plainprobe.github.io/alternatives/screenshotone-alternative/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  ScreenshotOne alternative: website screenshots paid per result
 
+ Try Website Screenshot & Visual Change Monitor on Apify 
  Plainprobe Website Screenshot & Visual Change Monitor is a pay-per-result tool on the Apify platform that covers part of what ScreenshotOne does: $0.002 per screenshot, no subscription, JSON output, usable from the API, MCP and n8n. ScreenshotOne is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do ScreenshotOne and Plainprobe compare?
@@ -16051,10 +16052,11 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/alternatives/hunter-io-alternative/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Hunter.io alternative: public website contacts without a subscription
 
+ Try Website Contact & Email Finder on Apify 
  Plainprobe Website Contact & Email Finder: Emails, Phones, Socials is a pay-per-result tool on the Apify platform that covers part of what Hunter.io does: $0.003 per website, no subscription, JSON output, usable from the API, MCP and n8n. Hunter.io is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do Hunter.io and Plainprobe compare?
@@ -16098,11 +16100,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/alternatives/builtwith-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/domain-tech-stack-intelligence , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
  BuiltWith alternative: tech stack and domain checks per domain
 
+ Try Company Enrichment by Domain on Apify 
  Plainprobe Domain Intelligence API: Tech Stack, DNS, SPF/DMARC, SSL, WHOIS is a pay-per-result tool on the Apify platform that covers part of what BuiltWith does: $0.003 per domain, no subscription, JSON output, usable from the API, MCP and n8n. BuiltWith is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do BuiltWith and Plainprobe compare?
@@ -16146,10 +16149,11 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/supadata-alternative/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Supadata alternative: YouTube transcripts for LLMs paid per transcript
 
+ Try YouTube Transcript for AI on Apify 
  Plainprobe YouTube Transcript for AI: RAG Chunks, Chapters, SRT is a pay-per-result tool on the Apify platform that covers part of what Supadata does: $0.002 per transcript, no subscription, JSON output, usable from the API, MCP and n8n. Supadata is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do Supadata and Plainprobe compare?
@@ -16193,11 +16197,12 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/alternatives/llamaparse-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/document-to-markdown , compared below, is deprecated; its features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ), with its own prices on that page.
  LlamaParse alternative: PDF and DOCX to Markdown without an AI model
 
+ Try URL to Markdown on Apify 
  Plainprobe Document to Markdown & JSON (PDF, DOCX, PPTX, HTML, OCR) is a pay-per-result tool on the Apify platform that covers part of what LlamaParse does: $0.004 per document, no subscription, JSON output, usable from the API, MCP and n8n. LlamaParse is a subscription or credit-based service with its own interface and a broader scope in some areas; both are compared below with prices as listed on their pricing page on 5 December 2026.
 
  How do LlamaParse and Plainprobe compare?
@@ -16241,11 +16246,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/wappalyzer-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/domain-tech-stack-intelligence , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
  Wappalyzer alternative: tech stack lookups paid per domain
 
+ Try Company Enrichment by Domain on Apify 
  If you already have a list of domains and need each one's tech stack, Plainprobe Domain Intelligence checks them for $0.003 per domain with no plan, and adds DNS, an SPF/DKIM/DMARC grade, SSL and domain expiry and security headers to the same JSON record. Wappalyzer is the better fit for lead lists of sites by technology, a browser extension and CRM integrations; its paid plans start at $250 a month as listed on 5 December 2026.
 
  How do Wappalyzer and Plainprobe compare?
@@ -16289,11 +16295,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/firecrawl-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/document-to-markdown , compared below, is deprecated; its features are now part of URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG ( plainprobe/url-to-markdown ), with its own prices on that page.
  Firecrawl alternative: documents and web pages to Markdown, paid per file
 
+ Try URL to Markdown on Apify 
  For PDF, Word, PowerPoint, scanned images and static HTML pages, Plainprobe Document to Markdown converts each public file to Markdown and JSON for $0.004 per document (first 50 pages included), with tables as JSON records, OCR and RAG chunks, and no plan. Firecrawl is built for web pages: it is cheaper per page at volume on its monthly plans (from $19 a month as listed on 5 December 2026) and is the better fit for scraping web pages in bulk.
 
  How do Firecrawl and Plainprobe compare?
@@ -16337,11 +16344,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/opencorporates-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/company-registry-lookup , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
  OpenCorporates alternative: European company records paid per result
 
+ Try Company Enrichment by Domain on Apify 
  For companies in France, Norway, Finland and Estonia, Plainprobe Company Registry Lookup returns the official register record, the GLEIF LEI and risk signals as one JSON record for $0.003 per company found, with no plan. OpenCorporates covers far more countries and offers bulk data, with API plans from £225 a month as listed on 5 December 2026, and free access for public-benefit work.
 
  How do OpenCorporates and Plainprobe compare?
@@ -16385,11 +16393,12 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/clearbit-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Update: plainprobe/company-registry-lookup , compared below, is deprecated; its features are now part of Company Enrichment by Domain ( plainprobe/company-enrichment-by-domain ), with its own prices on that page.
  Clearbit alternative: official company data without a CRM plan
 
+ Try Company Enrichment by Domain on Apify 
  Clearbit is now HubSpot Breeze Intelligence: its data enrichment comes with paid HubSpot subscriptions and fills CRM records from a domain or a work e-mail. If you need official company facts outside HubSpot, Plainprobe Company Registry Lookup returns the register record, VAT number, LEI and risk signals for companies in France, Norway, Finland and Estonia, as JSON, for $0.003 per company found. It does not provide firmographics such as company size, nor contact enrichment.
 
  How do Clearbit and Plainprobe compare?
@@ -16434,10 +16443,11 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/alternatives/sitebulb-alternative/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Sitebulb alternative: SEO and AI-crawler audits paid per page
 
+ Try Website SEO & AI Readiness Audit on Apify 
  To audit many websites at once, Plainprobe Website SEO & AI Readiness Audit checks up to 50 pages per site for $0.003 per page, with no install and no plan, and returns five scores out of 100, fixes ranked by severity and effort, and AI-crawler readiness (robots.txt rules for 20 AI crawlers, llms.txt). Sitebulb is a desktop and cloud crawler for deep audits of one large site, up to 500,000 URLs per audit on Pro, with Cloud plans from £95 a month as listed on 5 December 2026.
 
  How do Sitebulb and Plainprobe compare?
