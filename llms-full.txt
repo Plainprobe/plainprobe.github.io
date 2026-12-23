@@ -12207,7 +12207,7 @@ Updated 23 December 2026
  Not covered by Plainprobe YouTube Transcript for AI: videos without any captions (no speech recognition is run); translating transcripts into another language; downloading video or audio.
 
  How to try Plainprobe
- Read the YouTube Transcript for AI: RAG Chunks, Chapters, SRT page for features, benchmarks and input examples, or run it on the Apify Store: YouTube Transcript for AI: RAG Chunks, Chapters, SRT on Apify .
+ Prices of ten services side by side: YouTube transcript API pricing . Read the YouTube Transcript for AI: RAG Chunks, Chapters, SRT page for features, benchmarks and input examples, or run it on the Apify Store: YouTube Transcript for AI: RAG Chunks, Chapters, SRT on Apify .
 
  Frequently asked questions
  Does Plainprobe transcribe videos without captions?
@@ -12215,6 +12215,9 @@ Updated 23 December 2026
 
  How much do 1,000 YouTube transcripts cost with Plainprobe?
  $2, charged only for videos whose transcript was returned.
+
+ What do other YouTube transcript APIs cost?
+ Our dated comparison of ten options, YouTube Transcript API Pricing, gives the monthly cost of 1,000, 10,000 and 100,000 transcripts. Plainprobe is not the cheapest of them.
 
  Does Plainprobe download the video?
  No. It reads public captions and metadata only.

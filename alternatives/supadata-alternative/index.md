@@ -40,7 +40,7 @@ Not covered by Plainprobe YouTube Transcript for AI: videos without any captions
 
 ## How to try Plainprobe
 
-Read the [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/) page for features, benchmarks and input examples, or run it on the Apify Store: [YouTube Transcript for AI: RAG Chunks, Chapters, SRT on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=alternatives).
+Prices of ten services side by side: [YouTube transcript API pricing](https://plainprobe.github.io/guides/youtube-transcript-api-pricing/). Read the [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/) page for features, benchmarks and input examples, or run it on the Apify Store: [YouTube Transcript for AI: RAG Chunks, Chapters, SRT on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=alternatives).
 
 ## Frequently asked questions
 
@@ -51,6 +51,10 @@ No. It returns existing captions only and marks other videos as no_captions, wit
 **How much do 1,000 YouTube transcripts cost with Plainprobe?**
 
 $2, charged only for videos whose transcript was returned.
+
+**What do other YouTube transcript APIs cost?**
+
+Our dated comparison of ten options, YouTube Transcript API Pricing, gives the monthly cost of 1,000, 10,000 and 100,000 transcripts. Plainprobe is not the cheapest of them.
 
 **Does Plainprobe download the video?**
 
