@@ -207,7 +207,7 @@
       "get": {
         "operationId": "checkUrlStatus",
         "summary": "HTTP status, verdict and redirect chain for up to 10 URLs",
-        "description": "Paid with x402 ($0.01 in USDC per call), charged only when at least one URL received an HTTP answer. For large lists use the Apify Actor plainprobe/bulk-url-status-checker.",
+        "description": "Paid with x402 ($0.01 in USDC per call), charged only when at least one URL received an HTTP answer. For large lists, the Apify Actor plainprobe/website-seo-ai-readiness-audit has a \"status\" mode.",
         "parameters": [
           {
             "name": "urls",
