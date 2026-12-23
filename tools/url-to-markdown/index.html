@@ -28,7 +28,50 @@
 <div class="answer">Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.</div>
 
 </div>
+<section id="for-ai-agents"><h2>How do I connect it to my agent, my code or n8n?</h2>
+<p>Pick one of the four ways below. Each needs an Apify account and its API token, found in the <a href="https://console.apify.com/settings/integrations">Apify Console</a>. The Python, HTTP and n8n examples were run on 23 December 2026.</p>
+<p><a href="#mcp">MCP</a> · <a href="#python">Python</a> · <a href="#http">HTTP</a> · <a href="#n8n">n8n</a></p>
+<h3 id="mcp">MCP: Claude, Cursor, VS Code and other clients</h3>
+<p>In Claude, open Settings, Connectors, Add custom connector, paste this URL and sign in with Apify:</p><pre class="copy"><code>https://mcp.apify.com?tools=plainprobe/url-to-markdown</code></pre>
+<p>In Cursor, put this in <code>.cursor/mcp.json</code>:</p><pre class="copy"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;url-to-markdown&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainprobe/url-to-markdown&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Then ask, for example: “Read https://www.python.org/about/ and summarize it in five lines.” VS Code setup and a URL that also reads YouTube transcripts: <a href="/for-ai-agents/">For AI agents</a>.</p>
+<h3 id="python">Python</h3><pre class="copy"><code># pip install apify-client
+import os
+from pathlib import Path
+from apify_client import ApifyClient
 
+client = ApifyClient(os.environ[&quot;APIFY_TOKEN&quot;])
+run = client.actor(&quot;plainprobe/url-to-markdown&quot;).call(run_input={
+    &quot;urls&quot;: [&quot;https://www.python.org/about/&quot;, &quot;https://en.wikipedia.org/wiki/Large_language_model&quot;],
+})
+# apify-client 3 returns an object, earlier versions a dict
+dataset_id = run[&quot;defaultDatasetId&quot;] if isinstance(run, dict) else run.default_dataset_id
+for i, page in enumerate(client.dataset(dataset_id).iterate_items(), 1):
+    if page[&quot;status&quot;] != &quot;ok&quot;:
+        print(page[&quot;url&quot;], page[&quot;status&quot;])
+        continue
+    Path(f&quot;page-{i}.md&quot;).write_text(page[&quot;markdown&quot;], encoding=&quot;utf-8&quot;)
+    print(f&quot;page-{i}.md&quot;, page[&quot;title&quot;], page[&quot;wordCount&quot;], &quot;words,&quot;, page[&quot;tokenEstimate&quot;], &quot;tokens&quot;)</code></pre>
+<p>It saves one Markdown file per page and prints its title, word count and estimated tokens, so you know the size before sending it to a model. A page that fails keeps its row, with the reason in <code>status</code>, and is not charged.</p><pre><code>page-1.md Welcome to Python.org 345 words, 1055 tokens
+page-2.md Large language model - Wikipedia 16343 words, 48534 tokens</code></pre>
+<p>Agent frameworks, with tested code: <a href="/integrations/langchain/">LangChain</a>, <a href="/integrations/llamaindex/">LlamaIndex</a>, <a href="/integrations/crewai/">CrewAI</a>, <a href="/integrations/openai-agents/">OpenAI Agents SDK</a>, <a href="/integrations/pydantic-ai/">Pydantic AI</a>, <a href="/integrations/vercel-ai-sdk/">Vercel AI SDK</a> (TypeScript).</p>
+<h3 id="http">HTTP, from any language</h3>
+<p>One request, and the Markdown comes back in the response:</p><pre class="copy"><code>curl -X POST &quot;https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items&quot; \
+  -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;urls&quot;: [&quot;https://www.python.org/about/&quot;, &quot;https://en.wikipedia.org/wiki/Large_language_model&quot;], &quot;contentMode&quot;: &quot;main&quot;, &quot;formats&quot;: [&quot;markdown&quot;], &quot;renderJs&quot;: &quot;auto&quot;}&#x27;</code></pre>
+<p>For hundreds of pages, start an asynchronous run instead and read the dataset when it finishes: a synchronous request is cut after 5 minutes.</p>
+<h3 id="n8n">n8n</h3>
+<p><a href="/templates/n8n/url-to-markdown.json" download>Download the workflow</a>, use Import from File in n8n, then create a Header Auth credential (name <code>Authorization</code>, value <code>Bearer YOUR_APIFY_TOKEN</code>) and select it in the HTTP Request node. Each page becomes one n8n item. Make and Zapier: <a href="/integrations/">setup in 3 steps</a>.</p>
+<p><a class="btn" href="https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p></section>
 <section><h2>What does URL to Markdown return?</h2><p>URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.</p><div class="tablew"><table><tr><th>Main content only</th><td>navigation, footers and banners removed; contentMode full keeps the whole page</td></tr><tr><th>PDF, DOCX and PPTX</th><td>document links are detected and converted to Markdown, tables kept</td></tr><tr><th>JavaScript when needed</th><td>renderJs auto uses a browser only for pages that need one</td></tr><tr><th>Metadata</th><td>title, author, publishedAt, language, wordCount, tokenEstimate</td></tr><tr><th>Three formats</th><td>markdown, text or html, with an optional character cap per page</td></tr><tr><th>Polite</th><td>robots.txt respected, no captcha or bot-protection bypass</td></tr><tr><th>Typed errors</th><td>ROBOTS_DISALLOWED, ACCESS_DENIED, NOT_FOUND, TIMEOUT and more: free rows</td></tr></table></div></section>
 <section id="benchmark"><h2>How does it perform against the most used alternatives?</h2><p>Measured on 30 public URLs, 4 December 2026. Pages with content: Plainprobe 25 / 30, apify/web-fetch 30 / 30, apify/rag-web-browser 25 / 30; Time for 30 URLs: Plainprobe 16 s, apify/web-fetch 136 s, apify/rag-web-browser 135 s.</p><p class="small muted">Benchmark: 30 public URLs, 4 December 2026</p><div class="tablew"><table><tr><th></th><th class="us">Plainprobe</th><th class="">apify/web-fetch</th><th class="">apify/rag-web-browser</th></tr><tr><th>Pages with content</th><td class="us">25 / 30</td><td class="">30 / 30</td><td class="">25 / 30</td></tr><tr><th>Time for 30 URLs</th><td class="us">16 s</td><td class="">136 s</td><td class="">135 s</td></tr><tr><th>Price per 1,000 pages</th><td class="us">$1.00 (failures free)</td><td class="">$1.50</td><td class="">$2.28</td></tr></table></div><p class="small muted">The same 30 URLs (articles, docs, product pages, JavaScript sites) run once on the Apify platform with each tool&#x27;s default settings.</p><p class="small">Where others do better: apify/web-fetch returned content for all 30 URLs. The 5 pages Plainprobe missed answered with a bot challenge, a 403 or a robots.txt refusal; Plainprobe reports them as free errors and does not bypass such protections.</p></section>
 
@@ -58,17 +101,10 @@
   &quot;truncated&quot;: false,
   &quot;error&quot;: null
 }</code></pre></section>
-<section id="for-ai-agents"><h2>How do I call it from code, an AI agent or n8n?</h2>
-<p>Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.</p>
-<p><strong>API</strong> (returns the results directly):</p>
-<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{&quot;urls&quot;: [&quot;https://www.python.org/about/&quot;, &quot;https://en.wikipedia.org/wiki/Large_language_model&quot;], &quot;contentMode&quot;: &quot;main&quot;, &quot;formats&quot;: [&quot;markdown&quot;], &quot;renderJs&quot;: &quot;auto&quot;}'</code></pre>
-<p><strong>AI agents (MCP)</strong>: connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: <code>https://mcp.apify.com?tools=plainprobe/url-to-markdown</code>. See <a href="/for-ai-agents/">For AI agents</a>.</p>
-<p><strong>No-code</strong>: <a href="/templates/n8n/url-to-markdown.json" download>ready-to-import n8n workflow</a>, and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): <a href="/integrations/">setup in 3 steps</a>.</p><p><strong>Code and agents</strong>: LangChain <code>ApifyActorsTool</code>, CrewAI or plain Python with <code>apify-client</code>: <a href="/integrations/langchain/">tested examples</a>. LlamaIndex RAG: <a href="/integrations/llamaindex/">tested loader code</a>.</p></section>
+
 <section><h2>What do people often ask?</h2><details><summary>Why fewer words than the raw page?</summary><p>Navigation, footers and banners are removed so the text fits in fewer tokens. Set contentMode to full to keep everything.</p></details><details><summary>Does it handle JavaScript websites?</summary><p>Yes: with renderJs auto, pages that need a browser are rendered with one, the others are fetched directly.</p></details><details><summary>How many URLs per run?</summary><p>Up to 1,000. For a whole site, list its URLs with Sitemap URL Extractor first.</p></details><details><summary>Am I charged for failed pages?</summary><p>No: blocked, empty and failed pages are free and come back with a typed error code.</p></details><details><summary>Do http:// links and slow or flaky sites work?</summary><p>Yes. http:// URLs are fetched and followed to https:// when the site redirects. A timeout, HTTP 429 or 5xx is retried once after a short pause, and a host that still fails is tried once more through Apify Proxy (fetchedViaProxy: true). If it still fails you get a clear error code and are not charged.</p></details></section>
 <section><h2>Related tools</h2><ul class="clean"><li><a href="/tools/sitemap-url-extractor/">Sitemap URL Extractor: All URLs, lastmod, hreflang</a>: Need every URL of a site first? Sitemap URL Extractor lists them from robots.txt and sitemaps, ready to pass to URL to Markdown.</li></ul></section><p>Guide: <a href="/guides/turn-web-pages-into-markdown-for-an-llm/">How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages)</a></p><p>Guide: <a href="/guides/get-youtube-transcript-for-ai/">How to Get a YouTube Transcript for AI and RAG</a></p><p>Guide: <a href="/guides/download-all-transcripts-from-a-youtube-channel/">How to Download All Transcripts From a YouTube Channel or Playlist</a></p><p>Guide: <a href="/guides/convert-a-whole-website-to-markdown/">How to Convert a Whole Website or Docs Site to Markdown (for RAG)</a></p><p>Guide: <a href="/guides/extract-article-text-from-a-url/">How to Extract the Article Text From a URL (Without Menus and Ads)</a></p><p>Guide: <a href="/guides/pdf-to-markdown-for-llm/">How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)</a></p><p>Guide: <a href="/guides/convert-url-to-pdf/">How to Convert a URL to PDF (One Page or Thousands)</a></p><p>Guide: <a href="/guides/convert-docx-to-markdown/">How to Convert Word (DOCX) and PowerPoint to Markdown</a></p><p>Guide: <a href="/guides/convert-html-to-markdown/">How to Convert HTML and Web Pages to Markdown (for LLMs too)</a></p><p>Guide: <a href="/guides/extract-tables-from-pdf/">How to Extract Tables from a PDF (Measured on a Real Paper)</a></p><p>Guide: <a href="/guides/pdf-to-text-in-n8n/">How to Extract Text from a PDF in n8n (Scans, Tables and URLs)</a></p>
-<p><a class="btn" href="https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p>
+<p><a class="btn" href="https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&amp;utm_medium=site">Try it on Apify</a></p><script>document.querySelectorAll("pre.copy").forEach(function(p){var c=p.querySelector("code"),b=document.createElement("button");b.type="button";b.textContent="Copy";b.className="copybtn";b.onclick=function(){navigator.clipboard.writeText(c.innerText).then(function(){b.textContent="Copied"})};p.appendChild(b)})</script>
 <section><h2>Use cases with real examples</h2><ul class="clean"><li><a href="/use-cases/pdf-to-markdown-in-python/">Convert a PDF URL to Text for an LLM in Python (One API Call)</a></li><li><a href="/use-cases/powerpoint-and-excel-to-markdown-for-llms/">Convert PowerPoint and Excel Files to Markdown for an LLM</a></li><li><a href="/use-cases/rss-feed-to-markdown-for-llms/">Convert an RSS or Atom Feed to Markdown for an LLM</a></li><li><a href="/use-cases/batch-convert-urls-to-markdown/">Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown</a></li><li><a href="/use-cases/word-docx-to-markdown-for-rag/">Convert Word .docx Files to Markdown for RAG</a></li><li><a href="/use-cases/web-page-to-markdown-for-rag/">Convert a Web Page to Markdown for RAG (Main Content Only)</a></li><li><a href="/use-cases/web-page-to-markdown-for-chatgpt/">Convert a Web Page to Markdown for ChatGPT or Claude</a></li><li><a href="/use-cases/documentation-pages-to-markdown-for-llms/">Turn Documentation Pages into Markdown for an LLM or RAG</a></li></ul></section>
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·

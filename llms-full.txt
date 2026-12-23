@@ -2888,6 +2888,71 @@ Updated 23 December 2026
  Try it on Apify Use it from an AI agent 
  Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
 
+ How do I connect it to my agent, my code or n8n?
+
+ Pick one of the four ways below. Each needs an Apify account and its API token, found in the Apify Console . The Python, HTTP and n8n examples were run on 23 December 2026.
+
+ MCP · Python · HTTP · n8n 
+
+ MCP: Claude, Cursor, VS Code and other clients
+
+ In Claude, open Settings, Connectors, Add custom connector, paste this URL and sign in with Apify:
+ https://mcp.apify.com?tools=plainprobe/url-to-markdown 
+
+ In Cursor, put this in .cursor/mcp.json :
+ {
+ "mcpServers": {
+ "url-to-markdown": {
+ "url": "https://mcp.apify.com?tools=plainprobe/url-to-markdown",
+ "headers": {
+ "Authorization": "Bearer YOUR_APIFY_TOKEN"
+ }
+ }
+ }
+} 
+
+ Then ask, for example: “Read https://www.python.org/about/ and summarize it in five lines.” VS Code setup and a URL that also reads YouTube transcripts: For AI agents .
+
+ Python
+ # pip install apify-client
+import os
+from pathlib import Path
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("plainprobe/url-to-markdown").call(run_input={
+ "urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"],
+})
+# apify-client 3 returns an object, earlier versions a dict
+dataset_id = run["defaultDatasetId"] if isinstance(run, dict) else run.default_dataset_id
+for i, page in enumerate(client.dataset(dataset_id).iterate_items(), 1):
+ if page["status"] != "ok":
+ print(page["url"], page["status"])
+ continue
+ Path(f"page-{i}.md").write_text(page["markdown"], encoding="utf-8")
+ print(f"page-{i}.md", page["title"], page["wordCount"], "words,", page["tokenEstimate"], "tokens") 
+
+ It saves one Markdown file per page and prints its title, word count and estimated tokens, so you know the size before sending it to a model. A page that fails keeps its row, with the reason in status , and is not charged.
+ page-1.md Welcome to Python.org 345 words, 1055 tokens
+page-2.md Large language model - Wikipedia 16343 words, 48534 tokens 
+
+ Agent frameworks, with tested code: LangChain , LlamaIndex , CrewAI , OpenAI Agents SDK , Pydantic AI , Vercel AI SDK (TypeScript).
+
+ HTTP, from any language
+
+ One request, and the Markdown comes back in the response:
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items" \
+ -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+ -d '{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}' 
+
+ For hundreds of pages, start an asynchronous run instead and read the dataset when it finishes: a synchronous request is cut after 5 minutes.
+
+ n8n
+
+ Download the workflow , use Import from File in n8n, then create a Header Auth credential (name Authorization , value Bearer YOUR_APIFY_TOKEN ) and select it in the HTTP Request node. Each page becomes one n8n item. Make and Zapier: setup in 3 steps .
+
+ Try it on Apify 
+
  What does URL to Markdown return?
  URL to Markdown returns one JSON item per page, with every field always present (null when unknown) and typed, uncharged errors for failures. The table lists what each result contains.
  Main content only navigation, footers and banners removed; contentMode full keeps the whole page 
@@ -2955,21 +3020,6 @@ Updated 23 December 2026
  "truncated": false,
  "error": null
 } 
-
- How do I call it from code, an AI agent or n8n?
-
- Call the Apify API with your token, connect an MCP client to the Apify MCP server, or import the ready n8n workflow.
-
- API (returns the results directly):
-
- curl -X POST "https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items" \
- -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
- -d '{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}' 
-
- AI agents (MCP) : connect any MCP client (Claude, Cursor, VS Code and others) to the Apify MCP server with this tool enabled: https://mcp.apify.com?tools=plainprobe/url-to-markdown . See For AI agents .
-
- No-code : ready-to-import n8n workflow , and Make or Zapier through their Apify integrations (Run Actor, then Get dataset items): setup in 3 steps .
- Code and agents : LangChain ApifyActorsTool , CrewAI or plain Python with apify-client : tested examples . LlamaIndex RAG: tested loader code .
 
  What do people often ask?
  Why fewer words than the raw page?
@@ -3222,6 +3272,7 @@ Updated 23 December 2026
  alan.com Ashby 143 31 79 2026-12-04 
  figma.com Greenhouse 132 5 30 2026-12-03 
  gitlab.com Greenhouse 22 0 0 2025-10-23 
+
  The last row is the lesson: GitLab's board still lists 22 open jobs, but none was posted in the last 30 days and the newest dates from October 2025. Alan, with fewer jobs than Stripe, posted the most in the last week. The total alone would have ranked them wrongly. These are six well-known companies, not a random sample; on a benchmark of 30 European and US companies (4 December 2026), a board was found and read for 26.
 
  5. Many companies at once
@@ -3282,6 +3333,7 @@ Updated 23 December 2026
  react.dev, Thinking in React Markdown served as is 3,011 5,756 0.58 s 
  GOV.UK, Register for VAT main content, after redirect 786 1,421 0.48 s 
  MDN, 402 Payment Required main content, after redirect 214 637 0.57 s 
+
  All 5 came back with status: "ok" . The whole run took 18.7 seconds including start-up. At $0.001 per page with readable content, these 5 pages cost $0.005; a page that fails is a free row with an error code. One row of output, shortened:
  {"url": "https://www.gov.uk/vat-registration",
  "finalUrl": "https://www.gov.uk/register-for-vat",
