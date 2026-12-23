@@ -200,10 +200,10 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/benchmarks/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Benchmarks
- How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
+ How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. The reliability figures of popular Apify Actors can be downloaded as CSV. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
 
  How does Company Enrichment by Domain compare?
  Measured on 30 European company websites, 5 December 2026. Company number or VAT confirmed by an official source: Plainprobe 14 / 30, foxlabs/company-enrichment 0 (not provided), haketa/impressum-legal-notice-extractor 0 (copied, not checked); Rows describing a different company: Plainprobe 0, foxlabs/company-enrichment 5 / 30, haketa/impressum-legal-notice-extractor 2 / 30.
@@ -3110,6 +3110,8 @@ Updated 23 December 2026
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
 
+ Version française de cette page
+
 ## https://plainprobe.github.io/guides/ai-crawler-readiness/
 
 Updated 23 December 2026 
@@ -4935,6 +4937,8 @@ def valid_siret(s: str) -> bool:
  Company Enrichment by Domain 
 
  Comparing with paid tools? BuiltWith alternative , Wappalyzer alternative , OpenCorporates alternative , Clearbit alternative .
+
+ Version française de cette page
 
 ## https://plainprobe.github.io/guides/youtube-transcript-n8n/
 
@@ -13540,7 +13544,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/fr/guides/verifier-entreprise-siren-siret/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  English version 
  Comment vérifier une entreprise française par son SIREN ou son SIRET
@@ -13586,11 +13590,15 @@ Updated 5 December 2026
  Recherchez les annonces de sauvegarde, de redressement ou de liquidation judiciaire au BODACC, le bulletin officiel des annonces civiles et commerciales, disponible en open data.
 
  Outil associé
- Données d'entreprises françaises par SIREN, SIRET ou nom
+ Données d'entreprises françaises par SIREN, SIRET ou nom 
+
+ Autres guides en français
+ Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code) 
+ Comment trouver l'entreprise derrière un site web (raison sociale, TVA)
 
 ## https://plainprobe.github.io/fr/guides/valider-numero-siren-siret/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  English version 
  Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code)
@@ -13644,7 +13652,11 @@ def valid_siret(s: str) -> bool:
  Non. La clé ne détecte que les fautes de frappe. Pour savoir si l'entreprise existe et si elle est active, consultez le registre officiel (API gratuite Recherche d'entreprises).
 
  Outil associé
- Données d'entreprises françaises par SIREN, SIRET ou nom
+ Données d'entreprises françaises par SIREN, SIRET ou nom 
+
+ Autres guides en français
+ Comment vérifier une entreprise française par son SIREN ou son SIRET 
+ Comment trouver l'entreprise derrière un site web (raison sociale, TVA)
 
 ## https://plainprobe.github.io/fr/guides/trouver-entreprise-derriere-un-site/
 
@@ -13758,4 +13770,8 @@ Updated 23 December 2026
  Ouvrez-le dans un navigateur ordinaire et lisez les mentions légales à la main. Lors de notre test, 4 sites d'entreprises sur 30 ont refusé les visites automatisées (protection anti-robots ou HTTP 429) ; un outil responsable les signale comme bloqués au lieu de contourner la protection.
 
  Outil associé
- Enrichissement d'entreprise par domaine : entité légale vérifiée, TVA et contacts
+ Enrichissement d'entreprise par domaine : entité légale vérifiée, TVA et contacts 
+
+ Autres guides en français
+ Comment vérifier une entreprise française par son SIREN ou son SIRET 
+ Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code)
