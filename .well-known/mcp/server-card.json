@@ -2,7 +2,7 @@
   "serverInfo": {
     "name": "io.github.Plainprobe/plainprobe-actors",
     "title": "Plainprobe data tools (via official Apify MCP)",
-    "version": "1.0.4"
+    "version": "1.0.5"
   },
   "description": "YouTube transcripts and clean Markdown from web pages, PDF, DOCX and PPTX. Plainprobe Actors served through the official Apify MCP server (https://mcp.apify.com), filtered with the tools URL parameter.",
   "documentationUrl": "https://plainprobe.github.io/for-ai-agents/",
