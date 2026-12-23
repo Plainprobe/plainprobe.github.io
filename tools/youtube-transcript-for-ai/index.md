@@ -16,7 +16,7 @@ Pick one of the four ways below. Each needs an Apify account and its API token, 
 
 [MCP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#mcp) · [Python](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#python) · [HTTP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#http) · [n8n](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#n8n)
 
-### MCP: Claude, Cursor, VS Code and other clients
+### MCP: Claude, Grok Build (formerly Cursor), VS Code and other clients
 
 In Claude, open Settings, Connectors, Add custom connector, paste this URL and sign in with Apify:
 
@@ -24,7 +24,7 @@ In Claude, open Settings, Connectors, Add custom connector, paste this URL and s
 https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai
 ```
 
-In Cursor, put this in `.cursor/mcp.json`:
+In Grok Build (formerly Cursor), put this in `.cursor/mcp.json`:
 
 ```
 {

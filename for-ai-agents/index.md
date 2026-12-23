@@ -55,9 +55,9 @@ Requires Node.js 22 or later. Local stdio server from the Apify MCP server packa
 }
 ```
 
-### Cursor (.cursor/mcp.json)
+### Grok Build, formerly Cursor (.cursor/mcp.json)
 
-Remote server with a Bearer token. Without the headers block, Cursor can use OAuth.
+Remote server with a Bearer token. Without the headers block, the editor can use OAuth.
 
 ```
 {
@@ -88,6 +88,37 @@ Remote HTTP server; VS Code asks you to sign in with Apify.
 ```
 
 The agent then sees each tool with its input schema and can call it; results are read from the run's dataset.
+
+## Install in Claude Code, Gemini CLI or another coding agent
+
+The public repository [Plainprobe/plainprobe-skills](https://github.com/Plainprobe/plainprobe-skills) packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second.
+
+### Claude Code (two skills and the MCP tool)
+
+Type these two commands in Claude Code, then run `/mcp` and sign in with Apify.
+
+```
+/plugin marketplace add Plainprobe/plainprobe-skills
+/plugin install plainprobe-youtube@plainprobe
+```
+
+### Gemini CLI (two skills and the MCP tool)
+
+Run this in a terminal, then type `/mcp auth youtube-transcript` in Gemini CLI to sign in with Apify.
+
+```
+gemini extensions install https://github.com/Plainprobe/plainprobe-skills
+```
+
+### Other agents (skills only)
+
+Needs Node.js, and an Apify API token in the `APIFY_TOKEN` environment variable.
+
+```
+npx skills add Plainprobe/plainprobe-skills
+```
+
+You need an Apify account. The skills are free; the Actor they call is paid: the first 100 transcripts are free until 31 January 2027, then $2 per 1,000 on the free Apify plan. Videos without a transcript are not charged.
 
 ## Call the REST API
 

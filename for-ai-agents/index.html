@@ -44,7 +44,7 @@
     }
   }
 }</code></pre>
-<h3>Cursor (.cursor/mcp.json)</h3><p>Remote server with a Bearer token. Without the headers block, Cursor can use OAuth.</p><pre class="copy"><code>{
+<h3>Grok Build, formerly Cursor (.cursor/mcp.json)</h3><p>Remote server with a Bearer token. Without the headers block, the editor can use OAuth.</p><pre class="copy"><code>{
   &quot;mcpServers&quot;: {
     &quot;plainprobe&quot;: {
       &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown&quot;,
@@ -63,6 +63,13 @@
   }
 }</code></pre>
 <p>The agent then sees each tool with its input schema and can call it; results are read from the run's dataset.</p></section>
+<section id="coding-agents"><h2>Install in Claude Code, Gemini CLI or another coding agent</h2>
+<p>The public repository <a href="https://github.com/Plainprobe/plainprobe-skills">Plainprobe/plainprobe-skills</a> packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second.</p>
+<h3>Claude Code (two skills and the MCP tool)</h3><p>Type these two commands in Claude Code, then run <code>/mcp</code> and sign in with Apify.</p><pre class="copy"><code>/plugin marketplace add Plainprobe/plainprobe-skills
+/plugin install plainprobe-youtube@plainprobe</code></pre>
+<h3>Gemini CLI (two skills and the MCP tool)</h3><p>Run this in a terminal, then type <code>/mcp auth youtube-transcript</code> in Gemini CLI to sign in with Apify.</p><pre class="copy"><code>gemini extensions install https://github.com/Plainprobe/plainprobe-skills</code></pre>
+<h3>Other agents (skills only)</h3><p>Needs Node.js, and an Apify API token in the <code>APIFY_TOKEN</code> environment variable.</p><pre class="copy"><code>npx skills add Plainprobe/plainprobe-skills</code></pre>
+<p>You need an Apify account. The skills are free; the Actor they call is paid: the first 100 transcripts are free until 31 January 2027, then $2 per 1,000 on the free Apify plan. Videos without a transcript are not charged.</p></section>
 <section id="rest"><h2>Call the REST API</h2>
 <h3>curl: run YouTube Transcript for AI: RAG Chunks, Chapters, SRT and get the results</h3><p>One synchronous call that returns the dataset items (<code>run-sync-get-dataset-items</code>). Replace <code>$APIFY_TOKEN</code> with your token. Every other Actor works the same way: change the Actor name and the input from its <a href="/tools/youtube-transcript-for-ai/">tool page</a>.</p><pre class="copy"><code>curl -X POST &quot;https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items&quot; \
   -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; -H &quot;Content-Type: application/json&quot; \

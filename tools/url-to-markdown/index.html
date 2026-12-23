@@ -33,9 +33,9 @@
 <section id="for-ai-agents"><h2>How do I connect it to my agent, my code or n8n?</h2>
 <p>Pick one of the four ways below. Each needs an Apify account and its API token, found in the <a href="https://console.apify.com/settings/integrations">Apify Console</a>. The Python, HTTP and n8n examples were run on 23 December 2026.</p>
 <p><a href="#mcp">MCP</a> · <a href="#python">Python</a> · <a href="#http">HTTP</a> · <a href="#n8n">n8n</a></p>
-<h3 id="mcp">MCP: Claude, Cursor, VS Code and other clients</h3>
+<h3 id="mcp">MCP: Claude, Grok Build (formerly Cursor), VS Code and other clients</h3>
 <p>In Claude, open Settings, Connectors, Add custom connector, paste this URL and sign in with Apify:</p><pre class="copy"><code>https://mcp.apify.com?tools=plainprobe/url-to-markdown</code></pre>
-<p>In Cursor, put this in <code>.cursor/mcp.json</code>:</p><pre class="copy"><code>{
+<p>In Grok Build (formerly Cursor), put this in <code>.cursor/mcp.json</code>:</p><pre class="copy"><code>{
   &quot;mcpServers&quot;: {
     &quot;url-to-markdown&quot;: {
       &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainprobe/url-to-markdown&quot;,
