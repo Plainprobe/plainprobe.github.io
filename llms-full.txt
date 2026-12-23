@@ -1046,7 +1046,7 @@ Updated 23 December 2026
  Check DMARC and SPF for a List of Domains (Bulk) 
  Find the SaaS Tools a Company Uses from Its Domain 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
- Bulk SIREN Lookup from a CSV (French Company Data) 
+ Bulk SIREN Lookup from a CSV (French Companies) 
  Check if a French Company Is Closed or in Insolvency (BODACC) 
  Get the French VAT Number from a SIREN (Bulk) 
  Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
@@ -4479,7 +4479,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Check SSL Certificate Expiry (One Site or Hundreds)
- Try Website SEO & AI Readiness Audit on Apify Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. In bulk, Plainprobe Domain Intelligence returns issuer, validTo and daysRemaining per domain as JSON: on 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
+ Try Website SEO & AI Readiness Audit on Apify Run echo | openssl s_client -connect apify.com:443 -servername apify.com | openssl x509 -noout -enddate to read the certificate's expiry date, and add -checkend 2592000 to fail when it expires within 30 days. For a list of domains, loop the command, or read sslIssuer and sslValidTo in Plainprobe Company Enrichment by Domain. On 2 December 2026 apify.com had an Amazon wildcard certificate valid to 2027-01-16, 45 days left.
 
  1. One site with openssl
  echo | openssl s_client -connect apify.com:443 -servername apify.com 2>/dev/null \
@@ -4497,7 +4497,7 @@ Updated 23 December 2026
  Timeouts : wrap the command in timeout 15 so one dead host does not block a batch.
 
  4. Hundreds of domains as JSON
- Loop the openssl command above over your list and keep the notAfter date; run it from a scheduler every day and alert below 21 days. Plainprobe no longer offers a hosted SSL checker: our former bulk tool was retired in December 2026, so use the script, your monitoring service or a certificate transparency monitor.
+ Loop the openssl command above over your list and keep the notAfter date; run it from a scheduler every day and alert below 21 days. For a one-off list, Company Enrichment by Domain returns sslIssuer and sslValidTo with each company row: on 23 December 2026, example.com came back with SSL Corporation, valid to 22 February 2027. It sends no expiry alerts, so keep the script or your monitoring service for that.
 
  Limits to keep in mind
  A valid date does not mean a valid chain: check the issuer and hostname match too.
@@ -4527,7 +4527,7 @@ Updated 23 December 2026
 Updated 23 December 2026 
 
  How to Check Website Security Headers (HSTS, CSP)
- Try Website SEO & AI Readiness Audit on Apify Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. In bulk, Plainprobe Domain Intelligence returns a 0-100 security headers grade with one fix per missing header.
+ Try Website SEO & AI Readiness Audit on Apify Run curl -sI https://www.python.org/ and look for Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy. On 2 December 2026 python.org sent HSTS with preload and X-Frame-Options, but its CSP only in Report-Only mode. For a list of sites, loop the command; Plainprobe Company Enrichment by Domain adds a 0-100 score per site, without the detail by header.
 
  1. One site with curl
  curl -sI https://www.python.org/ | grep -iE '^(strict-transport-security|content-security-policy|x-content-type-options|x-frame-options|referrer-policy|permissions-policy)' 
@@ -4549,7 +4549,7 @@ Updated 23 December 2026
  HEAD vs GET : some servers add headers only on GET.
 
  4. Many sites, graded, as JSON
- Loop the curl command above over your list and compare the headers with the table in this guide. Plainprobe no longer offers a hosted security-header grader: our former bulk tool was retired in December 2026. For a page-level SEO, broken-link and AI-readiness review of many sites, see the website audit .
+ Loop the curl command above over your list and compare the headers with the table in this guide. Company Enrichment by Domain gives a 0-100 securityHeadersScore per site, but not which header is missing. For a page-level SEO, broken-link and AI-readiness review of many sites, see the website audit .
 
  Limits to keep in mind
  Headers are one layer: they do not replace patching and input validation.
@@ -5352,7 +5352,7 @@ Updated 23 December 2026
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  One row per domain with company name, public business contacts, tech stack, mail provider, certificate and domain age, ready to map to CRM fields.
 
- Bulk SIREN Lookup from a CSV (French Company Data) 
+ Bulk SIREN Lookup from a CSV (French Companies) 
  Paste a column of SIREN or SIRET numbers and get each French company's legal name, status, VAT number, LEI, activity and address from official data.
 
  Check if a French Company Is Closed or in Insolvency (BODACC) 
@@ -7662,7 +7662,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  List All Blog Posts of a Website (from Its Sitemap)
  Content audits, competitor analysis and building a reading list all start with the same question: what has this blog published? Pagination pages are slow to scrape and incomplete.
@@ -7760,7 +7760,7 @@ Updated 5 December 2026
  Yes when the sitemap lists them; they appear as separate URLs and, if declared, in alternates.
 
  Can I get the article text?
- Send the URLs to Document to Markdown with main-content mode on.
+ Yes: send the URLs to URL to Markdown, which keeps the main content only.
 
  What if the blog is on a subdomain?
  Enter the subdomain itself (blog.example.com).
@@ -9414,7 +9414,7 @@ Updated 5 December 2026
 
 Updated 23 December 2026 
 
- Bulk SIREN Lookup from a CSV (French Company Data)
+ Bulk SIREN Lookup from a CSV (French Companies)
  Supplier files, CRM exports and invoices contain SIREN numbers but not the details you need: legal name, whether the company is still active, VAT number, activity and address.
 
  Try it now on Apify Company Enrichment by Domain · $0.005 per website or company found · failed items are free 
@@ -9692,7 +9692,7 @@ Updated 23 December 2026
  No. The run shown here was one company, $0.005.
 
  Related
- Bulk SIREN Lookup from a CSV (French Company Data) 
+ Bulk SIREN Lookup from a CSV (French Companies) 
  Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
  How to Verify a European Company: Registry Number, VAT and LEI 
  Company Enrichment by Domain: features, benchmark and prices 
@@ -9802,7 +9802,7 @@ Updated 23 December 2026
  A company not registered for intra-EU VAT still has a computable number.
 
  Related
- Bulk SIREN Lookup from a CSV (French Company Data) 
+ Bulk SIREN Lookup from a CSV (French Companies) 
  Supplier Due Diligence Across Europe (FR, NO, FI, EE Registers) 
  How to Validate an EU VAT Number (VIES API, with Error Codes) 
  Company Enrichment by Domain: features, benchmark and prices 
@@ -10245,7 +10245,7 @@ Updated 23 December 2026
  No. It reports what the website and official sources state. For firmographic estimates, use a commercial data provider.
 
  Can I enrich from company names instead of domains?
- No, the input is the website. To look a company up by name or number, use Company Registry Lookup.
+ No. Give a website, an LEI, or a national number from France, Norway, Finland or Estonia in Company IDs.
 
  Related
  Verify the Legal Entity of Suppliers from Their Websites (KYB) 
@@ -13652,7 +13652,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/fr/outils/enrichissement-entreprise-par-domaine/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  English version 
 
@@ -13692,7 +13692,7 @@ Updated 11 December 2026
  Quand ne pas l'utiliser
  Estimations d'effectifs, de chiffre d'affaires ou de levées de fonds (utilisez un fournisseur de données firmographiques)
  Salariés nommés ou décideurs
- Recherche dans un registre par nom ou par numéro (utilisez Company Registry Lookup ou Données d'entreprises françaises)
+ Recherche dans un registre par nom (un numéro national ou un LEI fonctionne)
  Vérification en registre hors de France, de Norvège, de Finlande et de République tchèque (les autres pays de l'UE sont vérifiés par la TVA seulement)
 
  Combien ça coûte ?
