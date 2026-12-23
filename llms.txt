@@ -1,6 +1,6 @@
 # Plainprobe
 
-> Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed. All tools run on the Apify platform, are priced per successful result and can be called through the Apify MCP server or REST API.
+> YouTube transcripts and clean Markdown from web pages, PDF and Office files, for AI agents and developers. MCP, API and n8n. Pay per result. All tools run on the Apify platform, are priced per successful result and can be called through the Apify MCP server or REST API.
 
 ## Tools
 - [Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/): Domain to verified company: legal name and number checked in official registries and EU VIES, VAT, LEI, status, contacts and tech stack. $0.005, misses free.

@@ -75,25 +75,31 @@
 
 Updated 23 December 2026 
 
- Reliable data and web tools for AI agents and developers
+ YouTube transcripts and clean Markdown for AI agents
 
- Plainprobe builds pay-per-result tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and official company data. Clean JSON, typed errors, and you only pay for results that succeed.
+ Turn YouTube videos, playlists and channels into timestamped text, and web pages, PDF, DOCX and PPTX files into Markdown. Call them by MCP, API or n8n, and pay per result on Apify.
 
- See the tools Connect an AI agent 
+ YouTube transcripts URL to Markdown Connect an AI agent 
 
  Which tools does Plainprobe offer?
  7 pay-per-result tools on the Apify platform, from $0.10 per 1,000 sitemap URLs to $5 per 1,000 company profiles; the table shows what each does, its price and who it is for.
 
  Tool What it does Price Best for 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
  Company Enrichment by Domain Official verification: Company numbers read on the website are checked live in the French, Norwegian, Finnish and Czech registries; VAT numbers in EU VIES; LEIs in GLEIF $0.005 per company KYB and supplier onboarding from a website: legal entity, company number, VAT validity, status 
  Website Screenshot & Visual Change Monitor Capture modes: Viewport, full page (auto-scroll for lazy images, up to 20,000 px) or one element by CSS selector $0.002 per screenshot Visual QA of many pages after a release 
  Website SEO & AI Readiness Audit Five scores: Overall, SEO, technical, links and AI readiness, each out of 100, with the formula published $0.003 per page Auditing a portfolio of client or company websites at once 
  Sitemap URL Extractor: All URLs, lastmod, hreflang Finds the sitemaps: robots.txt Sitemap lines, then /sitemap.xml and other standard paths, nested indexes and .gz files $0.0001 per URL Building a crawl list or page inventory without crawling 
- YouTube Transcript for AI: RAG Chunks, Chapters, SRT Spoken language, not a random track: auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first $0.002 per transcript Feeding talks, courses and interviews to an LLM or a RAG index with citable timestamps 
  Website Contact & Email Finder: Emails, Phones, Socials Targeted crawl: home page plus contact, legal notice, about and team pages in 7 languages; 10 pages per site by default $0.003 per website Enriching a list of companies from Google Maps, a directory or a CRM with their public contact channels 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG Main content only: navigation, footers and banners removed; contentMode full keeps the whole page $0.001 per page Feeding web pages into an LLM prompt or a RAG index 
 
  How each tool compares with the most used alternatives: Plainprobe vs popular Apify Actors , and with well-known paid tools: alternatives to paid tools .
+ On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
+ YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
+ Details, benchmarks and pricing → 
+ On the Apify Store URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+ Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
+ Details, benchmarks and pricing → 
  On the Apify Store Company Enrichment by Domain 
  Domain to verified company: legal name and number checked in official registries and EU VIES, VAT, LEI, status, contacts and tech stack. $0.005, misses free.
  Details, benchmarks and pricing → 
@@ -106,14 +112,8 @@ Updated 23 December 2026
  On the Apify Store Sitemap URL Extractor: All URLs, lastmod, hreflang 
  List every URL in a website's XML sitemaps (indexes, .gz) with lastmod, hreflang and images, filter by date, monitor new pages. $0.10 per 1,000 URLs.
  Details, benchmarks and pricing → 
- On the Apify Store YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
- YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
- Details, benchmarks and pricing → 
  On the Apify Store Website Contact & Email Finder: Emails, Phones, Socials 
  Find the public e-mails, phones (E.164), social profiles and contact page of any website, with MX-checked e-mails and GDPR notes. $3 per 1,000 sites.
- Details, benchmarks and pricing → 
- On the Apify Store URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
- Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
  Details, benchmarks and pricing → 
 
  Why trust the results?
@@ -191,7 +191,7 @@ Updated 23 December 2026
 
  What do people often ask?
  What is Plainprobe?
- Plainprobe publishes pay-per-result data and web tools on the Apify platform: website screenshots and change monitoring, website SEO and AI-readiness audits, and French company data from official open data.
+ Plainprobe publishes pay-per-result tools on the Apify platform. The two main ones turn YouTube videos into transcripts and web pages, PDF and Office files into Markdown, for AI agents and developers. Others cover sitemaps, website audits, screenshots, contact details and company data.
 
  How do I pay?
  Through your Apify account: each tool charges a small fixed price per successful result, with no subscription. Apify's free plan includes a monthly usage credit you can use to try the tools.
@@ -651,10 +651,10 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/about/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  About Plainprobe
- Reliable data and web tools for AI agents and developers: website screenshots, SEO and AI audits, company data. Pay only for results that succeed.
+ YouTube transcripts and clean Markdown from web pages, PDF and Office files, for AI agents and developers. MCP, API and n8n. Pay per result.
 
  What we do
  Plainprobe publishes small, dependable tools on the Apify platform that do one job well and return clean, documented JSON for people, scripts and AI agents. Every tool is priced per successful result, with no subscription.
