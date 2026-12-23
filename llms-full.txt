@@ -200,7 +200,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/benchmarks/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Benchmarks
  How Plainprobe tools compare with the most used alternatives on the Apify Store, measured by us on the same inputs, with the date and the method. Where another tool does better, we say so. Raw data and scripts are kept with each tool's source. All figures as CSV: benchmark data ; side-by-side choice: comparison .
@@ -680,7 +680,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/compare/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Plainprobe vs the most used Apify Actors
 
@@ -743,7 +743,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/data/apify-actor-benchmarks/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Apify Actor benchmark data: success rate, speed and cost (December 2026)
 
@@ -5344,7 +5344,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  YouTube Transcript to Text: Clean Plain Text from Any Video
  Copying the transcript panel of YouTube gives you one line per caption fragment, timestamps in the middle of sentences and [Music] tags. For reading, quoting or pasting into an AI model you want the spoken words as normal paragraphs.
@@ -5407,7 +5407,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Download a YouTube Transcript as SRT or VTT Subtitles
  Video editors, translators and accessibility teams need the captions of a video as a subtitle file with timings (SRT for most editors, VTT for the web), not as loose text.
@@ -5634,7 +5634,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
 
 ## https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Download All Transcripts of a YouTube Channel in Bulk
  Researching a creator, building a knowledge base from a channel or tracking what a competitor says means reading dozens of videos. Copying transcripts one by one does not scale.
@@ -5712,7 +5712,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Get Transcripts of a Whole YouTube Playlist
  Courses and lecture series live in playlists. To build notes, a study guide or a searchable index you need every episode's text, in order.
@@ -5920,7 +5920,7 @@ docs = [Document(page_content=c["text"],
 
 ## https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Transcribe the Top YouTube Search Results for a Keyword
  To learn what the top videos on a topic actually say (for content research, competitive analysis or a summary), you would search, open each video and copy its transcript by hand.
@@ -6086,7 +6086,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  YouTube Transcript to Markdown Notes (Obsidian, Notion)
  A transcript is more useful as a note: a heading per chapter, the source link and date at the top, and timestamps you can click. Building that by hand takes longer than watching the video.
@@ -6310,7 +6310,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Find the Phone Numbers of Company Websites (E.164 Format)
  Phone numbers are written in dozens of national formats (01 53 73 22 22, +33 (0)1…, 0800 …). To load them into a CRM or a dialer you need one standard format and the country.
@@ -6764,7 +6764,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Find the Contact Page and Contact Form URL of Websites
  More and more organisations publish a form instead of an address. To reach them (press, partnership, a data request) you need the right page, in many languages: contact, contact-us, nous-contacter, kontakt.
@@ -7552,7 +7552,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Find the Recently Updated Pages of Any Website
  To follow what a competitor publishes or changes, crawling the whole site every week is slow and heavy. Their sitemap already says which pages changed and when.
@@ -8722,7 +8722,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Find Pages with Missing or Duplicate Meta Descriptions
  Missing or duplicated meta descriptions let Google pick random snippets, which lowers clicks. On a big site you cannot open every page to check.
@@ -8854,7 +8854,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-duplicate-page-titles/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Find Missing Titles, H1s and Canonicals Across a Website
  Templates break silently: one page type loses its title or canonical after a redesign, and nobody notices until rankings drop.
@@ -8998,7 +8998,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  SEO Audit API for Client Reports (JSON Scores and Fixes)
  Agencies produce the same audit every month for every client. Desktop crawlers need a person to click; you want an API that returns scores and a fix list you can drop into a report template.
@@ -10514,7 +10514,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  company enrichment by domain in n8n
 
@@ -10602,7 +10602,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/website-screenshot/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Website screenshots in bulk in n8n
 
@@ -10679,7 +10679,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/website-seo-ai-audit/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  SEO and AI readiness audit in n8n
 
@@ -10762,7 +10762,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/sitemap-url-extractor/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Every URL a site lists in its sitemaps, with dates in n8n
 
@@ -10833,7 +10833,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  YouTube transcripts as clean text and RAG chunks in n8n
 
@@ -10917,7 +10917,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/website-contact-finder/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Public e-mails, phones and social profiles of any website in n8n
 
@@ -11005,7 +11005,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/n8n/url-to-markdown/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in n8n
 
@@ -11110,7 +11110,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  company enrichment by domain in Make
 
@@ -11196,7 +11196,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/website-screenshot/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Website screenshots in bulk in Make
 
@@ -11271,7 +11271,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/website-seo-ai-audit/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  SEO and AI readiness audit in Make
 
@@ -11352,7 +11352,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/sitemap-url-extractor/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Every URL a site lists in its sitemaps, with dates in Make
 
@@ -11421,7 +11421,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  YouTube transcripts as clean text and RAG chunks in Make
 
@@ -11503,7 +11503,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/website-contact-finder/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Public e-mails, phones and social profiles of any website in Make
 
@@ -11589,7 +11589,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/make/url-to-markdown/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in Make
 
@@ -11692,7 +11692,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  company enrichment by domain in Zapier
 
@@ -11779,7 +11779,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/website-screenshot/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Website screenshots in bulk in Zapier
 
@@ -11855,7 +11855,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/website-seo-ai-audit/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  SEO and AI readiness audit in Zapier
 
@@ -11937,7 +11937,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/sitemap-url-extractor/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Every URL a site lists in its sitemaps, with dates in Zapier
 
@@ -12007,7 +12007,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  YouTube transcripts as clean text and RAG chunks in Zapier
 
@@ -12090,7 +12090,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/website-contact-finder/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  Public e-mails, phones and social profiles of any website in Zapier
 
@@ -12177,7 +12177,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/zapier/url-to-markdown/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in Zapier
 
@@ -12249,7 +12249,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/integrations/langchain/
 
-Updated 23 December 2026 
+Updated 11 December 2026 
 
  Plainprobe tools in LangChain and Python
 
@@ -13540,7 +13540,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/fr/guides/verifier-entreprise-siren-siret/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  English version 
  Comment vérifier une entreprise française par son SIREN ou son SIRET
@@ -13590,7 +13590,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/fr/guides/valider-numero-siren-siret/
 
-Updated 23 December 2026 
+Updated 5 December 2026 
 
  English version 
  Comment valider un numéro SIREN ou SIRET (clé de Luhn, avec code)
