@@ -7,7 +7,7 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items
   - Example input: `{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}`
   - Price (pay per event, USD, per Apify event name): transcript $0.002; Actor start $0.00005. Failures are not charged.
-- [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
+- [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/): Turn web page, PDF, Word, PowerPoint and Excel links into clean Markdown for LLMs. $0.001 per page, failed pages free, first 100 free until 31 January 2027.
   - Apify Actor: https://apify.com/plainprobe/url-to-markdown (id `plainprobe/url-to-markdown`)
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items
   - Example input: `{"urls": ["https://www.python.org/about/", "https://en.wikipedia.org/wiki/Large_language_model"], "contentMode": "main", "formats": ["markdown"], "renderJs": "auto"}`
@@ -90,7 +90,7 @@ Updated 23 December 2026
  YouTube transcripts of videos, playlists or channels as clean text, timestamped RAG chunks with chapters, SRT and VTT. $2 per 1,000, failures free.
  Details, benchmarks and pricing → 
  On the Apify Store URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
- Turn up to 1,000 web page, PDF, Word (DOCX) or PowerPoint (PPTX) URLs per run into clean Markdown with title, author, date, language and token count. First 100 pages free (launch offer until 31 January 2027), then $0.001 per page with content; failed pages are free.
+ Turn web page, PDF, Word, PowerPoint and Excel links into clean Markdown for LLMs. $0.001 per page, failed pages free, first 100 free until 31 January 2027.
  Details, benchmarks and pricing → 
  On the Apify Store Company Enrichment by Domain 
  Domain to verified company: legal name and number checked in official registries and EU VIES, VAT, LEI, status, contacts and tech stack. $0.005, misses free.
@@ -451,7 +451,7 @@ Updated 23 December 2026
  Find a company's job board, read open jobs and posting dates from the official ATS API, and tell active hiring from stale postings. Real data from 6 companies.
 
  How to Turn Web Pages Into Clean Markdown for an LLM (Real Run on 5 Pages) 
- Fetch a page, keep the main content, convert it to Markdown and count tokens before sending it to a model. Real run on 5 pages: 18.7 s, $0.005, inputs and outputs shown.
+ Keep a page's main content, convert it to Markdown and count tokens before sending it to a model. Real run on 5 pages: 18.7 s, $0.005.
 
  How to Find the Contact E-mail and Phone of a Website 
  Where websites publish contacts, how to read obfuscated and Cloudflare-protected e-mails, check them without sending mail, clean phones. Tested on 50 sites.
@@ -463,25 +463,25 @@ Updated 23 December 2026
  Download YouTube captions as SRT or WebVTT files for any public video, playlist or channel, in the language you choose, with timestamps intact.
 
  Summarize a YouTube Video with ChatGPT, Claude or Any LLM 
- Summarize YouTube videos with any LLM: fetch the transcript in the spoken language, split it by chapter, summarize with links to the exact second. Works for whole channels.
+ Summarize YouTube videos with any LLM: get the transcript, split it by chapter, and link each point to the exact second. Works for whole channels.
 
  youtube-transcript-api: Fix RequestBlocked and IpBlocked 
- Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, the two ways to fix it, and a hosted API that also handles playlists and channels.
+ Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, two ways to fix it, and a hosted option for playlists and channels.
 
  Translate a YouTube Transcript and Keep the Timestamps 
- Get a YouTube transcript in your language: pick the right caption track, translate it chunk by chunk with timestamps kept, and know when YouTube's auto-translate fails.
+ Get a YouTube transcript in your language: pick the right captions, translate chunk by chunk, keep the timestamps. Why YouTube's auto-translate often fails.
 
  Monitor a YouTube Channel's Transcripts, Pay Only Once 
- Get the transcript of every new video of a YouTube channel on a schedule: skip videos already transcribed, resume interrupted batches, and pay only for new videos.
+ Get the transcript of every new video of a YouTube channel on a schedule: skip the ones already done, resume a stopped batch, pay only for new videos.
 
  Download All Transcripts of a YouTube Channel or Playlist 
  Get the transcripts of a whole YouTube channel or playlist in one dataset: what YouTube allows, what fails in bulk, and how to search every video for a word.
 
  How to Convert a Whole Website or Docs Site to Markdown (for RAG) 
- Turn every page of a website or documentation site into clean Markdown: list pages from the sitemap, filter sections, convert main content, chunk for RAG, refresh changes.
+ Turn a whole website or docs site into clean Markdown: list its pages from the sitemap, keep the sections you need, convert, and refresh only changes.
 
  How to Extract the Article Text From a URL (Without Menus and Ads) 
- Get the clean article text, title, author and date from any web page URL, in plain text or Markdown, one URL or a thousand, and what to do with paywalls and JavaScript pages.
+ Get the article text, title, author and date from web page URLs, in plain text or Markdown, and what to do with paywalls and JavaScript pages.
 
  How to Get a Company Logo From a Domain (Clearbit Logo API Alternative) 
  Domain in, logo out: where websites publish their logo, icon, favicon and brand colour, how to pick the best one, and how to do it for thousands of domains now that the free Clearbit Logo API is gone.
@@ -2087,7 +2087,7 @@ Updated 23 December 2026
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
  Try it on Apify Use it from an AI agent 
- Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of web page URLs into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
+ Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of URLs (web pages, PDF, Word, PowerPoint, Excel) into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
 
  How do I connect it to my agent, my code or n8n?
 
@@ -2184,7 +2184,7 @@ page-2.md Large language model - Wikipedia 16343 words, 48534 tokens
  When not to use it
  Crawling a whole website by following links (list its URLs with Sitemap URL Extractor first)
  Pages behind a login, a paywall or a captcha
- Legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only)
+ Legacy .doc, .ppt and .xls files, or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only)
 
  How much does it cost?
  $0.001 per page (one page with readable content), paid per result on the Apify platform with no subscription; failed items are not charged.
@@ -5278,22 +5278,22 @@ Updated 23 December 2026
 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
  Convert a PDF URL to Text for an LLM in Python (One API Call) 
- Get the text of a PDF from its URL in Python with one API call, pages separated, with page count, word count, token estimate and date. Real 16-page arXiv paper example.
+ Get the text of a PDF from its URL in Python with one API call, pages separated, with page count and token estimate. Real 16-page arXiv example.
 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
- Turn .pptx slides and .xlsx sheets from URLs into Markdown with tables, chart data and slide titles, ready for a prompt or a RAG index. Real run on a deck and a 2-sheet workbook.
+ Turn .pptx slides and .xlsx sheets from URLs into Markdown with tables, chart data and slide titles. Real run on a deck and a 2-sheet workbook.
 
  Convert an RSS or Atom Feed to Markdown for an LLM 
- Turn an RSS or Atom feed URL into one Markdown document: each post as a linked heading with its date, author and summary, ready to summarise with a model. Real run on a public blog feed.
+ Turn an RSS or Atom feed into one Markdown document: each post as a linked heading with its date, author and summary. Real run on a public blog feed.
 
  Batch Convert a List of URLs (Pages, PDFs, Office Files) to Markdown 
- Send a list of web pages, PDFs and PowerPoint, Word or Excel links in one call and get one clean Markdown row per URL, with word and token counts. Broken links are reported and free. Real run.
+ Send web page, PDF, Word, PowerPoint and Excel links in one call and get one Markdown row per URL, with token counts. Broken links are free. Real run.
 
  Convert Word .docx Files to Markdown for RAG 
- Turn Word .docx and OpenDocument .odt links into clean Markdown with headings, lists, tables and links kept, split into token-sized chunks for a vector store. Real run on a public .docx file.
+ Turn Word .docx and OpenDocument .odt links into Markdown with headings, lists and tables kept, split into chunks. Real run on a public .docx file.
 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
- Turn web pages into clean Markdown without menus, headers and footers, split into token-sized chunks with heading paths for a vector store. Real example on a Wikipedia article.
+ Turn web pages into clean Markdown without menus or footers, split into token-sized chunks with heading paths. Real example on a Wikipedia article.
 
  Split a PDF into Chunks for a Vector Database 
  Turn a PDF URL into chunks with their headings, sized in tokens, for Pinecone, Qdrant, pgvector or Chroma. Real example on the original RAG paper.
@@ -5302,7 +5302,7 @@ Updated 23 December 2026
  Paste a URL, get the page as clean Markdown without menus or footers, with word count and token estimate, ready to paste into ChatGPT, Claude or an LLM prompt.
 
  Turn Documentation Pages into Markdown for an LLM or RAG 
- Convert several documentation pages to clean Markdown in one run, with title, word count and token estimate per page. Real example on Python, Astro and FastAPI docs.
+ Convert several documentation pages to clean Markdown in one run, with word count and token estimate. Real example on Python, Astro and FastAPI docs.
 
  Sitemap URL Extractor: All URLs, lastmod, hreflang 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
@@ -13360,7 +13360,7 @@ Updated 23 December 2026
  Your files are mostly running text: a long PDF costs the same $0.001 as a short one.
  You want documents and web pages converted by the same tool, in one format.
  You run conversions from Apify, n8n or an MCP client, with failed documents free.
- Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
+ Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc, .ppt and .xls files, or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
 
  How to try Plainprobe
  Read the URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG page for features, benchmarks and input examples, or run it on the Apify Store: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG on Apify .
@@ -13455,7 +13455,7 @@ Updated 23 December 2026
  A long PDF counts as one page: the 19-page RAG paper we ran on 23 December 2026 was one record.
  You already work in Apify, n8n or an MCP client.
  You refresh the same pages often: send back the content hashes and get only what changed.
- Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc/.ppt, spreadsheets or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
+ Not covered by Plainprobe URL to Markdown: crawling a whole website by following links (list its URLs with Sitemap URL Extractor first); pages behind a login, a paywall or a captcha; legacy .doc, .ppt and .xls files, or files over 20 MB (scanned PDFs: English OCR on the first 10 pages only).
 
  How to try Plainprobe
  Read the URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG page for features, benchmarks and input examples, or run it on the Apify Store: URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG on Apify .
