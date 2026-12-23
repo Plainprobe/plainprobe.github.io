@@ -1771,6 +1771,9 @@ https://www.youtube.com/watch?v=T-D1OfcDW1M&t=187s This can be closed like some 
  What if a video has no captions?
  You get a record with status no_captions, free. The tool does not run speech recognition.
 
+ How many videos succeed in a large run?
+ In our largest test on 23 December 2026, 560 videos taken from 28 YouTube searches, 520 came back with a transcript (92.9 %) in 11 min 44 s. Of the other 40, 13 had no captions, 10 were unavailable, 6 were not yet available, 9 were blocked and 2 failed. None of those 40 was charged. Other lists will give other rates.
+
  Which language do I get?
  Your first preferredLanguages code that exists; otherwise the spoken language, flagged languageMatched: false. Leave the list empty to always get the spoken language.
 
