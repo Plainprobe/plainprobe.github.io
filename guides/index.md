@@ -20,6 +20,10 @@ Download YouTube captions as SRT or WebVTT files for any public video, playlist 
 
 Summarize YouTube videos with any LLM: get the transcript, split it by chapter, and link each point to the exact second. Works for whole channels.
 
+### [YouTube Transcript API Pricing: 10 Options Compared (2026)](https://plainprobe.github.io/guides/youtube-transcript-api-pricing/)
+
+What 1,000, 10,000 and 100,000 YouTube transcripts a month cost with TranscriptAPI, Supadata, Scrape Creators, Apify Actors and the free library. Dated prices.
+
 ### [youtube-transcript-api: Fix RequestBlocked and IpBlocked](https://plainprobe.github.io/guides/youtube-transcript-api-blocked/)
 
 Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, two ways to fix it, and a hosted option for playlists and channels.

@@ -78,7 +78,7 @@ The Actor names the length of a segment `dur`; the last line renames it to the l
 
 ## When to keep the library
 
-For a script on your own computer, a handful of videos, or a residential connection, the open-source library is free and works well. A hosted API pays off when the code runs on a server, in a scheduled job or inside an AI agent.
+For a script on your own computer, a handful of videos, or a residential connection, the open-source library is free and works well. A hosted API pays off when the code runs on a server, in a scheduled job or inside an AI agent. See [what each hosted option costs](https://plainprobe.github.io/guides/youtube-transcript-api-pricing/).
 
 ## Connect it to your agent or code
 

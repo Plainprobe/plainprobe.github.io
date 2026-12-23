@@ -241,6 +241,8 @@ Guide: [Download YouTube Subtitles as SRT or VTT, Even in Bulk](https://plainpro
 
 Guide: [Summarize a YouTube Video with ChatGPT, Claude or Any LLM](https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/)
 
+Guide: [YouTube Transcript API Pricing: 10 Options Compared (2026)](https://plainprobe.github.io/guides/youtube-transcript-api-pricing/)
+
 Guide: [youtube-transcript-api: Fix RequestBlocked and IpBlocked](https://plainprobe.github.io/guides/youtube-transcript-api-blocked/)
 
 Guide: [Translate a YouTube Transcript and Keep the Timestamps](https://plainprobe.github.io/guides/translate-youtube-transcript/)

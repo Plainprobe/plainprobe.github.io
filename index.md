@@ -113,6 +113,7 @@ Pick the guide that matches your task: each gives the free options first, then a
 - [How to Get a YouTube Transcript for AI and RAG](https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/)
 - [Download YouTube Subtitles as SRT or VTT, Even in Bulk](https://plainprobe.github.io/guides/download-youtube-subtitles-srt-vtt/)
 - [Summarize a YouTube Video with ChatGPT, Claude or Any LLM](https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/)
+- [YouTube Transcript API Pricing: 10 Options Compared (2026)](https://plainprobe.github.io/guides/youtube-transcript-api-pricing/)
 - [youtube-transcript-api: Fix RequestBlocked and IpBlocked](https://plainprobe.github.io/guides/youtube-transcript-api-blocked/)
 - [Translate a YouTube Transcript and Keep the Timestamps](https://plainprobe.github.io/guides/translate-youtube-transcript/)
 - [Monitor a YouTube Channel's Transcripts, Pay Only Once](https://plainprobe.github.io/guides/monitor-a-youtube-channel-transcripts/)

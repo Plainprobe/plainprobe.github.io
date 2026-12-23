@@ -24,6 +24,7 @@ https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 https://plainprobe.github.io/guides/download-youtube-subtitles-srt-vtt/
 https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/
+https://plainprobe.github.io/guides/youtube-transcript-api-pricing/
 https://plainprobe.github.io/guides/youtube-transcript-api-blocked/
 https://plainprobe.github.io/guides/translate-youtube-transcript/
 https://plainprobe.github.io/guides/monitor-a-youtube-channel-transcripts/

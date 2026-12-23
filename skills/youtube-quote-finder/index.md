@@ -16,7 +16,7 @@ In your project folder, for Claude Code, Codex, Gemini CLI, Grok Build (formerly
 npx skills add Plainprobe/plainprobe-skills --skill youtube-quote-finder
 ```
 
-You need: Node.js, `jq`, the Apify CLI (`npm install -g apify-cli`), and an Apify account. Create the token in the [Apify Console](https://console.apify.com/settings/integrations). To install the YouTube skills and the MCP tool together, see [the Claude Code plugin and the Gemini CLI extension](https://plainprobe.github.io/for-ai-agents/#coding-agents).
+You need: Node.js, `jq`, the Apify CLI (`npm install -g apify-cli`), and an Apify API token (`apify login` or `APIFY_TOKEN`). Create the token in the [Apify Console](https://console.apify.com/settings/integrations). To install the YouTube skills and the MCP tool together, see [the Claude Code plugin and the Gemini CLI extension](https://plainprobe.github.io/for-ai-agents/#coding-agents).
 
 ## What to ask
 
