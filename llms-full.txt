@@ -50,8 +50,8 @@
 
 ## Use from an AI agent
 
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown
-- One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), YouTube transcripts and URL to Markdown: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown
+- One Actor only: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai (the `tools` URL parameter takes `plainprobe/<actor-name>`, comma-separated). Other Actors: `plainprobe/company-enrichment-by-domain`, `plainprobe/website-screenshot-monitor`, `plainprobe/website-seo-ai-readiness-audit`, `plainprobe/sitemap-url-extractor`, `plainprobe/website-contact-finder`.
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
 - LangChain and Python (tested ApifyActorsTool and apify-client code): https://plainprobe.github.io/integrations/langchain/
@@ -312,33 +312,33 @@ Updated 11 December 2026
 
 ## https://plainprobe.github.io/for-ai-agents/
 
-Updated 11 December 2026 
+Updated 23 December 2026 
 
  Plainprobe for AI agents
 
  Every Plainprobe tool runs on Apify and can be called by an AI agent through the Apify MCP server or the Apify REST API. Inputs are documented JSON, outputs are stable JSON with null for missing values, errors are typed and not charged, and each result includes its source and a timestamp.
 
  Tools
- Tool Apify Actor Price 
- Company Enrichment by Domain plainprobe/company-enrichment-by-domain from $0.005 per company 
- Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot 
- Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page 
- Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL 
- YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript 
- Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website 
- URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page 
+ Tool Apify Actor Price MCP URL (this tool only) 
+ Company Enrichment by Domain plainprobe/company-enrichment-by-domain from $0.005 per company https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain 
+ Website Screenshot & Visual Change Monitor plainprobe/website-screenshot-monitor from $0.002 per screenshot https://mcp.apify.com?tools=plainprobe/website-screenshot-monitor 
+ Website SEO & AI Readiness Audit plainprobe/website-seo-ai-readiness-audit from $0.003 per page https://mcp.apify.com?tools=plainprobe/website-seo-ai-readiness-audit 
+ Sitemap URL Extractor: All URLs, lastmod, hreflang plainprobe/sitemap-url-extractor from $0.0001 per URL https://mcp.apify.com?tools=plainprobe/sitemap-url-extractor 
+ YouTube Transcript for AI: RAG Chunks, Chapters, SRT plainprobe/youtube-transcript-ai from $0.002 per transcript https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai 
+ Website Contact & Email Finder: Emails, Phones, Socials plainprobe/website-contact-finder from $0.003 per website https://mcp.apify.com?tools=plainprobe/website-contact-finder 
+ URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG plainprobe/url-to-markdown from $0.001 per page https://mcp.apify.com?tools=plainprobe/url-to-markdown 
 
  Machine-readable: /llms.txt (every Actor with its Apify URL, run-sync URL, example input and price), MCP server card , OpenAPI for the x402 service , Atom feed of guides .
 
  Connect through MCP
- Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at https://mcp.apify.com , which exposes each Actor as a tool with its input schema. The tools URL parameter selects which Actors load. It accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the Apify Console ). The same server is listed in the official MCP registry as io.github.Plainprobe/plainprobe-actors and on Glama .
+ Plainprobe does not run its own MCP server: the tools are served by the official Apify MCP server at https://mcp.apify.com , which exposes each Actor as a tool with its input schema. The tools URL parameter selects which Actors load. The snippets below load two: YouTube transcripts and URL to Markdown. Tool definitions take space in the agent's context (about 49,000 characters for these two, 116,000 for all seven, measured on 23 December 2026), so add another Actor from the table above only when the agent needs it, separated by a comma. The server accepts OAuth sign-in or an Apify API token as a Bearer header (create a token in the Apify Console ). The same server is listed in the official MCP registry as io.github.Plainprobe/plainprobe-actors and on Glama .
 
  Claude (claude.ai and Claude Desktop)
- Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted (all tools shown; to load one tool only use https://mcp.apify.com?tools=plainprobe/website-contact-finder ).
- https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown 
+ Open Settings, Connectors, Add custom connector, name it Plainprobe and enter this URL as the remote MCP server URL, then sign in with Apify when prompted . For YouTube transcripts only, use https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai .
+ https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown 
 
  Claude Desktop (JSON config, local server)
- Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to Plainprobe Actors.
+ Requires Node.js 22 or later. Local stdio server from the Apify MCP server package, limited to the same two Actors.
  {
  "mcpServers": {
  "plainprobe": {
@@ -347,7 +347,7 @@ Updated 11 December 2026
  "-y",
  "@apify/actors-mcp-server",
  "--tools",
- "plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown"
+ "plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown"
  ],
  "env": {
  "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
@@ -361,7 +361,7 @@ Updated 11 December 2026
  {
  "mcpServers": {
  "plainprobe": {
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown",
+ "url": "https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown",
  "headers": {
  "Authorization": "Bearer YOUR_APIFY_TOKEN"
  }
@@ -375,7 +375,7 @@ Updated 11 December 2026
  "servers": {
  "plainprobe": {
  "type": "http",
- "url": "https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown"
+ "url": "https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown"
  }
  }
 } 
@@ -384,11 +384,11 @@ Updated 11 December 2026
 
  Call the REST API
 
- curl: run Website Contact & Email Finder: Emails, Phones, Socials and get the results
+ curl: run YouTube Transcript for AI: RAG Chunks, Chapters, SRT and get the results
  One synchronous call that returns the dataset items ( run-sync-get-dataset-items ). Replace $APIFY_TOKEN with your token. Every other Actor works the same way: change the Actor name and the input from its tool page .
- curl -X POST "https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items" \
+ curl -X POST "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items" \
  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
- -d '{"websites": ["apify.com", "python.org", "www.service-public.fr"]}' 
+ -d '{"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}' 
 
  For long batches, start an asynchronous run and read the dataset when it finishes.
 
@@ -402,8 +402,8 @@ from langchain_apify import ApifyActorsTool
 
 os.environ["APIFY_TOKEN"] = "YOUR_APIFY_TOKEN"
 
-tool = ApifyActorsTool("plainprobe/website-contact-finder")
-result = tool.invoke(input={"run_input": {"websites": ["apify.com", "python.org", "www.service-public.fr"]}})
+tool = ApifyActorsTool("plainprobe/youtube-transcript-ai")
+result = tool.invoke(input={"run_input": {"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}})
 print(result) 
 
  CrewAI (ApifyActorsTool)
@@ -412,8 +412,8 @@ print(result)
 # export APIFY_API_TOKEN='YOUR_APIFY_TOKEN'
 from crewai_tools import ApifyActorsTool
 
-tool = ApifyActorsTool(actor_name="plainprobe/website-contact-finder")
-results = tool.run(run_input={"websites": ["apify.com", "python.org", "www.service-public.fr"]})
+tool = ApifyActorsTool(actor_name="plainprobe/youtube-transcript-ai")
+results = tool.run(run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]})
 print(results) 
 
  Pay per call with x402, without an account
@@ -440,7 +440,7 @@ print(results)
  Errors are items with a stable error code and a readable message ; they are never charged.
  One bad input never stops a batch.
  Each result carries its source and an ISO 8601 UTC timestamp.
- No personal data is returned, and no protection is bypassed.
+ Only publicly available data is returned. Website Contact & Email Finder can return published contact details, which may be personal data: you are responsible for how you use them.
 
  Machine-readable summary
  /llms.txt lists the tools and pages; /llms-full.txt contains the full text of the site.

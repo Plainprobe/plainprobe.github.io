@@ -50,8 +50,8 @@
 - [Company Hiring Signals: open jobs by domain](https://plainprobe.github.io/tools/company-hiring-signals/): deprecated; use `plainprobe/company-enrichment-by-domain`, which now includes these features.
 
 ## Use from an AI agent
-- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), all Plainprobe Actors: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain,plainprobe/website-screenshot-monitor,plainprobe/website-seo-ai-readiness-audit,plainprobe/sitemap-url-extractor,plainprobe/youtube-transcript-ai,plainprobe/website-contact-finder,plainprobe/url-to-markdown
-- One Actor only: https://mcp.apify.com?tools=plainprobe/company-enrichment-by-domain (the `tools` URL parameter takes `plainprobe/<actor-name>`).
+- Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), YouTube transcripts and URL to Markdown: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown
+- One Actor only: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai (the `tools` URL parameter takes `plainprobe/<actor-name>`, comma-separated). Other Actors: `plainprobe/company-enrichment-by-domain`, `plainprobe/website-screenshot-monitor`, `plainprobe/website-seo-ai-readiness-audit`, `plainprobe/sitemap-url-extractor`, `plainprobe/website-contact-finder`.
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
 - LangChain and Python (tested ApifyActorsTool and apify-client code): https://plainprobe.github.io/integrations/langchain/
