@@ -46,6 +46,12 @@ Every day, take the videos you saved to a list, fetch their transcripts, ask an 
 
 Fields to map: `title` (page title), `channelName` (channel property), `text` (prompt sent to the AI step), `chunks` (pieces for a vector store (RAG)), `language` (language property). Filter: status equals ok. [Input and output example](https://plainprobe.github.io/tools/youtube-transcript-for-ai/).
 
+### Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free
+
+Every morning, read the new links of a Google Sheet (articles, documentation pages, PDF reports), convert them to Markdown in one run, send each text to an AI step for a five-line summary, and save the title, the source URL and the summary as a new Notion page.
+
+Fields to map: `title` (page title), `markdown` (page content, or the text sent to the AI step), `url` (URL property: source), `wordCount` (number property: words), `tokenEstimate` (check that the text fits your model before sending it). Filter: status equals ok. [Input and output example](https://plainprobe.github.io/tools/url-to-markdown/).
+
 ### company enrichment by domain
 
 Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.

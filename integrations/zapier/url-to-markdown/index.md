@@ -1,17 +1,17 @@
 Source: https://plainprobe.github.io/integrations/zapier/url-to-markdown/
 
-Updated 11 December 2026
+Updated 23 December 2026
 
 # Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in Zapier
 
-Run [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/) from Zapier for finding broken links and redirect chains in large URL lists. The tool runs on Apify as `plainprobe/url-to-markdown`, returns one JSON item per page and costs $0.001 per page; failed items are not charged. [Apify Store page](https://apify.com/plainprobe/url-to-markdown)
+Run [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/) from Zapier for giving an AI step or a knowledge base the clean text of web pages, PDF and Office files. The tool runs on Apify as `plainprobe/url-to-markdown`, returns one JSON item per page and costs $0.001 per page; failed items are not charged. [Apify Store page](https://apify.com/plainprobe/url-to-markdown)
 
 ## Steps
 
 1. **Choose a trigger.** Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
 2. **Run the Actor.** Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/url-to-markdown and paste the input JSON below.
 3. **Get the results.** Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
-4. **Send results to Google Sheets.** Add a Filter by Zapier step (verdict is not ok) and a Google Sheets action, and map the fields listed in the table below.
+4. **Send results to Notion.** Add a Filter by Zapier step (status equals ok) and a Notion action, and map the fields listed in the table below.
 5. **Turn the Zap on.** Test each step, then publish the Zap.
 
 Alternative: **Webhooks by Zapier**, event POST, URL `https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items`, header `Authorization: Bearer YOUR_APIFY_TOKEN`, payload type JSON with the input above. The response is the array of results.
@@ -34,14 +34,17 @@ The input is a JSON object; replace the example values with your own.
 }
 ```
 
-## Which output fields to map to Google Sheets
+## Which output fields to map to Notion
 
-Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+Each result contains these fields (shortened example below). A useful mapping to Notion, with an AI step or a vector store as another common destination:
 
 | Result field | Where it goes |
 | --- | --- |
-| `url` | column A: checked URL |
-| `status` | column B: HTTP status |
+| `title` | page title |
+| `markdown` | page content, or the text sent to the AI step |
+| `url` | URL property: source |
+| `wordCount` | number property: words |
+| `tokenEstimate` | check that the text fits your model before sending it |
 
 ```
 {
@@ -61,7 +64,7 @@ Each result contains these fields (shortened example below). A useful mapping to
 
 ## A scheduled workflow you can copy
 
-Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+Every morning, read the new links of a Google Sheet (articles, documentation pages, PDF reports), convert them to Markdown in one run, send each text to an AI step for a five-line summary, and save the title, the source URL and the summary as a new Notion page.
 
 ## What it costs
 

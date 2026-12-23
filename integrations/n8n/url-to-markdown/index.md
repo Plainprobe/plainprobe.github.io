@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/n8n/url-to-markdown/
 
-Updated 11 December 2026
+Updated 23 December 2026
 
 # Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free in n8n
 
-Run [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/) from n8n for finding broken links and redirect chains in large URL lists. The tool runs on Apify as `plainprobe/url-to-markdown`, returns one JSON item per page and costs $0.001 per page; failed items are not charged.
+Run [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/) from n8n for giving an AI step or a knowledge base the clean text of web pages, PDF and Office files. The tool runs on Apify as `plainprobe/url-to-markdown`, returns one JSON item per page and costs $0.001 per page; failed items are not charged.
 
 [Download the n8n workflow (JSON)](https://plainprobe.github.io/templates/n8n/url-to-markdown.json)
 
@@ -15,7 +15,7 @@ Run [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://pl
 1. **Import the workflow.** Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~url-to-markdown/run-sync-get-dataset-items.
 2. **Add your Apify token.** Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
 3. **Set the input.** Edit the JSON body of the HTTP Request node: put your own values in urls. Click Test workflow; each result comes back as one n8n item.
-4. **Send results to Google Sheets.** Add an If node (verdict is not ok) and then a Google Sheets node, and map the fields listed in the table below.
+4. **Send results to Notion.** Add an If node (status equals ok) and then a Notion node, and map the fields listed in the table below.
 5. **Schedule it.** Replace the manual trigger with a Schedule Trigger node and activate the workflow.
 
 Alternative: if you installed the Apify community node, use its operation **Run an Actor and get dataset** with the Actor `plainprobe/url-to-markdown` and the same input.
@@ -38,14 +38,17 @@ The input is a JSON object; replace the example values with your own.
 }
 ```
 
-## Which output fields to map to Google Sheets
+## Which output fields to map to Notion
 
-Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
+Each result contains these fields (shortened example below). A useful mapping to Notion, with an AI step or a vector store as another common destination:
 
 | Result field | Where it goes |
 | --- | --- |
-| `url` | column A: checked URL |
-| `status` | column B: HTTP status |
+| `title` | page title |
+| `markdown` | page content, or the text sent to the AI step |
+| `url` | URL property: source |
+| `wordCount` | number property: words |
+| `tokenEstimate` | check that the text fits your model before sending it |
 
 ```
 {
@@ -65,7 +68,7 @@ Each result contains these fields (shortened example below). A useful mapping to
 
 ## A scheduled workflow you can copy
 
-Every night, check the URLs listed in a Google Sheet (backlinks, campaign links, product pages), write status and verdict back to the sheet, and send a Slack message listing only the URLs whose verdict is not ok.
+Every morning, read the new links of a Google Sheet (articles, documentation pages, PDF reports), convert them to Markdown in one run, send each text to an AI step for a five-line summary, and save the title, the source URL and the summary as a new Notion page.
 
 ## What it costs
 
