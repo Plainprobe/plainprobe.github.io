@@ -10,8 +10,8 @@ Most transcript tools return English or whatever comes first. For French, Spanis
 
 ## How to do it, step by step
 
-1. Set **Preferred languages** in order, for example `fr` then `en`.
-2. Keep **Language fallback** on to get another track rather than nothing.
+1. Set **Languages** in order, for example `fr` then `en`.
+2. Keep **Fall back to original language** on to get another track rather than nothing.
 3. Turn on **Prefer automatic captions** only if you want the automatic track over a manual one.
 4. Check `language`, `captionType` and `languageMatched` on each item.
 

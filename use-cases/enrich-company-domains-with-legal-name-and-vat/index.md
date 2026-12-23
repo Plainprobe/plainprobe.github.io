@@ -10,8 +10,8 @@ A CRM or lead list often holds only a domain per company. Sales, billing and dat
 
 ## How to do it, step by step
 
-1. Export the domains from your CRM or spreadsheet and paste them into **Websites** (duplicates are removed).
-2. Keep **Include contacts** and **Include domain profile** on to get e-mails, phones, social profiles, email provider and technologies.
+1. Export the domains from your CRM or spreadsheet and paste them into **Websites or domains** (duplicates are removed).
+2. Keep **Include public business contacts** and **Include domain and tech profile** on to get e-mails, phones, social profiles, email provider and technologies.
 3. Map `company.legalName`, `identity.registry.nationalId` or `identity.vat.number`, `contacts.primaryEmail` and `technologies` to your CRM fields, and keep `identity.verification` to know which names come from an official source.
 4. Rows with status `blocked`, `unreachable` or `no_data` are free: keep them for a manual check.
 

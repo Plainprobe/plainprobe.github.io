@@ -24,17 +24,31 @@ Each Plainprobe tool is an Apify Actor. In n8n you can call it with the built-in
 
 Keep your Apify token in n8n credentials or connections, never in shared workflow files.
 
-## Step-by-step pages per tool
+## What to send for each tool
 
-| Tool | Actor | Price |
-| --- | --- | --- |
-| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/) | `plainprobe/youtube-transcript-ai` | $0.002 per transcript |
-| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/n8n/url-to-markdown/) | `plainprobe/url-to-markdown` | $0.001 per page |
-| [company enrichment by domain](https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/) | `plainprobe/company-enrichment-by-domain` | $0.005 per company |
-| [Website screenshots in bulk](https://plainprobe.github.io/integrations/n8n/website-screenshot/) | `plainprobe/website-screenshot-monitor` | $0.002 per screenshot |
-| [SEO and AI readiness audit](https://plainprobe.github.io/integrations/n8n/website-seo-ai-audit/) | `plainprobe/website-seo-ai-readiness-audit` | $0.003 per page |
-| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/integrations/n8n/sitemap-url-extractor/) | `plainprobe/sitemap-url-extractor` | $0.0001 per URL |
-| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/integrations/n8n/website-contact-finder/) | `plainprobe/website-contact-finder` | $0.003 per website |
+Full walkthrough, with input, output and field mapping: [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/) and [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/n8n/url-to-markdown/). The other tools use the same setup: only the Actor name and the input change.
+
+| Tool | Actor | Put your values in | Price | Template |
+| --- | --- | --- | --- | --- |
+| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/) | `youtube-transcript-ai` | `videos` | $0.002 per transcript | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/youtube-transcript-for-ai.json) |
+| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/n8n/url-to-markdown/) | `url-to-markdown` | `urls` | $0.001 per page | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/url-to-markdown.json) |
+| [company enrichment by domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) | `company-enrichment-by-domain` | `websites` | $0.005 per company | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/company-enrichment-by-domain.json) |
+| [Website screenshots in bulk](https://plainprobe.github.io/tools/website-screenshot/) | `website-screenshot-monitor` | `urls` | $0.002 per screenshot | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/website-screenshot.json) |
+| [SEO and AI readiness audit](https://plainprobe.github.io/tools/website-seo-ai-audit/) | `website-seo-ai-readiness-audit` | `urls` | $0.003 per page | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/website-seo-ai-audit.json) |
+| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/tools/sitemap-url-extractor/) | `sitemap-url-extractor` | `sites` | $0.0001 per URL | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/sitemap-url-extractor.json) |
+| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/tools/website-contact-finder/) | `website-contact-finder` | `websites` | $0.003 per website | [Workflow (JSON)](https://plainprobe.github.io/templates/n8n/website-contact-finder.json) |
+
+Ideas to schedule, with the fields to map: [one recipe per tool](https://plainprobe.github.io/integrations/#recipes).
+
+## Questions about n8n
+
+**Do I need the Apify community node in n8n?**
+
+No. The templates use n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+**How do I process a long list in n8n?**
+
+Put all the values in the input list of one request rather than looping over single items. A synchronous request is cut after 5 minutes: for longer jobs, use the Apify node to run the Actor, then get the dataset items when it finishes.
 
 ## Other platforms
 

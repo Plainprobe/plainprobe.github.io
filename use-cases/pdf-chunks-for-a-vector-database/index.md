@@ -13,7 +13,7 @@ A RAG pipeline needs passages of a steady size that keep the heading they belong
 1. Put the PDF URLs in **Page URLs**.
 2. Set **Chunk size for RAG (tokens)**, for example 350.
 3. For each entry of `chunks`, embed `text` and store `headings`, `index` and the document `url` as metadata.
-4. Keep `contentHash` and send it back in **Known content hashes** next time, to skip unchanged documents.
+4. Keep `contentHash` and send it back in **Known content hashes (only changed pages)** next time, to skip unchanged documents.
 
 The exact input used for the example below:
 

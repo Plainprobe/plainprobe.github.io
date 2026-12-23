@@ -10,8 +10,8 @@ Copying a web page into an LLM brings menus, cookie banners and footers with it.
 
 ## How to do it, step by step
 
-1. Paste the page URL into **URLs**.
-2. Keep **Content mode** on `main` to drop navigation, header and footer.
+1. Paste the page URL into **Page URLs**.
+2. Keep **Content** on `main` to drop navigation, header and footer.
 3. Turn off **Keep links** if you only need the text for a prompt.
 4. Copy `markdown` into your prompt; check `tokenEstimate` against the context window of your model.
 

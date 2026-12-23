@@ -10,8 +10,8 @@ An assistant or a RAG index needs the text of documentation pages, page by page,
 
 ## How to do it, step by step
 
-1. List the documentation URLs in **URLs**, one per line.
-2. Keep **Content mode** on `main` so headings and code blocks stay and menus go.
+1. List the documentation URLs in **Page URLs**, one per line.
+2. Keep **Content** on `main` so headings and code blocks stay and menus go.
 3. Run; each page is one dataset row with `markdown`, `wordCount` and `tokenEstimate`.
 4. Load the rows into your vector store or prompt, keeping `url` and `fetchedAt` as the source and date.
 

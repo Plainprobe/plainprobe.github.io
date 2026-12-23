@@ -10,7 +10,7 @@ Supplier onboarding (KYB) starts with a website and needs the registered legal e
 
 ## How to do it, step by step
 
-1. Paste the supplier websites into **Websites**, one domain or URL per line (up to 5,000 per run).
+1. Paste the supplier websites into **Websites or domains**, one domain or URL per line (up to 5,000 per run).
 2. Run with the default settings: the legal notice, contact and about pages are read, and every company or VAT number found is checked in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF.
 3. Sort on `identity.verification`: `official_registry` and `eu_vat` are confirmed by a government source, `registry_name_match` by exact legal name, `declared_only` and `name_only` are what the website says, `none` means nothing was found.
 4. Review by hand every row with `nameConsistent: false`, a `companyStatus` other than active, a risk signal, or a verification below your threshold.

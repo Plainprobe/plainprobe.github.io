@@ -13,7 +13,7 @@ Courses and lecture series live in playlists. To build notes, a study guide or a
 1. Paste the playlist URL (`youtube.com/playlist?list=…`) in **Videos**.
 2. Set the maximum number of videos to take from it.
 3. Run; items come back in playlist order with `title`, `chapters` and `text`.
-4. Export as JSON for code, or Markdown (turn on **Include Markdown**) for a notes app.
+4. Export as JSON for code, or Markdown (turn on **Markdown**) for a notes app.
 
 The exact input used for the example below:
 

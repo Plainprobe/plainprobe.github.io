@@ -126,9 +126,9 @@
 - [Check Broken Links in Bulk in n8n: Status and Redirects](https://plainprobe.github.io/guides/check-broken-links-in-n8n/index.md): Check up to 1,000 URLs for 404s, server errors and redirect chains in n8n with one HTTP Request node, then alert or log dead links. Not charged per URL.
 
 ## Integrations, comparisons and about
-- [n8n integration](https://plainprobe.github.io/integrations/n8n/index.md): step-by-step n8n workflows for each tool, with ready-to-import JSON.
-- [Make integration](https://plainprobe.github.io/integrations/make/index.md): Make (Integromat) scenarios for each tool.
-- [Zapier integration](https://plainprobe.github.io/integrations/zapier/index.md): Zapier setup for each tool through the Apify app.
+- [n8n integration](https://plainprobe.github.io/integrations/n8n/index.md): setup in n8n, and one ready-to-import JSON workflow per tool.
+- [Make integration](https://plainprobe.github.io/integrations/make/index.md): setup in Make (Integromat), and what to send for each tool.
+- [Zapier integration](https://plainprobe.github.io/integrations/zapier/index.md): setup in Zapier through the Apify app, and what to send for each tool.
 - [Alternatives to paid tools](https://plainprobe.github.io/alternatives/index.md): fair comparisons with well-known paid tools, with dated prices and when each one fits better.
 - [Enrichissement d'entreprise par domaine (FR)](https://plainprobe.github.io/fr/outils/enrichissement-entreprise-par-domaine/index.md): French version of the Company Enrichment by Domain tool page.
 - [About Plainprobe](https://plainprobe.github.io/about/index.md): who publishes the site, what it offers, principles and contact.

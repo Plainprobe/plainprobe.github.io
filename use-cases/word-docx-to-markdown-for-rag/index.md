@@ -10,8 +10,8 @@ Your knowledge base lives in Word documents shared as links. Copy-paste loses th
 
 ## How to do it, step by step
 
-1. Put the .docx or .odt URLs in **URLs**, or call it from Python with the code below (direct download links; mix them with web pages or PDFs if you like).
-2. Set **chunkTokens** (tokens per chunk) to get `chunks` ready to embed, each with its heading path.
+1. Put the .docx or .odt URLs in **Page URLs**, or call it from Python with the code below (direct download links; mix them with web pages or PDFs if you like).
+2. Set **Chunk size for RAG (tokens)** (tokens per chunk) to get `chunks` ready to embed, each with its heading path.
 3. Headings become `#` levels, numbered and bulleted lists stay lists, tables become Markdown tables and hyperlinks stay `[text](url)`.
 4. Send `chunks` to your embedding model, or `markdown` to your LLM as context.
 

@@ -11,7 +11,7 @@ Directories, link-in-bio pages and internal dashboards need a preview image per 
 ## How to do it, step by step
 
 1. List the URLs.
-2. Set **Format** to `webp` and **Quality** around 70.
+2. Set **Format** to `webp` and **Quality (JPEG/WebP)** around 70.
 3. Run; each item has an `imageUrl` you can download or hotlink from your storage.
 4. Resize on your side if you need several thumbnail sizes.
 

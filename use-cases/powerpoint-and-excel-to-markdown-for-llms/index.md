@@ -10,7 +10,7 @@ Decks and spreadsheets hold the numbers your assistant needs, but a model cannot
 
 ## How to do it, step by step
 
-1. Put the file URLs (pptx, xlsx, docx, ods, odt or PDF, mixed with web pages if you like) in **URLs**.
+1. Put the file URLs (pptx, xlsx, docx, ods, odt or PDF, mixed with web pages if you like) in **Page URLs**.
 2. Each slide becomes a `## Slide N` section; charts come back as their data table, with speaker notes and links kept.
 3. Each sheet becomes a `## Sheet` section with a pipe table; dates are ISO 8601 and percentages keep their sign.
 4. Check `status` and `tokenEstimate`, then send `markdown` to your model or your chunker.

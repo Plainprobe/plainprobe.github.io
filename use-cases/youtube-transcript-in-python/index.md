@@ -108,7 +108,7 @@ Yes: client.actor(...).start() returns at once; read the dataset when the run fi
 
 **What do segments look like?**
 
-Each segment has start and end in seconds and the caption text, so you can cite an exact moment.
+Each segment has a start time and a duration (dur) in seconds, and the caption text, so you can cite an exact moment.
 
 ## Related guides and tools
 

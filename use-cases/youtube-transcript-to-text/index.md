@@ -11,7 +11,7 @@ Copying the transcript panel of YouTube gives you one line per caption fragment,
 ## How to do it, step by step
 
 1. Open the Actor and paste the video URL in **Videos** (watch, youtu.be or Shorts links all work).
-2. Leave **Clean text** on: it joins caption fragments into sentences and removes tags such as [Music].
+2. Leave **Remove sound annotations** on: it joins caption fragments into sentences and removes tags such as [Music].
 3. Turn off chunks and segments if you only need the text: the item gets smaller and easier to export.
 4. Run, then copy the `text` field or export the dataset as CSV, Excel or JSON.
 

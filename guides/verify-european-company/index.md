@@ -39,7 +39,7 @@ Always check the licence of the data before reusing it in a product.
 
 ## Checking many companies at once
 
-For supplier onboarding or CRM cleaning, the same checks run over a list. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes company numbers in **Company IDs** (`FR:552100554`, `NO:923609016`, `FI:2336509-6`, `EE:10137319` or `LEI:<20 characters>`) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
+For supplier onboarding or CRM cleaning, the same checks run over a list. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes company numbers in **Company IDs (optional registry lookup)** (`FR:552100554`, `NO:923609016`, `FI:2336509-6`, `EE:10137319` or `LEI:<20 characters>`) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
 
 ## Official references
 

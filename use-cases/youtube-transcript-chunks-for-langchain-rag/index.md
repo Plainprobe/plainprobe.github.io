@@ -10,8 +10,8 @@ Feeding a raw transcript to a text splitter loses the timestamps, so your RAG an
 
 ## How to do it, step by step
 
-1. Paste the video URLs; keep **Include chunks** on.
-2. Set **Chunk max characters** (1,000 to 1,500 suits most embedding models).
+1. Paste the video URLs; keep **RAG chunks** on.
+2. Set **Chunk size (characters)** (1,000 to 1,500 suits most embedding models).
 3. For each item, turn every chunk into a document: `page_content = chunk.text`, metadata = `videoId`, `start`, `end`, `chapter`.
 4. Each chunk also has a `url` that opens the video at the chunk's first second, for citations.
 
@@ -21,6 +21,30 @@ docs = [Document(page_content=c["text"],
                  metadata={"source": f"https://youtu.be/{v['videoId']}?t={int(c['start'])}", "chapter": c["chapter"]})
         for v in items if v["status"] == "ok" for c in v["chunks"]]
 ```
+
+### Check that a transcript is complete before you index it
+
+A transcript that stops early raises no error. Each item has `durationSeconds` and timed `segments`, which is enough to check it (keep **Timestamped segments** on):
+
+```
+def coverage_and_gap(video):
+    end = gap = 0
+    for s in video["segments"]:
+        gap = max(gap, s["start"] - end)
+        end = max(end, s["start"] + s["dur"])
+    return end / video["durationSeconds"], gap
+
+for video in items:
+    if video["status"] != "ok":
+        continue
+    coverage, gap = coverage_and_gap(video)
+    if coverage < 0.90:
+        print("captions stop early, look before indexing:", video["videoId"])
+    elif gap > 60:
+        print(f"no captions for {gap:.0f} s, index it but remember the gap:", video["videoId"])
+```
+
+We ran this on 484 videos from our own test runs, which are not a random sample. 4 had coverage under 0.90 and 17 had a gap of more than a minute. Two transcripts were really incomplete, both uploaded by the creator: a 6-hour Python course whose captions stop at 5 h 05, and a 12-minute tutorial with 7 minutes without text. The second one passes the coverage test, because one credit line appears in the last second: check both numbers.
 
 The exact input used for the example below:
 

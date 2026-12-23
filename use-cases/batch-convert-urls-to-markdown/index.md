@@ -10,7 +10,7 @@ Your list of sources mixes HTML pages, PDF papers and Office files, and a few li
 
 ## How to do it, step by step
 
-1. Paste the URLs in **URLs** (one per line, any mix of formats).
+1. Paste the URLs in **Page URLs** (one per line, any mix of formats).
 2. Each URL comes back as its own row: `extraction` says how it was read (main content, pdf, pptx, docx, xlsx, feed).
 3. Rows with `status: "failed"` carry the reason and are not charged; the other URLs are still converted.
 4. Sum `tokenEstimate` to size your prompt or your embedding job before sending anything to a model.

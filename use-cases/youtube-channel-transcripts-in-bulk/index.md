@@ -11,7 +11,7 @@ Researching a creator, building a knowledge base from a channel or tracking what
 ## How to do it, step by step
 
 1. Paste the channel URL (`https://www.youtube.com/@handle` or `/channel/UC…`) in **Videos**.
-2. Set **Max videos per playlist, channel or search** (newest first).
+2. Set **Max videos per source** (newest first).
 3. Keep chunks on if the text goes to a vector database; turn them off for a CSV export.
 4. Schedule the run weekly on Apify to collect new uploads.
 

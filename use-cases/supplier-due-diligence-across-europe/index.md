@@ -11,7 +11,7 @@ Onboarding suppliers from several countries means visiting one register per coun
 ## How to do it, step by step
 
 1. Write each supplier as `COUNTRY:number` (FR, NO, FI, EE) or `LEI:` and its code.
-2. Paste the list in **Company IDs**.
+2. Paste the list in **Company IDs (optional registry lookup)**.
 3. Run; every record has the same fields whatever the country.
 4. Review `companyStatus`, `riskSignals` and the `lei` status.
 

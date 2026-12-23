@@ -11,7 +11,7 @@ Addresses are rarely on the home page: they sit on the contact page, the imprint
 ## How to do it, step by step
 
 1. Enter the website (domain or URL) in **Websites**.
-2. Keep **Max pages per site** around 10: the Actor reads the home page, then contact, about and legal pages first.
+2. Keep **Max pages per website** around 10: the Actor reads the home page, then contact, about and legal pages first.
 3. Choose **E-mail types**: all, or generic only (info@, contact@) for privacy-friendly prospecting.
 4. Read `emails` (on the site's domain, with an MX check) and `otherEmails` (other domains, such as a data-protection provider).
 

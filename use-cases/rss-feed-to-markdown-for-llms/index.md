@@ -10,7 +10,7 @@ You want a model to summarise or watch a blog, a changelog or a news feed, but f
 
 ## How to do it, step by step
 
-1. Put the feed URL (RSS 2.0 or Atom) in **URLs**; mix it with web pages or PDFs if you like.
+1. Put the feed URL (RSS 2.0 or Atom) in **Page URLs**; mix it with web pages or PDFs if you like.
 2. The feed title becomes the `# heading`; each post becomes a `## [title](link)` section with its ISO 8601 date and author.
 3. Read `tokenEstimate` to check the size, then send `markdown` to your model with your summary prompt.
 4. Schedule the run on Apify to get the feed again every day.

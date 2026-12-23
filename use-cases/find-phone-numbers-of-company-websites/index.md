@@ -11,7 +11,7 @@ Phone numbers are written in dozens of national formats (01 53 73 22 22, +33 (0)
 ## How to do it, step by step
 
 1. List the websites in **Websites**.
-2. Set **Default country** (ISO code such as `FR`, `DE`, `US`) so national numbers without +prefix are read correctly.
+2. Set **Default phone country** (ISO code such as `FR`, `DE`, `US`) so national numbers without +prefix are read correctly.
 3. Run; `primaryPhone` is the main number, `phones` lists all with type and source page.
 4. Sites that block automated visits come back as `blocked` and are not charged.
 

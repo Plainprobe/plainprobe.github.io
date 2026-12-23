@@ -10,7 +10,7 @@ A company can still be “active” in the register while it is in receivership 
 
 ## How to do it, step by step
 
-1. Put `FR:` and the SIREN in **Company IDs**.
+1. Put `FR:` and the SIREN in **Company IDs (optional registry lookup)**.
 2. Read `registry.companyStatus`: what the register says.
 3. Read `registry.riskSignals`: `INSOLVENCY_PROCEEDING` gives the number of BODACC notices and the latest date.
 4. Treat a recent proceeding as a red flag, even when the status is active.

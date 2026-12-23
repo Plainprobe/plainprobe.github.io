@@ -23,17 +23,31 @@ Each Plainprobe tool is an Apify Actor. In Zapier, use the Apify app (action Run
 
 Keep your Apify token in Zapier credentials or connections, never in shared workflow files.
 
-## Step-by-step pages per tool
+## What to send for each tool
 
-| Tool | Actor | Price |
-| --- | --- | --- |
-| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/) | `plainprobe/youtube-transcript-ai` | $0.002 per transcript |
-| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/zapier/url-to-markdown/) | `plainprobe/url-to-markdown` | $0.001 per page |
-| [company enrichment by domain](https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/) | `plainprobe/company-enrichment-by-domain` | $0.005 per company |
-| [Website screenshots in bulk](https://plainprobe.github.io/integrations/zapier/website-screenshot/) | `plainprobe/website-screenshot-monitor` | $0.002 per screenshot |
-| [SEO and AI readiness audit](https://plainprobe.github.io/integrations/zapier/website-seo-ai-audit/) | `plainprobe/website-seo-ai-readiness-audit` | $0.003 per page |
-| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/integrations/zapier/sitemap-url-extractor/) | `plainprobe/sitemap-url-extractor` | $0.0001 per URL |
-| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/integrations/zapier/website-contact-finder/) | `plainprobe/website-contact-finder` | $0.003 per website |
+Full walkthrough, with input, output and field mapping: [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/) and [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/zapier/url-to-markdown/). The other tools use the same setup: only the Actor name and the input change.
+
+| Tool | Actor | Put your values in | Price |
+| --- | --- | --- | --- |
+| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/) | `youtube-transcript-ai` | `videos` | $0.002 per transcript |
+| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/zapier/url-to-markdown/) | `url-to-markdown` | `urls` | $0.001 per page |
+| [company enrichment by domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) | `company-enrichment-by-domain` | `websites` | $0.005 per company |
+| [Website screenshots in bulk](https://plainprobe.github.io/tools/website-screenshot/) | `website-screenshot-monitor` | `urls` | $0.002 per screenshot |
+| [SEO and AI readiness audit](https://plainprobe.github.io/tools/website-seo-ai-audit/) | `website-seo-ai-readiness-audit` | `urls` | $0.003 per page |
+| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/tools/sitemap-url-extractor/) | `sitemap-url-extractor` | `sites` | $0.0001 per URL |
+| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/tools/website-contact-finder/) | `website-contact-finder` | `websites` | $0.003 per website |
+
+Ideas to schedule, with the fields to map: [one recipe per tool](https://plainprobe.github.io/integrations/#recipes).
+
+## Questions about Zapier
+
+**Can I use Zapier without the Apify app?**
+
+Yes. Use Webhooks by Zapier, event POST, with the address, header and JSON body described above. The response is the list of results.
+
+**How do I start a Zap when a long run finishes?**
+
+Start a second Zap with the Apify trigger Finished Actor Run, then add Fetch dataset items to read its results.
 
 ## Other platforms
 

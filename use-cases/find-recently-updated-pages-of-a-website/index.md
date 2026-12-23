@@ -10,10 +10,10 @@ To follow what a competitor publishes or changes, crawling the whole site every 
 
 ## How to do it, step by step
 
-1. Enter the website in **Sites**.
-2. Set **Since** to a date (ISO, e.g. `2026-11-01`).
+1. Enter the website in **Websites**.
+2. Set **Modified since** to a date (ISO, e.g. `2026-11-01`).
 3. Run; only URLs with a lastmod on or after that date are returned.
-4. Turn on **Monitor** and schedule the run to get only added and removed URLs each time.
+4. Turn on **Monitor mode (only new and updated URLs)** and schedule the run to get only added and removed URLs each time.
 
 The exact input used for the example below:
 

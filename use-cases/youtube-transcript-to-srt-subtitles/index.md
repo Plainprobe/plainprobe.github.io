@@ -11,8 +11,8 @@ Video editors, translators and accessibility teams need the captions of a video 
 ## How to do it, step by step
 
 1. Paste the video URL in **Videos**.
-2. Turn on **Include SRT** and/or **Include VTT**.
-3. Pick the caption language in **Preferred languages** (for example `en`, `es`); fallback to another language is on by default.
+2. Turn on **SRT subtitles** and/or **WebVTT subtitles**.
+3. Pick the caption language in **Languages** (for example `en`, `es`); fallback to another language is on by default.
 4. Run, then save the `srt` or `vtt` field as a `.srt` / `.vtt` file.
 
 The exact input used for the example below:

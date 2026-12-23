@@ -10,8 +10,8 @@ Raw HTML is mostly navigation, scripts and boilerplate. Embedding it wastes toke
 
 ## How to do it, step by step
 
-1. Put the page URLs in **URLs**.
-2. Keep **Content mode** on `main` to drop nav, header, footer and aside blocks.
+1. Put the page URLs in **Page URLs**.
+2. Keep **Content** on `main` to drop nav, header, footer and aside blocks.
 3. Set **Chunk size for RAG (tokens)** (`chunkTokens`), for example 500: the Markdown is split at headings, then paragraphs, never inside a code block.
 4. Embed each chunk's `text` with its `headings` and the page `url` as metadata.
 

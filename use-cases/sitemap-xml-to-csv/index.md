@@ -10,7 +10,7 @@ A sitemap is XML, often split into an index and several child files (sometimes g
 
 ## How to do it, step by step
 
-1. Enter the website in **Sites** (the sitemap is found from robots.txt or the usual paths), or the sitemap URL itself in **Sitemap URLs**.
+1. Enter the website in **Websites** (the sitemap is found from robots.txt or the usual paths), or the sitemap URL itself in **Sitemap URLs (optional)**.
 2. Set **Max URLs per site**.
 3. Run, then export the dataset as CSV or Excel.
 4. Filter on `sitemap` to see which child file each URL came from.

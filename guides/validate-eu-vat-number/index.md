@@ -33,7 +33,7 @@ Some numbers belong to a VAT group: EE102090374 returns *Bolt Operations OÜ (Re
 
 ## 4. Many numbers
 
-Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) does this for a list of company websites: it finds the VAT number published on the legal pages, validates it and checks it live in VIES; when VIES does not answer, the row says so (`VIES_UNAVAILABLE`) and stays usable. With company numbers in **Company IDs** (`FR:`, `NO:`, `FI:`, `EE:`), it returns the VAT number from the official register record. See also [How to verify a European company](https://plainprobe.github.io/guides/verify-european-company/).
+Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) does this for a list of company websites: it finds the VAT number published on the legal pages, validates it and checks it live in VIES; when VIES does not answer, the row says so (`VIES_UNAVAILABLE`) and stays usable. With company numbers in **Company IDs (optional registry lookup)** (`FR:`, `NO:`, `FI:`, `EE:`), it returns the VAT number from the official register record. See also [How to verify a European company](https://plainprobe.github.io/guides/verify-european-company/).
 
 ## Limits to keep in mind
 

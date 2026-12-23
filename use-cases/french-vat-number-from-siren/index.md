@@ -10,7 +10,7 @@ Invoices to EU businesses need the client's VAT number. The French one is derive
 
 ## How to do it, step by step
 
-1. Put `FR:` before each SIREN and paste the list in **Company IDs**.
+1. Put `FR:` before each SIREN and paste the list in **Company IDs (optional registry lookup)**.
 2. Read `registry.identifiers.vat`.
 3. Compare `registry.legalName` with the name on the invoice.
 4. Before you invoice without VAT, check that the number is active in the EU VIES service.

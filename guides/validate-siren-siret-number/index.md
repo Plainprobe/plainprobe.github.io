@@ -48,7 +48,7 @@ The checksum says nothing about existence or status. The free government API *Re
 
 ## Checking a whole list
 
-[Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes the list in **Company IDs** (`FR:552100554` or `FR:55210055400013`), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
+[Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes the list in **Company IDs (optional registry lookup)** (`FR:552100554` or `FR:55210055400013`), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
 
 ## Official references
 

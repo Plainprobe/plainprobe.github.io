@@ -28,7 +28,7 @@ An LEI has 20 characters and ends with two check digits computed with ISO 7064 M
 
 ## 4. From LEI to the national register
 
-The GLEIF record holds the registration authority and the local company number. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes `LEI:<20 characters>` or a national number (`FR:`, `NO:`, `FI:`, `EE:`) in **Company IDs** and returns the GLEIF or official register record (legal name, status, address, LEI), at $5.00 per 1,000 companies found; unknown LEIs are not charged.
+The GLEIF record holds the registration authority and the local company number. [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes `LEI:<20 characters>` or a national number (`FR:`, `NO:`, `FI:`, `EE:`) in **Company IDs (optional registry lookup)** and returns the GLEIF or official register record (legal name, status, address, LEI), at $5.00 per 1,000 companies found; unknown LEIs are not charged.
 
 ## Limits to keep in mind
 

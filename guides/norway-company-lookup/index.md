@@ -36,7 +36,7 @@ Name search returns related entities too: keep the one whose legal form and addr
 
 ## 4. Batch lookups in one format
 
-[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `NO:923609016` in **Company IDs** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Brønnøysund register. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Finnish and Estonian numbers, so a mixed list comes back in one format. It does not return Brreg's bankruptcy and liquidation flags one by one: read them from the API above if you need them.
+[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `NO:923609016` in **Company IDs (optional registry lookup)** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Brønnøysund register. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Finnish and Estonian numbers, so a mixed list comes back in one format. It does not return Brreg's bankruptcy and liquidation flags one by one: read them from the API above if you need them.
 
 ```
 {"companyIds": ["NO:923609016"], "websites": []}

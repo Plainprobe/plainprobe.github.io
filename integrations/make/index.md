@@ -23,17 +23,31 @@ Each Plainprobe tool is an Apify Actor. In Make, use the Apify app (Run an Actor
 
 Keep your Apify token in Make credentials or connections, never in shared workflow files.
 
-## Step-by-step pages per tool
+## What to send for each tool
 
-| Tool | Actor | Price |
-| --- | --- | --- |
-| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/) | `plainprobe/youtube-transcript-ai` | $0.002 per transcript |
-| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/make/url-to-markdown/) | `plainprobe/url-to-markdown` | $0.001 per page |
-| [company enrichment by domain](https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/) | `plainprobe/company-enrichment-by-domain` | $0.005 per company |
-| [Website screenshots in bulk](https://plainprobe.github.io/integrations/make/website-screenshot/) | `plainprobe/website-screenshot-monitor` | $0.002 per screenshot |
-| [SEO and AI readiness audit](https://plainprobe.github.io/integrations/make/website-seo-ai-audit/) | `plainprobe/website-seo-ai-readiness-audit` | $0.003 per page |
-| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/integrations/make/sitemap-url-extractor/) | `plainprobe/sitemap-url-extractor` | $0.0001 per URL |
-| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/integrations/make/website-contact-finder/) | `plainprobe/website-contact-finder` | $0.003 per website |
+Full walkthrough, with input, output and field mapping: [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/) and [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/make/url-to-markdown/). The other tools use the same setup: only the Actor name and the input change.
+
+| Tool | Actor | Put your values in | Price |
+| --- | --- | --- | --- |
+| [YouTube transcripts as clean text and RAG chunks](https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/) | `youtube-transcript-ai` | `videos` | $0.002 per transcript |
+| [Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free](https://plainprobe.github.io/integrations/make/url-to-markdown/) | `url-to-markdown` | `urls` | $0.001 per page |
+| [company enrichment by domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) | `company-enrichment-by-domain` | `websites` | $0.005 per company |
+| [Website screenshots in bulk](https://plainprobe.github.io/tools/website-screenshot/) | `website-screenshot-monitor` | `urls` | $0.002 per screenshot |
+| [SEO and AI readiness audit](https://plainprobe.github.io/tools/website-seo-ai-audit/) | `website-seo-ai-readiness-audit` | `urls` | $0.003 per page |
+| [Every URL a site lists in its sitemaps, with dates](https://plainprobe.github.io/tools/sitemap-url-extractor/) | `sitemap-url-extractor` | `sites` | $0.0001 per URL |
+| [Public e-mails, phones and social profiles of any website](https://plainprobe.github.io/tools/website-contact-finder/) | `website-contact-finder` | `websites` | $0.003 per website |
+
+Ideas to schedule, with the fields to map: [one recipe per tool](https://plainprobe.github.io/integrations/#recipes).
+
+## Questions about Make
+
+**What if the run takes longer than Make waits?**
+
+Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+**How do I avoid running the next modules on failed items?**
+
+Each result becomes one bundle, and every module after it runs once per bundle. Put a filter right after Get Dataset Items that keeps only the bundles whose status equals ok.
 
 ## Other platforms
 

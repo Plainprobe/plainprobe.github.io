@@ -32,7 +32,7 @@ Registry codes have 8 digits; the last one is a modulo 11 check digit (weights 1
 
 ## 4. Without downloading 19 MB
 
-[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `EE:12417834` in **Company IDs** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Estonian e-Business Register (RIK). It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. For a one-off check the free file above is enough; the Actor saves the download when you have a list.
+[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `EE:12417834` in **Company IDs (optional registry lookup)** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Estonian e-Business Register (RIK). It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. For a one-off check the free file above is enough; the Actor saves the download when you have a list.
 
 ```
 {"companyIds": ["EE:12417834"], "websites": []}

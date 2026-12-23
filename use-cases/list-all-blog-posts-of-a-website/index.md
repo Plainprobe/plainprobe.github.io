@@ -11,7 +11,7 @@ Content audits, competitor analysis and building a reading list all start with t
 ## How to do it, step by step
 
 1. Enter the blog's site.
-2. Set **Include** to a pattern that matches posts (e.g. `/blog/`, `/ai`, `/2026/`).
+2. Set **Include URLs matching (regex)** to a pattern that matches posts (e.g. `/blog/`, `/ai`, `/2026/`).
 3. Run and export; each row is a post with its lastmod.
 4. Pass the URLs to the document converter to get each article's text.
 

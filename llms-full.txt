@@ -620,7 +620,7 @@ Updated 23 December 2026
 
  Every Plainprobe tool is an Apify Actor, so any automation tool that can send an HTTP request can run it and get the results back in one call: POST https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items with your Apify token. Below: ready-to-import n8n workflows and the Make setup.
 
- Step-by-step pages for each tool: n8n · Make · Zapier · LangChain and Python · LlamaIndex (RAG) · CrewAI · OpenAI Agents SDK · Vercel AI SDK · Pydantic AI . Comparing with a paid tool? See alternatives .
+ Setup by platform: n8n · Make · Zapier · LangChain and Python · LlamaIndex (RAG) · CrewAI · OpenAI Agents SDK · Vercel AI SDK · Pydantic AI . Comparing with a paid tool? See alternatives .
 
  n8n: import a ready workflow
  Download the workflow of the tool you need.
@@ -646,6 +646,27 @@ Updated 23 December 2026
  Map the fields into Google Sheets, Airtable, HubSpot or an OpenAI module. Schedule the scenario as you like.
 
  Without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~ACTOR/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON, Parse response on, then an Iterator on the returned array.
+
+ One scheduled recipe per tool
+ These work the same way in n8n, Make and Zapier.
+ YouTube transcripts as clean text and RAG chunks
+ Every day, take the videos you saved to a list, fetch their transcripts, ask an AI step for a summary and key points from the text field, and save title, channel and summary to Notion.
+ Fields to map: title (page title), channelName (channel property), text (prompt sent to the AI step), chunks (pieces for a vector store (RAG)), language (language property). Filter: status equals ok. Input and output example .
+ company enrichment by domain
+ Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
+ Fields to map: . Filter: status equals ok. Input and output example .
+ Website screenshots in bulk
+ Every weekday at 08:00, capture your 10 most important pages (home, pricing, signup) in monitor mode, keep only results whose monitor field reports a change, and post the page title, URL and image link to a Slack channel.
+ Fields to map: url (page link in the message), imageUrl (image link (or file to upload to Google Drive)), title (message title), status (filter: keep only ok), monitor (changed-pixel percentage when monitoring). Filter: status equals ok. Input and output example .
+ SEO and AI readiness audit
+ Every Monday at 07:00, audit your own site and two competitors, append one row per site to a Google Sheet so scores can be compared week by week, and send the topFixes of your own site to Slack.
+ Fields to map: inputUrl (column A: site), status (column B: audit status), pagesAudited (column C: pages audited), scores (columns D+: one score per column), topFixes (column with the first fixes to make). Filter: status equals ok. Input and output example .
+ Every URL a site lists in its sitemaps, with dates
+ Every day at 09:00, read the sitemaps of the sites you follow, keep only the results whose change field marks a new URL, append them to a Google Sheet and post a short list to Slack.
+ Fields to map: url (column A: URL), lastmod (column B: last modified), site (column C: site), change (filter: new or removed URLs), sitemap (column D: source sitemap). Filter: type equals url. Input and output example .
+ Public e-mails, phones and social profiles of any website
+ Every evening, take the company websites added that day to a Google Sheet, find their public contact details, and create or update one HubSpot company per domain with name, e-mail and phone.
+ Fields to map: domain (company domain), companyName (company name), primaryEmail (contact e-mail), phones (phone number (first item)), socials (LinkedIn or other profile URLs). Filter: primaryEmail is not empty. Input and output example .
 
  Code and AI agents
  LangChain agents and Python scripts: tested ApifyActorsTool and apify-client examples . LlamaIndex RAG pipelines: web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents . CrewAI agents: tested tools for web pages, PDFs and YouTube transcripts . OpenAI Agents SDK: tested function tools for the same two Actors . TypeScript and Next.js: tested Vercel AI SDK tools . Pydantic AI: tested tools, with a no-key test through FunctionModel . Same endpoint from any language, or through the Apify MCP server for Claude, Cursor and other MCP clients: see For AI agents .
@@ -3134,7 +3155,7 @@ By Plainprobe · Updated 23 December 2026
  Recent BODACC notices: insolvency proceedings are a red flag for payment terms.
 
  Checking many companies at once
- Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of numbers and returns one clean record per company. In Plainprobe Company Enrichment , put each number in Company IDs as FR:552100554 (SIREN or SIRET): each one returns the official legal name, status, legal form, registered address, activity code, incorporation date, VAT number and LEI when known, read from the official open data above, at $5.00 per 1,000 companies found. Malformed or unknown numbers come back as an error row and are not charged.
+ Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of numbers and returns one clean record per company. In Plainprobe Company Enrichment , put each number in Company IDs (optional registry lookup) as FR:552100554 (SIREN or SIRET): each one returns the official legal name, status, legal form, registered address, activity code, incorporation date, VAT number and LEI when known, read from the official open data above, at $5.00 per 1,000 companies found. Malformed or unknown numbers come back as an error row and are not charged.
  Other tools on the Apify Store collect French company data by scraping third-party websites; check the licence of the source before reusing or reselling the data. Official open data is published under the Etalab Open Licence 2.0, which allows reuse and resale.
 
  Personal data
@@ -3356,7 +3377,7 @@ By Plainprobe · Updated 23 December 2026
  Risk signals published by the register, such as bankruptcy or liquidation entries.
 
  Checking many companies at once
- For supplier onboarding or CRM cleaning, the same checks run over a list. Plainprobe Company Enrichment takes company numbers in Company IDs ( FR:552100554 , NO:923609016 , FI:2336509-6 , EE:10137319 or LEI:<20 characters> ) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
+ For supplier onboarding or CRM cleaning, the same checks run over a list. Plainprobe Company Enrichment takes company numbers in Company IDs (optional registry lookup) ( FR:552100554 , NO:923609016 , FI:2336509-6 , EE:10137319 or LEI:<20 characters> ) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
 
  Official references
  European e-Justice Portal: business registers : official search across EU countries.
@@ -3468,7 +3489,7 @@ By Plainprobe · Updated 23 December 2026
  "contacts": {"primaryEmail": "legal-requests@supercell.com"},
  "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
 } 
- The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number, put it in Company IDs (for example FR:552100554 or LEI:743700MSCHABJ4XW2532 ) and the same Actor queries the register directly.
+ The Business ID was found on the web shop subdomain, confirmed in the Finnish register (status, incorporation date, address, VAT number) and linked to GLEIF, which flagged the lapsed LEI; the whole website took 1.6 seconds. On the 30-website test, 14 legal identities were confirmed in an official source and no row was matched to another company's domain; the 4 blocked or unreachable websites were returned as such and not charged. It costs $0.005 per enriched company, and websites where nothing is found are free. If you already have the company number, put it in Company IDs (optional registry lookup) (for example FR:552100554 or LEI:743700MSCHABJ4XW2532 ) and the same Actor queries the register directly.
  Worked examples on the same 30 websites: verify the legal entity of a supplier list and enrich a list of company domains with legal name, VAT and contacts . To add the company's logo and brand colour to each row, see how to get a company logo from a domain .
 
  Personal data
@@ -4215,7 +4236,7 @@ By Plainprobe · Updated 23 December 2026
  RETIRED / MERGED : the entity no longer uses the code.
 
  4. From LEI to the national register
- The GLEIF record holds the registration authority and the local company number. Plainprobe Company Enrichment takes LEI:<20 characters> or a national number ( FR: , NO: , FI: , EE: ) in Company IDs and returns the GLEIF or official register record (legal name, status, address, LEI), at $5.00 per 1,000 companies found; unknown LEIs are not charged.
+ The GLEIF record holds the registration authority and the local company number. Plainprobe Company Enrichment takes LEI:<20 characters> or a national number ( FR: , NO: , FI: , EE: ) in Company IDs (optional registry lookup) and returns the GLEIF or official register record (legal name, status, address, LEI), at $5.00 per 1,000 companies found; unknown LEIs are not charged.
 
  Limits to keep in mind
  Only entities active in financial markets usually have an LEI; many small companies have none.
@@ -4268,7 +4289,7 @@ By Plainprobe · Updated 23 December 2026
  organisasjonsform.kode : ASA (listed), AS (private limited), ENK (sole proprietorship, a person).
 
  4. Batch lookups in one format
- Plainprobe Company Enrichment by Domain also takes company numbers without a website: put NO:923609016 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Brønnøysund register. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Finnish and Estonian numbers, so a mixed list comes back in one format. It does not return Brreg's bankruptcy and liquidation flags one by one: read them from the API above if you need them.
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put NO:923609016 in Company IDs (optional registry lookup) and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Brønnøysund register. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Finnish and Estonian numbers, so a mixed list comes back in one format. It does not return Brreg's bankruptcy and liquidation flags one by one: read them from the API above if you need them.
  {"companyIds": ["NO:923609016"], "websites": []} 
 
  Limits to keep in mind
@@ -4317,7 +4338,7 @@ By Plainprobe · Updated 23 December 2026
  For 0112038-9: 0×7 + 1×9 + 1×10 + 2×5 + 0×8 + 3×4 + 8×2 = 57; 57 mod 11 = 2; 11 − 2 = 9, the check digit. Validating locally avoids paying for calls on typos.
 
  4. Batch lookups in one format
- Plainprobe Company Enrichment by Domain also takes company numbers without a website: put FI:0112038-9 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the PRH open data API. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Norwegian and Estonian numbers. For the full list of historical names and companySituations entries, call PRH directly as above.
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put FI:0112038-9 in Company IDs (optional registry lookup) and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the PRH open data API. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Norwegian and Estonian numbers. For the full list of historical names and companySituations entries, call PRH directly as above.
  {"companyIds": ["FI:0112038-9"], "websites": []} 
 
  Limits to keep in mind
@@ -4368,7 +4389,7 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Registry codes have 8 digits; the last one is a modulo 11 check digit (weights 1 to 7, then a second pass with weights 3 to 9 if the remainder is 10; a second 10 gives 0). Validating locally avoids searching for typos.
 
  4. Without downloading 19 MB
- Plainprobe Company Enrichment by Domain also takes company numbers without a website: put EE:12417834 in Company IDs and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Estonian e-Business Register (RIK). It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. For a one-off check the free file above is enough; the Actor saves the download when you have a list.
+ Plainprobe Company Enrichment by Domain also takes company numbers without a website: put EE:12417834 in Company IDs (optional registry lookup) and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the Estonian e-Business Register (RIK). It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. For a one-off check the free file above is enough; the Actor saves the download when you have a list.
  {"companyIds": ["EE:12417834"], "websites": []} 
 
  Limits to keep in mind
@@ -4478,7 +4499,7 @@ By Plainprobe · Updated 23 December 2026
  Some numbers belong to a VAT group: EE102090374 returns Bolt Operations OÜ (Representative of VAT Group) , not the company you looked up. Germany and a few other countries return no name at all. Match on the registry number, not on the name returned by VIES.
 
  4. Many numbers
- Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. Plainprobe Company Enrichment does this for a list of company websites: it finds the VAT number published on the legal pages, validates it and checks it live in VIES; when VIES does not answer, the row says so ( VIES_UNAVAILABLE ) and stays usable. With company numbers in Company IDs ( FR: , NO: , FI: , EE: ), it returns the VAT number from the official register record. See also How to verify a European company .
+ Check the format and check digit locally first, then query VIES with a few requests in parallel at most and retries with a growing delay. Plainprobe Company Enrichment does this for a list of company websites: it finds the VAT number published on the legal pages, validates it and checks it live in VIES; when VIES does not answer, the row says so ( VIES_UNAVAILABLE ) and stays usable. With company numbers in Company IDs (optional registry lookup) ( FR: , NO: , FI: , EE: ), it returns the VAT number from the official register record. See also How to verify a European company .
 
  Limits to keep in mind
  A valid VAT number proves registration for VAT, not that the company is solvent or still trading.
@@ -5060,7 +5081,7 @@ def valid_siret(s: str) -> bool:
  The checksum says nothing about existence or status. The free government API Recherche d'entreprises (recherche-entreprises.api.gouv.fr, no key, about 7 requests per second) returns name, status, activity code and head office for a SIREN or SIRET. Our guide How to check a French company by SIREN or SIRET covers the official sources, the VAT number and insolvency notices.
 
  Checking a whole list
- Plainprobe Company Enrichment takes the list in Company IDs ( FR:552100554 or FR:55210055400013 ), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
+ Plainprobe Company Enrichment takes the list in Company IDs (optional registry lookup) ( FR:552100554 or FR:55210055400013 ), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
 
  Official references
  Insee: SIREN number : the official definition, in French.
@@ -5509,7 +5530,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Open the Actor and paste the video URL in Videos (watch, youtu.be or Shorts links all work).
- Leave Clean text on: it joins caption fragments into sentences and removes tags such as [Music].
+ Leave Remove sound annotations on: it joins caption fragments into sentences and removes tags such as [Music].
  Turn off chunks and segments if you only need the text: the item gets smaller and easier to export.
  Run, then copy the text field or export the dataset as CSV, Excel or JSON.
 
@@ -5572,8 +5593,8 @@ Updated 23 December 2026
 
  How to do it, step by step
  Paste the video URL in Videos .
- Turn on Include SRT and/or Include VTT .
- Pick the caption language in Preferred languages (for example en , es ); fallback to another language is on by default.
+ Turn on SRT subtitles and/or WebVTT subtitles .
+ Pick the caption language in Languages (for example en , es ); fallback to another language is on by default.
  Run, then save the srt or vtt field as a .srt / .vtt file.
 
  The exact input used for the example below:
@@ -5785,7 +5806,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
  Yes: client.actor(...).start() returns at once; read the dataset when the run finishes, or use a webhook.
 
  What do segments look like?
- Each segment has start and end in seconds and the caption text, so you can cite an exact moment.
+ Each segment has a start time and a duration (dur) in seconds, and the caption text, so you can cite an exact moment.
 
  Related guides and tools
  YouTube Transcript API Blocked on a Cloud Server: What Works 
@@ -5805,7 +5826,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Paste the channel URL ( https://www.youtube.com/@handle or /channel/UC… ) in Videos .
- Set Max videos per playlist, channel or search (newest first).
+ Set Max videos per source (newest first).
  Keep chunks on if the text goes to a vector database; turn them off for a CSV export.
  Schedule the run weekly on Apify to collect new uploads.
 
@@ -5885,7 +5906,7 @@ Updated 23 December 2026
  Paste the playlist URL ( youtube.com/playlist?list=… ) in Videos .
  Set the maximum number of videos to take from it.
  Run; items come back in playlist order with title , chapters and text .
- Export as JSON for code, or Markdown (turn on Include Markdown ) for a notes app.
+ Export as JSON for code, or Markdown (turn on Markdown ) for a notes app.
 
  The exact input used for the example below:
  {
@@ -6008,14 +6029,32 @@ Updated 23 December 2026
  Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
 
  How to do it, step by step
- Paste the video URLs; keep Include chunks on.
- Set Chunk max characters (1,000 to 1,500 suits most embedding models).
+ Paste the video URLs; keep RAG chunks on.
+ Set Chunk size (characters) (1,000 to 1,500 suits most embedding models).
  For each item, turn every chunk into a document: page_content = chunk.text , metadata = videoId , start , end , chapter .
  Each chunk also has a url that opens the video at the chunk's first second, for citations.
  from langchain_core.documents import Document
 docs = [Document(page_content=c["text"],
  metadata={"source": f"https://youtu.be/{v['videoId']}?t={int(c['start'])}", "chapter": c["chapter"]})
  for v in items if v["status"] == "ok" for c in v["chunks"]] 
+ Check that a transcript is complete before you index it
+ A transcript that stops early raises no error. Each item has durationSeconds and timed segments , which is enough to check it (keep Timestamped segments on):
+ def coverage_and_gap(video):
+ end = gap = 0
+ for s in video["segments"]:
+ gap = max(gap, s["start"] - end)
+ end = max(end, s["start"] + s["dur"])
+ return end / video["durationSeconds"], gap
+
+for video in items:
+ if video["status"] != "ok":
+ continue
+ coverage, gap = coverage_and_gap(video)
+ if coverage < 0.90:
+ print("captions stop early, look before indexing:", video["videoId"])
+ elif gap > 60:
+ print(f"no captions for {gap:.0f} s, index it but remember the gap:", video["videoId"]) 
+ We ran this on 484 videos from our own test runs, which are not a random sample. 4 had coverage under 0.90 and 17 had a gap of more than a minute. Two transcripts were really incomplete, both uploaded by the creator: a 6-hour Python course whose captions stop at 5 h 05, and a 12-minute tutorial with 7 minutes without text. The second one passes the coverage test, because one credit line appears in the last second: check both numbers.
 
  The exact input used for the example below:
  {
@@ -6165,8 +6204,8 @@ Updated 23 December 2026
  Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
 
  How to do it, step by step
- Set Preferred languages in order, for example fr then en .
- Keep Language fallback on to get another track rather than nothing.
+ Set Languages in order, for example fr then en .
+ Keep Fall back to original language on to get another track rather than nothing.
  Turn on Prefer automatic captions only if you want the automatic track over a manual one.
  Check language , captionType and languageMatched on each item.
 
@@ -6256,7 +6295,7 @@ Updated 23 December 2026
  Try it now on Apify YouTube Transcript for AI: RAG Chunks, Chapters, SRT · $0.002 per one video whose transcript was returned · failed items are free 
 
  How to do it, step by step
- Paste the video URL and turn on Include Markdown .
+ Paste the video URL and turn on Markdown .
  Run; the markdown field has a header (channel, date, duration, URL), one ## heading per chapter and timestamped paragraphs.
  Save it as title.md in your Obsidian vault, or paste it into Notion (it converts Markdown).
  Optional: ask an AI model to add a summary at the top.
@@ -6375,7 +6414,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Enter the website (domain or URL) in Websites .
- Keep Max pages per site around 10: the Actor reads the home page, then contact, about and legal pages first.
+ Keep Max pages per website around 10: the Actor reads the home page, then contact, about and legal pages first.
  Choose E-mail types : all, or generic only (info@, contact@) for privacy-friendly prospecting.
  Read emails (on the site's domain, with an MX check) and otherEmails (other domains, such as a data-protection provider).
 
@@ -6484,7 +6523,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  List the websites in Websites .
- Set Default country (ISO code such as FR , DE , US ) so national numbers without +prefix are read correctly.
+ Set Default phone country (ISO code such as FR , DE , US ) so national numbers without +prefix are read correctly.
  Run; primaryPhone is the main number, phones lists all with type and source page.
  Sites that block automated visits come back as blocked and are not charged.
 
@@ -7093,7 +7132,7 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Put the file URLs (pptx, xlsx, docx, ods, odt or PDF, mixed with web pages if you like) in URLs .
+ Put the file URLs (pptx, xlsx, docx, ods, odt or PDF, mixed with web pages if you like) in Page URLs .
  Each slide becomes a ## Slide N section; charts come back as their data table, with speaker notes and links kept.
  Each sheet becomes a ## Sheet section with a pipe table; dates are ISO 8601 and percentages keep their sign.
  Check status and tokenEstimate , then send markdown to your model or your chunker.
@@ -7168,7 +7207,7 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Put the feed URL (RSS 2.0 or Atom) in URLs ; mix it with web pages or PDFs if you like.
+ Put the feed URL (RSS 2.0 or Atom) in Page URLs ; mix it with web pages or PDFs if you like.
  The feed title becomes the # heading ; each post becomes a ## [title](link) section with its ISO 8601 date and author.
  Read tokenEstimate to check the size, then send markdown to your model with your summary prompt.
  Schedule the run on Apify to get the feed again every day.
@@ -7230,7 +7269,7 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Paste the URLs in URLs (one per line, any mix of formats).
+ Paste the URLs in Page URLs (one per line, any mix of formats).
  Each URL comes back as its own row: extraction says how it was read (main content, pdf, pptx, docx, xlsx, feed).
  Rows with status: "failed" carry the reason and are not charged; the other URLs are still converted.
  Sum tokenEstimate to size your prompt or your embedding job before sending anything to a model.
@@ -7337,8 +7376,8 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Put the .docx or .odt URLs in URLs , or call it from Python with the code below (direct download links; mix them with web pages or PDFs if you like).
- Set chunkTokens (tokens per chunk) to get chunks ready to embed, each with its heading path.
+ Put the .docx or .odt URLs in Page URLs , or call it from Python with the code below (direct download links; mix them with web pages or PDFs if you like).
+ Set Chunk size for RAG (tokens) (tokens per chunk) to get chunks ready to embed, each with its heading path.
  Headings become # levels, numbered and bulleted lists stay lists, tables become Markdown tables and hyperlinks stay [text](url) .
  Send chunks to your embedding model, or markdown to your LLM as context.
  from apify_client import ApifyClient
@@ -7430,8 +7469,8 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Put the page URLs in URLs .
- Keep Content mode on main to drop nav, header, footer and aside blocks.
+ Put the page URLs in Page URLs .
+ Keep Content on main to drop nav, header, footer and aside blocks.
  Set Chunk size for RAG (tokens) ( chunkTokens ), for example 500: the Markdown is split at headings, then paragraphs, never inside a code block.
  Embed each chunk's text with its headings and the page url as metadata.
 
@@ -7516,7 +7555,7 @@ Updated 23 December 2026
  Put the PDF URLs in Page URLs .
  Set Chunk size for RAG (tokens) , for example 350.
  For each entry of chunks , embed text and store headings , index and the document url as metadata.
- Keep contentHash and send it back in Known content hashes next time, to skip unchanged documents.
+ Keep contentHash and send it back in Known content hashes (only changed pages) next time, to skip unchanged documents.
 
  The exact input used for the example below:
  {
@@ -7584,7 +7623,7 @@ Updated 23 December 2026
  Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
 
  How to do it, step by step
- Enter the website in Sites (the sitemap is found from robots.txt or the usual paths), or the sitemap URL itself in Sitemap URLs .
+ Enter the website in Websites (the sitemap is found from robots.txt or the usual paths), or the sitemap URL itself in Sitemap URLs (optional) .
  Set Max URLs per site .
  Run, then export the dataset as CSV or Excel.
  Filter on sitemap to see which child file each URL came from.
@@ -7740,10 +7779,10 @@ Updated 23 December 2026
  Try it now on Apify Sitemap URL Extractor: All URLs, lastmod, hreflang · $0.0001 per one url returned in the dataset · failed items are free 
 
  How to do it, step by step
- Enter the website in Sites .
- Set Since to a date (ISO, e.g. 2026-11-01 ).
+ Enter the website in Websites .
+ Set Modified since to a date (ISO, e.g. 2026-11-01 ).
  Run; only URLs with a lastmod on or after that date are returned.
- Turn on Monitor and schedule the run to get only added and removed URLs each time.
+ Turn on Monitor mode (only new and updated URLs) and schedule the run to get only added and removed URLs each time.
 
  The exact input used for the example below:
  {
@@ -7819,7 +7858,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Enter the blog's site.
- Set Include to a pattern that matches posts (e.g. /blog/ , /ai , /2026/ ).
+ Set Include URLs matching (regex) to a pattern that matches posts (e.g. /blog/ , /ai , /2026/ ).
  Run and export; each row is a post with its lastmod.
  Pass the URLs to the document converter to get each article's text.
 
@@ -9317,7 +9356,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  List the URLs.
- Set Format to webp and Quality around 70.
+ Set Format to webp and Quality (JPEG/WebP) around 70.
  Run; each item has an imageUrl you can download or hotlink from your storage.
  Resize on your side if you need several thumbnail sizes.
 
@@ -9594,7 +9633,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Copy the SIREN or SIRET column and put FR: before each number.
- Paste it into Company IDs .
+ Paste it into Company IDs (optional registry lookup) .
  Run; read legalName , companyStatus , identifiers.vat and registeredAddress in registry .
  Export and join on input .
 
@@ -9765,7 +9804,7 @@ Updated 23 December 2026
  Try it now on Apify Company Enrichment by Domain · $0.005 per website or company found · failed items are free 
 
  How to do it, step by step
- Put FR: and the SIREN in Company IDs .
+ Put FR: and the SIREN in Company IDs (optional registry lookup) .
  Read registry.companyStatus : what the register says.
  Read registry.riskSignals : INSOLVENCY_PROCEEDING gives the number of BODACC notices and the latest date.
  Treat a recent proceeding as a red flag, even when the status is active.
@@ -9890,7 +9929,7 @@ Updated 23 December 2026
  Try it now on Apify Company Enrichment by Domain · $0.005 per website or company found · failed items are free 
 
  How to do it, step by step
- Put FR: before each SIREN and paste the list in Company IDs .
+ Put FR: before each SIREN and paste the list in Company IDs (optional registry lookup) .
  Read registry.identifiers.vat .
  Compare registry.legalName with the name on the invoice.
  Before you invoice without VAT, check that the number is active in the EU VIES service.
@@ -10005,7 +10044,7 @@ Updated 23 December 2026
 
  How to do it, step by step
  Write each supplier as COUNTRY:number (FR, NO, FI, EE) or LEI: and its code.
- Paste the list in Company IDs .
+ Paste the list in Company IDs (optional registry lookup) .
  Run; every record has the same fields whatever the country.
  Review companyStatus , riskSignals and the lei status.
 
@@ -10177,7 +10216,7 @@ Updated 23 December 2026
  Try it now on Apify Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free 
 
  How to do it, step by step
- Paste the supplier websites into Websites , one domain or URL per line (up to 5,000 per run).
+ Paste the supplier websites into Websites or domains , one domain or URL per line (up to 5,000 per run).
  Run with the default settings: the legal notice, contact and about pages are read, and every company or VAT number found is checked in the registers of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF.
  Sort on identity.verification : official_registry and eu_vat are confirmed by a government source, registry_name_match by exact legal name, declared_only and name_only are what the website says, none means nothing was found.
  Review by hand every row with nameConsistent: false , a companyStatus other than active, a risk signal, or a verification below your threshold.
@@ -10308,8 +10347,8 @@ Updated 23 December 2026
  Try it now on Apify Company Enrichment by Domain · $0.005 per one website with a legal identity or a public business contact found · failed items are free 
 
  How to do it, step by step
- Export the domains from your CRM or spreadsheet and paste them into Websites (duplicates are removed).
- Keep Include contacts and Include domain profile on to get e-mails, phones, social profiles, email provider and technologies.
+ Export the domains from your CRM or spreadsheet and paste them into Websites or domains (duplicates are removed).
+ Keep Include public business contacts and Include domain and tech profile on to get e-mails, phones, social profiles, email provider and technologies.
  Map company.legalName , identity.registry.nationalId or identity.vat.number , contacts.primaryEmail and technologies to your CRM fields, and keep identity.verification to know which names come from an official source.
  Rows with status blocked , unreachable or no_data are free: keep them for a manual check.
 
@@ -10462,8 +10501,8 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- Paste the page URL into URLs .
- Keep Content mode on main to drop navigation, header and footer.
+ Paste the page URL into Page URLs .
+ Keep Content on main to drop navigation, header and footer.
  Turn off Keep links if you only need the text for a prompt.
  Copy markdown into your prompt; check tokenEstimate against the context window of your model.
 
@@ -10524,8 +10563,8 @@ Updated 23 December 2026
  Try it now on Apify URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG · $0.001 per one page with readable content · failed items are free 
 
  How to do it, step by step
- List the documentation URLs in URLs , one per line.
- Keep Content mode on main so headings and code blocks stay and menus go.
+ List the documentation URLs in Page URLs , one per line.
+ Keep Content on main so headings and code blocks stay and menus go.
  Run; each page is one dataset row with markdown , wordCount and tokenEstimate .
  Load the rows into your vector store or prompt, keeping url and fetchedAt as the source and date.
 
@@ -10733,337 +10772,28 @@ Updated 23 December 2026
  The trigger On new Apify event can start a workflow when a run finishes.
  Keep your Apify token in n8n credentials or connections, never in shared workflow files.
 
- Step-by-step pages per tool
- Tool Actor Price 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
- Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
- SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ What to send for each tool
+ Full walkthrough, with input, output and field mapping: YouTube transcripts as clean text and RAG chunks and Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free . The other tools use the same setup: only the Actor name and the input change.
+ Tool Actor Put your values in Price Template 
+ YouTube transcripts as clean text and RAG chunks youtube-transcript-ai videos $0.002 per transcript Workflow (JSON) 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free url-to-markdown urls $0.001 per page Workflow (JSON) 
+ company enrichment by domain company-enrichment-by-domain websites $0.005 per company Workflow (JSON) 
+ Website screenshots in bulk website-screenshot-monitor urls $0.002 per screenshot Workflow (JSON) 
+ SEO and AI readiness audit website-seo-ai-readiness-audit urls $0.003 per page Workflow (JSON) 
+ Every URL a site lists in its sitemaps, with dates sitemap-url-extractor sites $0.0001 per URL Workflow (JSON) 
+ Public e-mails, phones and social profiles of any website website-contact-finder websites $0.003 per website Workflow (JSON) 
+
+ Ideas to schedule, with the fields to map: one recipe per tool .
+
+ Questions about n8n
+ Do I need the Apify community node in n8n?
+ No. The templates use n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
+
+ How do I process a long list in n8n?
+ Put all the values in the input list of one request rather than looping over single items. A synchronous request is cut after 5 minutes: for longer jobs, use the Apify node to run the Actor, then get the dataset items when it finishes.
 
  Other platforms
  Make · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
-
-## https://plainprobe.github.io/integrations/n8n/company-enrichment-by-domain/
-
-Updated 5 December 2026 
-
- company enrichment by domain in n8n
-
- Run Company Enrichment by Domain from n8n for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in websites. Click Test workflow; each result comes back as one n8n item.
- Send results to HubSpot. Add an If node (status equals ok) and then a HubSpot node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/company-enrichment-by-domain and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "qonto.com",
- "supercell.com",
- "hetzner.com"
- ]
-} 
-
- Which output fields to map to HubSpot
- Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
-
- Result field Where it goes 
-
- {
- "domain": "supercell.com",
- "status": "ok",
- "company": {
- "name": "Supercell",
- "legalName": "Supercell Oy",
- "legalNameSource": "official_registry",
- "country": "FI"
- },
- "identity": {
- "verification": "official_registry",
- "confidence": 95,
- "nameConsistent": true,
- "registry": {
- "nationalId": "2336509-6",
- "vatNumber": "FI23365096",
- "lei": "743700MSCHABJ4XW2532",
- "companyStatus": "active",
- "incorporationDate": "2010-07-16",
- "riskSignals": [
- {
- "code": "LEI_LAPSED"
- }
- ]
- }
- },
- "contacts": {
- "primaryEmail": "legal-requests@supercell.com"
- },
- "domainProfile": {
- "emailProvider": "Google Workspace",
- "dmarcPolicy": "quarantine"
- }
-} 
-
- A scheduled workflow you can copy
- Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
-
- What it costs
- $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
- Full details, benchmark and pricing table: Company Enrichment by Domain .
-
- Questions about company enrichment by domain in n8n
- How much does company enrichment by domain cost when run from n8n?
- $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
-
-## https://plainprobe.github.io/integrations/n8n/website-screenshot/
-
-Updated 5 December 2026 
-
- Website screenshots in bulk in n8n
-
- Run Website Screenshot & Visual Change Monitor from n8n for visual checks of pages after each release or a daily watch on competitor pages. The tool runs on Apify as plainprobe/website-screenshot-monitor , returns one JSON item per screenshot and costs $0.002 per screenshot; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in urls. Click Test workflow; each result comes back as one n8n item.
- Send results to Slack. Add an If node (status equals ok) and then a Slack node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/website-screenshot-monitor and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- "https://example.com",
- "https://www.python.org"
- ],
- "device": "mobile",
- "fullPage": true,
- "format": "png"
-} 
-
- Which output fields to map to Slack
- Each result contains these fields (shortened example below). A useful mapping to Slack, with Google Drive as another common destination:
-
- Result field Where it goes 
- url page link in the message 
- imageUrl image link (or file to upload to Google Drive) 
- title message title 
- status filter: keep only ok 
- monitor changed-pixel percentage when monitoring 
-
- {
- "inputUrl": "example.com",
- "url": "https://example.com/",
- "status": "ok",
- "device": "desktop",
- "format": "png",
- "scope": "viewport",
- "imageUrl": "https://api.apify.com/v2/key-value-stores/.../records/00000-example-com.png",
- "title": "Example Domain",
- "httpStatus": 200,
- "blockedReason": null,
- "loadComplete": true,
- "durationMs": 462,
- "error": null,
- "monitor": null
-} 
-
- A scheduled workflow you can copy
- Every weekday at 08:00, capture your 10 most important pages (home, pricing, signup) in monitor mode, keep only results whose monitor field reports a change, and post the page title, URL and image link to a Slack channel.
-
- What it costs
- $0.002 per screenshot (viewport or element capture delivered), billed by Apify per successful result, with no subscription. Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
- Full details, benchmark and pricing table: Website Screenshot & Visual Change Monitor .
-
- Questions about website screenshots in bulk in n8n
- How much does website screenshots in bulk cost when run from n8n?
- $0.002 per screenshot (viewport or element capture delivered), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per screenshot, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
-
-## https://plainprobe.github.io/integrations/n8n/website-seo-ai-audit/
-
-Updated 5 December 2026 
-
- SEO and AI readiness audit in n8n
-
- Run Website SEO & AI Readiness Audit from n8n for weekly SEO and AI-readiness tracking of your own and competing sites. The tool runs on Apify as plainprobe/website-seo-ai-readiness-audit , returns one JSON item per page and costs $0.003 per page; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in urls. Click Test workflow; each result comes back as one n8n item.
- Send results to Google Sheets. Add an If node (status equals ok) and then a Google Sheets node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/website-seo-ai-readiness-audit and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- {
- "url": "https://www.python.org"
- }
- ],
- "maxPagesPerSite": 5,
- "checkLinks": true
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- inputUrl column A: site 
- status column B: audit status 
- pagesAudited column C: pages audited 
- scores columns D+: one score per column 
- topFixes column with the first fixes to make 
-
- {
- "inputUrl": "https://python.org",
- "status": "ok",
- "pagesAudited": 1,
- "scores": {
- "overall": 90,
- "seo": 92,
- "technical": 90,
- "links": 100,
- "aiReadiness": 80
- },
- "topFixes": [
- {
- "code": "SITEMAP_MISSING",
- "severity": "medium",
- "effort": "medium",
- "priority": 1,
- "fix": "Publish an XML sitemap and declare it in robots.txt."
- }
- ],
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every Monday at 07:00, audit your own site and two competitors, append one row per site to a Google Sheet so scores can be compared week by week, and send the topFixes of your own site to Slack.
-
- What it costs
- $0.003 per page (one page fully audited), billed by Apify per successful result, with no subscription. Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
- Full details, benchmark and pricing table: Website SEO & AI Readiness Audit .
-
- Questions about seo and ai readiness audit in n8n
- How much does seo and ai readiness audit cost when run from n8n?
- $0.003 per page (one page fully audited), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
-
-## https://plainprobe.github.io/integrations/n8n/sitemap-url-extractor/
-
-Updated 5 December 2026 
-
- Every URL a site lists in its sitemaps, with dates in n8n
-
- Run Sitemap URL Extractor: All URLs, lastmod, hreflang from n8n for listing every page of a site and spotting new or removed pages. The tool runs on Apify as plainprobe/sitemap-url-extractor , returns one JSON item per URL and costs $0.0001 per URL; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in sites. Click Test workflow; each result comes back as one n8n item.
- Send results to Google Sheets. Add an If node (type equals url) and then a Google Sheets node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/sitemap-url-extractor and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "sites": [
- "www.ovh.com"
- ],
- "maxUrlsPerSite": 100
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- url column A: URL 
- lastmod column B: last modified 
- site column C: site 
- change filter: new or removed URLs 
- sitemap column D: source sitemap 
-
- {
- "type": "url",
- "site": "https://www.ovh.com",
- "url": "https://www.ovh.com/sg/solutions/load-balancer/infrastructure-hybride.xml",
- "lastmod": "2021-12-20T00:00:00.000Z",
- "changefreq": "monthly",
- "priority": 1,
- "images": 0,
- "alternates": [],
- "sitemap": "https://www.ovh.com/sg/sitemap-sg.xml",
- "change": null,
- "checkedAt": "2026-12-01T12:42:11.226Z"
-} 
-
- A scheduled workflow you can copy
- Every day at 09:00, read the sitemaps of the sites you follow, keep only the results whose change field marks a new URL, append them to a Google Sheet and post a short list to Slack.
-
- What it costs
- $0.0001 per URL (one url returned in the dataset), billed by Apify per successful result, with no subscription. Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
- Full details, benchmark and pricing table: Sitemap URL Extractor: All URLs, lastmod, hreflang .
-
- Questions about every url a site lists in its sitemaps, with dates in n8n
- How much does every url a site lists in its sitemaps, with dates cost when run from n8n?
- $0.0001 per URL (one url returned in the dataset), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the sites list of the input; one Actor run returns one result per URL, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
 
 ## https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/
 
@@ -11143,94 +10873,6 @@ Updated 5 December 2026
 
  Can I send several items in one n8n run?
  Yes. Put all of them in the videos list of the input; one Actor run returns one result per transcript, and n8n handles them as separate items.
-
- Do I need the Apify community node?
- No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
-
- Same tool in other platforms: Make · Zapier · all n8n workflows
-
-## https://plainprobe.github.io/integrations/n8n/website-contact-finder/
-
-Updated 5 December 2026 
-
- Public e-mails, phones and social profiles of any website in n8n
-
- Run Website Contact & Email Finder: Emails, Phones, Socials from n8n for completing a list of company websites with their published contact details. The tool runs on Apify as plainprobe/website-contact-finder , returns one JSON item per website and costs $0.003 per website; failed items are not charged.
-
- Download the n8n workflow (JSON) 
- Apify Store page 
-
- Steps
- Import the workflow. Download the ready workflow for this tool and import it in n8n (workflow menu, Import from File). It contains a manual trigger and an HTTP Request node that sends POST https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items.
- Add your Apify token. Create a Header Auth credential with name Authorization and value Bearer YOUR_APIFY_TOKEN (token from Apify Console, Settings, API & Integrations) and select it in the HTTP Request node.
- Set the input. Edit the JSON body of the HTTP Request node: put your own values in websites. Click Test workflow; each result comes back as one n8n item.
- Send results to Google Sheets. Add an If node (primaryEmail is not empty) and then a Google Sheets node, and map the fields listed in the table below.
- Schedule it. Replace the manual trigger with a Schedule Trigger node and activate the workflow.
- Alternative: if you installed the Apify community node, use its operation Run an Actor and get dataset with the Actor plainprobe/website-contact-finder and the same input.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "apify.com",
- "python.org",
- "www.service-public.fr"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with HubSpot as another common destination:
-
- Result field Where it goes 
- domain company domain 
- companyName company name 
- primaryEmail contact e-mail 
- phones phone number (first item) 
- socials LinkedIn or other profile URLs 
-
- {
- "domain": "python.org",
- "status": "ok",
- "companyName": "Python.org",
- "primaryEmail": "jobs@python.org",
- "emails": [
- {
- "email": "jobs@python.org",
- "type": "generic",
- "domainMatch": true,
- "mx": true,
- "deliverability": "mx_found",
- "foundOn": [
- "https://www.python.org/jobs/"
- ]
- }
- ],
- "phones": [],
- "socials": {
- "linkedin": [
- "https://www.linkedin.com/company/python-software-foundation"
- ],
- "twitter": [
- "https://x.com/ThePSF"
- ]
- },
- "pagesCrawled": 10,
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every evening, take the company websites added that day to a Google Sheet, find their public contact details, and create or update one HubSpot company per domain with name, e-mail and phone.
-
- What it costs
- $0.003 per website (one website where at least one contact was found), billed by Apify per successful result, with no subscription. 1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
- Full details, benchmark and pricing table: Website Contact & Email Finder: Emails, Phones, Socials .
-
- Questions about public e-mails, phones and social profiles of any website in n8n
- How much does public e-mails, phones and social profiles of any website cost when run from n8n?
- $0.003 per website (one website where at least one contact was found), charged by Apify to your Apify account; n8n only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one n8n run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per website, and n8n handles them as separate items.
 
  Do I need the Apify community node?
  No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
@@ -11329,329 +10971,28 @@ Updated 23 December 2026
  Add an Iterator on the returned array.
  Keep your Apify token in Make credentials or connections, never in shared workflow files.
 
- Step-by-step pages per tool
- Tool Actor Price 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
- Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
- SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ What to send for each tool
+ Full walkthrough, with input, output and field mapping: YouTube transcripts as clean text and RAG chunks and Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free . The other tools use the same setup: only the Actor name and the input change.
+ Tool Actor Put your values in Price 
+ YouTube transcripts as clean text and RAG chunks youtube-transcript-ai videos $0.002 per transcript 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free url-to-markdown urls $0.001 per page 
+ company enrichment by domain company-enrichment-by-domain websites $0.005 per company 
+ Website screenshots in bulk website-screenshot-monitor urls $0.002 per screenshot 
+ SEO and AI readiness audit website-seo-ai-readiness-audit urls $0.003 per page 
+ Every URL a site lists in its sitemaps, with dates sitemap-url-extractor sites $0.0001 per URL 
+ Public e-mails, phones and social profiles of any website website-contact-finder websites $0.003 per website 
+
+ Ideas to schedule, with the fields to map: one recipe per tool .
+
+ Questions about Make
+ What if the run takes longer than Make waits?
+ Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
+
+ How do I avoid running the next modules on failed items?
+ Each result becomes one bundle, and every module after it runs once per bundle. Put a filter right after Get Dataset Items that keeps only the bundles whose status equals ok.
 
  Other platforms
  n8n · Zapier · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
-
-## https://plainprobe.github.io/integrations/make/company-enrichment-by-domain/
-
-Updated 5 December 2026 
-
- company enrichment by domain in Make
-
- Run Company Enrichment by Domain from Make for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/company-enrichment-by-domain, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to HubSpot. Add a filter (status equals ok) and a HubSpot module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "qonto.com",
- "supercell.com",
- "hetzner.com"
- ]
-} 
-
- Which output fields to map to HubSpot
- Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
-
- Result field Where it goes 
-
- {
- "domain": "supercell.com",
- "status": "ok",
- "company": {
- "name": "Supercell",
- "legalName": "Supercell Oy",
- "legalNameSource": "official_registry",
- "country": "FI"
- },
- "identity": {
- "verification": "official_registry",
- "confidence": 95,
- "nameConsistent": true,
- "registry": {
- "nationalId": "2336509-6",
- "vatNumber": "FI23365096",
- "lei": "743700MSCHABJ4XW2532",
- "companyStatus": "active",
- "incorporationDate": "2010-07-16",
- "riskSignals": [
- {
- "code": "LEI_LAPSED"
- }
- ]
- }
- },
- "contacts": {
- "primaryEmail": "legal-requests@supercell.com"
- },
- "domainProfile": {
- "emailProvider": "Google Workspace",
- "dmarcPolicy": "quarantine"
- }
-} 
-
- A scheduled workflow you can copy
- Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
-
- What it costs
- $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
- Full details, benchmark and pricing table: Company Enrichment by Domain .
-
- Questions about company enrichment by domain in Make
- How much does company enrichment by domain cost when run from Make?
- $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
-
-## https://plainprobe.github.io/integrations/make/website-screenshot/
-
-Updated 5 December 2026 
-
- Website screenshots in bulk in Make
-
- Run Website Screenshot & Visual Change Monitor from Make for visual checks of pages after each release or a daily watch on competitor pages. The tool runs on Apify as plainprobe/website-screenshot-monitor , returns one JSON item per screenshot and costs $0.002 per screenshot; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/website-screenshot-monitor, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Slack. Add a filter (status equals ok) and a Slack module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- "https://example.com",
- "https://www.python.org"
- ],
- "device": "mobile",
- "fullPage": true,
- "format": "png"
-} 
-
- Which output fields to map to Slack
- Each result contains these fields (shortened example below). A useful mapping to Slack, with Google Drive as another common destination:
-
- Result field Where it goes 
- url page link in the message 
- imageUrl image link (or file to upload to Google Drive) 
- title message title 
- status filter: keep only ok 
- monitor changed-pixel percentage when monitoring 
-
- {
- "inputUrl": "example.com",
- "url": "https://example.com/",
- "status": "ok",
- "device": "desktop",
- "format": "png",
- "scope": "viewport",
- "imageUrl": "https://api.apify.com/v2/key-value-stores/.../records/00000-example-com.png",
- "title": "Example Domain",
- "httpStatus": 200,
- "blockedReason": null,
- "loadComplete": true,
- "durationMs": 462,
- "error": null,
- "monitor": null
-} 
-
- A scheduled workflow you can copy
- Every weekday at 08:00, capture your 10 most important pages (home, pricing, signup) in monitor mode, keep only results whose monitor field reports a change, and post the page title, URL and image link to a Slack channel.
-
- What it costs
- $0.002 per screenshot (viewport or element capture delivered), billed by Apify per successful result, with no subscription. Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
- Full details, benchmark and pricing table: Website Screenshot & Visual Change Monitor .
-
- Questions about website screenshots in bulk in Make
- How much does website screenshots in bulk cost when run from Make?
- $0.002 per screenshot (viewport or element capture delivered), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per screenshot, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
-
-## https://plainprobe.github.io/integrations/make/website-seo-ai-audit/
-
-Updated 5 December 2026 
-
- SEO and AI readiness audit in Make
-
- Run Website SEO & AI Readiness Audit from Make for weekly SEO and AI-readiness tracking of your own and competing sites. The tool runs on Apify as plainprobe/website-seo-ai-readiness-audit , returns one JSON item per page and costs $0.003 per page; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/website-seo-ai-readiness-audit, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Google Sheets. Add a filter (status equals ok) and a Google Sheets module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- {
- "url": "https://www.python.org"
- }
- ],
- "maxPagesPerSite": 5,
- "checkLinks": true
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- inputUrl column A: site 
- status column B: audit status 
- pagesAudited column C: pages audited 
- scores columns D+: one score per column 
- topFixes column with the first fixes to make 
-
- {
- "inputUrl": "https://python.org",
- "status": "ok",
- "pagesAudited": 1,
- "scores": {
- "overall": 90,
- "seo": 92,
- "technical": 90,
- "links": 100,
- "aiReadiness": 80
- },
- "topFixes": [
- {
- "code": "SITEMAP_MISSING",
- "severity": "medium",
- "effort": "medium",
- "priority": 1,
- "fix": "Publish an XML sitemap and declare it in robots.txt."
- }
- ],
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every Monday at 07:00, audit your own site and two competitors, append one row per site to a Google Sheet so scores can be compared week by week, and send the topFixes of your own site to Slack.
-
- What it costs
- $0.003 per page (one page fully audited), billed by Apify per successful result, with no subscription. Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
- Full details, benchmark and pricing table: Website SEO & AI Readiness Audit .
-
- Questions about seo and ai readiness audit in Make
- How much does seo and ai readiness audit cost when run from Make?
- $0.003 per page (one page fully audited), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
-
-## https://plainprobe.github.io/integrations/make/sitemap-url-extractor/
-
-Updated 5 December 2026 
-
- Every URL a site lists in its sitemaps, with dates in Make
-
- Run Sitemap URL Extractor: All URLs, lastmod, hreflang from Make for listing every page of a site and spotting new or removed pages. The tool runs on Apify as plainprobe/sitemap-url-extractor , returns one JSON item per URL and costs $0.0001 per URL; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/sitemap-url-extractor, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Google Sheets. Add a filter (type equals url) and a Google Sheets module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "sites": [
- "www.ovh.com"
- ],
- "maxUrlsPerSite": 100
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- url column A: URL 
- lastmod column B: last modified 
- site column C: site 
- change filter: new or removed URLs 
- sitemap column D: source sitemap 
-
- {
- "type": "url",
- "site": "https://www.ovh.com",
- "url": "https://www.ovh.com/sg/solutions/load-balancer/infrastructure-hybride.xml",
- "lastmod": "2021-12-20T00:00:00.000Z",
- "changefreq": "monthly",
- "priority": 1,
- "images": 0,
- "alternates": [],
- "sitemap": "https://www.ovh.com/sg/sitemap-sg.xml",
- "change": null,
- "checkedAt": "2026-12-01T12:42:11.226Z"
-} 
-
- A scheduled workflow you can copy
- Every day at 09:00, read the sitemaps of the sites you follow, keep only the results whose change field marks a new URL, append them to a Google Sheet and post a short list to Slack.
-
- What it costs
- $0.0001 per URL (one url returned in the dataset), billed by Apify per successful result, with no subscription. Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
- Full details, benchmark and pricing table: Sitemap URL Extractor: All URLs, lastmod, hreflang .
-
- Questions about every url a site lists in its sitemaps, with dates in Make
- How much does every url a site lists in its sitemaps, with dates cost when run from Make?
- $0.0001 per URL (one url returned in the dataset), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the sites list of the input; one Actor run returns one result per URL, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
 
 ## https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/
 
@@ -11729,92 +11070,6 @@ Updated 5 December 2026
 
  Can I send several items in one Make run?
  Yes. Put all of them in the videos list of the input; one Actor run returns one result per transcript, and Make handles them as separate items.
-
- What if the run takes longer than Make waits?
- Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
-
- Same tool in other platforms: n8n · Zapier · all Make workflows
-
-## https://plainprobe.github.io/integrations/make/website-contact-finder/
-
-Updated 5 December 2026 
-
- Public e-mails, phones and social profiles of any website in Make
-
- Run Website Contact & Email Finder: Emails, Phones, Socials from Make for completing a list of company websites with their published contact details. The tool runs on Apify as plainprobe/website-contact-finder , returns one JSON item per website and costs $0.003 per website; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Run the Actor. Add the Apify app, module Run an Actor. Connect your Apify account, enter the Actor plainprobe/website-contact-finder, paste the input JSON below and set Run synchronously to Yes.
- Get the results. Add Apify, Get Dataset Items, with the dataset ID (defaultDatasetId) returned by the first module. Each result becomes one bundle.
- Send results to Google Sheets. Add a filter (primaryEmail is not empty) and a Google Sheets module, and map the fields listed in the table below.
- Schedule it. Set the scenario schedule (for example once a day at a fixed time) and turn the scenario on.
- Alternative without the Apify app: one HTTP > Make a request module, method POST, URL https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , body type JSON with the input above, response parsed, then an Iterator on the returned array.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "apify.com",
- "python.org",
- "www.service-public.fr"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with HubSpot as another common destination:
-
- Result field Where it goes 
- domain company domain 
- companyName company name 
- primaryEmail contact e-mail 
- phones phone number (first item) 
- socials LinkedIn or other profile URLs 
-
- {
- "domain": "python.org",
- "status": "ok",
- "companyName": "Python.org",
- "primaryEmail": "jobs@python.org",
- "emails": [
- {
- "email": "jobs@python.org",
- "type": "generic",
- "domainMatch": true,
- "mx": true,
- "deliverability": "mx_found",
- "foundOn": [
- "https://www.python.org/jobs/"
- ]
- }
- ],
- "phones": [],
- "socials": {
- "linkedin": [
- "https://www.linkedin.com/company/python-software-foundation"
- ],
- "twitter": [
- "https://x.com/ThePSF"
- ]
- },
- "pagesCrawled": 10,
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every evening, take the company websites added that day to a Google Sheet, find their public contact details, and create or update one HubSpot company per domain with name, e-mail and phone.
-
- What it costs
- $0.003 per website (one website where at least one contact was found), billed by Apify per successful result, with no subscription. 1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
- Full details, benchmark and pricing table: Website Contact & Email Finder: Emails, Phones, Socials .
-
- Questions about public e-mails, phones and social profiles of any website in Make
- How much does public e-mails, phones and social profiles of any website cost when run from Make?
- $0.003 per website (one website where at least one contact was found), charged by Apify to your Apify account; Make only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Make run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per website, and Make handles them as separate items.
 
  What if the run takes longer than Make waits?
  Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
@@ -11911,333 +11166,28 @@ Updated 23 December 2026
  The response is the array of results.
  Keep your Apify token in Zapier credentials or connections, never in shared workflow files.
 
- Step-by-step pages per tool
- Tool Actor Price 
- YouTube transcripts as clean text and RAG chunks plainprobe/youtube-transcript-ai $0.002 per transcript 
- Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free plainprobe/url-to-markdown $0.001 per page 
- company enrichment by domain plainprobe/company-enrichment-by-domain $0.005 per company 
- Website screenshots in bulk plainprobe/website-screenshot-monitor $0.002 per screenshot 
- SEO and AI readiness audit plainprobe/website-seo-ai-readiness-audit $0.003 per page 
- Every URL a site lists in its sitemaps, with dates plainprobe/sitemap-url-extractor $0.0001 per URL 
- Public e-mails, phones and social profiles of any website plainprobe/website-contact-finder $0.003 per website 
+ What to send for each tool
+ Full walkthrough, with input, output and field mapping: YouTube transcripts as clean text and RAG chunks and Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free . The other tools use the same setup: only the Actor name and the input change.
+ Tool Actor Put your values in Price 
+ YouTube transcripts as clean text and RAG chunks youtube-transcript-ai videos $0.002 per transcript 
+ Web pages, PDF, DOCX and PPTX as clean Markdown, first 100 free url-to-markdown urls $0.001 per page 
+ company enrichment by domain company-enrichment-by-domain websites $0.005 per company 
+ Website screenshots in bulk website-screenshot-monitor urls $0.002 per screenshot 
+ SEO and AI readiness audit website-seo-ai-readiness-audit urls $0.003 per page 
+ Every URL a site lists in its sitemaps, with dates sitemap-url-extractor sites $0.0001 per URL 
+ Public e-mails, phones and social profiles of any website website-contact-finder websites $0.003 per website 
+
+ Ideas to schedule, with the fields to map: one recipe per tool .
+
+ Questions about Zapier
+ Can I use Zapier without the Apify app?
+ Yes. Use Webhooks by Zapier, event POST, with the address, header and JSON body described above. The response is the list of results.
+
+ How do I start a Zap when a long run finishes?
+ Start a second Zap with the Apify trigger Finished Actor Run, then add Fetch dataset items to read its results.
 
  Other platforms
  n8n · Make · LangChain and Python · LlamaIndex · CrewAI · All integrations · AI agents (MCP)
-
-## https://plainprobe.github.io/integrations/zapier/company-enrichment-by-domain/
-
-Updated 5 December 2026 
-
- company enrichment by domain in Zapier
-
- Run Company Enrichment by Domain from Zapier for turning company domains into verified legal entities for a CRM, KYB or supplier onboarding. The tool runs on Apify as plainprobe/company-enrichment-by-domain , returns one JSON item per company and costs $0.005 per company; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/company-enrichment-by-domain and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to HubSpot. Add a Filter by Zapier step (status equals ok) and a HubSpot action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "qonto.com",
- "supercell.com",
- "hetzner.com"
- ]
-} 
-
- Which output fields to map to HubSpot
- Each result contains these fields (shortened example below). A useful mapping to HubSpot, with Google Sheets as another common destination:
-
- Result field Where it goes 
-
- {
- "domain": "supercell.com",
- "status": "ok",
- "company": {
- "name": "Supercell",
- "legalName": "Supercell Oy",
- "legalNameSource": "official_registry",
- "country": "FI"
- },
- "identity": {
- "verification": "official_registry",
- "confidence": 95,
- "nameConsistent": true,
- "registry": {
- "nationalId": "2336509-6",
- "vatNumber": "FI23365096",
- "lei": "743700MSCHABJ4XW2532",
- "companyStatus": "active",
- "incorporationDate": "2010-07-16",
- "riskSignals": [
- {
- "code": "LEI_LAPSED"
- }
- ]
- }
- },
- "contacts": {
- "primaryEmail": "legal-requests@supercell.com"
- },
- "domainProfile": {
- "emailProvider": "Google Workspace",
- "dmarcPolicy": "quarantine"
- }
-} 
-
- A scheduled workflow you can copy
- Every night, take the companies created in HubSpot that day, enrich each one from its website domain, and write back the legal name, company number, VAT validity and registry status; companies whose verification is name_only or none go to a review list.
-
- What it costs
- $0.005 per company (one website with a legal identity or a public business contact found), billed by Apify per successful result, with no subscription. $4.50, $4.00 and $3.50 per 1,000 on Apify Bronze, Silver and Gold plans. The first 25 enriched companies of every account are free until 31 January 2027.
- Full details, benchmark and pricing table: Company Enrichment by Domain .
-
- Questions about company enrichment by domain in Zapier
- How much does company enrichment by domain cost when run from Zapier?
- $0.005 per company (one website with a legal identity or a public business contact found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per company, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~company-enrichment-by-domain/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
-
-## https://plainprobe.github.io/integrations/zapier/website-screenshot/
-
-Updated 5 December 2026 
-
- Website screenshots in bulk in Zapier
-
- Run Website Screenshot & Visual Change Monitor from Zapier for visual checks of pages after each release or a daily watch on competitor pages. The tool runs on Apify as plainprobe/website-screenshot-monitor , returns one JSON item per screenshot and costs $0.002 per screenshot; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/website-screenshot-monitor and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Slack. Add a Filter by Zapier step (status equals ok) and a Slack action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- "https://example.com",
- "https://www.python.org"
- ],
- "device": "mobile",
- "fullPage": true,
- "format": "png"
-} 
-
- Which output fields to map to Slack
- Each result contains these fields (shortened example below). A useful mapping to Slack, with Google Drive as another common destination:
-
- Result field Where it goes 
- url page link in the message 
- imageUrl image link (or file to upload to Google Drive) 
- title message title 
- status filter: keep only ok 
- monitor changed-pixel percentage when monitoring 
-
- {
- "inputUrl": "example.com",
- "url": "https://example.com/",
- "status": "ok",
- "device": "desktop",
- "format": "png",
- "scope": "viewport",
- "imageUrl": "https://api.apify.com/v2/key-value-stores/.../records/00000-example-com.png",
- "title": "Example Domain",
- "httpStatus": 200,
- "blockedReason": null,
- "loadComplete": true,
- "durationMs": 462,
- "error": null,
- "monitor": null
-} 
-
- A scheduled workflow you can copy
- Every weekday at 08:00, capture your 10 most important pages (home, pricing, signup) in monitor mode, keep only results whose monitor field reports a change, and post the page title, URL and image link to a Slack channel.
-
- What it costs
- $0.002 per screenshot (viewport or element capture delivered), billed by Apify per successful result, with no subscription. Failed, blocked, timed-out and invalid URLs are never charged. 1,000 viewport screenshots cost about $2.00; monitoring 20 pages daily for a month costs about $2.40.
- Full details, benchmark and pricing table: Website Screenshot & Visual Change Monitor .
-
- Questions about website screenshots in bulk in Zapier
- How much does website screenshots in bulk cost when run from Zapier?
- $0.002 per screenshot (viewport or element capture delivered), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per screenshot, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~website-screenshot-monitor/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
-
-## https://plainprobe.github.io/integrations/zapier/website-seo-ai-audit/
-
-Updated 5 December 2026 
-
- SEO and AI readiness audit in Zapier
-
- Run Website SEO & AI Readiness Audit from Zapier for weekly SEO and AI-readiness tracking of your own and competing sites. The tool runs on Apify as plainprobe/website-seo-ai-readiness-audit , returns one JSON item per page and costs $0.003 per page; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/website-seo-ai-readiness-audit and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Google Sheets. Add a Filter by Zapier step (status equals ok) and a Google Sheets action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "urls": [
- {
- "url": "https://www.python.org"
- }
- ],
- "maxPagesPerSite": 5,
- "checkLinks": true
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- inputUrl column A: site 
- status column B: audit status 
- pagesAudited column C: pages audited 
- scores columns D+: one score per column 
- topFixes column with the first fixes to make 
-
- {
- "inputUrl": "https://python.org",
- "status": "ok",
- "pagesAudited": 1,
- "scores": {
- "overall": 90,
- "seo": 92,
- "technical": 90,
- "links": 100,
- "aiReadiness": 80
- },
- "topFixes": [
- {
- "code": "SITEMAP_MISSING",
- "severity": "medium",
- "effort": "medium",
- "priority": 1,
- "fix": "Publish an XML sitemap and declare it in robots.txt."
- }
- ],
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every Monday at 07:00, audit your own site and two competitors, append one row per site to a Google Sheet so scores can be compared week by week, and send the topFixes of your own site to Slack.
-
- What it costs
- $0.003 per page (one page fully audited), billed by Apify per successful result, with no subscription. Blocked, unreachable and invalid sites are never charged. 1,000 audited pages cost $3, platform compute included.
- Full details, benchmark and pricing table: Website SEO & AI Readiness Audit .
-
- Questions about seo and ai readiness audit in Zapier
- How much does seo and ai readiness audit cost when run from Zapier?
- $0.003 per page (one page fully audited), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the urls list of the input; one Actor run returns one result per page, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~website-seo-ai-readiness-audit/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
-
-## https://plainprobe.github.io/integrations/zapier/sitemap-url-extractor/
-
-Updated 5 December 2026 
-
- Every URL a site lists in its sitemaps, with dates in Zapier
-
- Run Sitemap URL Extractor: All URLs, lastmod, hreflang from Zapier for listing every page of a site and spotting new or removed pages. The tool runs on Apify as plainprobe/sitemap-url-extractor , returns one JSON item per URL and costs $0.0001 per URL; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/sitemap-url-extractor and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Google Sheets. Add a Filter by Zapier step (type equals url) and a Google Sheets action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "sites": [
- "www.ovh.com"
- ],
- "maxUrlsPerSite": 100
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with Slack as another common destination:
-
- Result field Where it goes 
- url column A: URL 
- lastmod column B: last modified 
- site column C: site 
- change filter: new or removed URLs 
- sitemap column D: source sitemap 
-
- {
- "type": "url",
- "site": "https://www.ovh.com",
- "url": "https://www.ovh.com/sg/solutions/load-balancer/infrastructure-hybride.xml",
- "lastmod": "2021-12-20T00:00:00.000Z",
- "changefreq": "monthly",
- "priority": 1,
- "images": 0,
- "alternates": [],
- "sitemap": "https://www.ovh.com/sg/sitemap-sg.xml",
- "change": null,
- "checkedAt": "2026-12-01T12:42:11.226Z"
-} 
-
- A scheduled workflow you can copy
- Every day at 09:00, read the sitemaps of the sites you follow, keep only the results whose change field marks a new URL, append them to a Google Sheet and post a short list to Slack.
-
- What it costs
- $0.0001 per URL (one url returned in the dataset), billed by Apify per successful result, with no subscription. Site summaries, failed sites and filtered-out URLs are free. 10,000 URLs cost $1. The default input returns 10,000 URLs in about 3 seconds.
- Full details, benchmark and pricing table: Sitemap URL Extractor: All URLs, lastmod, hreflang .
-
- Questions about every url a site lists in its sitemaps, with dates in Zapier
- How much does every url a site lists in its sitemaps, with dates cost when run from Zapier?
- $0.0001 per URL (one url returned in the dataset), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the sites list of the input; one Actor run returns one result per URL, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~sitemap-url-extractor/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
 
 ## https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/
 
@@ -12319,93 +11269,6 @@ Updated 5 December 2026
 
  Can I use Zapier without the Apify app?
  Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
-
- Same tool in other platforms: n8n · Make · all Zapier workflows
-
-## https://plainprobe.github.io/integrations/zapier/website-contact-finder/
-
-Updated 5 December 2026 
-
- Public e-mails, phones and social profiles of any website in Zapier
-
- Run Website Contact & Email Finder: Emails, Phones, Socials from Zapier for completing a list of company websites with their published contact details. The tool runs on Apify as plainprobe/website-contact-finder , returns one JSON item per website and costs $0.003 per website; failed items are not charged.
-
- Apify Store page 
-
- Steps
- Choose a trigger. Start the Zap with Schedule by Zapier (every day or every week) or with a new row in Google Sheets that holds your input.
- Run the Actor. Add the Apify app, action Run Actor. Connect your Apify account (Zapier opens Apify; click Allow Access), choose the Actor plainprobe/website-contact-finder and paste the input JSON below.
- Get the results. Add the Apify search Fetch dataset items with the dataset ID of that run, so the next steps receive the result fields.
- Send results to Google Sheets. Add a Filter by Zapier step (primaryEmail is not empty) and a Google Sheets action, and map the fields listed in the table below.
- Turn the Zap on. Test each step, then publish the Zap.
- Alternative: Webhooks by Zapier , event POST, URL https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items , header Authorization: Bearer YOUR_APIFY_TOKEN , payload type JSON with the input above. The response is the array of results.
-
- Input to paste
- The input is a JSON object; replace the example values with your own.
- {
- "websites": [
- "apify.com",
- "python.org",
- "www.service-public.fr"
- ]
-} 
-
- Which output fields to map to Google Sheets
- Each result contains these fields (shortened example below). A useful mapping to Google Sheets, with HubSpot as another common destination:
-
- Result field Where it goes 
- domain company domain 
- companyName company name 
- primaryEmail contact e-mail 
- phones phone number (first item) 
- socials LinkedIn or other profile URLs 
-
- {
- "domain": "python.org",
- "status": "ok",
- "companyName": "Python.org",
- "primaryEmail": "jobs@python.org",
- "emails": [
- {
- "email": "jobs@python.org",
- "type": "generic",
- "domainMatch": true,
- "mx": true,
- "deliverability": "mx_found",
- "foundOn": [
- "https://www.python.org/jobs/"
- ]
- }
- ],
- "phones": [],
- "socials": {
- "linkedin": [
- "https://www.linkedin.com/company/python-software-foundation"
- ],
- "twitter": [
- "https://x.com/ThePSF"
- ]
- },
- "pagesCrawled": 10,
- "error": null
-} 
-
- A scheduled workflow you can copy
- Every evening, take the company websites added that day to a Google Sheet, find their public contact details, and create or update one HubSpot company per domain with name, e-mail and phone.
-
- What it costs
- $0.003 per website (one website where at least one contact was found), billed by Apify per successful result, with no subscription. 1,000 websites with contacts cost $3, whatever the number of pages or contacts. Unreachable, blocked, duplicate and empty websites are free. Apify subscribers get 10 to 30 % off.
- Full details, benchmark and pricing table: Website Contact & Email Finder: Emails, Phones, Socials .
-
- Questions about public e-mails, phones and social profiles of any website in Zapier
- How much does public e-mails, phones and social profiles of any website cost when run from Zapier?
- $0.003 per website (one website where at least one contact was found), charged by Apify to your Apify account; Zapier only counts its own executions or operations. Failed items are not charged.
-
- Can I send several items in one Zapier run?
- Yes. Put all of them in the websites list of the input; one Actor run returns one result per website, and Zapier handles them as separate items.
-
- Can I use Zapier without the Apify app?
- Yes. Use Webhooks by Zapier, POST, URL https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items, header Authorization: Bearer YOUR_APIFY_TOKEN and the input JSON as data. The response is the list of results.
 
  Same tool in other platforms: n8n · Make · all Zapier workflows
 
@@ -13977,7 +12840,7 @@ Par Plainprobe · Updated 23 December 2026
  "contacts": {"primaryEmail": "legal-requests@supercell.com"},
  "domainProfile": {"emailProvider": "Google Workspace", "dmarcPolicy": "quarantine"}
 } 
- Le numéro d'entreprise finlandais (Business ID) a été trouvé sur le sous-domaine de la boutique en ligne, confirmé dans le registre finlandais (statut, date de création, adresse, numéro de TVA) et relié à GLEIF, qui a signalé le LEI non renouvelé ; l'ensemble du site a été traité en 1,6 seconde. Sur le test de 30 sites, 14 identités juridiques ont été confirmées par une source officielle et aucune ligne n'a été rattachée au domaine d'une autre entreprise ; les 4 sites bloqués ou injoignables ont été signalés comme tels et non facturés. Le prix est de 0,005 $ par entreprise enrichie, et les sites où rien n'est trouvé sont gratuits. Si vous avez déjà le numéro de l'entreprise, mettez-le dans le champ Company IDs (par exemple FR:552100554 , SIREN ou SIRET) : le même Actor interroge directement le registre.
+ Le numéro d'entreprise finlandais (Business ID) a été trouvé sur le sous-domaine de la boutique en ligne, confirmé dans le registre finlandais (statut, date de création, adresse, numéro de TVA) et relié à GLEIF, qui a signalé le LEI non renouvelé ; l'ensemble du site a été traité en 1,6 seconde. Sur le test de 30 sites, 14 identités juridiques ont été confirmées par une source officielle et aucune ligne n'a été rattachée au domaine d'une autre entreprise ; les 4 sites bloqués ou injoignables ont été signalés comme tels et non facturés. Le prix est de 0,005 $ par entreprise enrichie, et les sites où rien n'est trouvé sont gratuits. Si vous avez déjà le numéro de l'entreprise, mettez-le dans le champ Company IDs (optional registry lookup) (par exemple FR:552100554 , SIREN ou SIRET) : le même Actor interroge directement le registre.
  Exemples détaillés sur les mêmes 30 sites (en anglais) : vérifier l'entité juridique d'une liste de fournisseurs et enrichir une liste de domaines avec la raison sociale, la TVA et les contacts .
 
  Données personnelles

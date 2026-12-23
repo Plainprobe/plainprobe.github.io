@@ -11,7 +11,7 @@ Supplier files, CRM exports and invoices contain SIREN numbers but not the detai
 ## How to do it, step by step
 
 1. Copy the SIREN or SIRET column and put `FR:` before each number.
-2. Paste it into **Company IDs**.
+2. Paste it into **Company IDs (optional registry lookup)**.
 3. Run; read `legalName`, `companyStatus`, `identifiers.vat` and `registeredAddress` in `registry`.
 4. Export and join on `input`.
 

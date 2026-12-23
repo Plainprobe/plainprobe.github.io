@@ -10,7 +10,7 @@ A transcript is more useful as a note: a heading per chapter, the source link an
 
 ## How to do it, step by step
 
-1. Paste the video URL and turn on **Include Markdown**.
+1. Paste the video URL and turn on **Markdown**.
 2. Run; the `markdown` field has a header (channel, date, duration, URL), one `##` heading per chapter and timestamped paragraphs.
 3. Save it as `title.md` in your Obsidian vault, or paste it into Notion (it converts Markdown).
 4. Optional: ask an AI model to add a summary at the top.

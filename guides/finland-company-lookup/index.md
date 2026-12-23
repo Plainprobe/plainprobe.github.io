@@ -31,7 +31,7 @@ For 0112038-9: 0×7 + 1×9 + 1×10 + 2×5 + 0×8 + 3×4 + 8×2 = 57; 57 mod 11 =
 
 ## 4. Batch lookups in one format
 
-[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `FI:0112038-9` in **Company IDs** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the PRH open data API. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Norwegian and Estonian numbers. For the full list of historical names and companySituations entries, call PRH directly as above.
+[Plainprobe Company Enrichment by Domain](https://plainprobe.github.io/tools/company-enrichment-by-domain/) also takes company numbers without a website: put `FI:0112038-9` in **Company IDs (optional registry lookup)** and you get one JSON row with the official legal name, status, legal form, registered address, activity code, incorporation date and LEI when one exists, read from the PRH open data API. It costs $5.00 per 1,000 companies found; malformed or unknown numbers are free. The same input accepts French, Norwegian and Estonian numbers. For the full list of historical names and companySituations entries, call PRH directly as above.
 
 ```
 {"companyIds": ["FI:0112038-9"], "websites": []}

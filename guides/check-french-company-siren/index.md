@@ -32,7 +32,7 @@ Every French company has a 9-digit SIREN number, and each of its establishments 
 
 ## Checking many companies at once
 
-Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of numbers and returns one clean record per company. In [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/), put each number in **Company IDs** as `FR:552100554` (SIREN or SIRET): each one returns the official legal name, status, legal form, registered address, activity code, incorporation date, VAT number and LEI when known, read from the official open data above, at $5.00 per 1,000 companies found. Malformed or unknown numbers come back as an error row and are not charged.
+Doing this by hand for a list of suppliers or leads takes hours. A bulk tool reads your list of numbers and returns one clean record per company. In [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/), put each number in **Company IDs (optional registry lookup)** as `FR:552100554` (SIREN or SIRET): each one returns the official legal name, status, legal form, registered address, activity code, incorporation date, VAT number and LEI when known, read from the official open data above, at $5.00 per 1,000 companies found. Malformed or unknown numbers come back as an error row and are not charged.
 
 Other tools on the Apify Store collect French company data by scraping third-party websites; check the licence of the source before reusing or reselling the data. Official open data is published under the Etalab Open Licence 2.0, which allows reuse and resale.
 
