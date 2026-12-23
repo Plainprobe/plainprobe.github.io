@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Transcribe the Top YouTube Search Results for a Keyword
 
@@ -66,7 +66,7 @@ Query “n8n ai agent tutorial”:
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-search-results-to-transcripts)
 
-## FAQ
+## Frequently asked questions
 
 **Which results are used?**
 
@@ -80,7 +80,7 @@ Yes; write the query in that language and set Preferred languages accordingly.
 
 Ads are never included; only video results are taken.
 
-## Related
+## Related guides and tools
 
 - [Get a YouTube Transcript in French, Spanish or Any Language](https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/)
 - [Download All Transcripts of a YouTube Channel in Bulk](https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/)

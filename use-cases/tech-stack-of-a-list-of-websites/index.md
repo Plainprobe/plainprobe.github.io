@@ -137,7 +137,7 @@ Run `t9s8IbKjDC94xXz3z` on 2026-12-23: status SUCCEEDED, 3 item(s), 5.4 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=tech-stack-of-a-list-of-websites)
 
-## FAQ
+## Frequently asked questions
 
 **Does it load the page in a browser?**
 
@@ -151,7 +151,7 @@ No legal identity and no public business contact were found on the site. The dom
 
 $0.005 per website with a legal identity or a public business contact found.
 
-## Related
+## Related guides and tools
 
 - [Detect Which Websites Use WordPress or Shopify (Bulk Check)](https://plainprobe.github.io/use-cases/detect-wordpress-or-shopify-in-bulk/)
 - [Find the SaaS Tools a Company Uses from Its Domain](https://plainprobe.github.io/use-cases/find-saas-tools-a-company-uses/)

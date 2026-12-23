@@ -103,7 +103,11 @@ Cloudflare blog URLs matching `/ai`:
 
 [Try it now with your own input](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=list-all-blog-posts-of-a-website)
 
-## FAQ
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
+## Frequently asked questions
 
 **Are translations listed?**
 
@@ -117,7 +121,7 @@ Yes: send the URLs to URL to Markdown, which keeps the main content only.
 
 Enter the subdomain itself (blog.example.com).
 
-## Related
+## Related guides and tools
 
 - [Extract All URLs from a Sitemap Index, Nested or Image](https://plainprobe.github.io/use-cases/extract-urls-from-a-sitemap-index/)
 - [Convert a Web Page to Markdown for RAG (Main Content Only)](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/)

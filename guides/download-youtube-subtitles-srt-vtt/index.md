@@ -63,6 +63,11 @@ For several videos, loop over the records and write one file per `videoId`.
 
 Copy-paste setup for [MCP (Claude, Cursor)](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#mcp), [Python](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#python), [HTTP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#http) and [n8n](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#n8n), or [try YouTube Transcript for AI on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=site).
 
+## Official references
+
+- [WebVTT, by the W3C](https://www.w3.org/TR/webvtt1/): the caption format, cue by cue.
+- [YouTube Data API: captions.download](https://developers.google.com/youtube/v3/docs/captions/download): the official method and the permissions it needs.
+
 ## Frequently asked questions
 
 **Why does every line appear two or three times in my YouTube subtitle file?**

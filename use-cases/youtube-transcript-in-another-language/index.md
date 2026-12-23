@@ -82,7 +82,7 @@ Query “recette pâte à crêpes”, preferred language `fr`:
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-another-language)
 
-## FAQ
+## Frequently asked questions
 
 **What if the language I want does not exist?**
 
@@ -96,7 +96,7 @@ Not reliably. It returns the caption tracks that exist on YouTube. The translate
 
 availableLanguages lists every track with its code and whether it is manual or automatic.
 
-## Related
+## Related guides and tools
 
 - [Download a YouTube Transcript as SRT or VTT Subtitles](https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/)
 - [Transcribe the Top YouTube Search Results for a Keyword](https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/)

@@ -45,6 +45,10 @@ Same 50 small-business sites in 6 countries for every tool, same verification ru
 - Honour objections and unsubscribe requests immediately, and do not keep data longer than needed.
 - No sensitive data and no data about minors.
 
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
 ## Frequently asked questions
 
 **How do I extract e-mails from a list of websites?**

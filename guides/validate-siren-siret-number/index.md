@@ -50,6 +50,11 @@ The checksum says nothing about existence or status. The free government API *Re
 
 [Plainprobe Company Enrichment](https://plainprobe.github.io/tools/company-enrichment-by-domain/) takes the list in **Company IDs** (`FR:552100554` or `FR:55210055400013`), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
 
+## Official references
+
+- [Insee: SIREN number](https://www.insee.fr/fr/metadonnees/definition/c2047): the official definition, in French.
+- [Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr/): the French government's company pages, to check one by hand.
+
 ## Frequently asked questions
 
 **How do I check that a SIREN number is valid?**

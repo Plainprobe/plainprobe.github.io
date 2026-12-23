@@ -44,6 +44,11 @@ Many crawlers read the HTML they receive and do not run JavaScript. If your page
 
 Checking robots.txt rules, llms.txt, JavaScript-only content, metadata and broken links by hand takes time for one site and is impractical for fifty. [Plainprobe Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/) runs these checks on a list of sites and returns scores out of 100 and a ranked fix list per site, for $0.003 per audited page. Free alternatives exist for single checks: robots.txt testers in Google Search Console and Bing Webmaster Tools, and validators for structured data such as the Schema Markup Validator.
 
+## Official references
+
+- [RFC 9309, Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309): the robots.txt standard.
+- [Google crawlers overview](https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers): user agents and robots.txt tokens.
+
 ## Frequently asked questions
 
 **How do I allow ChatGPT, Claude and Perplexity to read my site?**

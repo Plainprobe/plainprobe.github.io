@@ -35,6 +35,10 @@ The GLEIF record holds the registration authority and the local company number. 
 - Only entities active in financial markets usually have an LEI; many small companies have none.
 - Name search matches the registered legal name, so try the full legal form (ASA, SA, Oyj).
 
+## Official references
+
+- [GLEIF API](https://www.gleif.org/en/lei-data/gleif-api): the official source of LEI data.
+
 ## Frequently asked questions
 
 **What is an LEI code?**

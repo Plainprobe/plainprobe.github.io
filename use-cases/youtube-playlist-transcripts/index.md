@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Get Transcripts of a Whole YouTube Playlist
 
@@ -117,7 +117,7 @@ First 3 videos of the 3Blue1Brown deep-learning playlist:
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-playlist-transcripts)
 
-## FAQ
+## Frequently asked questions
 
 **Does it keep the playlist order?**
 
@@ -131,7 +131,7 @@ Yes, put any mix of video, playlist and channel URLs in the same list.
 
 Private playlists cannot be read. Unlisted ones work if you have the link.
 
-## Related
+## Related guides and tools
 
 - [Download All Transcripts of a YouTube Channel in Bulk](https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/)
 - [YouTube Transcript to Markdown Notes (Obsidian, Notion)](https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/)

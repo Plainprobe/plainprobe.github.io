@@ -51,6 +51,11 @@ Add `"monitor": true` and a `monitorName` per watch list: each run returns only 
 - The filter sees headlines and keywords, not the article text: a topic named only in the body is missed.
 - Many publishers no longer fill `news:keywords`; the headline is then the only field matched.
 
+## Official references
+
+- [Google: news sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap): required tags and the two-day rule.
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
 ## Frequently asked questions
 
 **What is a Google News sitemap?**

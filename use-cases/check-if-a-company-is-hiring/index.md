@@ -113,7 +113,11 @@ Run `Uui1sBTeqzWCs5PJU` on 2026-12-23: status SUCCEEDED, 3 item(s), 18.0 s of ru
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-if-a-company-is-hiring)
 
-## FAQ
+## Official references
+
+- [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html): the public endpoints and their fields.
+
+## Frequently asked questions
 
 **Where do the jobs come from?**
 
@@ -127,7 +131,7 @@ No. Read latestTitles and topDepartments, or open boardUrl for the full list.
 
 No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
-## Related
+## Related guides and tools
 
 - [Enrich Company Domains for a CRM (Name, Mail, Stack)](https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/)
 - [Company Enrichment by Domain: features, benchmark and prices](https://plainprobe.github.io/tools/company-enrichment-by-domain/)

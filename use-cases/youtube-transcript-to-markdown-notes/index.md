@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # YouTube Transcript to Markdown Notes (Obsidian, Notion)
 
@@ -46,7 +46,7 @@ The note for “Backpropagation, intuitively | Deep Learning Chapter 3” has 4 
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-markdown-notes)
 
-## FAQ
+## Frequently asked questions
 
 **Does every video have chapters?**
 
@@ -60,7 +60,7 @@ Yes; each video gives its own markdown field.
 
 They are written as [m:ss] markers; add https://youtu.be/ID?t=SECONDS links if your notes app supports them.
 
-## Related
+## Related guides and tools
 
 - [Get Transcripts of a Whole YouTube Playlist](https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/)
 - [YouTube Transcript to Text: Clean Plain Text from Any Video](https://plainprobe.github.io/use-cases/youtube-transcript-to-text/)

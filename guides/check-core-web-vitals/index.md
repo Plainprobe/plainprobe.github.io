@@ -49,6 +49,10 @@ python.org and lemonde.fr miss the LCP threshold in the lab but pass all three m
 - Lab results vary by a few points from run to run.
 - The audit measures the start page only, not every page.
 
+## Official references
+
+- [Web Vitals, by Google](https://web.dev/articles/vitals): definitions and thresholds of LCP, INP and CLS.
+
 ## Frequently asked questions
 
 **What are good Core Web Vitals values?**

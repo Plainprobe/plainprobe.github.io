@@ -38,6 +38,10 @@ For archiving, compliance records or reports over hundreds of pages, [Plainprobe
 - Very long pages are split into many sheets; a full-page image may suit visual records better.
 - Respect each site's terms and robots.txt, and convert only public pages.
 
+## Official references
+
+- [MDN: printing with CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Printing): how a page chooses its print layout.
+
 ## Frequently asked questions
 
 **How do I save a web page as a PDF?**

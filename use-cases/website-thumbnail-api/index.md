@@ -69,7 +69,7 @@ https://www.python.org/: 27 KB, https://n8n.io/: 46 KB.
 
 [Try it now with your own input](https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=website-thumbnail-api)
 
-## FAQ
+## Frequently asked questions
 
 **How long are image URLs valid?**
 
@@ -83,7 +83,7 @@ Common consent platforms are hidden by CSS; nothing is clicked.
 
 $0.002 per viewport screenshot; failed and blocked pages are free.
 
-## Related
+## Related guides and tools
 
 - [Take a Mobile Screenshot of a Website (iPhone Size)](https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/)
 - [Take Dark Mode Screenshots of Websites](https://plainprobe.github.io/use-cases/dark-mode-screenshot-of-a-website/)

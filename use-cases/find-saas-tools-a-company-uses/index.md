@@ -152,7 +152,7 @@ Run `jSCsKlAKoasZ8wqjg` on 2026-12-23: status SUCCEEDED, 2 item(s), 5.3 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-saas-tools-a-company-uses)
 
-## FAQ
+## Frequently asked questions
 
 **Is a detection proof of current use?**
 
@@ -166,7 +166,7 @@ No, only its name and category.
 
 No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
-## Related
+## Related guides and tools
 
 - [Find the Tech Stack of a List of Websites (Bulk, CSV)](https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/)
 - [Enrich Company Domains for a CRM (Name, Mail, Stack)](https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/)

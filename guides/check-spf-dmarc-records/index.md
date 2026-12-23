@@ -44,6 +44,12 @@ DNS over HTTPS works from any machine with curl, without a local resolver tool.
 - DKIM selectors cannot be listed from DNS, so a missing DKIM result is not proof of absence.
 - Records show the published policy, not whether mail actually passes.
 
+## Official references
+
+- [RFC 9989, DMARC](https://www.rfc-editor.org/rfc/rfc9989): the current DMARC standard, May 2026; it replaces RFC 7489.
+- [RFC 7208, Sender Policy Framework](https://www.rfc-editor.org/rfc/rfc7208): SPF syntax and the 10-lookup limit.
+- [RFC 6376, DKIM Signatures](https://www.rfc-editor.org/rfc/rfc6376): selectors and the public key record.
+
 ## Frequently asked questions
 
 **How do I check a domain's DMARC record?**

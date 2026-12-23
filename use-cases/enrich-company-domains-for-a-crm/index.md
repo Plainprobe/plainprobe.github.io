@@ -119,7 +119,7 @@ Run `2aEp37jYCTe7xKUBr` on 2026-12-23: status SUCCEEDED, 2 item(s), 8.8 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-for-a-crm)
 
-## FAQ
+## Frequently asked questions
 
 **Where do registration dates come from?**
 
@@ -133,7 +133,7 @@ Published business contacts can include personal data. You are responsible for h
 
 Yes, map the fields after each run with Make, n8n or Zapier.
 
-## Related
+## Related guides and tools
 
 - [Find the Tech Stack of a List of Websites (Bulk, CSV)](https://plainprobe.github.io/use-cases/tech-stack-of-a-list-of-websites/)
 - [Find the Social Media Profiles of a Company from Its Website](https://plainprobe.github.io/use-cases/find-social-media-profiles-of-a-website/)

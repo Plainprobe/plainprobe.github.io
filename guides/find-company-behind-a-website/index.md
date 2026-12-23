@@ -116,6 +116,11 @@ Worked examples on the same 30 websites: [verify the legal entity of a supplier 
 
 Legal notices identify companies, but they can also name people (a publication director, a sole trader). Keep to what you need: the legal entity and business contacts the company publishes. If you store contact details, your legal basis is usually legitimate interest under the GDPR; record it, honour the right to object and offer an unsubscribe link in any prospecting e-mail. Company Enrichment by Domain returns business contacts only and no directors' names; you remain responsible for how you use the results.
 
+## Official references
+
+- [European e-Justice Portal: business registers](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu_en): official search across EU countries.
+- [RFC 9083, RDAP responses](https://www.rfc-editor.org/rfc/rfc9083): the meaning of each JSON field.
+
 ## Frequently asked questions
 
 **How do I find out which company is behind a website?**

@@ -75,7 +75,7 @@ Table 1 of the paper, copied from the `markdown` field of this run:
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=pdf-to-markdown-in-python)
 
-## FAQ
+## Frequently asked questions
 
 **Are headings and tables rebuilt?**
 
@@ -93,7 +93,7 @@ $0.001 per URL converted with content, whatever the number of PDF pages; the fir
 
 Yes: pypdf or pymupdf run locally. Use the Actor when the files are URLs, when you mix PDFs with web pages and DOCX, or when you do not want binary dependencies on your server.
 
-## Related
+## Related guides and tools
 
 - [Turn Documentation Pages into Markdown for an LLM or RAG](https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/)
 - [Convert a Web Page to Markdown for ChatGPT or Claude](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/)

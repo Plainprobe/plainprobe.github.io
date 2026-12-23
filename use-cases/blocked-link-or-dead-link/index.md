@@ -76,7 +76,11 @@ Reddit refused the checker (403) while httpbin's test page is truly missing (404
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=blocked-link-or-dead-link)
 
-## FAQ
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+
+## Frequently asked questions
 
 **Why do some sites return 403 to checkers?**
 
@@ -90,7 +94,7 @@ No. It reports the refusal.
 
 Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
-## Related
+## Related guides and tools
 
 - [Bulk Check a List of URLs for 404 Errors](https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/)
 - [Check Redirect Chains After a Site Migration](https://plainprobe.github.io/use-cases/check-redirect-chains-after-a-site-migration/)

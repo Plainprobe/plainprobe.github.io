@@ -45,6 +45,10 @@ The last row is the lesson: GitLab's board still lists 22 open jobs, but none wa
 - Posting dates are those the ATS exposes (publication or last update, depending on the system).
 - Job postings say what a company wants to hire, not what it will actually hire.
 
+## Official references
+
+- [Greenhouse Job Board API](https://docs.greenhouse.io/job-board.html): the public endpoints and their fields.
+
 ## Frequently asked questions
 
 **How do I know if a company is hiring?**

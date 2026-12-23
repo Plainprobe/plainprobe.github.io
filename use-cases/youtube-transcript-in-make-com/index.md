@@ -52,7 +52,7 @@ The run took 7.7 s, well within Make's synchronous limit.
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-make-com)
 
-## FAQ
+## Frequently asked questions
 
 **Do I need code?**
 
@@ -66,7 +66,7 @@ Use Make's RSS module on https://www.youtube.com/feeds/videos.xml?channel_id=UCâ
 
 A Make operation per module plus the Actor's price per transcript; videos without captions are free.
 
-## Related
+## Related guides and tools
 
 - [YouTube Transcript to Text: Clean Plain Text from Any Video](https://plainprobe.github.io/use-cases/youtube-transcript-to-text/)
 - [Download All Transcripts of a YouTube Channel in Bulk](https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/)

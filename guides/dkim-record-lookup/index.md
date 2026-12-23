@@ -36,6 +36,10 @@ Loop the dig commands above over your domains and selectors. For SPF, DMARC and 
 - Guessing selectors can miss a custom one: "not found" means "not found among the selectors tried".
 - A published key does not prove that every message is signed: check DMARC reports for that.
 
+## Official references
+
+- [RFC 6376, DKIM Signatures](https://www.rfc-editor.org/rfc/rfc6376): selectors and the public key record.
+
 ## Frequently asked questions
 
 **How do I find a domain's DKIM record?**

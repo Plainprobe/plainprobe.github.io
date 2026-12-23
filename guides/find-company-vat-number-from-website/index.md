@@ -154,6 +154,10 @@ GET https://plainprobe-x402.plainprobe.workers.dev/v1/identity?domain=hetzner.co
 
 It answers `402 Payment Required` with the price, $0.01 per verified identity, paid in USDC on Base; only verified answers are charged, and not found, invalid input and errors are free. If you already have the VAT number, `GET /v1/vat?vat=` checks it in VIES. Details: [Plainprobe for AI agents](https://plainprobe.github.io/for-ai-agents/). To find the full legal identity behind a website, not only its VAT number, see [How to find the company behind a website](https://plainprobe.github.io/guides/find-company-behind-a-website/).
 
+## Official references
+
+- [VIES, by the European Commission](https://ec.europa.eu/taxation_customs/vies/): check one VAT number by hand.
+
 ## Frequently asked questions
 
 **Where is the VAT number on a company website?**

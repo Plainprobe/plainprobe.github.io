@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Download a YouTube Transcript as SRT or VTT Subtitles
 
@@ -50,7 +50,11 @@ The 19-second test video returned an SRT with 6 cues and the matching VTT, both 
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-srt-subtitles)
 
-## FAQ
+## Official references
+
+- [WebVTT, by the W3C](https://www.w3.org/TR/webvtt1/): the caption format, cue by cue.
+
+## Frequently asked questions
 
 **Is SRT or VTT better?**
 
@@ -64,7 +68,7 @@ Yes, when the video has captions in that language (manual or automatic). The ite
 
 No. It returns the captions that exist on YouTube; translate the SRT with your own tool if needed.
 
-## Related
+## Related guides and tools
 
 - [YouTube Transcript to Text: Clean Plain Text from Any Video](https://plainprobe.github.io/use-cases/youtube-transcript-to-text/)
 - [Get a YouTube Transcript in French, Spanish or Any Language](https://plainprobe.github.io/use-cases/youtube-transcript-in-another-language/)

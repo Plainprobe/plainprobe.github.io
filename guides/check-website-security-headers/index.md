@@ -45,6 +45,11 @@ Loop the curl command above over your list and compare the headers with the tabl
 
 Security headers do not affect speed; to check loading performance, see [how to check Core Web Vitals](https://plainprobe.github.io/guides/check-core-web-vitals/).
 
+## Official references
+
+- [MDN: HTTP headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers): every header with its values and browser support.
+- [MDN: Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy): directives, one by one.
+
 ## Frequently asked questions
 
 **Which HTTP security headers should a website send?**

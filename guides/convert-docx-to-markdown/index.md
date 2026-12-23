@@ -37,6 +37,10 @@ Keep the heading hierarchy, split the Markdown into chunks along headings, and s
 - Charts and SmartArt are images or drawings, not text.
 - Convert only documents you are allowed to process.
 
+## Official references
+
+- [Pandoc user's guide](https://pandoc.org/MANUAL.html): input and output formats, with every option.
+
 ## Frequently asked questions
 
 **How do I convert a Word document to Markdown?**

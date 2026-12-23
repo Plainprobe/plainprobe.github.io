@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/find-duplicate-page-titles/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Find Missing Titles, H1s and Canonicals Across a Website
 
@@ -135,7 +135,11 @@ Run `pk64pzX2tChCAYj9z` on 2026-12-05: status SUCCEEDED, 1 item(s), 2.4 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-duplicate-page-titles)
 
-## FAQ
+## Official references
+
+- [Google: title links](https://developers.google.com/search/docs/appearance/title-link): how Google picks the title of a result.
+
+## Frequently asked questions
 
 **What are siteIssues?**
 
@@ -149,7 +153,7 @@ It reads the HTML the server returns, as most crawlers first do.
 
 Yes: llms.txt, AI crawler rules in robots.txt and structured data are scored too.
 
-## Related
+## Related guides and tools
 
 - [Find Pages with Missing or Duplicate Meta Descriptions](https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/)
 - [SEO Audit API for Client Reports (JSON Scores and Fixes)](https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/)

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Find Pages with Missing or Duplicate Meta Descriptions
 
@@ -123,7 +123,11 @@ Run `HyDs7M3cgfBHgyVBH` on 2026-12-05: status SUCCEEDED, 1 item(s), 2.8 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-missing-meta-descriptions)
 
-## FAQ
+## Official references
+
+- [Google: meta descriptions](https://developers.google.com/search/docs/appearance/snippet): how Google picks the text under a result.
+
+## Frequently asked questions
 
 **How long should a meta description be?**
 
@@ -137,7 +141,7 @@ No, but a unique, relevant one is used far more often than none.
 
 The start page first, then the internal pages it links to, up to your page limit.
 
-## Related
+## Related guides and tools
 
 - [Find Missing Titles, H1s and Canonicals Across a Website](https://plainprobe.github.io/use-cases/find-duplicate-page-titles/)
 - [SEO Audit API for Client Reports (JSON Scores and Fixes)](https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/)

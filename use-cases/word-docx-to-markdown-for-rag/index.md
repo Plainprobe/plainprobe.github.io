@@ -82,7 +82,7 @@ The Word demo file came back in 108 ms as 1,555 words (about 2,482 tokens), spli
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=word-docx-to-markdown-for-rag)
 
-## FAQ
+## Frequently asked questions
 
 **Which Word formats are read?**
 
@@ -100,7 +100,7 @@ $0.001 per URL converted with content; the first 100 are free (launch offer unti
 
 Yes: pandoc or mammoth convert local files. Use the Actor when the files are URLs, when they are mixed with web pages and PDFs, when you want chunks with heading paths, or from an AI agent through the Apify MCP server.
 
-## Related
+## Related guides and tools
 
 - [Convert PowerPoint and Excel Files to Markdown for an LLM](https://plainprobe.github.io/use-cases/powerpoint-and-excel-to-markdown-for-llms/)
 - [Batch Convert URLs, PDFs and Office Files to Markdown](https://plainprobe.github.io/use-cases/batch-convert-urls-to-markdown/)

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # YouTube Transcript to Text: Clean Plain Text from Any Video
 
@@ -54,7 +54,7 @@ The `text` field is the whole talk as running text; `chapters` keeps the creator
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-to-text)
 
-## FAQ
+## Frequently asked questions
 
 **Does it work when the video has only automatic captions?**
 
@@ -68,7 +68,7 @@ Yes. Only public captions are read and no account is used. Age-restricted and me
 
 The item comes back with status no_captions and is not charged. The Actor does not download or transcribe audio.
 
-## Related
+## Related guides and tools
 
 - [Download a YouTube Transcript as SRT or VTT Subtitles](https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/)
 - [YouTube Transcript to Markdown Notes (Obsidian, Notion)](https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/)

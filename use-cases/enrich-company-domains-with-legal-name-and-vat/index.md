@@ -136,7 +136,12 @@ Benchmark run of 5 December 2026 (started 03:57 UTC) on 30 European company webs
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=enrich-company-domains-with-legal-name-and-vat)
 
-## FAQ
+## Official references
+
+- [VIES, by the European Commission](https://ec.europa.eu/taxation_customs/vies/): check one VAT number by hand.
+- [GLEIF API](https://www.gleif.org/en/lei-data/gleif-api): the official source of LEI data.
+
+## Frequently asked questions
 
 **What is charged?**
 
@@ -154,7 +159,7 @@ No. It reports what the website and official sources state. For firmographic est
 
 No. Give a website, an LEI, or a national number from France, Norway, Finland or Estonia in Company IDs.
 
-## Related
+## Related guides and tools
 
 - [Verify Suppliers' Legal Entity from Their Websites (KYB)](https://plainprobe.github.io/use-cases/verify-supplier-legal-entity-from-website/)
 - [Enrich Company Domains for a CRM (Name, Mail, Stack)](https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/)

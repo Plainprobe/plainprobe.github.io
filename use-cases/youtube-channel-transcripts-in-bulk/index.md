@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Download All Transcripts of a YouTube Channel in Bulk
 
@@ -69,7 +69,7 @@ The newest 3 videos of the channel:
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-channel-transcripts-in-bulk)
 
-## FAQ
+## Frequently asked questions
 
 **How many videos can I take from one channel?**
 
@@ -83,7 +83,7 @@ The channel's video list is used; any listed video with captions is transcribed,
 
 Run it on a schedule with a small limit and keep the videoId values you already have.
 
-## Related
+## Related guides and tools
 
 - [Get Transcripts of a Whole YouTube Playlist](https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/)
 - [Transcribe the Top YouTube Search Results for a Keyword](https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/)

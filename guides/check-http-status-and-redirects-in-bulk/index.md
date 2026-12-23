@@ -48,6 +48,11 @@ For a flat list of URLs, the curl loop above run in parallel (for example with `
 - Check politely: limit concurrency per domain and respect each site's terms.
 - Results are a snapshot; schedule the check for links that matter. To tell an outage from a DNS, SSL or timeout failure, see [how to check if a website is down](https://plainprobe.github.io/guides/check-if-a-website-is-down/).
 
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+- [MDN: redirections in HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections): permanent and temporary redirects.
+
 ## Frequently asked questions
 
 **How do I check the HTTP status code of a URL?**

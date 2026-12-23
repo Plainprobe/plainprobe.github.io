@@ -127,7 +127,12 @@ Run `hvq6vADZaMDEHrggP` on 2026-12-23: status SUCCEEDED, 3 item(s), 7.2 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-dmarc-for-a-list-of-domains)
 
-## FAQ
+## Official references
+
+- [RFC 9989, DMARC](https://www.rfc-editor.org/rfc/rfc9989): the current DMARC standard, May 2026; it replaces RFC 7489.
+- [RFC 7208, Sender Policy Framework](https://www.rfc-editor.org/rfc/rfc7208): SPF syntax and the 10-lookup limit.
+
+## Frequently asked questions
 
 **What is a good DMARC policy?**
 
@@ -141,7 +146,7 @@ The website refused automated access. DNS is public, so the mail records are sti
 
 No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
-## Related
+## Related guides and tools
 
 - [Find the E-mail Address of a Domain Name](https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/)
 - [Enrich Company Domains for a CRM (Name, Mail, Stack)](https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/)

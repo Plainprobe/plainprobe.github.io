@@ -42,6 +42,10 @@ Loop the openssl command above over your list and keep the `notAfter` date; run 
 - Only check hosts you are allowed to probe; one TLS handshake per host per day is plenty.
 - An expired certificate takes the site down for visitors: see [how to check if a website is down](https://plainprobe.github.io/guides/check-if-a-website-is-down/) for what that failure looks like.
 
+## Official references
+
+- [RFC 5280, X.509 certificates](https://www.rfc-editor.org/rfc/rfc5280): the validity dates of a certificate.
+
 ## Frequently asked questions
 
 **How do I check when an SSL certificate expires?**

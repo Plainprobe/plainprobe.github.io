@@ -111,7 +111,12 @@ Run `bkSKGDmw6OWfcZDbs` on 2026-12-23: status SUCCEEDED, 1 item(s), 5.3 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-if-a-french-company-is-closed)
 
-## FAQ
+## Official references
+
+- [Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr/): the French government's company pages, to check one by hand.
+- [French government company search API](https://recherche-entreprises.api.gouv.fr/docs/): free and without a key.
+
+## Frequently asked questions
 
 **What is BODACC?**
 
@@ -125,7 +130,7 @@ The legal unit stays registered until it is struck off, which can take years.
 
 No. The run shown here was one company, $0.005.
 
-## Related
+## Related guides and tools
 
 - [Bulk SIREN Lookup from a CSV (French Companies)](https://plainprobe.github.io/use-cases/bulk-siren-lookup-from-a-csv/)
 - [Supplier Due Diligence in Europe: FR, NO, FI, EE Registers](https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/)

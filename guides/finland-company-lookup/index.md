@@ -42,6 +42,10 @@ For 0112038-9: 0×7 + 1×9 + 1×10 + 2×5 + 0×8 + 3×4 + 8×2 = 57; 57 mod 11 =
 - Sole traders (toiminimi) are registered under a person's name: treat them as personal data.
 - Financial statements are not in this API.
 
+## Official references
+
+- [PRH open data](https://avoindata.prh.fi/en): the Finnish register's own API.
+
 ## Frequently asked questions
 
 **How do I look up a Finnish company by Business ID?**

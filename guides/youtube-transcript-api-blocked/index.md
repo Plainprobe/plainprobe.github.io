@@ -84,6 +84,11 @@ For a script on your own computer, a handful of videos, or a residential connect
 
 Copy-paste setup for [MCP (Claude, Cursor)](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#mcp), [Python](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#python), [HTTP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#http) and [n8n](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#n8n), or [try YouTube Transcript for AI on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=site).
 
+## Official references
+
+- [YouTube Data API: captions.download](https://developers.google.com/youtube/v3/docs/captions/download): the official method and the permissions it needs.
+- [YouTube Help: automatic captioning](https://support.google.com/youtube/answer/6373554): why quality varies and when captions are missing.
+
 ## Frequently asked questions
 
 **Why does youtube-transcript-api fail on my server?**

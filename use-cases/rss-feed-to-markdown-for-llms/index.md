@@ -48,7 +48,7 @@ The feed “Python Insider” came back in 45 ms as 1,192 words (about 3,186 tok
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=rss-feed-to-markdown-for-llms)
 
-## FAQ
+## Frequently asked questions
 
 **Does it fetch the full article of each post?**
 
@@ -66,7 +66,7 @@ $0.001 per URL converted with content; the first 100 are free (launch offer unti
 
 Yes: feedparser in Python. Use the Actor when you also convert web pages, PDFs or Office files in the same call, or from an AI agent through the Apify MCP server.
 
-## Related
+## Related guides and tools
 
 - [Convert a Web Page to Markdown for ChatGPT or Claude](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/)
 - [Convert PowerPoint and Excel Files to Markdown for an LLM](https://plainprobe.github.io/use-cases/powerpoint-and-excel-to-markdown-for-llms/)

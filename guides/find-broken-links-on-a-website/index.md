@@ -41,6 +41,10 @@ List the pages first (see [find all pages of a website](https://plainprobe.githu
 - Check politely: limit concurrency and respect robots.txt.
 - A link that works today can break tomorrow; schedule the check.
 
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+
 ## Frequently asked questions
 
 **How do I find broken links on a website?**

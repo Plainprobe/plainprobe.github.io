@@ -74,7 +74,7 @@ The 27-minute video gave 35 chunks of at most 1,000 characters; each chunk carri
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-chunks-for-langchain-rag)
 
-## FAQ
+## Frequently asked questions
 
 **Why not split the text myself?**
 
@@ -88,7 +88,7 @@ Around 1,000 characters (roughly 200 tokens) works well for retrieval; use large
 
 Yes: build TextNode objects with the same text and metadata.
 
-## Related
+## Related guides and tools
 
 - [Get a YouTube Transcript in Python (with Timestamps)](https://plainprobe.github.io/use-cases/youtube-transcript-in-python/)
 - [Split a PDF into Chunks for a Vector Database](https://plainprobe.github.io/use-cases/pdf-chunks-for-a-vector-database/)

@@ -43,6 +43,10 @@ For uptime, a monitoring service that checks every minute from several locations
 - A 200 does not prove the page works: an error page can return 200 (a soft 404).
 - This is not a replacement for a full monitoring service with alerting from several regions.
 
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+
 ## Frequently asked questions
 
 **How do I check if a website is down for everyone or just me?**

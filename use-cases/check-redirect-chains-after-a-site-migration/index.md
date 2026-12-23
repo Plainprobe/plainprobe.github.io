@@ -109,7 +109,11 @@ The old Python docs URL needs two hops: http to https, then the new path. That i
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=check-redirect-chains-after-a-site-migration)
 
-## FAQ
+## Official references
+
+- [MDN: redirections in HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections): permanent and temporary redirects.
+
+## Frequently asked questions
 
 **301 or 302?**
 
@@ -123,7 +127,7 @@ No, HTTP redirects only.
 
 Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
-## Related
+## Related guides and tools
 
 - [Bulk Check a List of URLs for 404 Errors](https://plainprobe.github.io/use-cases/bulk-check-404-errors-from-a-list/)
 - [403 or 404? Tell a Blocked Link from a Dead Link](https://plainprobe.github.io/use-cases/blocked-link-or-dead-link/)

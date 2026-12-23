@@ -52,6 +52,10 @@ Turn on `monitor` with a `monitorName` per watch list: each run returns only URL
 - Some sites set every `lastmod` to today: the date filter then returns everything, and list comparison is the fix.
 - Sitemaps can lag behind publication by minutes to days, depending on the site's CMS.
 
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
 ## Frequently asked questions
 
 **How can I see the new pages a website published?**

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # SEO Audit API for Client Reports (JSON Scores and Fixes)
 
@@ -95,7 +95,7 @@ Run `BTjXyuYnjjUbCUtVa` on 2026-12-05: status SUCCEEDED, 1 item(s), 2.8 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=seo-audit-api-for-client-reports)
 
-## FAQ
+## Frequently asked questions
 
 **Can I white-label the output?**
 
@@ -109,7 +109,7 @@ Turn on the performance check with your PageSpeed API key.
 
 A few seconds for 5 to 10 pages (1.1 s for the 5 pages below).
 
-## Related
+## Related guides and tools
 
 - [Find Pages with Missing or Duplicate Meta Descriptions](https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/)
 - [Find Missing Titles, H1s and Canonicals Across a Website](https://plainprobe.github.io/use-cases/find-duplicate-page-titles/)

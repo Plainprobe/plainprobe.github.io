@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Find the Contact Page and Contact Form URL of Websites
 
@@ -55,7 +55,7 @@ Run `3rAqf0pta7yeJFpoQ` on 2026-12-05: status SUCCEEDED, 2 item(s), 2.4 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-contact-page-and-contact-form-urls)
 
-## FAQ
+## Frequently asked questions
 
 **Does it fill in the forms?**
 
@@ -69,7 +69,7 @@ Contact and legal-notice links in English, French, German (Kontakt, Impressum), 
 
 Yes: a website is charged when any public contact was found (e-mail, phone, contact page or form, social profile); sites with nothing are free.
 
-## Related
+## Related guides and tools
 
 - [Find the Phone Numbers of Company Websites (E.164 Format)](https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/)
 - [Find the E-mail Address of a Domain Name](https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/)

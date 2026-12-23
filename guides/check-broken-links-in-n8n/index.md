@@ -38,6 +38,10 @@ Build the `urls` array from the previous node with an expression such as `{{ $in
 
 Status mode is not charged per URL: only the standard Actor start event ($0.00005 per GB of memory per run) and the Apify compute of the run. In our test on 11 December 2026, 3 URLs were checked in 3.1 seconds. The checker makes plain HTTP requests: pages that only answer a real browser or need a login are reported, not rendered. To find broken links inside the pages of a site rather than in a list, see [find broken links on a website](https://plainprobe.github.io/guides/find-broken-links-on-a-website/); for status codes outside n8n, see [check HTTP status and redirects in bulk](https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/).
 
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+
 ## Frequently asked questions
 
 **How do I check if a list of URLs is broken in n8n?**

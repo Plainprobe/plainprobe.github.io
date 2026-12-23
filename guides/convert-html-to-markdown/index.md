@@ -49,6 +49,10 @@ Measured on python.org/about: 41.3 KB of HTML, 11.4 KB of Markdown for the whole
 - Pages rendered only by JavaScript need a headless browser first.
 - Convert only pages you may process, and respect each site's terms and robots.txt.
 
+## Official references
+
+- [Pandoc user's guide](https://pandoc.org/MANUAL.html): input and output formats, with every option.
+
 ## Frequently asked questions
 
 **How do I convert a web page to Markdown?**

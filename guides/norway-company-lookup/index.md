@@ -47,6 +47,10 @@ Name search returns related entities too: keep the one whose legal form and addr
 - Sole proprietorships (ENK) are registered under a person's name: treat them as personal data.
 - The register gives legal facts, not financial statements; annual accounts are a separate Brreg service.
 
+## Official references
+
+- [Brønnøysund open data documentation](https://data.brreg.no/enhetsregisteret/api/dokumentasjon/en/index.html): the Norwegian register's own API.
+
 ## Frequently asked questions
 
 **How do I look up a Norwegian company by organisation number?**

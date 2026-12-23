@@ -61,6 +61,10 @@ It costs $0.003 per website where contacts are found ($3 per 1,000), decision ma
 - No LinkedIn, no paid contact database, no guessed personal e-mail addresses.
 - Names and titles are personal data under the GDPR: document your legitimate interest, keep only what you need, honour objections and unsubscribe requests, and do not use them for unsolicited mass e-mailing. You are responsible for how you use the data.
 
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
 ## Frequently asked questions
 
 **How do I find the decision makers of a company from its domain?**

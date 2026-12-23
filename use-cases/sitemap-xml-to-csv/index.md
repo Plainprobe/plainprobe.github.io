@@ -63,7 +63,11 @@ Run `nzDtStDO5qxqd0QBr` on 2026-12-05: status SUCCEEDED, 50 item(s), 2.6 s of ru
 
 [Try it now with your own input](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=sitemap-xml-to-csv)
 
-## FAQ
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
+## Frequently asked questions
 
 **What if the site has no sitemap?**
 
@@ -77,7 +81,7 @@ Yes, .xml.gz files are decompressed automatically.
 
 No, it reads sitemaps only; that is what makes it fast and cheap.
 
-## Related
+## Related guides and tools
 
 - [Extract All URLs from a Sitemap Index, Nested or Image](https://plainprobe.github.io/use-cases/extract-urls-from-a-sitemap-index/)
 - [Find the Recently Updated Pages of Any Website](https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/)

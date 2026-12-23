@@ -96,7 +96,7 @@ Run `Z3Mslzd6t1AcxcAnd` on 2026-12-05: status SUCCEEDED, 1 item(s), 2.6 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-in-python)
 
-## FAQ
+## Frequently asked questions
 
 **Is there a free option?**
 
@@ -110,7 +110,7 @@ Yes: client.actor(...).start() returns at once; read the dataset when the run fi
 
 Each segment has start and end in seconds and the caption text, so you can cite an exact moment.
 
-## Related
+## Related guides and tools
 
 - [YouTube Transcript API Blocked on a Cloud Server: What Works](https://plainprobe.github.io/use-cases/youtube-transcript-api-blocked-on-cloud-server/)
 - [YouTube Transcript Chunks for LangChain or LlamaIndex RAG](https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/)

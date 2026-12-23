@@ -158,7 +158,12 @@ Run `ghPAy0Ju5YNrI7Tpe` on 2026-12-23: status SUCCEEDED, 3 item(s), 5.4 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=bulk-siren-lookup-from-a-csv)
 
-## FAQ
+## Official references
+
+- [French government company search API](https://recherche-entreprises.api.gouv.fr/docs/): free and without a key.
+- [Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr/): the French government's company pages, to check one by hand.
+
+## Frequently asked questions
 
 **Where does the data come from?**
 
@@ -172,7 +177,7 @@ No. Give a SIREN, a SIRET or a website.
 
 $0.005 per company found. A company that is not found is not charged.
 
-## Related
+## Related guides and tools
 
 - [Get the French VAT Number from a SIREN (Bulk)](https://plainprobe.github.io/use-cases/french-vat-number-from-siren/)
 - [How to Check a French Company by SIREN or SIRET](https://plainprobe.github.io/guides/check-french-company-siren/)

@@ -43,6 +43,10 @@ Registry codes have 8 digits; the last one is a modulo 11 check digit (weights 1
 - The file is refreshed daily, so a change made today may appear tomorrow.
 - It holds identity data only: no annual reports or board members.
 
+## Official references
+
+- [e-Business Register of Estonia](https://ariregister.rik.ee/eng): search one company by hand.
+
 ## Frequently asked questions
 
 **How do I look up an Estonian company by registry code?**

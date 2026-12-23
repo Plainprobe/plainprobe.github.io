@@ -39,6 +39,10 @@ We sampled 50 small-business websites: plumbers in Lyon, employment lawyers in M
 - In the EU and UK, rely on legitimate interest for B2B contact, inform the people within a month (GDPR art. 14), and honour objections and unsubscribe requests immediately.
 - Respect robots.txt and do not get around captchas or bot protection.
 
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
 ## Frequently asked questions
 
 **How do I find the contact e-mail of a website?**

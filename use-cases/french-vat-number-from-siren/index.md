@@ -99,7 +99,12 @@ Run `bBITU6VHhjcqrGhp9` on 2026-12-23: status SUCCEEDED, 2 item(s), 5.7 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=french-vat-number-from-siren)
 
-## FAQ
+## Official references
+
+- [VIES, by the European Commission](https://ec.europa.eu/taxation_customs/vies/): check one VAT number by hand.
+- [Insee: SIREN number](https://www.insee.fr/fr/metadonnees/definition/c2047): the official definition, in French.
+
+## Frequently asked questions
 
 **How is the French VAT key computed?**
 
@@ -113,7 +118,7 @@ The run shown here returns the number, not a VIES answer. Check it in VIES befor
 
 A company not registered for intra-EU VAT still has a computable number.
 
-## Related
+## Related guides and tools
 
 - [Bulk SIREN Lookup from a CSV (French Companies)](https://plainprobe.github.io/use-cases/bulk-siren-lookup-from-a-csv/)
 - [Supplier Due Diligence in Europe: FR, NO, FI, EE Registers](https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/)

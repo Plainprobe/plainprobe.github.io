@@ -50,7 +50,7 @@ Run `Hz8cRKmkkmJayNUlc` on 2026-12-05: status SUCCEEDED, 1 item(s), 5.0 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=mobile-screenshot-of-a-website)
 
-## FAQ
+## Frequently asked questions
 
 **Which phone does mobile emulate?**
 
@@ -64,7 +64,7 @@ It is Chromium emulating a phone, which renders the site's mobile layout.
 
 Use device tablet.
 
-## Related
+## Related guides and tools
 
 - [Website Thumbnail API: WebP Previews of Any URL](https://plainprobe.github.io/use-cases/website-thumbnail-api/)
 - [Take Dark Mode Screenshots of Websites](https://plainprobe.github.io/use-cases/dark-mode-screenshot-of-a-website/)

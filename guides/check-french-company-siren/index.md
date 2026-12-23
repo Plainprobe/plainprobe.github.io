@@ -40,6 +40,12 @@ Other tools on the Apify Store collect French company data by scraping third-par
 
 Sole traders (entrepreneurs individuels) are natural persons: their name and address are personal data under the GDPR. Company directors are also natural persons. If you only need to check the company, avoid collecting them; Plainprobe deliberately returns no personal data.
 
+## Official references
+
+- [Insee: SIREN number](https://www.insee.fr/fr/metadonnees/definition/c2047): the official definition, in French.
+- [French government company search API](https://recherche-entreprises.api.gouv.fr/docs/): free and without a key.
+- [Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr/): the French government's company pages, to check one by hand.
+
 ## Frequently asked questions
 
 **What is the difference between SIREN and SIRET?**

@@ -64,6 +64,10 @@ You want HTTP 200, a `text/plain` or `text/markdown` content type, a first line 
 - llms.txt is a proposal; adding it does not guarantee any AI assistant will read or cite your site.
 - It does not control access: use robots.txt for that.
 
+## Official references
+
+- [The llms.txt proposal](https://llmstxt.org/): the format, described by its author; not a web standard.
+
 ## Frequently asked questions
 
 **What is an llms.txt file?**

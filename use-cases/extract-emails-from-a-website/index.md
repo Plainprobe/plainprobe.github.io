@@ -96,7 +96,11 @@ Large sites often publish no generic address at all and send people to forms: th
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=extract-emails-from-a-website)
 
-## FAQ
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
+## Frequently asked questions
 
 **Does it guess addresses like firstname@domain?**
 
@@ -110,7 +114,7 @@ Collecting addresses an organisation publishes is possible on the basis of legit
 
 It belongs to another domain (for example an outsourced privacy officer or a mailing-list host); it is kept apart so it does not pollute your main field.
 
-## Related
+## Related guides and tools
 
 - [Find the E-mail Address of a Domain Name](https://plainprobe.github.io/use-cases/find-email-address-from-domain-name/)
 - [Get E-mails for a Google Sheet of Websites (No Code)](https://plainprobe.github.io/use-cases/emails-from-a-google-sheet-of-websites/)

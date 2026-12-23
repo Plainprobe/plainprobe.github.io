@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Find the Phone Numbers of Company Websites (E.164 Format)
 
@@ -95,7 +95,11 @@ One of the two sites refused automated visits; the Actor reports it as blocked i
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-phone-numbers-of-company-websites)
 
-## FAQ
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
+## Frequently asked questions
 
 **What is E.164?**
 
@@ -109,7 +113,7 @@ It returns only numbers published on the site; most are switchboards or support 
 
 No; only websites where contacts were found are charged.
 
-## Related
+## Related guides and tools
 
 - [Find the Social Media Profiles of a Company from Its Website](https://plainprobe.github.io/use-cases/find-social-media-profiles-of-a-website/)
 - [Find the Contact Page and Contact Form URL of Websites](https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/)

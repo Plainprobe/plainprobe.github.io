@@ -157,7 +157,12 @@ Run `9vyHpV0PcYgMRB2o0` on 2026-12-23: status SUCCEEDED, 3 item(s), 3.6 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=supplier-due-diligence-across-europe)
 
-## FAQ
+## Official references
+
+- [European e-Justice Portal: business registers](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu_en): official search across EU countries.
+- [VIES, by the European Commission](https://ec.europa.eu/taxation_customs/vies/): check one VAT number by hand.
+
+## Frequently asked questions
 
 **Which countries are covered?**
 
@@ -171,7 +176,7 @@ No, by number only.
 
 Yes; each record names its source register.
 
-## Related
+## Related guides and tools
 
 - [Check if a French Company Is Closed or Insolvent (BODACC)](https://plainprobe.github.io/use-cases/check-if-a-french-company-is-closed/)
 - [Get the French VAT Number from a SIREN (Bulk)](https://plainprobe.github.io/use-cases/french-vat-number-from-siren/)

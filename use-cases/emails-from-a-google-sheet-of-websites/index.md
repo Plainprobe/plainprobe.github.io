@@ -118,7 +118,11 @@ Run `Myhgh4R8awcjR5Zw0` on 2026-12-05: status SUCCEEDED, 3 item(s), 3.1 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=emails-from-a-google-sheet-of-websites)
 
-## FAQ
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
+## Frequently asked questions
 
 **How many sites can I process?**
 
@@ -132,7 +136,7 @@ Each row has the input value, so join on it rather than relying on order.
 
 No; only websites where at least one contact was found are charged.
 
-## Related
+## Related guides and tools
 
 - [Extract E-mail Addresses from a Website's Own Pages](https://plainprobe.github.io/use-cases/extract-emails-from-a-website/)
 - [Find the Phone Numbers of Company Websites (E.164 Format)](https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/)

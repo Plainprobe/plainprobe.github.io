@@ -68,7 +68,7 @@ The article came back as 2,992 words of Markdown (about 8,331 tokens) in 19 chun
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=web-page-to-markdown-for-rag)
 
-## FAQ
+## Frequently asked questions
 
 **Does it run JavaScript?**
 
@@ -86,7 +86,7 @@ It converts the URLs you give. To list every page of a site first, use the sitem
 
 $0.001 per page converted with content; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty pages are free.
 
-## Related
+## Related guides and tools
 
 - [Turn Documentation Pages into Markdown for an LLM or RAG](https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/)
 - [YouTube Transcript Chunks for LangChain or LlamaIndex RAG](https://plainprobe.github.io/use-cases/youtube-transcript-chunks-for-langchain-rag/)

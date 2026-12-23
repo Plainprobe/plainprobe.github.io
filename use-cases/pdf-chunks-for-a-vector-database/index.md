@@ -60,7 +60,7 @@ Run `EaLe7GUL727ByY2d0` on 2026-12-23: status SUCCEEDED, 1 item(s), 4.3 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=pdf-chunks-for-a-vector-database)
 
-## FAQ
+## Frequently asked questions
 
 **Does each chunk carry its page number?**
 
@@ -74,7 +74,7 @@ No, tokenEstimate is an estimate; your model's tokenizer may count differently.
 
 $0.001 per page or document with readable content. This 19-page PDF counts as one.
 
-## Related
+## Related guides and tools
 
 - [PDF URL to Markdown Text in Python, in One API Call](https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/)
 - [Convert a Web Page to Markdown for RAG (Main Content Only)](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/)

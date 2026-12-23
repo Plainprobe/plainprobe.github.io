@@ -2256,6 +2256,9 @@ By Plainprobe · Updated 23 December 2026
  No LinkedIn, no paid contact database, no guessed personal e-mail addresses.
  Names and titles are personal data under the GDPR: document your legitimate interest, keep only what you need, honour objections and unsubscribe requests, and do not use them for unsolicited mass e-mailing. You are responsible for how you use the data.
 
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
  Frequently asked questions
  How do I find the decision makers of a company from its domain?
  Read the company's own public pages: the about, team, leadership and legal notice pages usually name the founders and executives, and many sites also describe them in schema.org markup. Keep only people whose title is a senior role at that company.
@@ -2309,6 +2312,9 @@ By Plainprobe · Updated 23 December 2026
  Companies that use Workday, post only on LinkedIn or on their own site are not covered by this method.
  Posting dates are those the ATS exposes (publication or last update, depending on the system).
  Job postings say what a company wants to hire, not what it will actually hire.
+
+ Official references
+ Greenhouse Job Board API : the public endpoints and their fields.
 
  Frequently asked questions
  How do I know if a company is hiring?
@@ -2436,6 +2442,9 @@ By Plainprobe · Updated 23 December 2026
  In the EU and UK, rely on legitimate interest for B2B contact, inform the people within a month (GDPR art. 14), and honour objections and unsubscribe requests immediately.
  Respect robots.txt and do not get around captchas or bot protection.
 
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
  Frequently asked questions
  How do I find the contact e-mail of a website?
  Look at the contact page, the legal notice (imprint, mentions légales) and the footer, and search the page source for mailto: links. Many sites hide addresses as name [at] domain [dot] com or behind Cloudflare email protection, which a simple search misses.
@@ -2486,6 +2495,10 @@ By Plainprobe · Updated 23 December 2026
 
  Connect it to your agent or code
  Copy-paste setup for MCP (Claude, Cursor) , Python , HTTP and n8n , or try YouTube Transcript for AI on Apify .
+
+ Official references
+ YouTube Data API: captions.download : the official method and the permissions it needs.
+ YouTube Help: automatic captioning : why quality varies and when captions are missing.
 
  Frequently asked questions
  How do I get the transcript of a YouTube video?
@@ -2549,6 +2562,10 @@ By Plainprobe · Updated 23 December 2026
 
  Connect it to your agent or code
  Copy-paste setup for MCP (Claude, Cursor) , Python , HTTP and n8n , or try YouTube Transcript for AI on Apify .
+
+ Official references
+ WebVTT, by the W3C : the caption format, cue by cue.
+ YouTube Data API: captions.download : the official method and the permissions it needs.
 
  Frequently asked questions
  Why does every line appear two or three times in my YouTube subtitle file?
@@ -2696,6 +2713,10 @@ print(transcript("dQw4w9WgXcQ")[0])
 
  Connect it to your agent or code
  Copy-paste setup for MCP (Claude, Cursor) , Python , HTTP and n8n , or try YouTube Transcript for AI on Apify .
+
+ Official references
+ YouTube Data API: captions.download : the official method and the permissions it needs.
+ YouTube Help: automatic captioning : why quality varies and when captions are missing.
 
  Frequently asked questions
  Why does youtube-transcript-api fail on my server?
@@ -3119,6 +3140,11 @@ By Plainprobe · Updated 23 December 2026
  Personal data
  Sole traders (entrepreneurs individuels) are natural persons: their name and address are personal data under the GDPR. Company directors are also natural persons. If you only need to check the company, avoid collecting them; Plainprobe deliberately returns no personal data.
 
+ Official references
+ Insee: SIREN number : the official definition, in French.
+ French government company search API : free and without a key.
+ Annuaire des Entreprises : the French government's company pages, to check one by hand.
+
  Frequently asked questions
  What is the difference between SIREN and SIRET?
  SIREN is the 9-digit number of the company; SIRET is the 14-digit number of one of its establishments (SIREN plus a 5-digit NIC).
@@ -3170,6 +3196,10 @@ Disallow: /
 
  6. Audit many sites at once
  Checking robots.txt rules, llms.txt, JavaScript-only content, metadata and broken links by hand takes time for one site and is impractical for fifty. Plainprobe Website SEO & AI Readiness Audit runs these checks on a list of sites and returns scores out of 100 and a ranked fix list per site, for $0.003 per audited page. Free alternatives exist for single checks: robots.txt testers in Google Search Console and Bing Webmaster Tools, and validators for structured data such as the Schema Markup Validator.
+
+ Official references
+ RFC 9309, Robots Exclusion Protocol : the robots.txt standard.
+ Google crawlers overview : user agents and robots.txt tokens.
 
  Frequently asked questions
  How do I allow ChatGPT, Claude and Perplexity to read my site?
@@ -3328,6 +3358,10 @@ By Plainprobe · Updated 23 December 2026
  Checking many companies at once
  For supplier onboarding or CRM cleaning, the same checks run over a list. Plainprobe Company Enrichment takes company numbers in Company IDs ( FR:552100554 , NO:923609016 , FI:2336509-6 , EE:10137319 or LEI:<20 characters> ) and returns one record with the same keys for every country: legal name, status, legal form, registered address, incorporation date and LEI when known. It never returns owners or directors. If you only have the website, give the domain instead: it finds the identifiers published on the legal pages and checks them in the registers, VIES and GLEIF. $5.00 per 1,000 companies found; not-found and invalid entries are free.
 
+ Official references
+ European e-Justice Portal: business registers : official search across EU countries.
+ VIES, by the European Commission : check one VAT number by hand.
+
  Frequently asked questions
  What is an LEI?
  A Legal Entity Identifier: a 20-character code (ISO 17442) that identifies a legal entity worldwide. The GLEIF database of all LEIs is free to query through a public API.
@@ -3439,6 +3473,10 @@ By Plainprobe · Updated 23 December 2026
 
  Personal data
  Legal notices identify companies, but they can also name people (a publication director, a sole trader). Keep to what you need: the legal entity and business contacts the company publishes. If you store contact details, your legal basis is usually legitimate interest under the GDPR; record it, honour the right to object and offer an unsubscribe link in any prospecting e-mail. Company Enrichment by Domain returns business contacts only and no directors' names; you remain responsible for how you use the results.
+
+ Official references
+ European e-Justice Portal: business registers : official search across EU countries.
+ RFC 9083, RDAP responses : the meaning of each JSON field.
 
  Frequently asked questions
  How do I find out which company is behind a website?
@@ -3586,6 +3624,9 @@ By Plainprobe · Updated 23 December 2026
  GET https://plainprobe-x402.plainprobe.workers.dev/v1/identity?domain=hetzner.com 
  It answers 402 Payment Required with the price, $0.01 per verified identity, paid in USDC on Base; only verified answers are charged, and not found, invalid input and errors are free. If you already have the VAT number, GET /v1/vat?vat= checks it in VIES. Details: Plainprobe for AI agents . To find the full legal identity behind a website, not only its VAT number, see How to find the company behind a website .
 
+ Official references
+ VIES, by the European Commission : check one VAT number by hand.
+
  Frequently asked questions
  Where is the VAT number on a company website?
  In the legal notice (Impressum, mentions légales, imprint, aviso legal, note legali), usually linked from the footer; otherwise in the footer itself, the terms of sale, the privacy policy or on invoices. Italian websites often print the partita IVA in the footer of every page.
@@ -3642,6 +3683,10 @@ curl -sI https://example.com/sitemap_index.xml
  A sitemap lists what the owner declares: orphan or forgotten pages may be missing, and some listed URLs may redirect or return errors (see how to find broken links ).
  Some sites publish no sitemap at all; a polite crawler that respects robots.txt is then the only option.
  Check that the sitemap URLs belong to the site you asked for: an index can point to other hosts.
+
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+ RFC 9309, Robots Exclusion Protocol : the robots.txt standard.
 
  Frequently asked questions
  How do I find all the pages of a website?
@@ -3700,6 +3745,9 @@ By Plainprobe · Updated 23 December 2026
  Some sites set every lastmod to today: the date filter then returns everything, and list comparison is the fix.
  Sitemaps can lag behind publication by minutes to days, depending on the site's CMS.
 
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+
  Frequently asked questions
  How can I see the new pages a website published?
  Read its XML sitemaps and keep the URLs whose lastmod date is recent, for example the last 7 days. For sites whose dates are unreliable, save the full URL list and compare it with the next one: URLs that were not there before are the new pages.
@@ -3755,6 +3803,10 @@ By Plainprobe · Updated 23 December 2026
  Only publishers with a Google News sitemap are covered; for blogs, an RSS or Atom feed gives the same rows.
  The filter sees headlines and keywords, not the article text: a topic named only in the body is missed.
  Many publishers no longer fill news:keywords ; the headline is then the only field matched.
+
+ Official references
+ Google: news sitemaps : required tags and the two-day rule.
+ Sitemaps XML protocol : tags, index files and size limits.
 
  Frequently asked questions
  What is a Google News sitemap?
@@ -3850,6 +3902,9 @@ By Plainprobe · Updated 23 December 2026
  Check politely: limit concurrency and respect robots.txt.
  A link that works today can break tomorrow; schedule the check.
 
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
+
  Frequently asked questions
  How do I find broken links on a website?
  Fetch each page, extract every <a href>, request each target (a HEAD or a short GET) and keep those answering 404, 410, 5xx or failing DNS. For a whole site, start from the sitemap so you also reach pages that nothing links to.
@@ -3904,6 +3959,10 @@ done < urls.txt
  Check politely: limit concurrency per domain and respect each site's terms.
  Results are a snapshot; schedule the check for links that matter. To tell an outage from a DNS, SSL or timeout failure, see how to check if a website is down .
 
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
+ MDN: redirections in HTTP : permanent and temporary redirects.
+
  Frequently asked questions
  How do I check the HTTP status code of a URL?
  Run curl -s -o /dev/null -w '%{http_code}' URL for the final code, or curl -sIL URL to see every hop of the redirect chain. For hundreds of URLs, use a bulk checker that returns the status, final URL and each redirect hop as JSON.
@@ -3956,6 +4015,9 @@ By Plainprobe · Updated 23 December 2026
  A 200 does not prove the page works: an error page can return 200 (a soft 404).
  This is not a replacement for a full monitoring service with alerting from several regions.
 
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
+
  Frequently asked questions
  How do I check if a website is down for everyone or just me?
  Request it from another network: run curl -s -o /dev/null -w '%{http_code}' URL from a server or a cloud tool. If it answers 200 there but not for you, the problem is local (DNS cache, firewall, VPN, ISP). If it fails everywhere, the site is down.
@@ -4003,6 +4065,9 @@ node -e "const {chromium}=require('playwright');(async()=>{const b=await chromiu
  Very long pages are split into many sheets; a full-page image may suit visual records better.
  Respect each site's terms and robots.txt, and convert only public pages.
 
+ Official references
+ MDN: printing with CSS : how a page chooses its print layout.
+
  Frequently asked questions
  How do I save a web page as a PDF?
  For one page, use the browser's Print dialog and choose Save as PDF. For many pages or a scheduled job, a headless browser (Chromium through Playwright or Puppeteer) renders each URL and prints it to PDF with the same settings every time.
@@ -4049,6 +4114,9 @@ By Plainprobe · Updated 23 December 2026
  Password-protected files cannot be converted.
  Charts and SmartArt are images or drawings, not text.
  Convert only documents you are allowed to process.
+
+ Official references
+ Pandoc user's guide : input and output formats, with every option.
 
  Frequently asked questions
  How do I convert a Word document to Markdown?
@@ -4103,6 +4171,11 @@ curl -s -H 'accept: application/dns-json' \
  DKIM selectors cannot be listed from DNS, so a missing DKIM result is not proof of absence.
  Records show the published policy, not whether mail actually passes.
 
+ Official references
+ RFC 9989, DMARC : the current DMARC standard, May 2026; it replaces RFC 7489.
+ RFC 7208, Sender Policy Framework : SPF syntax and the 10-lookup limit.
+ RFC 6376, DKIM Signatures : selectors and the public key record.
+
  Frequently asked questions
  How do I check a domain's DMARC record?
  Query the TXT record of _dmarc.example.com. A valid record starts with v=DMARC1 and its p= tag says what receivers should do with failing mail: none (monitor), quarantine or reject.
@@ -4147,6 +4220,9 @@ By Plainprobe · Updated 23 December 2026
  Limits to keep in mind
  Only entities active in financial markets usually have an LEI; many small companies have none.
  Name search matches the registered legal name, so try the full legal form (ASA, SA, Oyj).
+
+ Official references
+ GLEIF API : the official source of LEI data.
 
  Frequently asked questions
  What is an LEI code?
@@ -4199,6 +4275,9 @@ By Plainprobe · Updated 23 December 2026
  Sole proprietorships (ENK) are registered under a person's name: treat them as personal data.
  The register gives legal facts, not financial statements; annual accounts are a separate Brreg service.
 
+ Official references
+ Brønnøysund open data documentation : the Norwegian register's own API.
+
  Frequently asked questions
  How do I look up a Norwegian company by organisation number?
  Call the free Brønnøysund Register Centre API: https://data.brreg.no/enhetsregisteret/api/enheter/923609016 returns the name, legal form, address, NACE code and bankruptcy or liquidation flags as JSON. No key is needed.
@@ -4244,6 +4323,9 @@ By Plainprobe · Updated 23 December 2026
  Limits to keep in mind
  Sole traders (toiminimi) are registered under a person's name: treat them as personal data.
  Financial statements are not in this API.
+
+ Official references
+ PRH open data : the Finnish register's own API.
 
  Frequently asked questions
  How do I look up a Finnish company by Business ID?
@@ -4292,6 +4374,9 @@ unzip -p ee.zip | grep -m1 ';12417834;' | cut -d';' -f1-7
  Limits to keep in mind
  The file is refreshed daily, so a change made today may appear tomorrow.
  It holds identity data only: no annual reports or board members.
+
+ Official references
+ e-Business Register of Estonia : search one company by hand.
 
  Frequently asked questions
  How do I look up an Estonian company by registry code?
@@ -4347,6 +4432,9 @@ print(markdownify(str(main), heading_style='ATX'))
  Limits to keep in mind
  Pages rendered only by JavaScript need a headless browser first.
  Convert only pages you may process, and respect each site's terms and robots.txt.
+
+ Official references
+ Pandoc user's guide : input and output formats, with every option.
 
  Frequently asked questions
  How do I convert a web page to Markdown?
@@ -4441,6 +4529,9 @@ By Plainprobe · Updated 23 December 2026
  RDAP shows registration data, not who runs the website.
  Do not collect the personal contact details that some registries still publish.
 
+ Official references
+ RFC 9083, RDAP responses : the meaning of each JSON field.
+
  Frequently asked questions
  What is RDAP and does it replace WHOIS?
  RDAP (Registration Data Access Protocol) is the JSON successor of WHOIS. ICANN made it the reference protocol for generic top-level domains, so registrar, dates and status now come as structured JSON instead of free text that differs by registry.
@@ -4488,6 +4579,9 @@ By Plainprobe · Updated 23 December 2026
  A valid date does not mean a valid chain: check the issuer and hostname match too.
  Only check hosts you are allowed to probe; one TLS handshake per host per day is plenty.
  An expired certificate takes the site down for visitors: see how to check if a website is down for what that failure looks like.
+
+ Official references
+ RFC 5280, X.509 certificates : the validity dates of a certificate.
 
  Frequently asked questions
  How do I check when an SSL certificate expires?
@@ -4541,6 +4635,10 @@ By Plainprobe · Updated 23 December 2026
  Scan only sites you own or are allowed to test, and keep the request rate low.
  Security headers do not affect speed; to check loading performance, see how to check Core Web Vitals .
 
+ Official references
+ MDN: HTTP headers : every header with its values and browser support.
+ MDN: Content-Security-Policy : directives, one by one.
+
  Frequently asked questions
  Which HTTP security headers should a website send?
  The usual six are Strict-Transport-Security (HSTS), Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (or CSP frame-ancestors), Referrer-Policy and Permissions-Policy.
@@ -4585,6 +4683,9 @@ By Plainprobe · Updated 23 December 2026
  Limits to keep in mind
  Guessing selectors can miss a custom one: "not found" means "not found among the selectors tried".
  A published key does not prove that every message is signed: check DMARC reports for that.
+
+ Official references
+ RFC 6376, DKIM Signatures : selectors and the public key record.
 
  Frequently asked questions
  How do I find a domain's DKIM record?
@@ -4652,6 +4753,9 @@ curl -s https://yoursite.com/llms.txt | grep -cE '\[[^]]+\]\([^)]+\)'
  Limits to keep in mind
  llms.txt is a proposal; adding it does not guarantee any AI assistant will read or cite your site.
  It does not control access: use robots.txt for that.
+
+ Official references
+ The llms.txt proposal : the format, described by its author; not a web standard.
 
  Frequently asked questions
  What is an llms.txt file?
@@ -4723,6 +4827,10 @@ curl -s -H 'accept: application/dns-json' \
  MX shows who receives mail, not who sends it or which mailbox app people use.
  Self-hosted or unknown hosts cannot be named; the raw host is still returned.
 
+ Official references
+ RFC 5321, SMTP : how MX records decide where mail goes.
+ RFC 7208, Sender Policy Framework : SPF syntax and the 10-lookup limit.
+
  Frequently asked questions
  How do I find which e-mail provider a domain uses?
  Look up the domain's MX records. The host names point to the service that receives its mail: aspmx.l.google.com means Google Workspace, *.mail.protection.outlook.com means Microsoft 365, *.protonmail.ch means Proton Mail, *.mail.ovh.net means OVHcloud.
@@ -4776,6 +4884,10 @@ Disallow: /
 
  6. Test AI crawlers in bulk
  Policies really differ per crawler: on 2 December 2026 lemonde.fr blocked ClaudeBot, Google-Extended and CCBot but allowed GPTBot (details in Is your website ready for AI crawlers? ). Plainprobe Website SEO & AI Readiness Audit applies RFC 9309 to the robots.txt of each site for 12 AI crawlers and returns, per crawler, allowed or blocked and the rule that decided, at $0.003 per audited page. For one site, the robots.txt report in Google Search Console shows how Google fetched your file.
+
+ Official references
+ RFC 9309, Robots Exclusion Protocol : the robots.txt standard.
+ How Google interprets robots.txt : group matching and rule precedence.
 
  Frequently asked questions
  Which rule wins when Allow and Disallow both match?
@@ -4835,6 +4947,9 @@ By Plainprobe · Updated 23 December 2026
  Field data needs enough Chrome traffic; small sites get lab data only.
  Lab results vary by a few points from run to run.
  The audit measures the start page only, not every page.
+
+ Official references
+ Web Vitals, by Google : definitions and thresholds of LCP, INP and CLS.
 
  Frequently asked questions
  What are good Core Web Vitals values?
@@ -4947,6 +5062,10 @@ def valid_siret(s: str) -> bool:
  Checking a whole list
  Plainprobe Company Enrichment takes the list in Company IDs ( FR:552100554 or FR:55210055400013 ), returns one clean record per company from the official open data (legal name, status, address, activity code, VAT number, LEI when known) at $5.00 per 1,000 companies found, and does not charge malformed or unknown numbers.
 
+ Official references
+ Insee: SIREN number : the official definition, in French.
+ Annuaire des Entreprises : the French government's company pages, to check one by hand.
+
  Frequently asked questions
  How do I check that a SIREN number is valid?
  It must have 9 digits and pass the Luhn checksum: from the right, double every second digit, subtract 9 from results above 9, add everything; the total must be a multiple of 10. 552032534 (Danone) passes; 552032535 fails.
@@ -5055,6 +5174,9 @@ By Plainprobe · Updated 23 December 2026
  Inform the people you contact within a month and say where you found their address (GDPR art. 14).
  Honour objections and unsubscribe requests immediately, and do not keep data longer than needed.
  No sensitive data and no data about minors.
+
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
 
  Frequently asked questions
  How do I extract e-mails from a list of websites?
@@ -5187,6 +5309,9 @@ By Plainprobe · Updated 23 December 2026
 
  4. Costs and limits
  Status mode is not charged per URL: only the standard Actor start event ($0.00005 per GB of memory per run) and the Apify compute of the run. In our test on 11 December 2026, 3 URLs were checked in 3.1 seconds. The checker makes plain HTTP requests: pages that only answer a real browser or need a login are reported, not rendered. To find broken links inside the pages of a site rather than in a list, see find broken links on a website ; for status codes outside n8n, see check HTTP status and redirects in bulk .
+
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
 
  Frequently asked questions
  How do I check if a list of URLs is broken in n8n?
@@ -5375,7 +5500,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-text/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  YouTube Transcript to Text: Clean Plain Text from Any Video
  Copying the transcript panel of YouTube gives you one line per caption fragment, timestamps in the middle of sentences and [Music] tags. For reading, quoting or pasting into an AI model you want the spoken words as normal paragraphs.
@@ -5418,7 +5543,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it work when the video has only automatic captions?
  Yes. Manual captions are preferred when they exist; otherwise the automatic ones are used and the item says captionType auto.
 
@@ -5428,7 +5553,7 @@ Updated 5 December 2026
  What if a video has no captions at all?
  The item comes back with status no_captions and is not charged. The Actor does not download or transcribe audio.
 
- Related
+ Related guides and tools
  Download a YouTube Transcript as SRT or VTT Subtitles 
  YouTube Transcript to Markdown Notes (Obsidian, Notion) 
  Get a YouTube Transcript in Python (with Timestamps) 
@@ -5438,7 +5563,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-srt-subtitles/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Download a YouTube Transcript as SRT or VTT Subtitles
  Video editors, translators and accessibility teams need the captions of a video as a subtitle file with timings (SRT for most editors, VTT for the web), not as loose text.
@@ -5479,7 +5604,10 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ WebVTT, by the W3C : the caption format, cue by cue.
+
+ Frequently asked questions
  Is SRT or VTT better?
  SRT is accepted by almost every desktop editor (Premiere, DaVinci Resolve, CapCut). VTT is the web standard for the HTML video element and supports styling.
 
@@ -5489,7 +5617,7 @@ Updated 5 December 2026
  Does it translate subtitles?
  No. It returns the captions that exist on YouTube; translate the SRT with your own tool if needed.
 
- Related
+ Related guides and tools
  YouTube Transcript to Text: Clean Plain Text from Any Video 
  Get a YouTube Transcript in French, Spanish or Any Language 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -5544,7 +5672,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ YouTube Data API: captions.download : the official method and the permissions it needs.
+
+ Frequently asked questions
  Why does youtube-transcript-api work locally but not on my server?
  YouTube treats traffic from data-centre IP ranges (AWS, GCP, Azure, most VPS) much more strictly than home connections, so the same request is blocked once deployed.
 
@@ -5554,7 +5685,7 @@ Updated 23 December 2026
  Is this a way around YouTube's rules?
  It reads only public captions, without an account and without downloading videos. Check that your use of the text respects the rights of the creators.
 
- Related
+ Related guides and tools
  Get a YouTube Transcript in Python (with Timestamps) 
  Download All Transcripts of a YouTube Channel in Bulk 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -5646,7 +5777,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Is there a free option?
  The open-source youtube-transcript-api package is free and fine on a home connection. The Actor is the paid option for servers and batches; the first 100 transcripts per Apify account are free until 31 January 2027.
 
@@ -5656,7 +5787,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
  What do segments look like?
  Each segment has start and end in seconds and the caption text, so you can cite an exact moment.
 
- Related
+ Related guides and tools
  YouTube Transcript API Blocked on a Cloud Server: What Works 
  YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -5665,7 +5796,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
 
 ## https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Download All Transcripts of a YouTube Channel in Bulk
  Researching a creator, building a knowledge base from a channel or tracking what a competitor says means reading dozens of videos. Copying transcripts one by one does not scale.
@@ -5724,7 +5855,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  How many videos can I take from one channel?
  Set the limit as high as you need; each transcript is charged once and videos without captions are free.
 
@@ -5734,7 +5865,7 @@ Updated 5 December 2026
  Can I get only new videos?
  Run it on a schedule with a small limit and keep the videoId values you already have.
 
- Related
+ Related guides and tools
  Get Transcripts of a Whole YouTube Playlist 
  Transcribe the Top YouTube Search Results for a Keyword 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -5743,7 +5874,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-playlist-transcripts/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Get Transcripts of a Whole YouTube Playlist
  Courses and lecture series live in playlists. To build notes, a study guide or a searchable index you need every episode's text, in order.
@@ -5850,7 +5981,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it keep the playlist order?
  Yes, videos are expanded in the order of the playlist.
 
@@ -5860,7 +5991,7 @@ Updated 5 December 2026
  Private or unlisted playlists?
  Private playlists cannot be read. Unlisted ones work if you have the link.
 
- Related
+ Related guides and tools
  Download All Transcripts of a YouTube Channel in Bulk 
  YouTube Transcript to Markdown Notes (Obsidian, Notion) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -5931,7 +6062,7 @@ docs = [Document(page_content=c["text"],
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Why not split the text myself?
  You can, but you lose the timing of each passage. The Actor builds chunks from the timed captions and keeps start, end, chapter and a deep link per chunk.
 
@@ -5941,7 +6072,7 @@ docs = [Document(page_content=c["text"],
  Does it work with LlamaIndex?
  Yes: build TextNode objects with the same text and metadata.
 
- Related
+ Related guides and tools
  Get a YouTube Transcript in Python (with Timestamps) 
  Split a PDF into Chunks for a Vector Database 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
@@ -5951,7 +6082,7 @@ docs = [Document(page_content=c["text"],
 
 ## https://plainprobe.github.io/use-cases/youtube-search-results-to-transcripts/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Transcribe the Top YouTube Search Results for a Keyword
  To learn what the top videos on a topic actually say (for content research, competitive analysis or a summary), you would search, open each video and copy its transcript by hand.
@@ -6007,7 +6138,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Which results are used?
  The top video results of YouTube search for the query, in YouTube's order; playlists and channels in the results are skipped.
 
@@ -6017,7 +6148,7 @@ Updated 5 December 2026
  Are ads or Shorts included?
  Ads are never included; only video results are taken.
 
- Related
+ Related guides and tools
  Get a YouTube Transcript in French, Spanish or Any Language 
  Download All Transcripts of a YouTube Channel in Bulk 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -6098,7 +6229,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  What if the language I want does not exist?
  With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged.
 
@@ -6108,7 +6239,7 @@ Updated 23 December 2026
  How do I know which languages a video has?
  availableLanguages lists every track with its code and whether it is manual or automatic.
 
- Related
+ Related guides and tools
  Download a YouTube Transcript as SRT or VTT Subtitles 
  Transcribe the Top YouTube Search Results for a Keyword 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -6117,7 +6248,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/youtube-transcript-to-markdown-notes/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  YouTube Transcript to Markdown Notes (Obsidian, Notion)
  A transcript is more useful as a note: a heading per chapter, the source link and date at the top, and timestamps you can click. Building that by hand takes longer than watching the video.
@@ -6154,7 +6285,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does every video have chapters?
  Only when the creator added them. Without chapters the note is a single section with timestamped paragraphs.
 
@@ -6164,7 +6295,7 @@ Updated 5 December 2026
  Are timestamps links?
  They are written as [m:ss] markers; add https://youtu.be/ID?t=SECONDS links if your notes app supports them.
 
- Related
+ Related guides and tools
  Get Transcripts of a Whole YouTube Playlist 
  YouTube Transcript to Text: Clean Plain Text from Any Video 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
@@ -6215,7 +6346,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Do I need code?
  No; the Apify app in Make covers it with two modules.
 
@@ -6225,7 +6356,7 @@ Updated 23 December 2026
  What does it cost?
  A Make operation per module plus the Actor's price per transcript; videos without captions are free.
 
- Related
+ Related guides and tools
  YouTube Transcript to Text: Clean Plain Text from Any Video 
  Download All Transcripts of a YouTube Channel in Bulk 
  Get YouTube Transcripts in n8n (Free Workflow Template) 
@@ -6321,7 +6452,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
+ Frequently asked questions
  Does it guess addresses like firstname@domain?
  No. Only addresses published on the site are returned, with the page where each was found.
 
@@ -6331,7 +6465,7 @@ Updated 23 December 2026
  Why is an address in otherEmails?
  It belongs to another domain (for example an outsourced privacy officer or a mailing-list host); it is kept apart so it does not pollute your main field.
 
- Related
+ Related guides and tools
  Find the E-mail Address of a Domain Name 
  Get E-mails for a Google Sheet of Websites (No Code) 
  How to Find the Contact E-mail and Phone of a Website 
@@ -6341,7 +6475,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-phone-numbers-of-company-websites/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find the Phone Numbers of Company Websites (E.164 Format)
  Phone numbers are written in dozens of national formats (01 53 73 22 22, +33 (0)1…, 0800 …). To load them into a CRM or a dialer you need one standard format and the country.
@@ -6426,7 +6560,10 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
+ Frequently asked questions
  What is E.164?
  The international format: a plus sign, the country code and the number without spaces, e.g. +33153732222. CRMs and dialers accept it everywhere.
 
@@ -6436,7 +6573,7 @@ Updated 5 December 2026
  Are blocked sites charged?
  No; only websites where contacts were found are charged.
 
- Related
+ Related guides and tools
  Find the Social Media Profiles of a Company from Its Website 
  Find the Contact Page and Contact Form URL of Websites 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
@@ -6528,7 +6665,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Are the profiles verified?
  They are the links the company publishes on its own website, which is the best public proof that they are official.
 
@@ -6538,7 +6675,7 @@ Updated 23 December 2026
  What if a site links a share button instead of a profile?
  Share and intent links are filtered out; only profile URLs are kept.
 
- Related
+ Related guides and tools
  Extract E-mail Addresses from a Website's Own Pages 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
@@ -6656,7 +6793,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
+ Frequently asked questions
  How many sites can I process?
  Thousands per run; for very large lists start the run asynchronously and download the result when it ends.
 
@@ -6666,7 +6806,7 @@ Updated 23 December 2026
  Do sites without contacts cost anything?
  No; only websites where at least one contact was found are charged.
 
- Related
+ Related guides and tools
  Extract E-mail Addresses from a Website's Own Pages 
  Find the Phone Numbers of Company Websites (E.164 Format) 
  Find E-mails From a List of Websites, With CSV Export 
@@ -6776,7 +6916,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European Commission: data protection : the rules on personal data in the EU.
+
+ Frequently asked questions
  Does it verify the mailbox exists?
  It checks that the domain has working mail servers (MX). It does not probe individual mailboxes, which servers treat as abuse.
 
@@ -6786,7 +6929,7 @@ Updated 23 December 2026
  Why not just use info@?
  Many domains do not have it, and mail to a non-existent address hurts your sender reputation.
 
- Related
+ Related guides and tools
  Extract E-mail Addresses from a Website's Own Pages 
  Check DMARC and SPF for a List of Domains (Bulk) 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
@@ -6795,7 +6938,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-contact-page-and-contact-form-urls/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find the Contact Page and Contact Form URL of Websites
  More and more organisations publish a form instead of an address. To reach them (press, partnership, a data request) you need the right page, in many languages: contact, contact-us, nous-contacter, kontakt.
@@ -6841,7 +6984,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it fill in the forms?
  No. It finds them; sending messages is up to you and must respect the site's terms.
 
@@ -6851,7 +6994,7 @@ Updated 5 December 2026
  Is a site with only a form charged?
  Yes: a website is charged when any public contact was found (e-mail, phone, contact page or form, social profile); sites with nothing are free.
 
- Related
+ Related guides and tools
  Find the Phone Numbers of Company Websites (E.164 Format) 
  Find the E-mail Address of a Domain Name 
  Website Contact & Email Finder: Emails, Phones, Socials: features, benchmark and prices 
@@ -6919,7 +7062,7 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Are headings and tables rebuilt?
  Tables yes, when their columns line up; headings no. On 23 December 2026, all 8 numbered tables of the BERT paper above came back as Markdown pipe tables. On the harder 26-page LoRA paper (arXiv 2106.09685) most did, but in one of them 6 of 14 rows stayed squeezed into a single cell. An unclear table stays as lines of text, so check the tables you rely on. If you need Markdown headings from a PDF, a local library such as pymupdf4llm does layout analysis.
 
@@ -6932,7 +7075,7 @@ open("bert.md", "w", encoding="utf-8").write(doc["markdown"])
  Is there a free way?
  Yes: pypdf or pymupdf run locally. Use the Actor when the files are URLs, when you mix PDFs with web pages and DOCX, or when you do not want binary dependencies on your server.
 
- Related
+ Related guides and tools
  Turn Documentation Pages into Markdown for an LLM or RAG 
  Convert a Web Page to Markdown for ChatGPT or Claude 
  How to Convert PDF to Markdown for LLMs and RAG (2026 Guide) 
@@ -6994,7 +7137,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Which formats are read?
  PowerPoint .pptx, Excel .xlsx, Word .docx, OpenDocument .odt and .ods, PDF, CSV, RSS/Atom feeds and HTML pages. Old binary .ppt, .xls and .doc files are not supported: save them in the newer format first.
 
@@ -7007,7 +7150,7 @@ Updated 23 December 2026
  Is there a free way?
  Yes: python-pptx and openpyxl run locally if you have the files. Use the Actor when the files are URLs, when you mix them with web pages and PDFs, or from an AI agent through the Apify MCP server.
 
- Related
+ Related guides and tools
  PDF URL to Markdown Text in Python, in One API Call 
  Turn Documentation Pages into Markdown for an LLM or RAG 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -7056,7 +7199,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it fetch the full article of each post?
  No. It converts what the feed contains (title, link, date, author, summary or content). To get full articles, send the post links to the same Actor as URLs.
 
@@ -7069,7 +7212,7 @@ Updated 23 December 2026
  Is there a free way?
  Yes: feedparser in Python. Use the Actor when you also convert web pages, PDFs or Office files in the same call, or from an AI agent through the Apify MCP server.
 
- Related
+ Related guides and tools
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
@@ -7163,7 +7306,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  How many URLs per run?
  Up to 1,000 URLs per run, fetched in parallel with retries. For bigger lists, split them into several runs.
 
@@ -7176,7 +7319,7 @@ Updated 23 December 2026
  Is there a free way?
  For a few pages, curl plus a local HTML-to-Markdown library works. Use the Actor when formats are mixed, lists are long, or some sites block cloud IPs.
 
- Related
+ Related guides and tools
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Convert an RSS or Atom Feed to Markdown for an LLM 
  Turn Web Pages Into Clean Markdown for an LLM (Real Run) 
@@ -7256,7 +7399,7 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Which Word formats are read?
  Word .docx and OpenDocument .odt. The old binary .doc format is not supported: save it as .docx first.
 
@@ -7269,7 +7412,7 @@ for doc in client.dataset(run.default_dataset_id).iterate_items():
  Is there a free way?
  Yes: pandoc or mammoth convert local files. Use the Actor when the files are URLs, when they are mixed with web pages and PDFs, when you want chunks with heading paths, or from an AI agent through the Apify MCP server.
 
- Related
+ Related guides and tools
  Convert PowerPoint and Excel Files to Markdown for an LLM 
  Batch Convert URLs, PDFs and Office Files to Markdown 
  How to Convert Word (DOCX) and PowerPoint to Markdown 
@@ -7338,7 +7481,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it run JavaScript?
  Yes, when needed: with JavaScript rendering on auto , a page is opened in a browser only when the plain HTML has too little text.
 
@@ -7351,7 +7494,7 @@ Updated 23 December 2026
  What does it cost?
  $0.001 per page converted with content; the first 100 are free (launch offer until 31 January 2027). Failed, blocked and empty pages are free.
 
- Related
+ Related guides and tools
  Turn Documentation Pages into Markdown for an LLM or RAG 
  YouTube Transcript Chunks for LangChain or LlamaIndex RAG 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
@@ -7413,7 +7556,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does each chunk carry its page number?
  No. A chunk has its index, headings, text and token estimate. The document has a page count.
 
@@ -7423,7 +7566,7 @@ Updated 23 December 2026
  Price?
  $0.001 per page or document with readable content. This 19-page PDF counts as one.
 
- Related
+ Related guides and tools
  PDF URL to Markdown Text in Python, in One API Call 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Extract Text from a PDF in n8n: Scans, Tables and URLs 
@@ -7487,7 +7630,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+
+ Frequently asked questions
  What if the site has no sitemap?
  The site row says NO_SITEMAP_FOUND with the paths tried; nothing is charged.
 
@@ -7497,7 +7643,7 @@ Updated 23 December 2026
  Does it crawl pages that are not in the sitemap?
  No, it reads sitemaps only; that is what makes it fast and cheap.
 
- Related
+ Related guides and tools
  Extract All URLs from a Sitemap Index, Nested or Image 
  Find the Recently Updated Pages of Any Website 
  Find All Pages of a Website: Sitemap, robots.txt, Bulk 
@@ -7564,7 +7710,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+
+ Frequently asked questions
  How deep does it follow indexes?
  Indexes inside indexes are followed; loops are detected.
 
@@ -7574,7 +7723,7 @@ Updated 23 December 2026
  Is there a URL limit?
  Max URLs per site caps the output (default 100) so a test run stays cheap; raise it for a full export.
 
- Related
+ Related guides and tools
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  List All Blog Posts of a Website (from Its Sitemap) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices 
@@ -7583,7 +7732,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find the Recently Updated Pages of Any Website
  To follow what a competitor publishes or changes, crawling the whole site every week is slow and heavy. Their sitemap already says which pages changed and when.
@@ -7639,7 +7788,10 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+
+ Frequently asked questions
  How reliable is lastmod?
  It is what the site declares. Most CMS update it on every edit; some set it to the build date for every page. Spot-check a few URLs.
 
@@ -7649,7 +7801,7 @@ Updated 5 December 2026
  Can I watch several competitors?
  Yes, list several sites; each is reported separately.
 
- Related
+ Related guides and tools
  Track Changes on a Competitor's Pricing Page 
  Convert a Sitemap.xml to CSV (All URLs with lastmod) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices 
@@ -7751,7 +7903,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Sitemaps XML protocol : tags, index files and size limits.
+
+ Frequently asked questions
  Are translations listed?
  Yes when the sitemap lists them; they appear as separate URLs and, if declared, in alternates.
 
@@ -7761,7 +7916,7 @@ Updated 23 December 2026
  What if the blog is on a subdomain?
  Enter the subdomain itself (blog.example.com).
 
- Related
+ Related guides and tools
  Extract All URLs from a Sitemap Index, Nested or Image 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  Sitemap URL Extractor: All URLs, lastmod, hreflang: features, benchmark and prices 
@@ -7869,7 +8024,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ MDN: redirections in HTTP : permanent and temporary redirects.
+
+ Frequently asked questions
  301 or 302?
  Each hop shows its status. Permanent moves should be 301 or 308.
 
@@ -7879,7 +8037,7 @@ Updated 23 December 2026
  Price?
  Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
- Related
+ Related guides and tools
  Bulk Check a List of URLs for 404 Errors 
  403 or 404? Tell a Blocked Link from a Dead Link 
  How to Check HTTP Status Codes and Redirects in Bulk 
@@ -7966,7 +8124,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
+
+ Frequently asked questions
  Can a missing page show as ok?
  Yes, when the site answers 200 for it, for example with a bot-check page or its home page. Open a few ok links by hand on sites you do not know.
 
@@ -7976,7 +8137,7 @@ Updated 23 December 2026
  Price?
  Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
- Related
+ Related guides and tools
  403 or 404? Tell a Blocked Link from a Dead Link 
  Check Redirect Chains After a Site Migration 
  Check Broken Links in Bulk in n8n: Status and Redirects 
@@ -8052,7 +8213,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ RFC 9110, HTTP Semantics : the meaning of each status code.
+
+ Frequently asked questions
  Why do some sites return 403 to checkers?
  Anti-bot systems refuse requests that do not look like a browser session. The page may well exist.
 
@@ -8062,7 +8226,7 @@ Updated 23 December 2026
  Price?
  Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
- Related
+ Related guides and tools
  Bulk Check a List of URLs for 404 Errors 
  Check Redirect Chains After a Site Migration 
  Find Broken Links on a Website, and Which Errors Matter 
@@ -8200,7 +8364,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it load the page in a browser?
  No. It reads the HTML, headers and public DNS records, so heavy client-side apps may reveal less.
 
@@ -8210,7 +8374,7 @@ Updated 23 December 2026
  Price?
  $0.005 per website with a legal identity or a public business contact found.
 
- Related
+ Related guides and tools
  Detect Which Websites Use WordPress or Shopify (Bulk Check) 
  Find the SaaS Tools a Company Uses from Its Domain 
  How to Find What Technology a Website Uses: Stack, DNS, SSL 
@@ -8303,7 +8467,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Can it detect headless WordPress?
  Only if the front end leaves WordPress traces. A fully headless site usually hides them.
 
@@ -8313,7 +8477,7 @@ Updated 23 December 2026
  What does status no_data mean?
  No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
- Related
+ Related guides and tools
  Find the Tech Stack of a List of Websites (Bulk, CSV) 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
@@ -8440,7 +8604,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ RFC 9989, DMARC : the current DMARC standard, May 2026; it replaces RFC 7489.
+ RFC 7208, Sender Policy Framework : SPF syntax and the 10-lookup limit.
+
+ Frequently asked questions
  What is a good DMARC policy?
  reject or quarantine, once reports show your legitimate mail passes. none only monitors.
 
@@ -8450,7 +8618,7 @@ Updated 23 December 2026
  What does status no_data mean?
  No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
- Related
+ Related guides and tools
  Find the E-mail Address of a Domain Name 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  How to Check SPF, DKIM and DMARC Records of a Domain 
@@ -8603,7 +8771,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Is a detection proof of current use?
  No. A DNS record shows the domain was verified with a vendor; it can stay after the tool is dropped.
 
@@ -8613,7 +8781,7 @@ Updated 23 December 2026
  What does status no_data mean?
  No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
- Related
+ Related guides and tools
  Find the Tech Stack of a List of Websites (Bulk, CSV) 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
@@ -8732,7 +8900,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Where do registration dates come from?
  From RDAP, the successor of WHOIS.
 
@@ -8742,7 +8910,7 @@ Updated 23 December 2026
  Can I push results to HubSpot or Salesforce?
  Yes, map the fields after each run with Make, n8n or Zapier.
 
- Related
+ Related guides and tools
  Find the Tech Stack of a List of Websites (Bulk, CSV) 
  Find the Social Media Profiles of a Company from Its Website 
  Enrich Company Domains with Legal Name, VAT and Contacts 
@@ -8753,7 +8921,7 @@ Updated 23 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-missing-meta-descriptions/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find Pages with Missing or Duplicate Meta Descriptions
  Missing or duplicated meta descriptions let Google pick random snippets, which lowers clicks. On a big site you cannot open every page to check.
@@ -8866,7 +9034,10 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Google: meta descriptions : how Google picks the text under a result.
+
+ Frequently asked questions
  How long should a meta description be?
  Roughly 120 to 160 characters; Google truncates longer ones on most screens.
 
@@ -8876,7 +9047,7 @@ Updated 5 December 2026
  How are pages chosen?
  The start page first, then the internal pages it links to, up to your page limit.
 
- Related
+ Related guides and tools
  Find Missing Titles, H1s and Canonicals Across a Website 
  SEO Audit API for Client Reports (JSON Scores and Fixes) 
  Website SEO & AI Readiness Audit: features, benchmark and prices 
@@ -8885,7 +9056,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/find-duplicate-page-titles/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  Find Missing Titles, H1s and Canonicals Across a Website
  Templates break silently: one page type loses its title or canonical after a redesign, and nobody notices until rankings drop.
@@ -9010,7 +9181,10 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Google: title links : how Google picks the title of a result.
+
+ Frequently asked questions
  What are siteIssues?
  Problems that affect the whole site, such as a missing sitemap or duplicate descriptions across pages.
 
@@ -9020,7 +9194,7 @@ Updated 5 December 2026
  Is AI readiness included?
  Yes: llms.txt, AI crawler rules in robots.txt and structured data are scored too.
 
- Related
+ Related guides and tools
  Find Pages with Missing or Duplicate Meta Descriptions 
  SEO Audit API for Client Reports (JSON Scores and Fixes) 
  Website SEO & AI Readiness Audit: features, benchmark and prices 
@@ -9029,7 +9203,7 @@ Updated 5 December 2026
 
 ## https://plainprobe.github.io/use-cases/seo-audit-api-for-client-reports/
 
-Updated 5 December 2026 
+Updated 23 December 2026 
 
  SEO Audit API for Client Reports (JSON Scores and Fixes)
  Agencies produce the same audit every month for every client. Desktop crawlers need a person to click; you want an API that returns scores and a fix list you can drop into a report template.
@@ -9114,7 +9288,7 @@ Updated 5 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Can I white-label the output?
  Yes; it is raw JSON, so you design the report.
 
@@ -9124,7 +9298,7 @@ Updated 5 December 2026
  How long does an audit take?
  A few seconds for 5 to 10 pages (1.1 s for the 5 pages below).
 
- Related
+ Related guides and tools
  Find Pages with Missing or Duplicate Meta Descriptions 
  Find Missing Titles, H1s and Canonicals Across a Website 
  Is Your Website Ready for AI Crawlers? robots.txt & llms.txt 
@@ -9192,7 +9366,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  How long are image URLs valid?
  Images live in your Apify storage; copy them to your own bucket for permanent hosting.
 
@@ -9202,7 +9376,7 @@ Updated 23 December 2026
  Price?
  $0.002 per viewport screenshot; failed and blocked pages are free.
 
- Related
+ Related guides and tools
  Take a Mobile Screenshot of a Website (iPhone Size) 
  Take Dark Mode Screenshots of Websites 
  How to Screenshot Websites in Bulk (2026 Guide) 
@@ -9252,7 +9426,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Which phone does mobile emulate?
  A 390-pixel-wide viewport at 3× density with touch enabled, like recent iPhones.
 
@@ -9262,7 +9436,7 @@ Updated 23 December 2026
  Tablets?
  Use device tablet.
 
- Related
+ Related guides and tools
  Website Thumbnail API: WebP Previews of Any URL 
  Take Dark Mode Screenshots of Websites 
  Take Website Screenshots in n8n and Get Change Alerts 
@@ -9324,7 +9498,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Will rotating banners trigger alerts?
  Raise the threshold, hide the element with Hide selectors, or capture only the pricing table with a CSS selector.
 
@@ -9334,7 +9508,7 @@ Updated 23 December 2026
  Cost of daily monitoring?
  About $0.004 per page per day: $0.002 for the capture plus $0.002 for the comparison.
 
- Related
+ Related guides and tools
  Find the Recently Updated Pages of Any Website 
  Website Thumbnail API: WebP Previews of Any URL 
  Monitor a Website for Changes: Screenshots, Text Diffs 
@@ -9389,7 +9563,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ MDN: prefers-color-scheme : how a site detects dark mode.
+
+ Frequently asked questions
  Why does a site still look light?
  It has no dark theme, or forces light mode; the capture shows what users get.
 
@@ -9399,7 +9576,7 @@ Updated 23 December 2026
  Light and dark side by side?
  Run twice with each color scheme and pair the images.
 
- Related
+ Related guides and tools
  Website Thumbnail API: WebP Previews of Any URL 
  Take a Mobile Screenshot of a Website (iPhone Size) 
  Website Screenshot & Visual Change Monitor: features, benchmark and prices 
@@ -9557,7 +9734,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ French government company search API : free and without a key.
+ Annuaire des Entreprises : the French government's company pages, to check one by hand.
+
+ Frequently asked questions
  Where does the data come from?
  The French government company search API (INSEE Sirene and RNE), under the Etalab Open Licence 2.0. Each row names its source.
 
@@ -9567,7 +9748,7 @@ Updated 23 December 2026
  Price?
  $0.005 per company found. A company that is not found is not charged.
 
- Related
+ Related guides and tools
  Get the French VAT Number from a SIREN (Bulk) 
  How to Check a French Company by SIREN or SIRET 
  Company Enrichment by Domain: features, benchmark and prices 
@@ -9677,7 +9858,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Annuaire des Entreprises : the French government's company pages, to check one by hand.
+ French government company search API : free and without a key.
+
+ Frequently asked questions
  What is BODACC?
  The official bulletin of civil and commercial notices, including receiverships and liquidations, published by DILA.
 
@@ -9687,7 +9872,7 @@ Updated 23 December 2026
  Is BODACC charged extra?
  No. The run shown here was one company, $0.005.
 
- Related
+ Related guides and tools
  Bulk SIREN Lookup from a CSV (French Companies) 
  Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
  Verify a European Company: Registry Number, VAT and LEI 
@@ -9787,7 +9972,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ VIES, by the European Commission : check one VAT number by hand.
+ Insee: SIREN number : the official definition, in French.
+
+ Frequently asked questions
  How is the French VAT key computed?
  Key = (12 + 3 × (SIREN mod 97)) mod 97, written on two digits after FR.
 
@@ -9797,7 +9986,7 @@ Updated 23 December 2026
  Why can a computed number be invalid in VIES?
  A company not registered for intra-EU VAT still has a computable number.
 
- Related
+ Related guides and tools
  Bulk SIREN Lookup from a CSV (French Companies) 
  Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
  Validate an EU VAT Number: VIES API and Error Codes 
@@ -9955,7 +10144,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European e-Justice Portal: business registers : official search across EU countries.
+ VIES, by the European Commission : check one VAT number by hand.
+
+ Frequently asked questions
  Which countries are covered?
  France, Norway, Finland and Estonia by national number, plus the global LEI index (GLEIF).
 
@@ -9965,7 +10158,7 @@ Updated 23 December 2026
  Is the data official?
  Yes; each record names its source register.
 
- Related
+ Related guides and tools
  Check if a French Company Is Closed or Insolvent (BODACC) 
  Get the French VAT Number from a SIREN (Bulk) 
  Verify Suppliers' Legal Entity from Their Websites (KYB) 
@@ -10081,7 +10274,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ European e-Justice Portal: business registers : official search across EU countries.
+
+ Frequently asked questions
  Which countries are checked in a register?
  France, Norway, Finland and the Czech Republic by company number, and every EU member state through VIES when the website publishes a VAT number. German, Austrian, Dutch, Belgian and UK numbers are validated by format and checksum and returned as declared.
 
@@ -10094,7 +10290,7 @@ Updated 23 December 2026
  Does it replace a full KYB check?
  No. It establishes the legal entity and its register status from official sources; ownership, sanctions and financial checks need other sources.
 
- Related
+ Related guides and tools
  Enrich Company Domains with Legal Name, VAT and Contacts 
  Supplier Due Diligence in Europe: FR, NO, FI, EE Registers 
  How to Find the Company Behind a Website (Legal Name, VAT) 
@@ -10230,7 +10426,11 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ VIES, by the European Commission : check one VAT number by hand.
+ GLEIF API : the official source of LEI data.
+
+ Frequently asked questions
  What is charged?
  $0.005 per website where a legal identity or a public business contact was found ($5.00 per 1,000 on the Apify free plan). Invalid, unreachable, blocked, duplicate and empty websites are free.
 
@@ -10243,7 +10443,7 @@ Updated 23 December 2026
  Can I enrich from company names instead of domains?
  No. Give a website, an LEI, or a national number from France, Norway, Finland or Estonia in Company IDs.
 
- Related
+ Related guides and tools
  Verify Suppliers' Legal Entity from Their Websites (KYB) 
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Find the E-mail Address of a Domain Name 
@@ -10297,7 +10497,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  Does it work on pages that need JavaScript?
  Yes. With JavaScript rendering on auto , a page is opened in a browser only when the plain HTML has too little text.
 
@@ -10307,7 +10507,7 @@ Updated 23 December 2026
  Can it read pages behind a login?
  No. Only public pages are fetched, without an account.
 
- Related
+ Related guides and tools
  Turn Documentation Pages into Markdown for an LLM or RAG 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG: features, benchmark and prices 
@@ -10370,7 +10570,7 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Frequently asked questions
  How many pages per run?
  A list of URLs of any length; pages are fetched in parallel ( Parallel pages , 10 by default).
 
@@ -10380,7 +10580,7 @@ Updated 23 December 2026
  Is a very long page cut?
  Only above Max characters per page (200,000 by default); the row then says truncated: true .
 
- Related
+ Related guides and tools
  Convert a Web Page to Markdown for ChatGPT or Claude 
  Extract All URLs from a Sitemap Index, Nested or Image 
  Convert a Web Page to Markdown for RAG (Main Content Only) 
@@ -10494,7 +10694,10 @@ Updated 23 December 2026
 
  Try it now with your own input 
 
- FAQ
+ Official references
+ Greenhouse Job Board API : the public endpoints and their fields.
+
+ Frequently asked questions
  Where do the jobs come from?
  From the company's own public job board, such as Greenhouse or Ashby.
 
@@ -10504,7 +10707,7 @@ Updated 23 December 2026
  What does status no_data mean?
  No legal identity and no public business contact were found on the site. The domain data (technologies, mail, certificate) is still in the row, and the row is not charged.
 
- Related
+ Related guides and tools
  Enrich Company Domains for a CRM (Name, Mail, Stack) 
  Company Enrichment by Domain: features, benchmark and prices 
 

@@ -92,7 +92,7 @@ Run `QZYzRzNfC7YfvPv5Z` on 2026-12-05: status SUCCEEDED, 2 item(s), 3.0 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-social-media-profiles-of-a-website)
 
-## FAQ
+## Frequently asked questions
 
 **Are the profiles verified?**
 
@@ -106,7 +106,7 @@ No. It only reads the company website; it never logs in to or scrapes LinkedIn, 
 
 Share and intent links are filtered out; only profile URLs are kept.
 
-## Related
+## Related guides and tools
 
 - [Extract E-mail Addresses from a Website's Own Pages](https://plainprobe.github.io/use-cases/extract-emails-from-a-website/)
 - [Enrich Company Domains for a CRM (Name, Mail, Stack)](https://plainprobe.github.io/use-cases/enrich-company-domains-for-a-crm/)

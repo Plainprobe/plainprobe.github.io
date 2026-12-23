@@ -55,7 +55,11 @@ Run `r14CnmGmUSpEWuvBU` on 2026-12-05: status SUCCEEDED, 2 item(s), 34.7 s of ru
 
 [Try it now with your own input](https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=dark-mode-screenshot-of-a-website)
 
-## FAQ
+## Official references
+
+- [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme): how a site detects dark mode.
+
+## Frequently asked questions
 
 **Why does a site still look light?**
 
@@ -69,7 +73,7 @@ Inject your own CSS with Custom CSS, but that is no longer the site's real look.
 
 Run twice with each color scheme and pair the images.
 
-## Related
+## Related guides and tools
 
 - [Website Thumbnail API: WebP Previews of Any URL](https://plainprobe.github.io/use-cases/website-thumbnail-api/)
 - [Take a Mobile Screenshot of a Website (iPhone Size)](https://plainprobe.github.io/use-cases/mobile-screenshot-of-a-website/)

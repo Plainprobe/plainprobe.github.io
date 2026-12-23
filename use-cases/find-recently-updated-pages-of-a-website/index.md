@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/
 
-Updated 5 December 2026
+Updated 23 December 2026
 
 # Find the Recently Updated Pages of Any Website
 
@@ -66,7 +66,11 @@ Pages of ghost.org with a lastmod on or after 1 November 2026:
 
 [Try it now with your own input](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-recently-updated-pages-of-a-website)
 
-## FAQ
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
+## Frequently asked questions
 
 **How reliable is lastmod?**
 
@@ -80,7 +84,7 @@ It remembers the previous list and returns change: added or removed for each URL
 
 Yes, list several sites; each is reported separately.
 
-## Related
+## Related guides and tools
 
 - [Track Changes on a Competitor's Pricing Page](https://plainprobe.github.io/use-cases/track-competitor-pricing-page-changes/)
 - [Convert a Sitemap.xml to CSV (All URLs with lastmod)](https://plainprobe.github.io/use-cases/sitemap-xml-to-csv/)

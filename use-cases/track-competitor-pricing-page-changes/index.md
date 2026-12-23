@@ -63,7 +63,7 @@ Second run against the baseline: 0.3292 % of pixels differ, below the 0.5 % thre
 
 [Try it now with your own input](https://apify.com/plainprobe/website-screenshot-monitor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=track-competitor-pricing-page-changes)
 
-## FAQ
+## Frequently asked questions
 
 **Will rotating banners trigger alerts?**
 
@@ -77,7 +77,7 @@ Yes, set Webhook URL; it is called when a change passes the threshold.
 
 About $0.004 per page per day: $0.002 for the capture plus $0.002 for the comparison.
 
-## Related
+## Related guides and tools
 
 - [Find the Recently Updated Pages of Any Website](https://plainprobe.github.io/use-cases/find-recently-updated-pages-of-a-website/)
 - [Website Thumbnail API: WebP Previews of Any URL](https://plainprobe.github.io/use-cases/website-thumbnail-api/)

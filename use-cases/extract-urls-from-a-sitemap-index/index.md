@@ -66,7 +66,11 @@ Run `GvWK3Ak3lpLksuqxn` on 2026-12-05: status SUCCEEDED, 50 item(s), 1.9 s of ru
 
 [Try it now with your own input](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=extract-urls-from-a-sitemap-index)
 
-## FAQ
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+
+## Frequently asked questions
 
 **How deep does it follow indexes?**
 
@@ -80,7 +84,7 @@ Yes: pass that file in Sitemap URLs instead of the site.
 
 Max URLs per site caps the output (default 100) so a test run stays cheap; raise it for a full export.
 
-## Related
+## Related guides and tools
 
 - [Convert a Sitemap.xml to CSV (All URLs with lastmod)](https://plainprobe.github.io/use-cases/sitemap-xml-to-csv/)
 - [List All Blog Posts of a Website (from Its Sitemap)](https://plainprobe.github.io/use-cases/list-all-blog-posts-of-a-website/)

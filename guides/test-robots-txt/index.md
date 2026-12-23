@@ -50,6 +50,11 @@ We ran the example through Python 3.11's `urllib.robotparser` on 2 December 2026
 
 Policies really differ per crawler: on 2 December 2026 lemonde.fr blocked ClaudeBot, Google-Extended and CCBot but allowed GPTBot (details in [Is your website ready for AI crawlers?](https://plainprobe.github.io/guides/ai-crawler-readiness/)). [Plainprobe Website SEO & AI Readiness Audit](https://plainprobe.github.io/tools/website-seo-ai-audit/) applies RFC 9309 to the robots.txt of each site for 12 AI crawlers and returns, per crawler, allowed or blocked and the rule that decided, at $0.003 per audited page. For one site, the robots.txt report in Google Search Console shows how Google fetched your file.
 
+## Official references
+
+- [RFC 9309, Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309): the robots.txt standard.
+- [How Google interprets robots.txt](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec): group matching and rule precedence.
+
 ## Frequently asked questions
 
 **Which rule wins when Allow and Disallow both match?**

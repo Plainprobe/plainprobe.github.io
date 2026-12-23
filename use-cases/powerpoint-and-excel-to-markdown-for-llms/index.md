@@ -61,7 +61,7 @@ The deck came back as one slide with its bar chart rebuilt as a 25-word table (9
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=powerpoint-and-excel-to-markdown-for-llms)
 
-## FAQ
+## Frequently asked questions
 
 **Which formats are read?**
 
@@ -79,7 +79,7 @@ $0.001 per URL converted with content; the first 100 are free (launch offer unti
 
 Yes: python-pptx and openpyxl run locally if you have the files. Use the Actor when the files are URLs, when you mix them with web pages and PDFs, or from an AI agent through the Apify MCP server.
 
-## Related
+## Related guides and tools
 
 - [PDF URL to Markdown Text in Python, in One API Call](https://plainprobe.github.io/use-cases/pdf-to-markdown-in-python/)
 - [Turn Documentation Pages into Markdown for an LLM or RAG](https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/)

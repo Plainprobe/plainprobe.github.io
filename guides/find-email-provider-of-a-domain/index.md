@@ -64,6 +64,11 @@ Lookups made on 2 December 2026 through Cloudflare DNS over HTTPS:
 - MX shows who receives mail, not who sends it or which mailbox app people use.
 - Self-hosted or unknown hosts cannot be named; the raw host is still returned.
 
+## Official references
+
+- [RFC 5321, SMTP](https://www.rfc-editor.org/rfc/rfc5321): how MX records decide where mail goes.
+- [RFC 7208, Sender Policy Framework](https://www.rfc-editor.org/rfc/rfc7208): SPF syntax and the 10-lookup limit.
+
 ## Frequently asked questions
 
 **How do I find which e-mail provider a domain uses?**

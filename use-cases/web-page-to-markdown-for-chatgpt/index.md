@@ -53,7 +53,7 @@ The requested address redirected to another page; `finalUrl` shows where the tex
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=web-page-to-markdown-for-chatgpt)
 
-## FAQ
+## Frequently asked questions
 
 **Does it work on pages that need JavaScript?**
 
@@ -67,7 +67,7 @@ It is an estimate from the text length, good for sizing a prompt; the exact coun
 
 No. Only public pages are fetched, without an account.
 
-## Related
+## Related guides and tools
 
 - [Turn Documentation Pages into Markdown for an LLM or RAG](https://plainprobe.github.io/use-cases/documentation-pages-to-markdown-for-llms/)
 - [Convert a Web Page to Markdown for RAG (Main Content Only)](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-rag/)

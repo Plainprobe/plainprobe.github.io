@@ -35,6 +35,10 @@ For a few hundred domains, run the RDAP request above in a loop over your list (
 - RDAP shows registration data, not who runs the website.
 - Do not collect the personal contact details that some registries still publish.
 
+## Official references
+
+- [RFC 9083, RDAP responses](https://www.rfc-editor.org/rfc/rfc9083): the meaning of each JSON field.
+
 ## Frequently asked questions
 
 **What is RDAP and does it replace WHOIS?**

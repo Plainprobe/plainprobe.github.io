@@ -60,7 +60,11 @@ The two-hour video came back in 3.7 s, without any proxy setting on the caller's
 
 [Try it now with your own input](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=youtube-transcript-api-blocked-on-cloud-server)
 
-## FAQ
+## Official references
+
+- [YouTube Data API: captions.download](https://developers.google.com/youtube/v3/docs/captions/download): the official method and the permissions it needs.
+
+## Frequently asked questions
 
 **Why does youtube-transcript-api work locally but not on my server?**
 
@@ -74,7 +78,7 @@ No. The Actor handles the network side; you send video URLs and get JSON.
 
 It reads only public captions, without an account and without downloading videos. Check that your use of the text respects the rights of the creators.
 
-## Related
+## Related guides and tools
 
 - [Get a YouTube Transcript in Python (with Timestamps)](https://plainprobe.github.io/use-cases/youtube-transcript-in-python/)
 - [Download All Transcripts of a YouTube Channel in Bulk](https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/)

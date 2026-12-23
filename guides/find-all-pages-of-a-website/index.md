@@ -56,6 +56,11 @@ Where the other tool does more: it also follows links found in HTML pages, which
 - Some sites publish no sitemap at all; a polite crawler that respects robots.txt is then the only option.
 - Check that the sitemap URLs belong to the site you asked for: an index can point to other hosts.
 
+## Official references
+
+- [Sitemaps XML protocol](https://www.sitemaps.org/protocol.html): tags, index files and size limits.
+- [RFC 9309, Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309): the robots.txt standard.
+
 ## Frequently asked questions
 
 **How do I find all the pages of a website?**

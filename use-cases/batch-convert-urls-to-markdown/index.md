@@ -93,7 +93,7 @@ Run `RlaCg0VyeeySLKDu8` on 2026-12-14: status SUCCEEDED, 4 item(s), 20.4 s of ru
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=batch-convert-urls-to-markdown)
 
-## FAQ
+## Frequently asked questions
 
 **How many URLs per run?**
 
@@ -111,7 +111,7 @@ Yes, through the Apify MCP server (tool plainprobe/url-to-markdown) or the Apify
 
 For a few pages, curl plus a local HTML-to-Markdown library works. Use the Actor when formats are mixed, lists are long, or some sites block cloud IPs.
 
-## Related
+## Related guides and tools
 
 - [Convert PowerPoint and Excel Files to Markdown for an LLM](https://plainprobe.github.io/use-cases/powerpoint-and-excel-to-markdown-for-llms/)
 - [Convert an RSS or Atom Feed to Markdown for an LLM](https://plainprobe.github.io/use-cases/rss-feed-to-markdown-for-llms/)

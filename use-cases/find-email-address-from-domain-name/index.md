@@ -110,7 +110,11 @@ One domain publishes no address at all: it is returned as `no_contacts` and not 
 
 [Try it now with your own input](https://apify.com/plainprobe/website-contact-finder?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=find-email-address-from-domain-name)
 
-## FAQ
+## Official references
+
+- [European Commission: data protection](https://commission.europa.eu/law/law-topic/data-protection_en): the rules on personal data in the EU.
+
+## Frequently asked questions
 
 **Does it verify the mailbox exists?**
 
@@ -124,7 +128,7 @@ Only if that person's address is published on the website. It does not guess nam
 
 Many domains do not have it, and mail to a non-existent address hurts your sender reputation.
 
-## Related
+## Related guides and tools
 
 - [Extract E-mail Addresses from a Website's Own Pages](https://plainprobe.github.io/use-cases/extract-emails-from-a-website/)
 - [Check DMARC and SPF for a List of Domains (Bulk)](https://plainprobe.github.io/use-cases/check-dmarc-for-a-list-of-domains/)

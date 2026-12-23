@@ -63,7 +63,7 @@ Run `luF0POralJTPn2srE` on 2026-12-06: status SUCCEEDED, 3 item(s), 3.6 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=documentation-pages-to-markdown-for-llms)
 
-## FAQ
+## Frequently asked questions
 
 **How many pages per run?**
 
@@ -77,7 +77,7 @@ No, it converts the URLs you give. To list every page of a documentation site fi
 
 Only above **Max characters per page** (200,000 by default); the row then says `truncated: true`.
 
-## Related
+## Related guides and tools
 
 - [Convert a Web Page to Markdown for ChatGPT or Claude](https://plainprobe.github.io/use-cases/web-page-to-markdown-for-chatgpt/)
 - [Extract All URLs from a Sitemap Index, Nested or Image](https://plainprobe.github.io/use-cases/extract-urls-from-a-sitemap-index/)

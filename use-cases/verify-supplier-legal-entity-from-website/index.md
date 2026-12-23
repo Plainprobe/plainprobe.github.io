@@ -115,7 +115,11 @@ Benchmark run of 5 December 2026 (started 03:57 UTC) on 30 European company webs
 
 [Try it now with your own input](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=verify-supplier-legal-entity-from-website)
 
-## FAQ
+## Official references
+
+- [European e-Justice Portal: business registers](https://e-justice.europa.eu/topics/registers-business-insolvency-land/business-registers-search-company-eu_en): official search across EU countries.
+
+## Frequently asked questions
 
 **Which countries are checked in a register?**
 
@@ -133,7 +137,7 @@ No. Websites that refuse automated visitors come back as blocked or unreachable 
 
 No. It establishes the legal entity and its register status from official sources; ownership, sanctions and financial checks need other sources.
 
-## Related
+## Related guides and tools
 
 - [Enrich Company Domains with Legal Name, VAT and Contacts](https://plainprobe.github.io/use-cases/enrich-company-domains-with-legal-name-and-vat/)
 - [Supplier Due Diligence in Europe: FR, NO, FI, EE Registers](https://plainprobe.github.io/use-cases/supplier-due-diligence-across-europe/)

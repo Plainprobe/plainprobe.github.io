@@ -86,7 +86,11 @@ Run `3jQOU5RucWzrZ89OU` on 2026-12-23: status SUCCEEDED, 6 item(s), 5.1 s of run
 
 [Try it now with your own input](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=use-case&utm_campaign=bulk-check-404-errors-from-a-list)
 
-## FAQ
+## Official references
+
+- [RFC 9110, HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110): the meaning of each status code.
+
+## Frequently asked questions
 
 **Can a missing page show as ok?**
 
@@ -100,7 +104,7 @@ Yes, when the site answers 200 for it, for example with a bot-check page or its 
 
 Status mode has no per-URL charge: only the Actor start, $0.00005, was charged for the run shown here.
 
-## Related
+## Related guides and tools
 
 - [403 or 404? Tell a Blocked Link from a Dead Link](https://plainprobe.github.io/use-cases/blocked-link-or-dead-link/)
 - [Check Redirect Chains After a Site Migration](https://plainprobe.github.io/use-cases/check-redirect-chains-after-a-site-migration/)
