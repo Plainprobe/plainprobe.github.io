@@ -3527,7 +3527,7 @@ Updated 23 December 2026
  Yes: pass the playlist or channel URL instead of a video URL and set maxVideosPerSource (up to 1,000). Each video comes back as one record with its own srt and vtt strings; videos without captions are marked and not charged.
 
  Can I get the subtitles in another language?
- Set preferredLanguages to the languages you want, in order. If a video has no track in those languages, translateTo asks YouTube for its own translation, which YouTube often refuses; the record then holds the original text and translationStatus says translation_failed.
+ Set preferredLanguages to the languages you want, in order. If a video has no track in those languages, translateTo asks YouTube for its own translation, which YouTube usually refuses; the record then holds the original text and translationStatus says translation_failed.
 
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
@@ -3650,7 +3650,7 @@ segments = items[0].get("segments", []) # [{"start": 0.0, "duration": 2.1, "text
 Updated 23 December 2026 
 
  How to Translate a YouTube Transcript and Keep the Timestamps
- Try YouTube Transcript for AI on Apify To translate a YouTube transcript, first take the caption track in the original spoken language, then translate it chunk by chunk with a language model, keeping the timestamps. YouTube's own auto-translate works in the player, but it often refuses requests made by a program: it refused all 7 in our test on 23 December 2026. Plainprobe YouTube Transcript for AI returns the original track in timed chunks, at $0.002 per transcript.
+ Try YouTube Transcript for AI on Apify To translate a YouTube transcript, first take the caption track in the original spoken language, then translate it chunk by chunk with a language model, keeping the timestamps. YouTube's own auto-translate works in the player, but it usually refuses requests made by a program: only 6 of 30 succeeded in our test on 23 December 2026. Plainprobe YouTube Transcript for AI returns the original track in timed chunks, at $0.002 per transcript.
 
  1. In the YouTube player
  Open the video, click the gear icon, then Subtitles/CC and Auto-translate , and choose a language. The subtitles change on screen, but the transcript panel stays in the original language, so this does not give you text to copy.
@@ -3663,7 +3663,7 @@ Updated 23 December 2026
  Plainprobe YouTube Transcript for AI picks the French track (uploaded captions before automatic ones) and returns chunks , each with its text and a link to the exact second. Send each chunk to the language model you already use, with the video title for context, and keep the chunk's link next to the translation.
 
  3. YouTube's auto-translate through the API
- Adding "translateTo": "en" asks YouTube for its own translation. Do not rely on it alone: on 23 December 2026 we requested 7 translations (4 videos; into French, Spanish, German and English) and YouTube refused all 7. The record then holds the original transcript, with translationStatus set to translation_failed . You pay for that transcript as usual. Check that field before using the text, and translate the chunks yourself when it is not translated .
+ Adding "translateTo": "en" asks YouTube for its own translation. Do not rely on it alone: on 23 December 2026, 6 of our 30 translation requests succeeded. When YouTube refuses, the record holds the original transcript, with translationStatus set to translation_failed . You are not charged for it. Check that field before using the text, and translate the chunks yourself when it is not translated .
 
  4. Many languages in one channel
  For channels that publish in several languages, list them all in preferredLanguages (for example ["en", "es", "pt-BR"] ) and keep languageFallback on: each video comes back in its best available language, flagged with languageMatched , and you translate only the ones that need it.
@@ -3678,7 +3678,7 @@ Updated 23 December 2026
 
  FAQ
  Can I get a YouTube transcript in another language?
- Yes, if the video has a caption track. YouTube can machine-translate a caption track into many languages (the Auto-translate option in the player). Plainprobe YouTube Transcript for AI can ask for it with translateTo, but YouTube often refuses: in our test on 23 December 2026 it refused all 7 requests. The dependable way is to take the original transcript and translate it with a language model.
+ Yes, if the video has a caption track. YouTube can machine-translate a caption track into many languages (the Auto-translate option in the player). Plainprobe YouTube Transcript for AI can ask for it with translateTo, but YouTube usually refuses: only 6 of 30 requests succeeded in our test on 23 December 2026. The dependable way is to take the original transcript and translate it with a language model.
 
  Which language should I ask for first?
  List your languages in preferredLanguages, in order. Uploaded captions in one of them are taken first, then automatic ones; only if none exists does translateTo or languageFallback apply.
@@ -6995,7 +6995,7 @@ Updated 23 December 2026
  With fallback on, you get the best available track and languageMatched is false; with fallback off, the item is returned as language_unavailable and not charged.
 
  Does it translate?
- Not reliably. It returns the caption tracks that exist on YouTube. The translateTo option asks YouTube for a machine translation, but YouTube refused all 7 we requested on 23 December 2026; you then get the original text, with translationStatus set to translation_failed. To translate, send the chunks to a language model.
+ Not reliably. It returns the caption tracks that exist on YouTube. The translateTo option asks YouTube for a machine translation, but only 6 of our 30 requests succeeded on 23 December 2026. When it fails, you get the original text free of charge, with translationStatus set to translation_failed. To translate, send the chunks to a language model.
 
  How do I know which languages a video has?
  availableLanguages lists every track with its code and whether it is manual or automatic.
