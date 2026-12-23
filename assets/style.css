@@ -1,3 +1,4 @@
+.tablew code.nw{white-space:nowrap;word-break:normal;overflow-wrap:normal}
 :root{--brand:#0f766e;--brand-2:#14b8a6;--ink:#0b1220;--muted:#526070;--line:#e3e8ee;--bg:#ffffff;--soft:#f4f8f8;--code:#0b1220;--codebg:#f1f5f9;--r:14px;--lien:#0f766e;--ambre:#b45309}
 @media (prefers-color-scheme:dark){:root{--ink:#e8eef2;--muted:#9fb0bf;--line:#1f2c38;--bg:#0b1117;--soft:#111b24;--code:#e8eef2;--codebg:#141f2a;--lien:#2dd4bf;--ambre:#fbbf24}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
