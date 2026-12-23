@@ -13,7 +13,6 @@ https://plainprobe.github.io/tools/website-seo-ai-audit/
 https://plainprobe.github.io/tools/sitemap-url-extractor/
 https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 https://plainprobe.github.io/tools/website-contact-finder/
-https://plainprobe.github.io/tools/ai-brand-visibility/
 https://plainprobe.github.io/tools/url-to-markdown/
 https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 https://plainprobe.github.io/guides/check-if-a-company-is-hiring/

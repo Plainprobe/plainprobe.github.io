@@ -38,7 +38,6 @@
   - API (POST, JSON body, Bearer token): https://api.apify.com/v2/acts/plainprobe~website-contact-finder/run-sync-get-dataset-items
   - Example input: `{"websites": ["apify.com", "python.org", "www.service-public.fr"]}`
   - Price (pay per event, USD, per Apify event name): website_with_contacts $0.003; Actor start $0.00005. Failures are not charged.
-- [AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini](https://plainprobe.github.io/tools/ai-brand-visibility/index.md): launching soon on the Apify Store (not callable yet).
 
 ## Use from an AI agent
 - Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), YouTube transcripts and URL to Markdown: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown
