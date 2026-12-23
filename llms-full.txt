@@ -4898,7 +4898,7 @@ with pdfplumber.open("report.pdf") as pdf:
  For borderless tables, try page.extract_tables({"vertical_strategy": "text", "horizontal_strategy": "text"}) , then filter out the blocks that are really paragraphs or figures. Camelot ( stream mode) and Tabula offer similar choices.
 
  Option 2: a converter that returns tables as rows
- The hosted converter measured above (Plainprobe Document to Markdown) has been retired. Plainprobe URL to Markdown still converts PDF links to Markdown text for LLMs, but it does not rebuild PDF tables as rows: on this same paper, on 11 December 2026, it returned all 15 pages as text (6,118 words) with no pipe tables. When the tables themselves are what you need, use pdfplumber or Camelot as shown above and check the result by hand.
+ The hosted converter measured above (Plainprobe Document to Markdown) has been retired. Plainprobe URL to Markdown now returns PDF tables as Markdown pipe tables. On this same paper, on 23 December 2026, it found all 4 tables; the third one, with its many sections, came back in 3 pieces. On a second paper it also took a few lines of the bibliography for a table, and one table kept its header and first rows as plain text. Check the tables you rely on by hand.
 
  Pitfalls to check whatever you use
  Exponents and subscripts : PDF text often stores them as small separate characters. In our test, 10 20 came out as 1020 and n 2 as n2 : check scientific notation by hand.
@@ -5150,7 +5150,7 @@ Updated 23 December 2026
  "urls": ["https://arxiv.org/pdf/1706.03762"],
  "chunkTokens": 800
 } 
- One item per URL with status , contentType , pageCount , wordCount , tokenEstimate , markdown , chunks and a typed error when it fails. Tested on 11 December 2026: the 15-page paper above came back as 6,118 words of Markdown in under 30 seconds. DOCX, PPTX and ordinary web pages work in the same call. PDF tables come back as text lines, not as rows: for tables, see extract tables from a PDF .
+ One item per URL with status , contentType , pageCount , wordCount , tokenEstimate , markdown , chunks and a typed error when it fails. Tested on 11 December 2026: the 15-page paper above came back as 6,118 words of Markdown in under 30 seconds. DOCX, PPTX and ordinary web pages work in the same call. PDF tables come back as Markdown tables; check complex ones by hand, see extract tables from a PDF .
 
  3. Send the text to an AI model or a vector store
  IF node on status equal to ok ; route the others to a log or an alert with error.code .
@@ -13354,7 +13354,7 @@ Updated 23 December 2026
  LlamaParse facts as listed on the LlamaParse pricing page on 5 December 2026: https://www.llamaindex.ai/pricing . "Not verified here" means we did not check that point on their official pages. Prices change; check the source.
 
  When LlamaParse is the better choice
- You need reliable tables from PDFs: ours can lose a table's structure, as we saw on a research paper on 23 December 2026.
+ You have PDFs full of complex tables: ours come back as Markdown tables, but on 2 research papers on 23 December 2026, one table was split in 3 and another kept its first rows as plain text.
  You need AI-based parsing of complex layouts, charts or handwriting.
  You have long scanned documents: our OCR is English only and reads the first 10 pages.
  You need extraction to a schema or page numbers on each chunk.
