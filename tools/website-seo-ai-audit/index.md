@@ -4,7 +4,7 @@ Updated 23 December 2026
 
 # Website SEO & AI Readiness Audit
 
-[Try it on Apify](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=site)[Use it from an AI agent](#for-ai-agents)
+[Try it on Apify](https://apify.com/plainprobe/website-seo-ai-readiness-audit?utm_source=plainprobe.github.io&utm_medium=site) [Use it from an AI agent](https://plainprobe.github.io/tools/website-seo-ai-audit/#for-ai-agents)
 
 Plainprobe Website SEO & AI Readiness Audit is a pay-per-page tool on the Apify platform that audits many websites in one run: on-page SEO, technical issues, broken links and AI readiness (which AI crawlers robots.txt allows, llms.txt, content visible without JavaScript). Each site gets five scores out of 100 and a list of fixes ranked by severity and effort. It costs $0.003 per audited page; blocked or unreachable sites are never charged.
 

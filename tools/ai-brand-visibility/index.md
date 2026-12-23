@@ -6,7 +6,7 @@ Launching soon
 
 # AI Brand Visibility Tracker: ChatGPT, Perplexity, Gemini
 
-Launching on the Apify Store soon[Use it from an AI agent](#for-ai-agents)
+Launching on the Apify Store soon[Use it from an AI agent](https://plainprobe.github.io/tools/ai-brand-visibility/#for-ai-agents)
 
 Plainprobe AI Brand Visibility Tracker is a pay-per-answer tool on the Apify platform that sends your buyers' questions to the official APIs of OpenAI (with web search), Perplexity Sonar, Gemini (with Google Search grounding) and Claude (with web search), using your own API keys, and returns one JSON row per answer: whether your brand is mentioned, its position among the competitors you list, the competitors mentioned, the sources cited with their domains, and a simple explained sentiment label. Each run also produces a share-of-voice report per engine and the questions where only competitors are mentioned. It costs $0.003 per analysed answer plus $0.01 per report; failed calls are free. API answers can differ from what the consumer chat apps show.
 

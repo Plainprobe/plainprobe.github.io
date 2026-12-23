@@ -4,7 +4,7 @@ Updated 23 December 2026
 
 # Sitemap URL Extractor: All URLs, lastmod, hreflang
 
-[Try it on Apify](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=site)[Use it from an AI agent](#for-ai-agents)
+[Try it on Apify](https://apify.com/plainprobe/sitemap-url-extractor?utm_source=plainprobe.github.io&utm_medium=site) [Use it from an AI agent](https://plainprobe.github.io/tools/sitemap-url-extractor/#for-ai-agents)
 
 Plainprobe Sitemap URL Extractor is a pay-per-URL tool on the Apify platform that finds a website's XML sitemaps (from robots.txt, then the standard paths), follows sitemap indexes and gzip files, and returns one JSON row per URL with its last modification date in ISO 8601, change frequency, priority, images and hreflang alternates. It can keep only URLs changed since a date or matching a pattern, and in monitor mode returns only new and updated URLs and lists removed ones. It costs $0.0001 per URL returned; sites without a sitemap give a free, explicit error row. It reads sitemaps only and never crawls pages.
 

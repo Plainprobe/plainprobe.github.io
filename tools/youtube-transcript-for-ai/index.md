@@ -4,7 +4,7 @@ Updated 23 December 2026
 
 # YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
-[Try it on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=site)[Use it from an AI agent](#for-ai-agents)
+[Try it on Apify](https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&utm_medium=site) [Use it from an AI agent](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#for-ai-agents)
 
 Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify platform that takes YouTube video, playlist, channel or search URLs and returns one record per video: a status (ok, no_captions, private, unavailable, age_restricted and others), the title, channel, publish date, duration, views and description, the transcript as plain text, timestamped segments, and RAG chunks that never cross a chapter and carry a link to the exact second. It reads the original audio track to return the transcript in the language actually spoken, preferring captions uploaded by the creator. It costs $0.002 per transcript returned; videos without a transcript are free. It reads only public captions and metadata, without an account, and never downloads video or audio.
 
@@ -14,7 +14,7 @@ Plainprobe YouTube Transcript for AI is a pay-per-transcript tool on the Apify p
 
 Pick one of the four ways below. Each needs an Apify account and its API token, found in the [Apify Console](https://console.apify.com/settings/integrations). The Python, HTTP and n8n examples were run on 23 December 2026.
 
-[MCP](#mcp) · [Python](#python) · [HTTP](#http) · [n8n](#n8n)
+[MCP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#mcp) · [Python](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#python) · [HTTP](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#http) · [n8n](https://plainprobe.github.io/tools/youtube-transcript-for-ai/#n8n)
 
 ### MCP: Claude, Cursor, VS Code and other clients
 

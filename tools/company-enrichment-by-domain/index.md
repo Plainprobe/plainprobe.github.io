@@ -4,7 +4,7 @@ Updated 23 December 2026
 
 # Company Enrichment by Domain
 
-[Try it on Apify](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=site)[Use it from an AI agent](#for-ai-agents)
+[Try it on Apify](https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&utm_medium=site) [Use it from an AI agent](https://plainprobe.github.io/tools/company-enrichment-by-domain/#for-ai-agents)
 
 Plainprobe Company Enrichment by Domain is a pay-per-result tool on the Apify platform that turns a company website into a verified company profile. It reads the site's legal notice, contact and about pages, finds the identifiers the company publishes (SIREN, VAT, Y-tunnus, org.nr, HRB, KvK, LEI…), checks them live in the official registries of France, Norway, Finland and the Czech Republic, in EU VIES and in GLEIF, and adds public business contacts, the email provider and the tech stack. Each website comes back as one JSON row with a confidence score and the source of every fact. It costs $0.005 per enriched company; empty, blocked and unreachable websites are free.  ![Real example output of Company Enrichment by Domain](https://plainprobe.github.io/assets/hero/company-enrichment-hero.webp)
 

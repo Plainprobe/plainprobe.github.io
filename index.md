@@ -6,7 +6,7 @@ Updated 23 December 2026
 
 Turn YouTube videos, playlists and channels into timestamped text, and web pages, PDF, DOCX and PPTX files into Markdown. Call them by MCP, API or n8n, and pay per result on Apify.
 
-[YouTube transcripts](https://plainprobe.github.io/tools/youtube-transcript-for-ai/)[URL to Markdown](https://plainprobe.github.io/tools/url-to-markdown/)[Connect an AI agent](https://plainprobe.github.io/for-ai-agents/)
+[YouTube transcripts](https://plainprobe.github.io/tools/youtube-transcript-for-ai/) [URL to Markdown](https://plainprobe.github.io/tools/url-to-markdown/) [Connect an AI agent](https://plainprobe.github.io/for-ai-agents/)
 
 ## Which tools does Plainprobe offer?
 

@@ -4,7 +4,7 @@ Updated 23 December 2026
 
 # URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG
 
-[Try it on Apify](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=site)[Use it from an AI agent](#for-ai-agents)
+[Try it on Apify](https://apify.com/plainprobe/url-to-markdown?utm_source=plainprobe.github.io&utm_medium=site) [Use it from an AI agent](https://plainprobe.github.io/tools/url-to-markdown/#for-ai-agents)
 
 Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that turns a list of URLs (web pages, PDF, Word, PowerPoint, Excel) into clean Markdown (or plain text or HTML) for LLM prompts, RAG pipelines and AI agents. It keeps the main content and drops navigation, footers and cookie banners, renders JavaScript pages with a browser only when needed, and returns one JSON row per URL with the title, author, publication date, language, word count and a token estimate. It costs $0.001 per page with readable content; failed, blocked or empty pages are free, and robots.txt is respected.
 
@@ -12,7 +12,7 @@ Plainprobe URL to Markdown is a pay-per-result tool on the Apify platform that t
 
 Pick one of the four ways below. Each needs an Apify account and its API token, found in the [Apify Console](https://console.apify.com/settings/integrations). The Python, HTTP and n8n examples were run on 23 December 2026.
 
-[MCP](#mcp) · [Python](#python) · [HTTP](#http) · [n8n](#n8n)
+[MCP](https://plainprobe.github.io/tools/url-to-markdown/#mcp) · [Python](https://plainprobe.github.io/tools/url-to-markdown/#python) · [HTTP](https://plainprobe.github.io/tools/url-to-markdown/#http) · [n8n](https://plainprobe.github.io/tools/url-to-markdown/#n8n)
 
 ### MCP: Claude, Cursor, VS Code and other clients
 

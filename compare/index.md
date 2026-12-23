@@ -10,11 +10,11 @@ For each Plainprobe tool, this page lists the two most used alternatives on the 
 
 Prices, 30-day users, ratings and public run outcomes were read the same day from the public Apify Store API for every Actor in the tables. Claims marked "in our test" come from our own benchmarks, run on the same inputs for every tool, with the date and method on each tool page. Where a competitor was not tested, we say so.
 
-- [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](#youtube-transcript-for-ai)
-- [Website Contact & Email Finder: Emails, Phones, Socials](#website-contact-finder)
-- [Website Screenshot & Visual Change Monitor](#website-screenshot)
-- [Sitemap URL Extractor: All URLs, lastmod, hreflang](#sitemap-url-extractor)
-- [Website SEO & AI Readiness Audit](#website-seo-ai-audit)
+- [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/compare/#youtube-transcript-for-ai)
+- [Website Contact & Email Finder: Emails, Phones, Socials](https://plainprobe.github.io/compare/#website-contact-finder)
+- [Website Screenshot & Visual Change Monitor](https://plainprobe.github.io/compare/#website-screenshot)
+- [Sitemap URL Extractor: All URLs, lastmod, hreflang](https://plainprobe.github.io/compare/#sitemap-url-extractor)
+- [Website SEO & AI Readiness Audit](https://plainprobe.github.io/compare/#website-seo-ai-audit)
 
 ## What are the alternatives to YouTube Transcript for AI on the Apify Store?
 
