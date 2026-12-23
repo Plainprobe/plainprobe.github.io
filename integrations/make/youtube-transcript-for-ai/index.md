@@ -94,3 +94,7 @@ Yes. Put all of them in the videos list of the input; one Actor run returns one 
 Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
 
 Same tool in other platforms: [n8n](https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/) · [Zapier](https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/) · [all Make workflows](https://plainprobe.github.io/integrations/make/)
+
+## Go further
+
+See also: [a real run of this scenario in Make, with its result](https://plainprobe.github.io/use-cases/youtube-transcript-in-make-com/).

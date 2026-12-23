@@ -55,4 +55,8 @@ With Plainprobe URL to Markdown, the first 100 pages are free (launch offer unti
 
 - [URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG](https://plainprobe.github.io/tools/url-to-markdown/)
 
+## Setup reference
+
+See also: [web pages and documents to Markdown in n8n](https://plainprobe.github.io/integrations/n8n/url-to-markdown/).
+
 Comparing with paid tools? [LlamaParse alternative](https://plainprobe.github.io/alternatives/llamaparse-alternative/), [Firecrawl alternative](https://plainprobe.github.io/alternatives/firecrawl-alternative/).

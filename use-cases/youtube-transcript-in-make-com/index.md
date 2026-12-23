@@ -73,4 +73,8 @@ A Make operation per module plus the Actor's price per transcript; videos withou
 - [Get YouTube Transcripts in n8n (Free Workflow Template)](https://plainprobe.github.io/guides/youtube-transcript-n8n/)
 - [YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices](https://plainprobe.github.io/tools/youtube-transcript-for-ai/)
 
+## Setup reference
+
+See also: [YouTube transcripts in Make: input, fields and schedule](https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/).
+
 Comparing options? [Supadata alternative](https://plainprobe.github.io/alternatives/supadata-alternative/).

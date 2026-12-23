@@ -91,3 +91,7 @@ Yes. Put all of them in the urls list of the input; one Actor run returns one re
 No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
 
 Same tool in other platforms: [Make](https://plainprobe.github.io/integrations/make/url-to-markdown/) · [Zapier](https://plainprobe.github.io/integrations/zapier/url-to-markdown/) · [all n8n workflows](https://plainprobe.github.io/integrations/n8n/)
+
+## Go further
+
+See also: [PDF to text in n8n, with the built-in node and without](https://plainprobe.github.io/guides/pdf-to-text-in-n8n/).

@@ -99,3 +99,7 @@ Yes. Put all of them in the videos list of the input; one Actor run returns one 
 No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
 
 Same tool in other platforms: [Make](https://plainprobe.github.io/integrations/make/youtube-transcript-for-ai/) · [Zapier](https://plainprobe.github.io/integrations/zapier/youtube-transcript-for-ai/) · [all n8n workflows](https://plainprobe.github.io/integrations/n8n/)
+
+## Go further
+
+See also: [YouTube transcripts in n8n, the full guide](https://plainprobe.github.io/guides/youtube-transcript-n8n/).

@@ -71,4 +71,8 @@ Ask for the RAG chunks (on by default): each chunk is about 1,500 characters, fo
 
 - [YouTube Transcript for AI: RAG Chunks, Chapters, SRT](https://plainprobe.github.io/tools/youtube-transcript-for-ai/)
 
+## Setup reference
+
+See also: [YouTube transcripts in n8n: input, fields and ready workflow](https://plainprobe.github.io/integrations/n8n/youtube-transcript-for-ai/).
+
 Comparing with paid tools? [Supadata alternative](https://plainprobe.github.io/alternatives/supadata-alternative/).

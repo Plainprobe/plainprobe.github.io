@@ -5096,6 +5096,9 @@ By Plainprobe · Updated 23 December 2026
  Related tool
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT 
 
+ Setup reference
+ See also: YouTube transcripts in n8n: input, fields and ready workflow .
+
  Comparing with paid tools? Supadata alternative .
 
 ## https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
@@ -5236,6 +5239,9 @@ By Plainprobe · Updated 23 December 2026
 
  Related tool
  URL to Markdown: web pages, PDF, DOCX and PPTX for LLMs and RAG 
+
+ Setup reference
+ See also: web pages and documents to Markdown in n8n .
 
  Comparing with paid tools? LlamaParse alternative , Firecrawl alternative .
 
@@ -6336,6 +6342,9 @@ Updated 23 December 2026
  Download All Transcripts of a YouTube Channel in Bulk 
  Get YouTube Transcripts in n8n (Free Workflow Template) 
  YouTube Transcript for AI: RAG Chunks, Chapters, SRT: features, benchmark and prices 
+
+ Setup reference
+ See also: YouTube transcripts in Make: input, fields and schedule .
 
  Comparing options? Supadata alternative .
 
@@ -10813,7 +10822,10 @@ Updated 23 December 2026
  Do I need the Apify community node?
  No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
 
- Same tool in other platforms: Make · Zapier · all n8n workflows
+ Same tool in other platforms: Make · Zapier · all n8n workflows 
+
+ Go further
+ See also: YouTube transcripts in n8n, the full guide .
 
 ## https://plainprobe.github.io/integrations/n8n/url-to-markdown/
 
@@ -10889,7 +10901,10 @@ Updated 23 December 2026
  Do I need the Apify community node?
  No. The template uses n8n's built-in HTTP Request node. The Apify node (Run an Actor and get dataset) works too if you have installed it.
 
- Same tool in other platforms: Make · Zapier · all n8n workflows
+ Same tool in other platforms: Make · Zapier · all n8n workflows 
+
+ Go further
+ See also: PDF to text in n8n, with the built-in node and without .
 
 ## https://plainprobe.github.io/integrations/make/
 
@@ -11013,7 +11028,10 @@ Updated 23 December 2026
  What if the run takes longer than Make waits?
  Keep the list short per scenario run, or turn Run synchronously off and use the Watch Actor Runs trigger in a second scenario to fetch the dataset when the run finishes.
 
- Same tool in other platforms: n8n · Zapier · all Make workflows
+ Same tool in other platforms: n8n · Zapier · all Make workflows 
+
+ Go further
+ See also: a real run of this scenario in Make, with its result .
 
 ## https://plainprobe.github.io/integrations/make/url-to-markdown/
 
