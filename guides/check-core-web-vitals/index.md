@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-core-web-vitals/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Check Core Web Vitals (LCP, INP, CLS) for Any URL
 

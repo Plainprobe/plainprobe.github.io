@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/validate-eu-vat-number/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Validate an EU VAT Number: VIES API and Error Codes
 

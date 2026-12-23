@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-all-pages-of-a-website/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Find All Pages of a Website: Sitemap, robots.txt, Bulk
 

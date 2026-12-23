@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-contact-email-of-a-website/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Find the Contact E-mail and Phone of a Website
 

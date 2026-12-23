@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/convert-html-to-markdown/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Convert HTML and Web Pages to Markdown (for LLMs too)
 

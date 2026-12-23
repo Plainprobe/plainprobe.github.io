@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-company-vat-number-from-website/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Find a Company's VAT Number From Its Website
 

@@ -23,7 +23,7 @@
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Validate an EU VAT Number: VIES API and Error Codes</div>
 <main class="wrap" id="content">
-<p class="small muted updated">By <a rel="author" href="/about/">Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="small muted updated"><a rel="author" href="/about/">By Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
 <div class="hero"><h1>Validate an EU VAT Number: VIES API and Error Codes</h1><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&amp;utm_medium=site">Try Company Enrichment by Domain on Apify</a><div class="answer">To validate an EU VAT number, POST the country code and number to the free VIES REST API at ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number. It returns valid true or false and usually the registered name: FI01120389 is valid for Nokia Oyj. MS_MAX_CONCURRENT_REQ or MS_UNAVAILABLE mean the national database did not answer, not that the number is invalid.</div></div><section><h2>1. One number with curl</h2><pre><code>curl -s -X POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number \
   -H 'Content-Type: application/json' \
   -d '{"countryCode":"FI","vatNumber":"01120389"}'

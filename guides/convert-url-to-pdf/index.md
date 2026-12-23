@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/convert-url-to-pdf/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Convert a URL to PDF (One Page or Thousands)
 

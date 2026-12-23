@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-email-provider-of-a-domain/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Find a Domain's E-mail Provider (MX Record Lookup)
 

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-if-a-website-is-down/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Check if a Website Is Down: Status, DNS, SSL, Timeouts
 

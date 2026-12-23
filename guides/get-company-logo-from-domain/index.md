@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/get-company-logo-from-domain/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Get a Company Logo From a Domain Without Clearbit
 

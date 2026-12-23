@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/pdf-to-markdown-for-llm/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Convert PDF to Markdown for LLMs and RAG (2026 Guide)
 

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-broken-links-on-a-website/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Find Broken Links on a Website, and Which Errors Matter
 

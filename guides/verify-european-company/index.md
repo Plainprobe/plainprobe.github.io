@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/verify-european-company/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Verify a European Company: Registry Number, VAT and LEI
 

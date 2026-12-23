@@ -23,7 +23,7 @@
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/guides/">Guides</a> / How to Find a Domain&#x27;s E-mail Provider</div>
 <main class="wrap" id="content">
-<p class="small muted updated">By <a rel="author" href="/about/">Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="small muted updated"><a rel="author" href="/about/">By Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
 <div class="hero"><h1>How to Find a Domain&#x27;s E-mail Provider (MX Record Lookup)</h1><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&amp;utm_medium=site">Try Company Enrichment by Domain on Apify</a><div class="answer">Query the domain&#x27;s MX records and match the host names: aspmx.l.google.com is Google Workspace, *.mail.protection.outlook.com is Microsoft 365, *.protonmail.ch is Proton Mail, *.mail.ovh.net is OVHcloud. On 2 December 2026, apify.com, stripe.com and lemonde.fr pointed to Google Workspace, github.com to Microsoft 365 and europa.eu to a Proofpoint gateway.</div></div><section><h2>1. Query the MX records</h2><pre><code>dig +short MX github.com
 # 0 github-com.mail.protection.outlook.com.
 

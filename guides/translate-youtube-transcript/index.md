@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/translate-youtube-transcript/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Translate a YouTube Transcript and Keep the Timestamps
 

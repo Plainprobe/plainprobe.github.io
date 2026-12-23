@@ -23,7 +23,7 @@
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/guides/">Guides</a> / How to Check SPF, DKIM and DMARC Records of a Domain</div>
 <main class="wrap" id="content">
-<p class="small muted updated">By <a rel="author" href="/about/">Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="small muted updated"><a rel="author" href="/about/">By Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
 <div class="hero"><h1>How to Check SPF, DKIM and DMARC Records of a Domain</h1><a class="btn" href="https://apify.com/plainprobe/company-enrichment-by-domain?utm_source=plainprobe.github.io&amp;utm_medium=site">Try Company Enrichment by Domain on Apify</a><div class="answer">SPF is the TXT record of the domain that starts with v=spf1; DMARC is the TXT record of _dmarc.domain that starts with v=DMARC1; DKIM is at selector._domainkey.domain. One DNS-over-HTTPS query per record is enough: curl -s -H &#x27;accept: application/dns-json&#x27; &#x27;https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&amp;type=TXT&#x27; returns v=DMARC1; p=reject.</div></div><section><h2>1. Query the records</h2><pre><code>curl -s -H 'accept: application/dns-json' \
   'https://cloudflare-dns.com/dns-query?name=_dmarc.google.com&amp;type=TXT' | jq -r '.Answer[].data'
 # "v=DMARC1; p=reject; rua=mailto:..."

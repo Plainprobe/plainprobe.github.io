@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/download-youtube-subtitles-srt-vtt/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Download YouTube Subtitles as SRT or VTT, Even in Bulk
 

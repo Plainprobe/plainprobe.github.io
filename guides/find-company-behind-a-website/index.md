@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-company-behind-a-website/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Find the Company Behind a Website (Legal Name, VAT)
 

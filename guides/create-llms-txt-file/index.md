@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/create-llms-txt-file/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Create and Check an llms.txt File, With Real Examples
 

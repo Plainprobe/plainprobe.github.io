@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-http-status-and-redirects-in-bulk/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Check HTTP Status Codes and Redirects in Bulk
 

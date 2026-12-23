@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/fr/guides/trouver-entreprise-derriere-un-site/
 
-Par [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[Par Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 [English version](https://plainprobe.github.io/guides/find-company-behind-a-website/)
 

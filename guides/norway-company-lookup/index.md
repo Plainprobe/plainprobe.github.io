@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/norway-company-lookup/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Look Up a Norwegian Company: Brønnøysund Register API
 

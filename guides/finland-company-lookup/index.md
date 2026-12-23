@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/finland-company-lookup/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Look Up a Finnish Company (PRH Business ID API)
 

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-new-pages-a-website-published/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Find the New Pages a Website Published (Since a Date)
 

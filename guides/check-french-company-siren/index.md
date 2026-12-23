@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-french-company-siren/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Check a French Company by SIREN or SIRET
 

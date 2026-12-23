@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/pdf-to-text-in-n8n/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Extract Text from a PDF in n8n: Scans, Tables and URLs
 

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-decision-makers-from-a-list-of-domains/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Find Decision Makers From a List of Company Domains
 

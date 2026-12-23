@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/dkim-record-lookup/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Look Up a DKIM Record (and Find the Selector)
 

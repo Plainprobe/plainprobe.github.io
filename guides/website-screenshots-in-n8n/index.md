@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/website-screenshots-in-n8n/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Take Website Screenshots in n8n and Get Change Alerts
 

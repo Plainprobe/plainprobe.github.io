@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/ai-crawler-readiness/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Is Your Website Ready for AI Crawlers? robots.txt & llms.txt
 

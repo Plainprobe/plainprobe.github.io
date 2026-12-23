@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/youtube-transcript-api-blocked/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # youtube-transcript-api: Fix RequestBlocked and IpBlocked
 

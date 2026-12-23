@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/find-emails-from-a-list-of-websites/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Find E-mails From a List of Websites, With CSV Export
 

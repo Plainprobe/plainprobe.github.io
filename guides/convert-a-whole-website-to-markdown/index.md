@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/convert-a-whole-website-to-markdown/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Convert a Whole Website or Docs Site to Markdown for RAG
 

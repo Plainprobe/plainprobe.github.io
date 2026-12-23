@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/extract-tables-from-pdf/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Extract Tables from a PDF (Measured on a Real Paper)
 

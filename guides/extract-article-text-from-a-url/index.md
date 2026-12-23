@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/extract-article-text-from-a-url/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Extract the Article Text From a URL, Without Menus or Ads
 

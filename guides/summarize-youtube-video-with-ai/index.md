@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/summarize-youtube-video-with-ai/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Summarize a YouTube Video with ChatGPT, Claude or Any LLM
 

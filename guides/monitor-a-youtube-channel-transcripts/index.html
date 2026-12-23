@@ -23,7 +23,7 @@
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Monitor a YouTube Channel&#x27;s Transcripts, Pay Only Once</div>
 <main class="wrap" id="content">
-<p class="small muted updated">By <a rel="author" href="/about/">Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="small muted updated"><a rel="author" href="/about/">By Plainprobe</a> · Updated <time datetime="2026-12-23">23 December 2026</time></p>
 <div class="hero"><h1>Monitor a YouTube Channel&#x27;s Transcripts, Pay Only Once</h1><a class="btn" href="https://apify.com/plainprobe/youtube-transcript-ai?utm_source=plainprobe.github.io&amp;utm_medium=site">Try YouTube Transcript for AI on Apify</a><div class="answer">To monitor a YouTube channel&#x27;s transcripts, schedule a run on the channel URL that lists its newest videos and fetches only the ones you do not have yet. Plainprobe YouTube Transcript for AI does this with one field: stateKey remembers, in your own Apify account, every video already transcribed under that key, so later runs skip them for free and you pay $0.002 only for each new transcript.</div></div><section><h2>1. The input</h2><pre><code>{
   "videos": ["https://www.youtube.com/@3blue1brown"],
   "stateKey": "3b1b-monitor",

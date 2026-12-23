@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Get a YouTube Transcript for AI and RAG
 

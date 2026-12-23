@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/test-robots-txt/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Test a robots.txt File: Allow, Disallow, AI Crawlers
 

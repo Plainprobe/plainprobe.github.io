@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/monitor-news-by-topic-from-news-sitemaps/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Monitor News by Topic From Google News Sitemaps
 

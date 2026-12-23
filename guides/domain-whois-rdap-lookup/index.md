@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/domain-whois-rdap-lookup/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Look Up a Domain with RDAP (the JSON WHOIS)
 

@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-spf-dmarc-records/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Check SPF, DKIM and DMARC Records of a Domain
 

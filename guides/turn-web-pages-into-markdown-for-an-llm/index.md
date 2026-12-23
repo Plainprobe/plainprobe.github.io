@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/turn-web-pages-into-markdown-for-an-llm/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Turn Web Pages Into Clean Markdown for an LLM (Real Run)
 

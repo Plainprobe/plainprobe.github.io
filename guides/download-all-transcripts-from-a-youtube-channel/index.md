@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Download All Transcripts of a YouTube Channel or Playlist
 

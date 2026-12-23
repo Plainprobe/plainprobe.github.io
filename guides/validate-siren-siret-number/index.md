@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/validate-siren-siret-number/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Validate a SIREN or SIRET Number: Luhn Check, With Code
 

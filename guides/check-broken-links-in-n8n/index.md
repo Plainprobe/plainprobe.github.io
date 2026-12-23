@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/check-broken-links-in-n8n/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # Check Broken Links in Bulk in n8n: Status and Redirects
 

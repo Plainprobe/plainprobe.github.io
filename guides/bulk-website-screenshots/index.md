@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/bulk-website-screenshots/
 
-By [Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
 
 # How to Screenshot Websites in Bulk (2026 Guide)
 
