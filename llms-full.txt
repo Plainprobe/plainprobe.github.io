@@ -2612,21 +2612,54 @@ Updated 23 December 2026
  Try YouTube Transcript for AI on Apify youtube-transcript-api raises RequestBlocked or IpBlocked when YouTube refuses requests from cloud IP addresses, which is why the same script works locally and fails on AWS, Google Cloud, Azure or a CI runner. There are two fixes: route the library through rotating residential proxies, or call a hosted transcript API that handles the network side, such as Plainprobe YouTube Transcript for AI on Apify ($0.002 per transcript).
 
  1. What the error means
- youtube-transcript-api is a popular open-source Python library that reads YouTube's caption data directly. It needs no API key, which makes it ideal on a laptop. On servers, YouTube often treats traffic from data-centre IP ranges as automated and refuses it, and the library reports RequestBlocked or IpBlocked . Retrying from the same machine rarely helps.
+ youtube-transcript-api is a popular open-source Python library that reads YouTube's caption data directly, without an API key. Its own error text gives two causes: too many requests from your address, or an address that belongs to a cloud provider. In version 1.2.6 (3 December 2026) IpBlocked is a subclass of RequestBlocked , so except RequestBlocked catches both.
 
- 2. Fix A: proxies
- The library accepts a proxy configuration, and its documentation describes rotating residential proxies for this case. You then manage a proxy subscription, retries and the library's updates when YouTube changes its pages.
+ 2. How often it happens (measured)
+ On 23 December 2026 we ran version 1.2.6 without a proxy on one cloud machine: 10 well-known videos, three rounds.
+ Method Result 
+ Library, cloud machine, no proxy 28 of 30 requests refused; one video passed in rounds 2 and 3 
+ Plainprobe Actor, same 10 videos, one run 10 of 10 returned in 20.6 s (run ZqTkCoNoAOtGiGp07) 
 
- 3. Fix B: a hosted transcript API
- Replace the library call with one HTTP request to Plainprobe YouTube Transcript for AI :
- import os, requests
+ This is one machine on one day. The library with a proxy was not measured. On a larger batch our Actor is not perfect either: 92.9 % of 560 videos came back; the others are reported with a status and not charged.
+
+ 3. Fix A: give the library a proxy
+ The library accepts a proxy configuration:
+ from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api.proxies import GenericProxyConfig, WebshareProxyConfig
+
+# Any rotating residential proxy
+api = YouTubeTranscriptApi(proxy_config=GenericProxyConfig(
+ http_url="http://USER:PASS@HOST:PORT", https_url="http://USER:PASS@HOST:PORT"))
+
+# Or Webshare: retries on a new address when YouTube refuses (10 times by default)
+api = YouTubeTranscriptApi(proxy_config=WebshareProxyConfig(
+ proxy_username="USER", proxy_password="PASS"))
+
+segments = api.fetch("dQw4w9WgXcQ", languages=["en"]).to_raw_data() 
+ The class and argument names were checked against version 1.2.6; we did not run it with a paid proxy. You pay for the proxy and look after the library's updates. Its error text also mentions logging in with cookies, and advises against it: YouTube may ban the account.
+
+ 4. Fix B: keep the library, fall back to a hosted API
+ This function tries the free library first and calls Plainprobe YouTube Transcript for AI only when YouTube refuses. We ran both branches.
+ from youtube_transcript_api import YouTubeTranscriptApi, RequestBlocked
+import os, requests
 API = "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items"
-items = requests.post(API, headers={"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
- json={"videos": ["VIDEO_ID"], "preferredLanguages": ["en"]}, timeout=300).json()
-segments = items[0].get("segments", []) # [{"start": 0.0, "duration": 2.1, "text": "..."}] 
- Segments come back as start , duration and text , the same shape as the library's output, so most code downstream keeps working. You also get text , chapters, RAG chunks , metadata, and optional Markdown, SRT and VTT.
 
- 4. What you gain beyond single videos
+def transcript(video_id):
+ try:
+ return YouTubeTranscriptApi().fetch(video_id, languages=["en"]).to_raw_data()
+ except RequestBlocked: # IpBlocked is a subclass, so both are caught
+ r = requests.post(API, headers={"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
+ json={"videos": [video_id], "preferredLanguages": ["en"]}, timeout=300)
+ r.raise_for_status()
+ item = r.json()[0]
+ if item["status"] != "ok":
+ raise RuntimeError(f"{video_id}: {item['status']}")
+ return [{"text": s["text"], "start": s["start"], "duration": s["dur"]} for s in item["segments"]]
+
+print(transcript("dQw4w9WgXcQ")[0]) 
+ The Actor names the length of a segment dur ; the last line renames it to the library's duration , so the rest of your code does not change. You need an Apify token in APIFY_TOKEN .
+
+ 5. What you gain beyond single videos
  Playlists, channels (newest first) and YouTube searches as input, up to 1,000 videos per source.
  The transcript in the language actually spoken, with a fallback flag when your preferred language is missing.
  A status per video: videos without captions, private or removed videos are reported and not charged.
@@ -4920,7 +4953,7 @@ Updated 23 December 2026
  "preferredLanguages": ["en"],
  "includeChunks": true
 } 
- The node returns one item per video. The fields you will use most: status ( ok or the reason there is no transcript), title , channelName , text , segments (start, duration, text), chunks and language . Set the node timeout to 300 seconds for long playlists.
+ The node returns one item per video. The fields you will use most: status ( ok or the reason there is no transcript), title , channelName , text , segments (start, dur, text), chunks and language . Set the node timeout to 300 seconds for long playlists.
 
  2. Import the ready workflow
  Download the n8n workflow , then in n8n use Import from File . Select your Header Auth credential in the HTTP Request node, change the video URLs and click Test workflow . The token stays in your n8n credentials, never in the file. All templates: n8n and Make templates .
