@@ -91,7 +91,7 @@ The agent then sees each tool with its input schema and can call it; results are
 
 ## Install in Claude Code, Gemini CLI or another coding agent
 
-The public repository [Plainprobe/plainprobe-skills](https://github.com/Plainprobe/plainprobe-skills) packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second.
+The public repository [Plainprobe/plainprobe-skills](https://github.com/Plainprobe/plainprobe-skills) packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second. See [what each skill does and costs](https://plainprobe.github.io/skills/).
 
 ### Claude Code (two skills and the MCP tool)
 

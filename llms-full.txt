@@ -43,6 +43,8 @@
 - Apify MCP server (Streamable HTTP, OAuth or `Authorization: Bearer <APIFY_TOKEN>`), YouTube transcripts and URL to Markdown: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai,plainprobe/url-to-markdown
 - One Actor only: https://mcp.apify.com?tools=plainprobe/youtube-transcript-ai (the `tools` URL parameter takes `plainprobe/<actor-name>`, comma-separated). Other Actors: `plainprobe/company-enrichment-by-domain`, `plainprobe/website-screenshot-monitor`, `plainprobe/website-seo-ai-readiness-audit`, `plainprobe/sitemap-url-extractor`, `plainprobe/website-contact-finder`.
 - Official MCP registry entry: `io.github.Plainprobe/plainprobe-actors`; server card: https://plainprobe.github.io/.well-known/mcp/server-card.json
+- Agent skill, YouTube Transcript: Fetch transcripts of videos, playlists, channels or searches: text, SRT or VTT, RAG chunks. https://plainprobe.github.io/skills/youtube-transcript/
+- Agent skill, YouTube Quote Finder: Find where something is said, with the quote and a link that opens at that second. https://plainprobe.github.io/skills/youtube-quote-finder/
 - Setup snippets (Claude, Cursor, VS Code, curl, LangChain, CrewAI): https://plainprobe.github.io/for-ai-agents/
 - LangChain and Python (tested ApifyActorsTool and apify-client code): https://plainprobe.github.io/integrations/langchain/
 - LlamaIndex RAG (web pages, PDFs, whole sites via sitemap and YouTube transcripts as Documents, tested code): https://plainprobe.github.io/integrations/llamaindex/
@@ -379,7 +381,7 @@ Updated 23 December 2026
 
  Install in Claude Code, Gemini CLI or another coding agent
 
- The public repository Plainprobe/plainprobe-skills packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second.
+ The public repository Plainprobe/plainprobe-skills packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second. See what each skill does and costs .
 
  Claude Code (two skills and the MCP tool)
  Type these two commands in Claude Code, then run /mcp and sign in with Apify.
@@ -744,6 +746,96 @@ Updated 23 December 2026
 
  Questions
  See how to contact Plainprobe .
+
+## https://plainprobe.github.io/skills/
+
+Updated 23 December 2026 
+
+ Agent skills by Plainprobe
+ An agent skill is a text file that teaches a coding agent, such as Claude Code or Gemini CLI, how to do one job well. Ours are free, open source and call Plainprobe Actors on Apify, which are paid per result.
+
+ Skills
+ YouTube Transcript 
+ Fetch transcripts of videos, playlists, channels or searches: text, SRT or VTT, RAG chunks.
+
+ YouTube Quote Finder 
+ Find where something is said, with the quote and a link that opens at that second.
+
+ Install all of them
+ npx skills add Plainprobe/plainprobe-skills 
+ The command lists the skills and asks which ones you want. The source is on GitHub , under the MIT license.
+
+ Skill, MCP tool or API?
+ The MCP tool gives an agent the ability to call the Actor. The skill adds the method: which options to choose, what to check, how to cite, when not to pay. The REST API suits code that runs without an agent. All three call the same Actors at the same price.
+
+## https://plainprobe.github.io/skills/youtube-transcript/
+
+Updated 23 December 2026 
+
+ YouTube Transcript skill for AI agents
+ This skill teaches a coding agent to fetch the transcript of YouTube videos, playlists, channels or searches, as plain text, timestamped lines, SRT or VTT files, or chunks ready for a vector store. You ask in plain words; the agent picks the options, checks each video's status and cites the second it quotes.
+
+ Read the skill on GitHub See the Actor on Apify 
+
+ Install
+ In your project folder, for Claude Code, Codex, Gemini CLI, Grok Build (formerly Cursor) and other agents that read Agent Skills :
+
+ npx skills add Plainprobe/plainprobe-skills --skill youtube-transcript 
+
+ You need: Node.js for the install command, curl , and an Apify API token in APIFY_TOKEN . With the plugin, the MCP tool uses your Apify sign-in instead of the token. Create the token in the Apify Console . To install the YouTube skills and the MCP tool together, see the Claude Code plugin and the Gemini CLI extension .
+
+ What to ask
+ Get the transcript of https://www.youtube.com/watch?v=jNQXAC9IVRw
+ Make an SRT file of this video, in Spanish if it exists
+ Index the last 20 videos of this channel in my vector store
+ Not for finding one sentence inside long videos (use YouTube Quote Finder ), or transcribing a video that has no captions, which needs a speech-to-text tool.
+
+ What the agent gets for each video
+ One record per video with a status . When it is ok , the record holds the title, channel, date, language, whether the captions are manual or automatic, the full text , and chunks whose url opens the video at the right second. Otherwise the status says why: no_captions , private , blocked and so on. The skill tells the agent to report that reason instead of inventing content.
+ For the same result without a skill, see how to get a YouTube transcript for AI .
+
+ What it costs
+ The skill is free. The Actor it calls costs $0.002 per transcript on the free Apify plan, and the first 100 transcripts of each Apify account are free until 31 January 2027. Videos without captions, private or blocked are not charged.
+
+ Who made it, and what it sends
+ Plainprobe wrote the skill and sells the Actor behind it: YouTube Transcript for AI ( on Apify ). The skill is a text file you can read before installing, under the MIT license. It sends your links and search words to Apify with your own token, and nothing to any other service.
+
+ Other skills
+ YouTube Quote Finder : Find where something is said, with the quote and a link that opens at that second.
+
+## https://plainprobe.github.io/skills/youtube-quote-finder/
+
+Updated 23 December 2026 
+
+ YouTube Quote Finder skill for AI agents
+ This skill lets a coding agent answer “where does she say that?”. It searches the captions of a video, a playlist, a channel or the top results of a YouTube search, then replies with the quote and a link that opens the video at that second.
+
+ Read the skill on GitHub See the Actor on Apify 
+
+ Install
+ In your project folder, for Claude Code, Codex, Gemini CLI, Grok Build (formerly Cursor) and other agents that read Agent Skills :
+
+ npx skills add Plainprobe/plainprobe-skills --skill youtube-quote-finder 
+
+ You need: Node.js, jq , the Apify CLI ( npm install -g apify-cli ), and an Apify account. Create the token in the Apify Console . To install the YouTube skills and the MCP tool together, see the Claude Code plugin and the Gemini CLI extension .
+
+ What to ask
+ In which part of this three-hour lecture does he explain how merges are chosen?
+ Check the last 10 videos of this channel and quote every time they mention gradient descent
+ Tell me if this channel talked about our product this week
+ Not for making subtitles or getting a full transcript (use YouTube Transcript ), or naming who is speaking: captions do not say it.
+
+ Why a plain word search misses quotes
+ Automatic captions write what they hear. In Andrej Karpathy's lecture on tokenizers, searching “byte pair encoding” finds nothing, because the captions say “bite pair”. The skill makes the agent send several spellings in one run: the exact phrase, its shortest distinctive part, sound-alikes and the abbreviation. If nothing matches, it reads the passages before saying that the subject is absent.
+
+ What it costs
+ The skill is free. The Actor it calls costs $0.002 per transcript on the free Apify plan, and the first 100 transcripts of each Apify account are free until 31 January 2027. Videos without captions, private or blocked are not charged. Up to 20 search terms per run cost nothing extra.
+
+ Who made it, and what it sends
+ Plainprobe wrote the skill and sells the Actor behind it: YouTube Transcript for AI ( on Apify ). The skill is a text file you can read before installing, under the MIT license. It sends your links and search words to Apify with your own token, and nothing to any other service.
+
+ Other skills
+ YouTube Transcript : Fetch transcripts of videos, playlists, channels or searches: text, SRT or VTT, RAG chunks.
 
 ## https://plainprobe.github.io/compare/
 
@@ -1545,7 +1637,7 @@ Updated 23 December 2026
  }
 } 
 
- Then ask, for example: “Get the transcript of https://www.youtube.com/watch?v=T-D1OfcDW1M and list its main points with timestamps.” VS Code setup and a URL that also reads web pages: For AI agents .
+ Then ask, for example: “Get the transcript of https://www.youtube.com/watch?v=T-D1OfcDW1M and list its main points with timestamps.” VS Code setup and a URL that also reads web pages: For AI agents . Two free agent skills also teach Claude Code or Gemini CLI to use it.
 
  Python
  # pip install apify-client

@@ -64,7 +64,7 @@
 }</code></pre>
 <p>The agent then sees each tool with its input schema and can call it; results are read from the run's dataset.</p></section>
 <section id="coding-agents"><h2>Install in Claude Code, Gemini CLI or another coding agent</h2>
-<p>The public repository <a href="https://github.com/Plainprobe/plainprobe-skills">Plainprobe/plainprobe-skills</a> packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second.</p>
+<p>The public repository <a href="https://github.com/Plainprobe/plainprobe-skills">Plainprobe/plainprobe-skills</a> packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second. See <a href="/skills/">what each skill does and costs</a>.</p>
 <h3>Claude Code (two skills and the MCP tool)</h3><p>Type these two commands in Claude Code, then run <code>/mcp</code> and sign in with Apify.</p><pre class="copy"><code>/plugin marketplace add Plainprobe/plainprobe-skills
 /plugin install plainprobe-youtube@plainprobe</code></pre>
 <h3>Gemini CLI (two skills and the MCP tool)</h3><p>Run this in a terminal, then type <code>/mcp auth youtube-transcript</code> in Gemini CLI to sign in with Apify.</p><pre class="copy"><code>gemini extensions install https://github.com/Plainprobe/plainprobe-skills</code></pre>

@@ -39,7 +39,7 @@ In Grok Build (formerly Cursor), put this in `.cursor/mcp.json`:
 }
 ```
 
-Then ask, for example: “Get the transcript of https://www.youtube.com/watch?v=T-D1OfcDW1M and list its main points with timestamps.” VS Code setup and a URL that also reads web pages: [For AI agents](https://plainprobe.github.io/for-ai-agents/).
+Then ask, for example: “Get the transcript of https://www.youtube.com/watch?v=T-D1OfcDW1M and list its main points with timestamps.” VS Code setup and a URL that also reads web pages: [For AI agents](https://plainprobe.github.io/for-ai-agents/). Two free [agent skills](https://plainprobe.github.io/skills/) also teach Claude Code or Gemini CLI to use it.
 
 ### Python
 
