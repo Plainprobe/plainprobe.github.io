@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/vercel-ai-sdk/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Give Vercel AI SDK agents web pages, PDFs and YouTube transcripts
 
-Two TypeScript/JavaScript tools for the Vercel AI SDK that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each.
+Two TypeScript/JavaScript tools for the Vercel AI SDK that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each. Both tools ran again on 25 December 2026 with ai 7.1.20.
 
 ## 1. The tools
 

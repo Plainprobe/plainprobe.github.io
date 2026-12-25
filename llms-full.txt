@@ -11685,11 +11685,11 @@ for item in client.dataset(run.default_dataset_id).iterate_items():
 
 ## https://plainprobe.github.io/integrations/llamaindex/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Web pages and PDFs into LlamaIndex as clean Markdown
 
- The official LlamaIndex Apify reader can run plainprobe/url-to-markdown to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run on 10 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0, run zAKdsxOnAqTwB4Uf5): 2 of 2 URLs converted in 28 s end to end, Actor start included.
+ The official LlamaIndex Apify reader can run plainprobe/url-to-markdown to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run again on 25 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0): 2 of 2 URLs converted in 12 s end to end, Actor start included.
 
  1. One Document per page with ApifyActor
  # pip install llama-index-core llama-index-readers-apify
@@ -11714,14 +11714,14 @@ docs = reader.load_data(
  ),
 )
 docs = [d for d in docs if d.metadata["status"] == "ok"] # failed pages are empty and free 
- Test result: 2 Documents, 3,685 characters for the Apify docs page and 39,657 for the 15-page "Attention Is All You Need" PDF.
+ Test result: 2 Documents, 3,707 characters for the Apify docs page and 40,853 for the 15-page "Attention Is All You Need" PDF.
 
  2. Split by headings inside LlamaIndex
  from llama_index.core.node_parser import MarkdownNodeParser
 
 nodes = MarkdownNodeParser().get_nodes_from_documents(docs)
 # then VectorStoreIndex(nodes) with the embedding model of your choice 
- Headings survive the conversion, so the parser cuts at real section boundaries: 12 nodes on the test pages.
+ Headings survive the conversion, so the parser cuts at real section boundaries: 34 nodes on the two test pages.
 
  3. Or use the Actor's own chunks, with a cost cap
  The reader maps one dataset item to one Document. For one Document per chunk, set chunkTokens and read the dataset with apify-client:
@@ -11743,7 +11743,7 @@ docs = [
  for item in items if item["status"] == "ok"
  for chunk in item["chunks"] or []
 ] 
- Test result: 37 chunk Documents (11 for the docs page, 26 for the PDF), each tagged with its heading path.
+ Test result: with the same two URLs, 41 chunk Documents (10 for the docs page, 31 for the PDF), each tagged with its heading path.
 
  4. YouTube transcripts into the same index
  plainprobe/youtube-transcript-ai returns each video's captions as plain text with title, channel and language, so talks and tutorials can sit next to web pages in one index:
@@ -11839,11 +11839,11 @@ index = VectorStoreIndex.from_documents(docs) # default embeddings: OpenAI, need
 
 ## https://plainprobe.github.io/integrations/crewai/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Give CrewAI agents web pages, PDFs and YouTube transcripts
 
- Two small CrewAI tools that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (crewai 1.15.51, apify-client 3.6.0): a 15-page PDF read in 10.5 s (run QdpbO27QbYuqXM2jE) and a YouTube transcript in 11.2 s (run 5zMJ8TlJcRs6eZa9R), Actor start included, under $0.001 of compute each.
+ Two small CrewAI tools that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (crewai 1.15.51, apify-client 3.6.0): a 15-page PDF read in 10.5 s (run QdpbO27QbYuqXM2jE) and a YouTube transcript in 11.2 s (run 5zMJ8TlJcRs6eZa9R), Actor start included, under $0.001 of compute each. Both tools ran again on 25 December 2026 with crewai 1.15.54 and apify-client 3.6.1.
 
  1. The tools
  # pip install crewai apify-client
@@ -11922,11 +11922,11 @@ print(Crew(agents=[researcher], tasks=[task]).kickoff()) # uses your LLM key (Op
 
 ## https://plainprobe.github.io/integrations/openai-agents/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Give OpenAI Agents SDK agents web pages, PDFs and YouTube transcripts
 
- Two @function_tool tools for the OpenAI Agents SDK that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (openai-agents 0.27.0, apify-client 3.6.0): a 15-page PDF read in 8.9 s (run GcalyQPlYxSr51NJW) and a YouTube transcript in 10.9 s (run SsBK93QeiBvefBXpj), Actor start included, under $0.001 of compute each.
+ Two @function_tool tools for the OpenAI Agents SDK that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (openai-agents 0.27.0, apify-client 3.6.0): a 15-page PDF read in 8.9 s (run GcalyQPlYxSr51NJW) and a YouTube transcript in 10.9 s (run SsBK93QeiBvefBXpj), Actor start included, under $0.001 of compute each. Both tools ran again on 25 December 2026 with openai-agents 0.30.0 and apify-client 3.6.1.
 
  1. The tools
  # pip install openai-agents apify-client
@@ -12034,11 +12034,11 @@ asyncio.run(main())
 
 ## https://plainprobe.github.io/integrations/vercel-ai-sdk/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Give Vercel AI SDK agents web pages, PDFs and YouTube transcripts
 
- Two TypeScript/JavaScript tools for the Vercel AI SDK that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each.
+ Two TypeScript/JavaScript tools for the Vercel AI SDK that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the model passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (ai 7.1.4, zod 4.6.7, apify-client 3.0.0, Node 22): a 15-page PDF read in 18.6 s (run bEf96V0SFPHgcL2cW), a YouTube transcript in 6.4 s (run yOugKyR3f8Z3gSgIs) and an unreachable host returned a readable error in 1.7 s (run HZHkMdCNu1VteX4WP), under $0.001 of compute each. Both tools ran again on 25 December 2026 with ai 7.1.20.
 
  1. The tools
  // npm i ai zod apify-client (tested with ai 7.1.4, zod 4.6.7, apify-client 3.0.0, 11 December 2026)
@@ -12143,11 +12143,11 @@ export async function POST(req: Request) {
 
 ## https://plainprobe.github.io/integrations/pydantic-ai/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Give Pydantic AI agents web pages, PDFs and YouTube transcripts
 
- Two Pydantic AI tools that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 through the Pydantic AI agent loop (pydantic-ai 2.80.0, apify-client 3.6.0, Python 3.13): a 15-page PDF read in 26.3 s (run 2ZAE6iXNTYctTPznY, $0.003 of compute), a YouTube transcript in 5.6 s (run knHVnLWb5qtlEotFk) and an unreachable host returned a readable error in 3.4 s (run O1RXf38LF78oNwfvZ), Actor start included.
+ Two Pydantic AI tools that call plainprobe/url-to-markdown and plainprobe/youtube-transcript-ai on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 through the Pydantic AI agent loop (pydantic-ai 2.80.0, apify-client 3.6.0, Python 3.13): a 15-page PDF read in 26.3 s (run 2ZAE6iXNTYctTPznY, $0.003 of compute), a YouTube transcript in 5.6 s (run knHVnLWb5qtlEotFk) and an unreachable host returned a readable error in 3.4 s (run O1RXf38LF78oNwfvZ), Actor start included. Both tools ran again on 25 December 2026 with pydantic-ai-slim 2.84.0 and apify-client 3.6.1.
 
  1. The tools
  # pip install pydantic-ai apify-client (tested with pydantic-ai 2.80.0, apify-client 3.6.0, 11 December 2026)

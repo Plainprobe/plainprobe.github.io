@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/crewai/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Give CrewAI agents web pages, PDFs and YouTube transcripts
 
-Two small CrewAI tools that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (crewai 1.15.51, apify-client 3.6.0): a 15-page PDF read in 10.5 s (run QdpbO27QbYuqXM2jE) and a YouTube transcript in 11.2 s (run 5zMJ8TlJcRs6eZa9R), Actor start included, under $0.001 of compute each.
+Two small CrewAI tools that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (crewai 1.15.51, apify-client 3.6.0): a 15-page PDF read in 10.5 s (run QdpbO27QbYuqXM2jE) and a YouTube transcript in 11.2 s (run 5zMJ8TlJcRs6eZa9R), Actor start included, under $0.001 of compute each. Both tools ran again on 25 December 2026 with crewai 1.15.54 and apify-client 3.6.1.
 
 ## 1. The tools
 

@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/openai-agents/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Give OpenAI Agents SDK agents web pages, PDFs and YouTube transcripts
 
-Two `@function_tool` tools for the OpenAI Agents SDK that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (openai-agents 0.27.0, apify-client 3.6.0): a 15-page PDF read in 8.9 s (run GcalyQPlYxSr51NJW) and a YouTube transcript in 10.9 s (run SsBK93QeiBvefBXpj), Actor start included, under $0.001 of compute each.
+Two `@function_tool` tools for the OpenAI Agents SDK that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 (openai-agents 0.27.0, apify-client 3.6.0): a 15-page PDF read in 8.9 s (run GcalyQPlYxSr51NJW) and a YouTube transcript in 10.9 s (run SsBK93QeiBvefBXpj), Actor start included, under $0.001 of compute each. Both tools ran again on 25 December 2026 with openai-agents 0.30.0 and apify-client 3.6.1.
 
 ## 1. The tools
 

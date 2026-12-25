@@ -14,7 +14,7 @@
 <link rel="alternate" type="text/markdown" href="/integrations/llamaindex/index.md">
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an Apify account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a free one. The reader runs plainprobe/url-to-markdown (or youtube-transcript-ai) on Apify and bills your account per page converted. Pass your token to ApifyActor (here from the APIFY_TOKEN environment variable)."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first 100 pages are free (launch offer, until 31 January 2027), then $1 per 1,000 pages converted. Failed, blocked or empty pages are never charged."}}, {"@type": "Question", "name": "Can it read PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give the PDF URL like any page: its text is converted to Markdown in the same run. Scanned PDFs without a text layer return little text."}}, {"@type": "Question", "name": "Built-in chunks or a LlamaIndex parser?", "acceptedAnswer": {"@type": "Answer", "text": "Either. chunkTokens splits at headings, then paragraphs, and returns each chunk with its heading path, ready to become one Document. Or keep one Document per page and let MarkdownNodeParser split it inside LlamaIndex."}}, {"@type": "Question", "name": "How do I refresh an index without paying for unchanged pages?", "acceptedAnswer": {"@type": "Answer", "text": "Keep each page's contentHash and pass the list in knownHashes on the next run. Unchanged pages come back with status unchanged and no body, and are free."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "URL to Markdown for LlamaIndex: Pages, PDFs | Plainprobe", "url": "https://plainprobe.github.io/integrations/llamaindex/", "dateModified": "2026-12-23", "publisher": {"@type": "Organization", "@id": "https://plainprobe.github.io/#organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/", "logo": "https://plainprobe.github.io/assets/logo-512.png", "description": "YouTube transcripts and clean Markdown from web pages, PDF and Office files, for AI agents and developers. MCP, API and n8n. Pay per result.", "sameAs": ["https://apify.com/plainprobe", "https://github.com/plainprobe"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "URL to Markdown for LlamaIndex: Pages, PDFs | Plainprobe", "url": "https://plainprobe.github.io/integrations/llamaindex/", "dateModified": "2026-12-25", "publisher": {"@type": "Organization", "@id": "https://plainprobe.github.io/#organization", "name": "Plainprobe", "url": "https://plainprobe.github.io/", "logo": "https://plainprobe.github.io/assets/logo-512.png", "description": "YouTube transcripts and clean Markdown from web pages, PDF and Office files, for AI agents and developers. MCP, API and n8n. Pay per result.", "sameAs": ["https://apify.com/plainprobe", "https://github.com/plainprobe"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://plainprobe.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Integrations", "item": "https://plainprobe.github.io/integrations/"}, {"@type": "ListItem", "position": 3, "name": "LlamaIndex", "item": "https://plainprobe.github.io/integrations/llamaindex/"}]}</script>
 </head><body>
 <a class="skip" href="#content">Skip to content</a>
@@ -22,9 +22,9 @@
 <nav class="main"><a href="/#tools">Tools</a><a href="/compare/">Compare</a><a href="/benchmarks/">Benchmarks</a><a href="/for-ai-agents/">For AI agents</a><a href="/use-cases/">Use cases</a><a href="/guides/">Guides</a><a href="/integrations/">n8n &amp; Make</a><a href="/about/">About</a></nav></div></header>
 <div class="crumbs wrap"><a href="/">Home</a> / <a href="/integrations/">Integrations</a> / LlamaIndex</div>
 <main class="wrap" id="content">
-<p class="small muted updated">Updated <time datetime="2026-12-23">23 December 2026</time></p>
+<p class="small muted updated">Updated <time datetime="2026-12-25">25 December 2026</time></p>
 <div class="hero"><h1>Web pages and PDFs into LlamaIndex as clean Markdown</h1>
-<div class="answer">The official LlamaIndex Apify reader can run <a href="https://apify.com/plainprobe/url-to-markdown">plainprobe/url-to-markdown</a> to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run on 10 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0, run zAKdsxOnAqTwB4Uf5): 2 of 2 URLs converted in 28 s end to end, Actor start included.</div></div>
+<div class="answer">The official LlamaIndex Apify reader can run <a href="https://apify.com/plainprobe/url-to-markdown">plainprobe/url-to-markdown</a> to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run again on 25 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0): 2 of 2 URLs converted in 12 s end to end, Actor start included.</div></div>
 <section><h2>1. One Document per page with ApifyActor</h2><pre><code># pip install llama-index-core llama-index-readers-apify
 import logging
 import os
@@ -46,11 +46,11 @@ docs = reader.load_data(
                   &quot;status&quot;: item[&quot;status&quot;], &quot;fetched_at&quot;: item.get(&quot;fetchedAt&quot;)},
     ),
 )
-docs = [d for d in docs if d.metadata[&quot;status&quot;] == &quot;ok&quot;]  # failed pages are empty and free</code></pre><p>Test result: 2 Documents, 3,685 characters for the Apify docs page and 39,657 for the 15-page "Attention Is All You Need" PDF.</p></section>
+docs = [d for d in docs if d.metadata[&quot;status&quot;] == &quot;ok&quot;]  # failed pages are empty and free</code></pre><p>Test result: 2 Documents, 3,707 characters for the Apify docs page and 40,853 for the 15-page "Attention Is All You Need" PDF.</p></section>
 <section><h2>2. Split by headings inside LlamaIndex</h2><pre><code>from llama_index.core.node_parser import MarkdownNodeParser
 
 nodes = MarkdownNodeParser().get_nodes_from_documents(docs)
-# then VectorStoreIndex(nodes) with the embedding model of your choice</code></pre><p>Headings survive the conversion, so the parser cuts at real section boundaries: 12 nodes on the test pages.</p></section>
+# then VectorStoreIndex(nodes) with the embedding model of your choice</code></pre><p>Headings survive the conversion, so the parser cuts at real section boundaries: 34 nodes on the two test pages.</p></section>
 <section><h2>3. Or use the Actor's own chunks, with a cost cap</h2><p>The reader maps one dataset item to one Document. For one Document per chunk, set <code>chunkTokens</code> and read the dataset with apify-client:</p><pre><code># pip install apify-client llama-index-core
 import os
 from apify_client import ApifyClient
@@ -68,7 +68,7 @@ docs = [
              metadata={&quot;url&quot;: item[&quot;url&quot;], &quot;headings&quot;: &quot; &gt; &quot;.join(chunk[&quot;headings&quot;] or [])})
     for item in items if item[&quot;status&quot;] == &quot;ok&quot;
     for chunk in item[&quot;chunks&quot;] or []
-]</code></pre><p>Test result: 37 chunk Documents (11 for the docs page, 26 for the PDF), each tagged with its heading path.</p></section>
+]</code></pre><p>Test result: with the same two URLs, 41 chunk Documents (10 for the docs page, 31 for the PDF), each tagged with its heading path.</p></section>
 <section><h2>4. YouTube transcripts into the same index</h2><p><a href="https://apify.com/plainprobe/youtube-transcript-ai">plainprobe/youtube-transcript-ai</a> returns each video's captions as plain text with title, channel and language, so talks and tutorials can sit next to web pages in one index:</p><pre><code># pip install apify-client llama-index-core
 import os
 from apify_client import ApifyClient
@@ -130,6 +130,6 @@ index = VectorStoreIndex.from_documents(docs)  # default embeddings: OpenAI, nee
 </main>
 <footer><div class="wrap">Plainprobe: reliable data and web tools for AI agents and developers. Tools run on the <a href="https://apify.com">Apify</a> platform. ·
 <a href="https://apify.com/plainprobe">Apify Store</a> · <a href="https://github.com/plainprobe">GitHub</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/about/">Contact</a> · <a href="/about/privacy/">Privacy</a><br>
-Benchmark figures are our own measurements; each table gives its date and method. Page updated 23 December 2026. ·
+Benchmark figures are our own measurements; each table gives its date and method. Page updated 25 December 2026. ·
 <a href="https://www.google.com/preferences/favorites?q=plainprobe.github.io" rel="noopener">Add Plainprobe as a preferred source on Google</a></div></footer>
 </body></html>

@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/llamaindex/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Web pages and PDFs into LlamaIndex as clean Markdown
 
-The official LlamaIndex Apify reader can run [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run on 10 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0, run zAKdsxOnAqTwB4Uf5): 2 of 2 URLs converted in 28 s end to end, Actor start included.
+The official LlamaIndex Apify reader can run [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) to turn a list of URLs, HTML pages and PDFs alike, into Markdown Documents for a RAG index. Many URLs per run, heading-aware chunks, and you pay only for pages actually converted: first 100 pages free, then $1 per 1,000. The code below was run again on 25 December 2026 (llama-index-core 0.14.26, llama-index-readers-apify 0.7.0): 2 of 2 URLs converted in 12 s end to end, Actor start included.
 
 ## 1. One Document per page with ApifyActor
 
@@ -33,7 +33,7 @@ docs = reader.load_data(
 docs = [d for d in docs if d.metadata["status"] == "ok"]  # failed pages are empty and free
 ```
 
-Test result: 2 Documents, 3,685 characters for the Apify docs page and 39,657 for the 15-page "Attention Is All You Need" PDF.
+Test result: 2 Documents, 3,707 characters for the Apify docs page and 40,853 for the 15-page "Attention Is All You Need" PDF.
 
 ## 2. Split by headings inside LlamaIndex
 
@@ -44,7 +44,7 @@ nodes = MarkdownNodeParser().get_nodes_from_documents(docs)
 # then VectorStoreIndex(nodes) with the embedding model of your choice
 ```
 
-Headings survive the conversion, so the parser cuts at real section boundaries: 12 nodes on the test pages.
+Headings survive the conversion, so the parser cuts at real section boundaries: 34 nodes on the two test pages.
 
 ## 3. Or use the Actor's own chunks, with a cost cap
 
@@ -71,7 +71,7 @@ docs = [
 ]
 ```
 
-Test result: 37 chunk Documents (11 for the docs page, 26 for the PDF), each tagged with its heading path.
+Test result: with the same two URLs, 41 chunk Documents (10 for the docs page, 31 for the PDF), each tagged with its heading path.
 
 ## 4. YouTube transcripts into the same index
 

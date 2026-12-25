@@ -1,10 +1,10 @@
 Source: https://plainprobe.github.io/integrations/pydantic-ai/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Give Pydantic AI agents web pages, PDFs and YouTube transcripts
 
-Two Pydantic AI tools that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 through the Pydantic AI agent loop (pydantic-ai 2.80.0, apify-client 3.6.0, Python 3.13): a 15-page PDF read in 26.3 s (run 2ZAE6iXNTYctTPznY, $0.003 of compute), a YouTube transcript in 5.6 s (run knHVnLWb5qtlEotFk) and an unreachable host returned a readable error in 3.4 s (run O1RXf38LF78oNwfvZ), Actor start included.
+Two Pydantic AI tools that call [plainprobe/url-to-markdown](https://apify.com/plainprobe/url-to-markdown) and [plainprobe/youtube-transcript-ai](https://apify.com/plainprobe/youtube-transcript-ai) on Apify: the agent passes a URL and gets clean Markdown or a transcript back, with a hard cost cap per call. The code below was run on 11 December 2026 through the Pydantic AI agent loop (pydantic-ai 2.80.0, apify-client 3.6.0, Python 3.13): a 15-page PDF read in 26.3 s (run 2ZAE6iXNTYctTPznY, $0.003 of compute), a YouTube transcript in 5.6 s (run knHVnLWb5qtlEotFk) and an unreachable host returned a readable error in 3.4 s (run O1RXf38LF78oNwfvZ), Actor start included. Both tools ran again on 25 December 2026 with pydantic-ai-slim 2.84.0 and apify-client 3.6.1.
 
 ## 1. The tools
 
