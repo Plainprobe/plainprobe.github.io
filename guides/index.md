@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Guides
 
@@ -26,7 +26,7 @@ What 1,000, 10,000 and 100,000 YouTube transcripts a month cost with TranscriptA
 
 ### [youtube-transcript-api: Fix RequestBlocked and IpBlocked](https://plainprobe.github.io/guides/youtube-transcript-api-blocked/)
 
-Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, two ways to fix it, and a hosted option for playlists and channels.
+Why youtube-transcript-api raises RequestBlocked, IpBlocked or RetryError on a server, why Node.js says a transcript is disabled, and two ways to fix it.
 
 ### [Translate a YouTube Transcript and Keep the Timestamps](https://plainprobe.github.io/guides/translate-youtube-transcript/)
 

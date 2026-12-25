@@ -477,7 +477,7 @@ print(results)
 
 ## https://plainprobe.github.io/guides/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Guides
  Practical answers with the free options included and real numbers where we have them.
@@ -496,7 +496,7 @@ Updated 23 December 2026
  What 1,000, 10,000 and 100,000 YouTube transcripts a month cost with TranscriptAPI, Supadata, Scrape Creators, Apify Actors and the free library. Dated prices.
 
  youtube-transcript-api: Fix RequestBlocked and IpBlocked 
- Why youtube-transcript-api raises RequestBlocked or IpBlocked on AWS, GCP or Azure, two ways to fix it, and a hosted option for playlists and channels.
+ Why youtube-transcript-api raises RequestBlocked, IpBlocked or RetryError on a server, why Node.js says a transcript is disabled, and two ways to fix it.
 
  Translate a YouTube Transcript and Keep the Timestamps 
  Get a YouTube transcript in your language: pick the right captions, translate chunk by chunk, keep the timestamps. Why YouTube's auto-translate often fails.
