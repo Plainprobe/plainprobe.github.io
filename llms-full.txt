@@ -419,7 +419,7 @@ Updated 25 December 2026
  LangChain and CrewAI
 
  LangChain (ApifyActorsTool)
- Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build.
+ Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build. The two include options keep the answer short: on a 25-minute video, 25,408 characters instead of 104,141. For a tool that returns the text only, see LangChain and Python .
  # pip install langchain-apify
 import os
 from langchain_apify import ApifyActorsTool
@@ -427,7 +427,7 @@ from langchain_apify import ApifyActorsTool
 os.environ["APIFY_TOKEN"] = "YOUR_APIFY_TOKEN"
 
 tool = ApifyActorsTool("plainprobe/youtube-transcript-ai")
-result = tool.invoke(input={"run_input": {"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}})
+result = tool.invoke(input={"run_input": {'videos': ['https://www.youtube.com/watch?v=jNQXAC9IVRw', 'https://youtu.be/T-D1OfcDW1M'], 'preferredLanguages': ['en'], 'includeSegments': False, 'includeChunks': False}})
 print(result) 
 
  CrewAI (ApifyActorsTool)
@@ -437,7 +437,7 @@ print(result)
 from crewai_tools import ApifyActorsTool
 
 tool = ApifyActorsTool(actor_name="plainprobe/youtube-transcript-ai")
-results = tool.run(run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]})
+results = tool.run(run_input={'videos': ['https://www.youtube.com/watch?v=jNQXAC9IVRw', 'https://youtu.be/T-D1OfcDW1M'], 'preferredLanguages': ['en'], 'includeSegments': False, 'includeChunks': False})
 print(results) 
 
  Can an agent run these Actors without an Apify account?
@@ -3023,7 +3023,7 @@ By Plainprobe · Updated 23 December 2026
 
 ## https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
 
-By Plainprobe · Updated 23 December 2026 
+By Plainprobe · Updated 25 December 2026 
 
  Download All Transcripts of a YouTube Channel or Playlist
  Try YouTube Transcript for AI on Apify YouTube shows transcripts one video at a time, so to get a whole channel or playlist you need a tool that first lists the videos (a channel URL or @handle, or a playlist URL), then fetches the caption track of each one in the spoken language and returns one record per video. Plan for videos with no captions, live replays and long channels: a good bulk run marks each failure with a status instead of stopping, and lets you resume where it stopped.
@@ -3032,6 +3032,7 @@ By Plainprobe · Updated 23 December 2026
  Channel : https://www.youtube.com/@handle or https://www.youtube.com/channel/UC... . Videos are listed newest first.
  Playlist : any URL with list=PL... , including a watch URL that carries a playlist.
  Search : a YouTube search results URL, when you want the videos about a topic rather than from one creator.
+ One tab of a channel : add /shorts or /streams to the channel URL to read only its Shorts or its past live streams.
  Set a maximum number of videos per channel or playlist before you start: a large channel can hold thousands of videos, and you rarely need all of them.
 
  2. What goes wrong in bulk
@@ -3050,6 +3051,7 @@ By Plainprobe · Updated 23 December 2026
  "maxVideosPerSource": 50,
  "searchTerms": ["neural network"],
  "includeSegments": false} 
+ For one period only, add publishedAfter and publishedBefore , for example "2026-11-01" and "2026-11-30" . Videos outside the period are free, but the newer ones count towards maxVideosPerSource , so set it high enough to reach the period.
  To prepare one video for an AI model instead, see how to get a YouTube transcript for AI and RAG .
 
  Use transcripts lawfully

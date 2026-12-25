@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/download-all-transcripts-from-a-youtube-channel/
 
-[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 25 December 2026
 
 # Download All Transcripts of a YouTube Channel or Playlist
 
@@ -13,6 +13,7 @@ YouTube shows transcripts one video at a time, so to get a whole channel or play
 - **Channel**: `https://www.youtube.com/@handle` or `https://www.youtube.com/channel/UC...`. Videos are listed newest first.
 - **Playlist**: any URL with `list=PL...`, including a watch URL that carries a playlist.
 - **Search**: a YouTube search results URL, when you want the videos about a topic rather than from one creator.
+- **One tab of a channel**: add `/shorts` or `/streams` to the channel URL to read only its Shorts or its past live streams.
 
 Set a maximum number of videos per channel or playlist before you start: a large channel can hold thousands of videos, and you rarely need all of them.
 
@@ -38,6 +39,8 @@ Once you have every transcript with timestamped lines, finding where a brand, pr
  "searchTerms": ["neural network"],
  "includeSegments": false}
 ```
+
+For one period only, add `publishedAfter` and `publishedBefore`, for example `"2026-11-01"` and `"2026-11-30"`. Videos outside the period are free, but the newer ones count towards `maxVideosPerSource`, so set it high enough to reach the period.
 
 To prepare one video for an AI model instead, see [how to get a YouTube transcript for AI and RAG](https://plainprobe.github.io/guides/get-youtube-transcript-for-ai/).
 

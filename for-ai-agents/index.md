@@ -146,7 +146,7 @@ For long batches, start an asynchronous run and read the dataset when it finishe
 
 ### LangChain (ApifyActorsTool)
 
-Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build.
+Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build. The two `include` options keep the answer short: on a 25-minute video, 25,408 characters instead of 104,141. For a tool that returns the text only, see [LangChain and Python](https://plainprobe.github.io/integrations/langchain/).
 
 ```
 # pip install langchain-apify
@@ -156,7 +156,7 @@ from langchain_apify import ApifyActorsTool
 os.environ["APIFY_TOKEN"] = "YOUR_APIFY_TOKEN"
 
 tool = ApifyActorsTool("plainprobe/youtube-transcript-ai")
-result = tool.invoke(input={"run_input": {"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]}})
+result = tool.invoke(input={"run_input": {'videos': ['https://www.youtube.com/watch?v=jNQXAC9IVRw', 'https://youtu.be/T-D1OfcDW1M'], 'preferredLanguages': ['en'], 'includeSegments': False, 'includeChunks': False}})
 print(result)
 ```
 
@@ -170,7 +170,7 @@ The CrewAI tool uses the Apify integration of `langchain-apify` and reads the to
 from crewai_tools import ApifyActorsTool
 
 tool = ApifyActorsTool(actor_name="plainprobe/youtube-transcript-ai")
-results = tool.run(run_input={"videos": ["https://www.youtube.com/watch?v=jNQXAC9IVRw", "https://youtu.be/T-D1OfcDW1M"], "preferredLanguages": ["en"]})
+results = tool.run(run_input={'videos': ['https://www.youtube.com/watch?v=jNQXAC9IVRw', 'https://youtu.be/T-D1OfcDW1M'], 'preferredLanguages': ['en'], 'includeSegments': False, 'includeChunks': False})
 print(results)
 ```
 

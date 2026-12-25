@@ -77,21 +77,21 @@
   -d &#x27;{&quot;videos&quot;: [&quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;, &quot;https://youtu.be/T-D1OfcDW1M&quot;], &quot;preferredLanguages&quot;: [&quot;en&quot;]}&#x27;</code></pre>
 <p>For long batches, start an asynchronous run and read the dataset when it finishes.</p></section>
 <section id="frameworks"><h2>LangChain and CrewAI</h2>
-<h3>LangChain (ApifyActorsTool)</h3><p>Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build.</p><pre class="copy"><code># pip install langchain-apify
+<h3>LangChain (ApifyActorsTool)</h3><p>Wraps any Actor by ID as a LangChain tool, building its input schema from the Actor's build. The two <code>include</code> options keep the answer short: on a 25-minute video, 25,408 characters instead of 104,141. For a tool that returns the text only, see <a href="/integrations/langchain/">LangChain and Python</a>.</p><pre class="copy"><code># pip install langchain-apify
 import os
 from langchain_apify import ApifyActorsTool
 
 os.environ[&quot;APIFY_TOKEN&quot;] = &quot;YOUR_APIFY_TOKEN&quot;
 
 tool = ApifyActorsTool(&quot;plainprobe/youtube-transcript-ai&quot;)
-result = tool.invoke(input={&quot;run_input&quot;: {&quot;videos&quot;: [&quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;, &quot;https://youtu.be/T-D1OfcDW1M&quot;], &quot;preferredLanguages&quot;: [&quot;en&quot;]}})
+result = tool.invoke(input={&quot;run_input&quot;: {&#x27;videos&#x27;: [&#x27;https://www.youtube.com/watch?v=jNQXAC9IVRw&#x27;, &#x27;https://youtu.be/T-D1OfcDW1M&#x27;], &#x27;preferredLanguages&#x27;: [&#x27;en&#x27;], &#x27;includeSegments&#x27;: False, &#x27;includeChunks&#x27;: False}})
 print(result)</code></pre>
 <h3>CrewAI (ApifyActorsTool)</h3><p>The CrewAI tool uses the Apify integration of <code>langchain-apify</code> and reads the token from <code>APIFY_API_TOKEN</code>. In an agent, pass <code>tools=[tool]</code> and omit <code>run_input</code>. Lighter option with a cost cap per call, tested: <a href="/integrations/crewai/">CrewAI tools for web pages, PDFs and YouTube transcripts</a>. OpenAI Agents SDK: <a href="/integrations/openai-agents/">tested function tools and MCP connection</a>. TypeScript: <a href="/integrations/vercel-ai-sdk/">tested Vercel AI SDK tools</a>. Pydantic AI: <a href="/integrations/pydantic-ai/">tested tools</a>.</p><pre class="copy"><code># pip install &#x27;crewai[tools]&#x27; langchain-apify
 # export APIFY_API_TOKEN=&#x27;YOUR_APIFY_TOKEN&#x27;
 from crewai_tools import ApifyActorsTool
 
 tool = ApifyActorsTool(actor_name=&quot;plainprobe/youtube-transcript-ai&quot;)
-results = tool.run(run_input={&quot;videos&quot;: [&quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;, &quot;https://youtu.be/T-D1OfcDW1M&quot;], &quot;preferredLanguages&quot;: [&quot;en&quot;]})
+results = tool.run(run_input={&#x27;videos&#x27;: [&#x27;https://www.youtube.com/watch?v=jNQXAC9IVRw&#x27;, &#x27;https://youtu.be/T-D1OfcDW1M&#x27;], &#x27;preferredLanguages&#x27;: [&#x27;en&#x27;], &#x27;includeSegments&#x27;: False, &#x27;includeChunks&#x27;: False})
 print(results)</code></pre></section>
 <section id="no-account"><h2>Can an agent run these Actors without an Apify account?</h2><p>Yes, with <a href="https://docs.apify.com/agents/payments">Apify agentic payments</a>, which Apify marks as experimental. The agent buys a prepaid Apify token, then uses it like a normal API token, over HTTP or with the MCP server.</p><ul><li>How to pay: stablecoins through x402 (Base or Solana) or MPP, a Skyfire token, or a card issued in the US.</li><li>Minimum: $1. The balance is a hard cap, expires after 14 days and is not refunded.</li><li>What to spend it on: any Actor on this page, YouTube transcripts and URL to Markdown included, at the same price per result.</li></ul></section>
 <section id="x402"><h2>Pay per call with x402, without an account</h2><p>Five of our services, mostly company and domain checks, are also sold over HTTP with the <a href="https://www.x402.org/">x402</a> protocol: the agent calls the endpoint, receives <code>402 Payment Required</code> with the price, pays in USDC on Base and gets the JSON answer. Only useful answers are settled; invalid input, not found and errors are free. Base URL: <code>https://plainprobe-x402.plainprobe.workers.dev</code>. OpenAPI 3.1 description: <a href="/openapi.json">/openapi.json</a> (also served at <code>/openapi.json</code> on the service itself).</p>
