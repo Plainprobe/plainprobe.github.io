@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/tools/youtube-transcript-for-ai/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # YouTube Transcript for AI: RAG Chunks, Chapters, SRT
 
@@ -101,7 +101,7 @@ YouTube Transcript for AI returns one JSON item per transcript, with every field
 | Spoken language, not a random track | auto-dubbed videos list 20+ automatic tracks; the original audio track decides, uploaded captions first |
 | --- | --- |
 | Made for LLMs | plain text, segments, RAG chunks per chapter with start, end and a deep link, optional Markdown, SRT and VTT |
-| Bulk sources | video URLs or IDs, Shorts, playlists, channels and @handles, search URLs and queries |
+| Bulk sources | video URLs or IDs, Shorts, playlists, channels and @handles, their /shorts and /streams tabs, hashtag pages, search URLs and queries |
 | A status for every video | no_captions, private, unavailable, members_only, age_restricted, blocked: never a silent failure, never charged |
 | Fast and light | 0.6 s of compute per video on 256 MB; 50 videos in about 30 s |
 
@@ -122,7 +122,7 @@ Measured on 50 YouTube videos in 7 languages, 4 December 2026. Transcripts retur
 
 Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
 
-Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+Where others do better: johnvc/YoutubeTranscripts offers translation, which YouTube usually refuses to this tool (6 of 30 requests succeeded on 23 December 2026), and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
 
 Public reliability of those alternatives (Apify API, runs that failed, timed out or were aborted over the last 30 days, 4 December 2026): johnvc/YoutubeTranscripts 0.2 % of 234,296 runs, starvibe/youtube-video-transcript 0.1 % of 347,240 runs.
 
@@ -149,7 +149,7 @@ Use it for feeding talks, courses and interviews to an LLM or a RAG index with c
 ### When not to use it
 
 - Videos without any captions (no speech recognition is run)
-- Translating transcripts into another language
+- Dependable translation: YouTube refuses most translation requests, and the original transcript is then returned
 - Downloading video or audio
 
 ## How much does it cost?
@@ -229,7 +229,7 @@ Your first preferredLanguages code that exists; otherwise the spoken language, f
 
 **Can it read a whole channel?**
 
-Yes: give the channel URL or @handle and a maximum number of videos; channels are listed newest first.
+Yes: give the channel URL or @handle and a maximum number of videos; channels are listed newest first. Add /shorts or /streams to the URL for one tab, and publishedAfter or publishedBefore for a period.
 
 **Is a YouTube account needed?**
 

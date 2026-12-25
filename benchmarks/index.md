@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/benchmarks/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Benchmarks
 
@@ -106,7 +106,7 @@ Measured on 50 YouTube videos in 7 languages, 4 December 2026. Transcripts retur
 
 Same 50 videos for every tool (40 from 10 searches in French, Spanish, German, Japanese, Hindi and English, 8 from Veritasium and an auto-dubbed Coding Train playlist, 1 classic, 1 non-existent ID), run on Apify with 256 MB and default settings. Prices read on the public Store pages the same day. 9 videos have no captions at all, confirmed by every tool.
 
-Where others do better: johnvc/YoutubeTranscripts can translate transcripts into another language, which this tool does not, and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
+Where others do better: johnvc/YoutubeTranscripts offers translation, which YouTube usually refuses to this tool (6 of 30 requests succeeded on 23 December 2026), and it is right on every video once you list the languages in advance. Choose Plainprobe when you do not know the language beforehand, need RAG chunks, or process playlists and channels.
 
 [Tool details →](https://plainprobe.github.io/tools/youtube-transcript-for-ai/)
 

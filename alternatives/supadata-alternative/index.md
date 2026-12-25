@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/alternatives/supadata-alternative/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Supadata alternative: YouTube transcripts for LLMs paid per transcript
 
@@ -36,7 +36,7 @@ Supadata facts as listed on the Supadata pricing page on 5 December 2026: [https
 - You want the transcript in the language actually spoken on auto-dubbed videos.
 - You process whole playlists, channels or search results in one run on Apify, n8n or through MCP.
 
-Not covered by Plainprobe YouTube Transcript for AI: videos without any captions (no speech recognition is run); translating transcripts into another language; downloading video or audio.
+Not covered by Plainprobe YouTube Transcript for AI: videos without any captions (no speech recognition is run); dependable translation: YouTube refuses most translation requests, and the original transcript is then returned; downloading video or audio.
 
 ## How to try Plainprobe
 
