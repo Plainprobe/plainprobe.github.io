@@ -5990,7 +5990,7 @@ for video in client.dataset(run.default_dataset_id).iterate_items():
 
 ## https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
 
-Updated 23 December 2026 
+Updated 25 December 2026 
 
  Download All Transcripts of a YouTube Channel in Bulk
  Researching a creator, building a knowledge base from a channel or tracking what a competitor says means reading dozens of videos. Copying transcripts one by one does not scale.
@@ -6054,7 +6054,7 @@ Updated 23 December 2026
  Set the limit as high as you need; each transcript is charged once and videos without captions are free.
 
  Are Shorts and live streams included?
- The channel's video list is used; any listed video with captions is transcribed, the others come back with a status and are free.
+ Not by default: a channel link reads its regular videos. To read the others, add /shorts or /streams to the channel URL; each link counts as its own source. Videos without captions come back with a status and are free.
 
  Can I get only new videos?
  Run it on a schedule with a small limit and keep the videoId values you already have.

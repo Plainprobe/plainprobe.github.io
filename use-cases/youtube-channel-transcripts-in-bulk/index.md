@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/use-cases/youtube-channel-transcripts-in-bulk/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Download All Transcripts of a YouTube Channel in Bulk
 
@@ -77,7 +77,7 @@ Set the limit as high as you need; each transcript is charged once and videos wi
 
 **Are Shorts and live streams included?**
 
-The channel's video list is used; any listed video with captions is transcribed, the others come back with a status and are free.
+Not by default: a channel link reads its regular videos. To read the others, add /shorts or /streams to the channel URL; each link counts as its own source. Videos without captions come back with a status and are free.
 
 **Can I get only new videos?**
 
