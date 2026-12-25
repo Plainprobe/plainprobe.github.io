@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/skills/youtube-quote-finder/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # YouTube Quote Finder skill for AI agents
 
@@ -41,3 +41,6 @@ Plainprobe wrote the skill and sells the Actor behind it: [YouTube Transcript fo
 ## Other skills
 
 - [YouTube Transcript](https://plainprobe.github.io/skills/youtube-transcript/): Fetch transcripts of videos, playlists, channels or searches: text, SRT or VTT, RAG chunks.
+- [YouTube Channel Digest](https://plainprobe.github.io/skills/youtube-channel-digest/): Summarise what a channel or playlist published, with links to the second.
+- [URL to Markdown](https://plainprobe.github.io/skills/url-to-markdown/): Read web pages, PDFs and Office files online as clean Markdown.
+- [Docs Site to Markdown](https://plainprobe.github.io/skills/docs-site-to-markdown/): Save a documentation site as a folder of Markdown files, then refresh only what changed.

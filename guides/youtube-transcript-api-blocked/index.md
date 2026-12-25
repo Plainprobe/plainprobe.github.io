@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/guides/youtube-transcript-api-blocked/
 
-[By Plainprobe](https://plainprobe.github.io/about/) · Updated 23 December 2026
+[By Plainprobe](https://plainprobe.github.io/about/) · Updated 25 December 2026
 
 # youtube-transcript-api: Fix RequestBlocked and IpBlocked
 
@@ -44,19 +44,22 @@ segments = api.fetch("dQw4w9WgXcQ", languages=["en"]).to_raw_data()
 
 The class and argument names were checked against version 1.2.6; we did not run it with a paid proxy. You pay for the proxy and look after the library's updates. Its error text also mentions logging in with cookies, and advises against it: YouTube may ban the account.
 
+With `WebshareProxyConfig`, a refusal with HTTP 429 surfaces as `requests.exceptions.RetryError`, not `IpBlocked` (version 1.2.6, reproduced with simulated responses; [issue 647](https://github.com/jdepoix/youtube-transcript-api/issues/647)). Catch both, as in the next section.
+
 ## 4. Fix B: keep the library, fall back to a hosted API
 
 This function tries the free library first and calls [Plainprobe YouTube Transcript for AI](https://plainprobe.github.io/tools/youtube-transcript-for-ai/) only when YouTube refuses. We ran both branches.
 
 ```
 from youtube_transcript_api import YouTubeTranscriptApi, RequestBlocked
+from requests.exceptions import RetryError
 import os, requests
 API = "https://api.apify.com/v2/acts/plainprobe~youtube-transcript-ai/run-sync-get-dataset-items"
 
 def transcript(video_id):
     try:
         return YouTubeTranscriptApi().fetch(video_id, languages=["en"]).to_raw_data()
-    except RequestBlocked:  # IpBlocked is a subclass, so both are caught
+    except (RequestBlocked, RetryError):  # IpBlocked is a subclass; RetryError: HTTP 429 behind Webshare
         r = requests.post(API, headers={"Authorization": f"Bearer {os.environ['APIFY_TOKEN']}"},
                           json={"videos": [video_id], "preferredLanguages": ["en"]}, timeout=300)
         r.raise_for_status()
@@ -69,6 +72,27 @@ print(transcript("dQw4w9WgXcQ")[0])
 ```
 
 The Actor names the length of a segment `dur`; the last line renames it to the library's `duration`, so the rest of your code does not change. You need an Apify token in `APIFY_TOKEN`.
+
+## Node.js: “Transcript is disabled on this video” can mean your server is blocked
+
+The npm package `youtube-transcript` does not always say that YouTube refused it. On 23 December 2026, on one cloud machine, we asked for three videos that all have captions:
+
+| Package | Answer from the blocked machine |
+| --- | --- |
+| `youtube-transcript` 1.3.1 | “Transcript is disabled on this video” |
+| `youtube-transcript-plus` 2.0.5 | “No transcripts are available for the video” |
+| `youtube-caption-extractor` 1.10.3 | “Sign in to confirm you're not a bot” |
+
+Test your server with a video you know has captions, such as `jNQXAC9IVRw`:
+
+```
+import { fetchTranscript } from 'youtube-transcript';
+
+const server = await fetchTranscript('jNQXAC9IVRw').then(() => 'unknown', () => 'probably blocked');
+console.log(server);
+```
+
+If it fails too, suspect your address, not the video: do not store “no transcript”. If it passes, you still do not know, because a machine can be refused for one video and served for another in the same minute. Ask for the failing video again several times, later, before you store anything. The same two fixes apply: a rotating residential proxy, or a hosted API.
 
 ## 5. What you gain beyond single videos
 
@@ -98,6 +122,14 @@ YouTube blocks many requests that come from cloud and data-centre IP addresses (
 **How do I fix RequestBlocked in youtube-transcript-api?**
 
 The library's own documentation suggests routing requests through rotating residential proxies. The alternative is a hosted transcript API that manages the network side for you, such as an Apify Actor called over HTTP.
+
+**Why do I get RetryError "too many 429 error responses"?**
+
+YouTube is refusing your proxy's addresses. With WebshareProxyConfig, version 1.2.6 of the library retries, then raises requests.exceptions.RetryError instead of IpBlocked. Treat it as a block, not as a missing transcript.
+
+**Why does youtube-transcript say the transcript is disabled when the video has captions?**
+
+From a server, that message can hide a refusal by YouTube. Try a video you know has captions: if it fails too, your server's address is probably blocked. If it passes, ask for the failing video again later before you conclude.
 
 **Is there a youtube-transcript-api alternative for production?**
 

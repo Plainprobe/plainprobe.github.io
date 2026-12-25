@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/for-ai-agents/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Plainprobe for AI agents
 
@@ -91,9 +91,9 @@ The agent then sees each tool with its input schema and can call it; results are
 
 ## Install in Claude Code, Gemini CLI or another coding agent
 
-The public repository [Plainprobe/plainprobe-skills](https://github.com/Plainprobe/plainprobe-skills) packages the YouTube tool with two skills: one fetches transcripts, the other finds the moment something is said and links to that second. See [what each skill does and costs](https://plainprobe.github.io/skills/).
+The public repository [Plainprobe/plainprobe-skills](https://github.com/Plainprobe/plainprobe-skills) holds two plugins. **plainprobe-youtube** has three skills: fetch transcripts, find the moment something is said, and write a digest of a channel's recent videos. **plainprobe-web** has two: turn links, PDF and Office files into Markdown, and save a documentation site as a folder. Each plugin also connects its MCP tool. See [what each skill does and costs](https://plainprobe.github.io/skills/).
 
-### Claude Code (two skills and the MCP tool)
+### Claude Code (three YouTube skills and the MCP tool)
 
 Type these two commands in Claude Code, then run `/mcp` and sign in with Apify.
 
@@ -102,7 +102,15 @@ Type these two commands in Claude Code, then run `/mcp` and sign in with Apify.
 /plugin install plainprobe-youtube@plainprobe
 ```
 
-### Gemini CLI (two skills and the MCP tool)
+### Claude Code, for web pages and PDFs (two more skills)
+
+Optional, after the first command above. Adds the URL to Markdown tool.
+
+```
+/plugin install plainprobe-web@plainprobe
+```
+
+### Gemini CLI (three YouTube skills and the MCP tool)
 
 Run this in a terminal, then type `/mcp auth youtube-transcript` in Gemini CLI to sign in with Apify.
 
@@ -110,15 +118,15 @@ Run this in a terminal, then type `/mcp auth youtube-transcript` in Gemini CLI t
 gemini extensions install https://github.com/Plainprobe/plainprobe-skills
 ```
 
-### Other agents (skills only)
+### Other agents (all five skills, no MCP tool)
 
-Needs Node.js, and an Apify API token in the `APIFY_TOKEN` environment variable.
+The command lists them and asks which ones you want. Needs Node.js, and an Apify API token in the `APIFY_TOKEN` environment variable.
 
 ```
 npx skills add Plainprobe/plainprobe-skills
 ```
 
-You need an Apify account. The skills are free; the Actor they call is paid: the first 100 transcripts are free until 31 January 2027, then $2 per 1,000 on the free Apify plan. Videos without a transcript are not charged.
+You need an Apify account. The skills are free; the Actors they call are paid. YouTube: the first 100 transcripts are free until 31 January 2027, then $2 per 1,000 on the free Apify plan; videos without a transcript are not charged. Web pages: the first 100 are free until the same date, then $1 per 1,000; failed pages are not charged.
 
 ## Call the REST API
 

@@ -8,6 +8,9 @@ https://plainprobe.github.io/about/privacy/
 https://plainprobe.github.io/skills/
 https://plainprobe.github.io/skills/youtube-transcript/
 https://plainprobe.github.io/skills/youtube-quote-finder/
+https://plainprobe.github.io/skills/youtube-channel-digest/
+https://plainprobe.github.io/skills/url-to-markdown/
+https://plainprobe.github.io/skills/docs-site-to-markdown/
 https://plainprobe.github.io/compare/
 https://plainprobe.github.io/data/apify-actor-benchmarks/
 https://plainprobe.github.io/tools/company-enrichment-by-domain/

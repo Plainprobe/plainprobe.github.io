@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/skills/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # Agent skills by Plainprobe
 
@@ -15,6 +15,18 @@ Fetch transcripts of videos, playlists, channels or searches: text, SRT or VTT, 
 ### [YouTube Quote Finder](https://plainprobe.github.io/skills/youtube-quote-finder/)
 
 Find where something is said, with the quote and a link that opens at that second.
+
+### [YouTube Channel Digest](https://plainprobe.github.io/skills/youtube-channel-digest/)
+
+Summarise what a channel or playlist published, with links to the second.
+
+### [URL to Markdown](https://plainprobe.github.io/skills/url-to-markdown/)
+
+Read web pages, PDFs and Office files online as clean Markdown.
+
+### [Docs Site to Markdown](https://plainprobe.github.io/skills/docs-site-to-markdown/)
+
+Save a documentation site as a folder of Markdown files, then refresh only what changed.
 
 ## Install all of them
 

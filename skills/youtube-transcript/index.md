@@ -1,6 +1,6 @@
 Source: https://plainprobe.github.io/skills/youtube-transcript/
 
-Updated 23 December 2026
+Updated 25 December 2026
 
 # YouTube Transcript skill for AI agents
 
@@ -43,3 +43,6 @@ Plainprobe wrote the skill and sells the Actor behind it: [YouTube Transcript fo
 ## Other skills
 
 - [YouTube Quote Finder](https://plainprobe.github.io/skills/youtube-quote-finder/): Find where something is said, with the quote and a link that opens at that second.
+- [YouTube Channel Digest](https://plainprobe.github.io/skills/youtube-channel-digest/): Summarise what a channel or playlist published, with links to the second.
+- [URL to Markdown](https://plainprobe.github.io/skills/url-to-markdown/): Read web pages, PDFs and Office files online as clean Markdown.
+- [Docs Site to Markdown](https://plainprobe.github.io/skills/docs-site-to-markdown/): Save a documentation site as a folder of Markdown files, then refresh only what changed.
